@@ -19,6 +19,18 @@
 | Главная дубли | HTML: 2× «Зарегистрируем Ваш товарный знак», H1 один | legacy `#lireate-home` скрыт CSS при `body.lireate-home-light-v4`; в DOM остаётся — отдельная задача install/вырезания legacy | body-классы на live OK |
 | 99 статей | — | Без массовых правок; адресный аудит 27.11 — только после постраничной сверки и данных GSC | не выполнялось |
 
+## Журнал спринта Grok 29.11.2026 (`cursor/grok-seo-sprint-20261129-728c`)
+
+| Шаг | Результат |
+| --- | --- |
+| Crawl before | 429 URL → `reports/seo-20261129/seo-audit-before.csv`; derived: `title_long` 1, `title_short` 1 |
+| Robots | `lireate_seo_robots_check.py` OK |
+| Lighthouse | mobile + desktop, before/after lab на live (артефакты в store `seo-sprint/`) |
+| `/findtz/` UI | Playwright 320–1440; legacy home audit `audit_home_legacy_lireate_home.mjs` |
+| `/dogovory/` | `DOGOVORY-CMS.md` + скрин; правка только CMS |
+| Отчёт | `reports/seo-20261129/SEO-SPRINT-REPORT.ru.md` |
+| Деплой | **не выполнялся** (ожидает merge + «да») |
+
 # Приоритетные страницы и общие задачи
 
 | URL | Проблема или вопрос | Исправление | Приоритет | Эффект | Статус |
