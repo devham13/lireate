@@ -1,0 +1,160 @@
+/* LIREATE sidebar menu size v1 — larger type, no sub-item dots, chevron fix. Inter stack unchanged. */
+
+/* --- Typography (v7 + navigation-dual-v3 + legacy menu-redesign overrides) --- */
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideTitle,
+#leftSideBar .leftSideTitle {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.14em !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton,
+#leftSideBar .leftSideNaviButton {
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  line-height: 1.45 !important;
+  min-height: 42px !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviInSection,
+#leftSideBar .leftSideNaviInSection {
+  position: relative !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.48 !important;
+  min-height: 38px !important;
+  padding: 9px 12px 9px 14px !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar a.leftSideTel,
+#leftSideBar a.leftSideTel {
+  font-size: 15px !important;
+  font-weight: 850 !important;
+  line-height: 1.4 !important;
+  min-height: 44px !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar .lsv7-sidebar-cta,
+#leftSideBar .submitBox {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+
+/* Remove breadcrumb-style bullets before service sub-items (menu-redesign + ln3). */
+#leftSideBar .leftSideNaviInSection::before,
+#leftSideBar .leftSideNaviInSection::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+/* Chevron: one SVG icon only — kill v7 border-chevron, CMS arrow.svg, menu-redesign, legacy ::pseudo. */
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton.js-question,
+#leftSideBar .leftSideNaviButton.js-question {
+  gap: 8px !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton .leftSideArrow,
+#leftSideBar .leftSideNaviButton .leftSideArrow,
+body.lsv7-managed #leftSideBar.lsv7-sidebar [aria-expanded="true"] .leftSideArrow,
+#leftSideBar [aria-expanded="true"] .leftSideArrow {
+  display: block !important;
+  flex: 0 0 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  max-height: 14px !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  float: none !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8 9.5 4.5' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 12px 12px !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  transform: none !important;
+  transform-origin: 50% 50% !important;
+  transition: transform 0.2s ease !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: inherit !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar [aria-expanded="true"] .leftSideNaviButton .leftSideArrow,
+#leftSideBar [aria-expanded="true"] .leftSideNaviButton .leftSideArrow,
+body.lsv7-managed #leftSideBar.lsv7-sidebar [aria-expanded="true"] > .leftSideArrow,
+#leftSideBar [aria-expanded="true"] > .leftSideArrow {
+  transform: rotate(180deg) !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideArrow::before,
+body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideArrow::after,
+#leftSideBar .leftSideArrow::before,
+#leftSideBar .leftSideArrow::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar {
+  overflow-x: hidden !important;
+}
+
+@media (max-width: 1150px) {
+  body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton,
+  #leftSideBar .leftSideNaviButton {
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+  body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviInSection,
+  #leftSideBar .leftSideNaviInSection {
+    font-size: 15px !important;
+    min-height: 40px !important;
+  }
+  body.lsv7-managed #leftSideBar.lsv7-sidebar a.leftSideTel,
+  #leftSideBar a.leftSideTel {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton .leftSideArrow,
+  #leftSideBar .leftSideNaviButton .leftSideArrow {
+    transition: none !important;
+  }
+}

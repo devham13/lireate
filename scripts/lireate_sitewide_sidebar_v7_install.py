@@ -20,12 +20,13 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "lireate-sitewide-sidebar-v7-20261129m1"
-ASSET_QS = "20261129m1"
+VERSION = "lireate-sitewide-sidebar-v7-20261129s1"
+ASSET_QS = "20261129s1"
 MAIN = Path("template/main.php")
 ASSETS = (
     Path("template/css/lireate-sitewide-sidebar-v7.css"),
     Path("template/css/lireate-sidebar-font-v1.css"),
+    Path("template/css/lireate-sidebar-menu-size-v1.css"),
     Path("template/js/lireate-sitewide-sidebar-v7.js"),
     Path("template/lireate/lireate-sidebar-v7-content.inc.php"),
     Path("template/lireate/lireate-sidebar-v7-fragment.php"),
@@ -41,6 +42,7 @@ HEAD = (
     "\n<!-- " + VERSION + " -->\n"
     '<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=' + ASSET_QS + '">\n'
     '<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=' + ASSET_QS + '">\n'
+    '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' + ASSET_QS + '">\n'
     '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' + ASSET_QS + '"></script>\n'
 )
 # Top-level DOCROOT directories that must never be patched (separate landings / infra).
@@ -69,7 +71,15 @@ V7_HEAD_BLOCK_RE = re.compile(
     r"\n<!--\s*" + re.escape(VERSION) + r"\s*-->\s*"
     r'<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7\.css\?v=[^"]+">\s*'
     r'<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1\.css\?v=[^"]+">\s*'
+    r'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1\.css\?v=[^"]+">\s*'
     r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=[^"]+"></script>\s*\n',
+    re.IGNORECASE | re.DOTALL,
+)
+LEGACY_V7_M1_HEAD_BLOCK_RE = re.compile(
+    r"\n<!--\s*lireate-sitewide-sidebar-v7-20261129m1\s*-->\s*"
+    r'<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7\.css\?v=20261129m1">\s*'
+    r'<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1\.css\?v=20261129m1">\s*'
+    r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=20261129m1"></script>\s*\n',
     re.IGNORECASE | re.DOTALL,
 )
 LEGACY_V7_HEAD_BLOCK_RE = re.compile(
@@ -170,8 +180,8 @@ def strip_v7_head_block(data):
     return stripped.encode("utf-8")
 
 def patch_head(old, rel):
-    # Idempotent when current marker + menu font sheet are already injected.
-    if VERSION.encode() in old and b"lireate-sidebar-font-v1.css" in old:
+    # Idempotent when current marker + font + menu-size sheets are already injected.
+    if VERSION.encode() in old and b"lireate-sidebar-menu-size-v1.css" in old:
         return old
     encoding = "utf-8"
     try:
@@ -183,9 +193,10 @@ def patch_head(old, rel):
         raise ValueError("BLOCKER expected exactly one </head> in " + str(rel))
     if "<body" not in original.lower():
         raise ValueError("BLOCKER no body tag in standalone " + str(rel))
-    upgraded, n = LEGACY_V7_HEAD_BLOCK_RE.subn(HEAD, original, count=1)
-    if n == 1:
-        return upgraded.encode(encoding)
+    for legacy_re in (LEGACY_V7_M1_HEAD_BLOCK_RE, LEGACY_V7_HEAD_BLOCK_RE):
+        upgraded, n = legacy_re.subn(HEAD, original, count=1)
+        if n == 1:
+            return upgraded.encode(encoding)
     pos = matches[0].start()
     return (original[:pos] + HEAD + original[pos:]).encode(encoding)
 
