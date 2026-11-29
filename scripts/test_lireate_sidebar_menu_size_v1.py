@@ -17,6 +17,7 @@ class SidebarMenuSizeV1Tests(unittest.TestCase):
         self.assertIn("font-size: 14px", text)
         self.assertIn("leftSideNaviInSection::before", text)
         self.assertIn("leftSideArrow::before", text)
+        self.assertIn("data:image/svg+xml", text)
 
     def test_sitewide_inc_links_menu_size_after_font_css(self):
         text = INC.read_text(encoding="utf-8")

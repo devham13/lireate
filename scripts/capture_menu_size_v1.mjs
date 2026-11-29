@@ -129,7 +129,71 @@ for (const spec of pages) {
       };
     });
 
-    metrics.push({ page: spec.key, viewport, url, px, shot: path.basename(file) });
+    let chevronAudit = null;
+    let chevronZoom = null;
+    if (injectMenuSize) {
+      chevronAudit = await page.evaluate(() => {
+        const rows = [];
+        document.querySelectorAll('#leftSideNav .js-question').forEach((btn) => {
+          const arrow = btn.querySelector('.leftSideArrow');
+          if (!arrow) return;
+          const el = getComputedStyle(arrow);
+          const before = getComputedStyle(arrow, '::before');
+          const after = getComputedStyle(arrow, '::after');
+          rows.push({
+            label: (btn.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40),
+            expanded: btn.getAttribute('aria-expanded'),
+            borderTop: el.borderTopWidth,
+            borderRight: el.borderRightWidth,
+            bgImage: el.backgroundImage ? el.backgroundImage.slice(0, 80) : '',
+            transform: el.transform,
+            beforeContent: before.content,
+            afterContent: after.content,
+          });
+        });
+        return rows;
+      });
+
+      const zoomClip = await page.evaluate(() => {
+        const svc = document.querySelector('#leftSideNav .leftSideTitle');
+        const tz = Array.from(document.querySelectorAll('#leftSideNav .js-question')).find((n) =>
+          (n.textContent || '').includes('Товарный знак'),
+        );
+        const pat = Array.from(document.querySelectorAll('#leftSideNav .js-question')).find((n) =>
+          (n.textContent || '').includes('Патенты'),
+        );
+        if (!svc || !tz || !pat) return null;
+        const r1 = svc.getBoundingClientRect();
+        const r2 = pat.getBoundingClientRect();
+        const pad = 8;
+        const x = Math.max(0, Math.min(r1.x, r2.x) - pad);
+        const y = Math.max(0, r1.y - pad);
+        const x2 = Math.max(r1.right, r2.right) + pad;
+        const y2 = r2.bottom + pad;
+        return {
+          x,
+          y,
+          width: Math.min(x2 - x, window.innerWidth - x),
+          height: Math.min(y2 - y, window.innerHeight - y),
+        };
+      });
+      const zoomBase = `chevron-zoom-${spec.key}-${viewport}.png`;
+      const zoomFile = path.join(outDir, zoomBase);
+      if (zoomClip && zoomClip.width > 20 && zoomClip.height > 20) {
+        await page.screenshot({ path: zoomFile, clip: zoomClip });
+        chevronZoom = zoomBase;
+      }
+    }
+
+    metrics.push({
+      page: spec.key,
+      viewport,
+      url,
+      px,
+      shot: path.basename(file),
+      chevronAudit,
+      chevronZoom,
+    });
     await page.close();
   }
 }
