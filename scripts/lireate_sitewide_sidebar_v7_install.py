@@ -372,8 +372,13 @@ def run(argv=None):
         for rel in changes:
             if rel.suffix != ".php":
                 continue
-            proc = subprocess.run([php, "-l", str(docroot / rel)],
-                                  capture_output=True, text=True, timeout=30)
+            proc = subprocess.run(
+                [php, "-l", str(docroot / rel)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                universal_newlines=True,
+                timeout=30,
+            )
             if proc.returncode:
                 raise RuntimeError("BLOCKER php -l failed " + str(rel) + ": "
                                    + proc.stdout + " " + proc.stderr)
