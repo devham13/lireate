@@ -3,7 +3,7 @@
  * Блок «Что даст регистрация вашему бренду» — вкладки без обязательного JS (radio + CSS).
  */
 ?>
-<section class="lx-section lx-reg-brand" id="brand-benefits" aria-labelledby="lx-reg-brand-title">
+<section class="lx-section lx-reg-brand lx-reg-reveal-block" id="brand-benefits" aria-labelledby="lx-reg-brand-title" data-lx-reg-reveal>
   <span class="lx-section-label">Зачем регистрировать</span>
   <h2 id="lx-reg-brand-title">Что даст регистрация вашему бренду</h2>
   <p class="lx-reg-brand-lead">Три типичные ситуации — выберите близкую. Решение о регистрации принимает Роспатент; свидетельство помогает подтвердить права, но не гарантирует отсутствие споров или блокировок на площадках.</p>
@@ -16,6 +16,7 @@
     <input class="lx-reg-brand-input" type="radio" name="lx-reg-brand-tab" id="lx-reg-brand-tab-franchise">
 
     <div class="lx-reg-brand-tablist" role="tablist" aria-label="Ситуация бизнеса">
+      <span class="lx-reg-brand-tab-indicator" aria-hidden="true" data-lx-reg-tab-indicator></span>
       <label class="lx-reg-brand-tab" for="lx-reg-brand-tab-mp" id="lx-reg-brand-tab-mp-label" role="tab" aria-controls="lx-reg-brand-panel-mp" data-lx-reg-brand-tab="mp">
         <span class="lx-reg-brand-tab-title">Маркетплейсы</span>
       </label>

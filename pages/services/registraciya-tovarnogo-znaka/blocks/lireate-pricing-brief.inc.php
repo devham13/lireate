@@ -1,15 +1,15 @@
-<section class="lx-section lx-reveal" id="pricing-brief" aria-labelledby="pricing-brief-title">
+<section class="lx-section lx-reg-reveal-block" id="pricing-brief" aria-labelledby="pricing-brief-title" data-lx-reg-reveal>
   <span class="lx-section-label">Стоимость</span>
   <h2 id="pricing-brief-title">Из чего складывается стоимость</h2>
   <p>Для одного класса МКТУ, до 10 позиций и электронного свидетельства (таблица Роспатента, публикация 03.10.2025: <a href="https://rospatent.gov.ru/ru/activities/dues/table" target="_blank" rel="noopener noreferrer">rospatent.gov.ru</a>). Госпошлины и вознаграждение LIREATE — разные строки сметы.</p>
 
-  <div class="lx-reg-cost-scheme" aria-label="Схема расходов по этапам">
+  <div class="lx-reg-cost-scheme" aria-label="Схема расходов по этапам" data-lx-reg-stagger>
     <div class="lx-reg-cost-step">
-      <p class="lx-reg-cost-amount"><strong>17 000&nbsp;₽</strong></p>
+      <p class="lx-reg-cost-amount"><strong><span class="lx-reg-count" data-lx-reg-count="17000">17 000&nbsp;₽</span></strong></p>
       <p class="lx-reg-cost-desc">При подаче: п.&nbsp;2.1 — 4 000&nbsp;₽ (регистрация заявки и формальная экспертиза) и п.&nbsp;2.4 — 13 000&nbsp;₽ (экспертиза по существу), один класс, до 10 позиций</p>
     </div>
     <div class="lx-reg-cost-step">
-      <p class="lx-reg-cost-amount"><strong>18 000&nbsp;₽</strong></p>
+      <p class="lx-reg-cost-amount"><strong><span class="lx-reg-count" data-lx-reg-count="18000">18 000&nbsp;₽</span></strong></p>
       <p class="lx-reg-cost-desc">После положительного решения: п.&nbsp;2.11 — регистрация знака и электронное свидетельство</p>
     </div>
     <div class="lx-reg-cost-step lx-reg-cost-step--work">
@@ -44,6 +44,6 @@
       </tbody>
     </table>
   </div>
-  <p class="lx-pricing-brief-total">Госпошлины за полный базовый цикл составят <strong>35 000 ₽</strong>. <a href="#pricing">Подробная разбивка и допклассы</a>. <a href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/">Регистрация товарного знака с финансовой гарантией</a> — отдельная страница.</p>
+  <p class="lx-pricing-brief-total">Госпошлины за полный базовый цикл составят <strong><span class="lx-reg-count" data-lx-reg-count="35000">35 000 ₽</span></strong>. <a href="#pricing">Подробная разбивка и допклассы</a>. <a href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/">Регистрация товарного знака с финансовой гарантией</a> — отдельная страница.</p>
   <a class="lx-btn lx-btn-primary lx-cta-to-form" href="#contact" data-lx-tz-form-open="pricing_brief">Получить расчёт по моему знаку</a>
 </section>

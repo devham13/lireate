@@ -62,7 +62,7 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
 }
 ?>
 <link rel="stylesheet" href="/_shared/lireate-vk-cases.css?v=2026-11-10-cases-v3">
-<section class="lx-section lireate-vk-cases lireate-vk-cases--v3" id="cases" aria-labelledby="lireate-vk-cases-title">
+<section class="lx-section lireate-vk-cases lireate-vk-cases--v3 lx-reg-reveal-block" id="cases" aria-labelledby="lireate-vk-cases-title" data-lx-reg-reveal>
   <div class="lireate-vk-cases-head">
     <span class="lx-section-label">Практика</span>
     <h2 id="lireate-vk-cases-title">Наши кейсы</h2>
@@ -70,7 +70,7 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
   </div>
 <?php if (!empty($lx_vk_featured)) : ?>
   <p class="lireate-vk-cases-featured-head">Подтверждённые кейсы с подробностями</p>
-  <div class="lireate-vk-cases-featured-list">
+  <div class="lireate-vk-cases-featured-list" data-lx-reg-stagger>
 <?php foreach ($lx_vk_featured as $lx_case) :
     $lx_img = isset($lx_case['image']) ? $lx_case['image'] : '';
     $lx_dt = isset($lx_case['datetime']) ? $lx_case['datetime'] : '';
@@ -110,7 +110,7 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
 <?php endforeach; ?>
   </div>
 <?php endif; ?>
-  <div class="lireate-vk-cases-grid">
+  <div class="lireate-vk-cases-grid" data-lx-reg-stagger>
 <?php foreach ($lx_vk_other as $lx_case) :
     $lx_img = isset($lx_case['image']) ? $lx_case['image'] : '';
     $lx_dt = isset($lx_case['datetime']) ? $lx_case['datetime'] : '';
