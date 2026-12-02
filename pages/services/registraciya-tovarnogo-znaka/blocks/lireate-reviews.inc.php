@@ -132,7 +132,7 @@ if (!function_exists('lx_review_excerpt')) {
 ?>
 <section class="lx-section lx-reviews-section lx-reveal" id="reviews" aria-label="Отзывы клиентов">
   <span class="lx-section-label">Отзывы</span>
-  <h2>Отзывы клиентов LIREATE</h2>
+  <h2><span class="lx-h2-accent">Отзывы</span> клиентов <span class="lx-h2-word">LIREATE</span></h2>
   <p class="lx-reviews-intro"><?php echo htmlspecialchars($lx_reviews_intro, ENT_QUOTES, 'UTF-8'); ?></p>
   <div class="lx-reviews-rail" data-lx-reviews-rail tabindex="0" role="region" aria-label="Лента отзывов">
     <button type="button" class="lx-reviews-rail-prev" aria-label="Предыдущие отзывы">‹</button>

@@ -38,6 +38,12 @@ html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-stagger] > *.l
   transform: none;
 }
 
+/* Same node carries reveal + stagger (#risks): children must not stay opacity 0 when parent is visible. */
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-reveal].lx-reg-reveal-visible[data-lx-reg-stagger] > * {
+  opacity: 1;
+  transform: none;
+}
+
 html.lx-reg-motion-off body.lireate-theme-light-v4 [data-lx-reg-reveal],
 html.lx-reg-motion-off body.lireate-theme-light-v4 [data-lx-reg-stagger] > * {
   opacity: 1 !important;

@@ -8,7 +8,7 @@
   <?php $lx_reg_v6_block = 'check-prep'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
   <div class="lx-reg-v6-main">
   <span class="lx-section-label">Проверка</span>
-  <h2 id="lx-reg-check-title">Проверка до подачи: что вы узнаете</h2>
+  <h2 id="lx-reg-check-title"><span class="lx-h2-accent">Проверка</span> до подачи: что вы узнаете</h2>
   <p class="lx-reg-check-lead">Проверка снижает риск типовых ошибок, но не гарантирует регистрацию: итог всё равно зависит от экспертизы Роспатента. Формат выдачи результата (заключение, консультация) согласуем по договору и задаче.</p>
 
   <div class="lx-reg-check-grid" data-lx-reg-stagger>

@@ -93,6 +93,7 @@ $schema_graph = [
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-section-headings-v1.css', $lx_service_asset_dir); ?>">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
 <?php require_once __DIR__ . '/blocks/lireate-reg-v6-bootstrap.inc.php'; ?>
@@ -169,7 +170,7 @@ $schema_graph = [
 
 <section class="lx-section lx-pilot-reveal lx-pilot-journey" id="journey">
   <span class="lx-section-label">Путь клиента</span>
-  <h2>Как проходит регистрация товарного знака</h2>
+  <h2>Как проходит <span class="lx-h2-accent">регистрация</span> товарного знака</h2>
   <p>Четыре шага от брифа до свидетельства — вы принимаете ключевые решения, мы ведём документы и переписку с Роспатентом.</p>
   <div class="lx-pilot-journey-track" role="list">
     <article class="lx-pilot-step" role="listitem">
@@ -201,7 +202,7 @@ $schema_graph = [
 
 <section class="lx-section lx-pilot-reveal" id="included">
   <span class="lx-section-label">Что входит</span>
-  <h2>Сопровождение «под ключ» в LIREATE</h2>
+  <h2>Сопровождение <span class="lx-h2-accent">«под ключ»</span> в <span class="lx-h2-word">LIREATE</span></h2>
   <p>В договоре фиксируем состав работ; пошлины Роспатента и вознаграждение LIREATE — отдельными строками в смете.</p>
   <div class="lx-pilot-included-grid">
     <article class="lx-pilot-included-card">
@@ -244,7 +245,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="when">
   <span class="lx-section-label">Когда нужна</span>
-  <h2>Регистрация товарного знака: когда нужна услуга под ключ</h2>
+  <h2><span class="lx-h2-accent">Регистрация</span> товарного знака: когда нужна услуга под ключ</h2>
   <p>Товарный знак — это обозначение, которое отличает ваши товары или услуги от чужих. Исключительное право на него удостоверяется свидетельством и возникает после государственной регистрации в Роспатенте (ст. 1477 и 1480 ГК РФ). Пока знак не зарегистрирован, у вас есть название, логотип и репутация, но нет права, которое можно предъявить конкуренту, маркетплейсу или таможне.</p>
   <p>Базовое сопровождение LIREATE — это проверка, подача и ведение заявки до решения Роспатента с прозрачной сметой. Типичные ситуации — маркетплейсы, свой продукт, франшиза — разобраны в блоке <a href="#brand-benefits">«Что даст регистрация вашему бренду»</a> выше; здесь — другие поводы обратиться.</p>
 
@@ -276,7 +277,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="program">
   <span class="lx-section-label">Как работаем</span>
-  <h2>Этапы регистрации товарного знака под ключ в Роспатенте</h2>
+  <h2>Этапы регистрации товарного знака <span class="lx-h2-accent">под ключ</span> в Роспатенте</h2>
   <p>«Под ключ» означает, что вы не собираете документы по разным ведомствам и не отслеживаете сроки самостоятельно. Но юридически значимые решения — какой знак регистрировать, в каких классах, оплачивать ли пошлину и возражать ли на отказ — остаются за вами. Мы готовим вариант и объясняем риски.</p>
   <div class="lx-steps-walk" data-lx-steps-walk>
     <div class="lx-steps-walk-mascot-slot" aria-hidden="true"></div>
@@ -308,7 +309,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="terms">
   <span class="lx-section-label">Сроки</span>
-  <h2>Сколько длится регистрация товарного знака</h2>
+  <h2>Сколько длится <span class="lx-h2-accent">регистрация</span> товарного знака</h2>
   <p>Короткий ответ: по регламенту — не дольше 18 месяцев и 2 недель. Это максимум, а не обещание. Срок зависит от Роспатента, от очереди и от того, как быстро вы и мы отвечаем на запросы.</p>
 
   <h3>Сроки по регламенту Роспатента</h3>
@@ -354,7 +355,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-pilot-reveal" id="faq">
   <span class="lx-section-label">FAQ</span>
-  <h2>Вопросы о регистрации товарного знака</h2>
+  <h2>Вопросы о <span class="lx-h2-accent">регистрации</span> товарного знака</h2>
 <?php foreach ($faq_entities as $faq_pair) : ?>
   <details class="lx-faq lx-faq--pilot"><summary><?php echo htmlspecialchars($faq_pair[0], ENT_QUOTES, 'UTF-8'); ?></summary><p class="lx-faq-body"><?php echo htmlspecialchars($faq_pair[1], ENT_QUOTES, 'UTF-8'); ?></p></details>
 <?php endforeach; ?>
@@ -362,7 +363,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="risks">
   <span class="lx-section-label">Риски</span>
-  <h2>Риски и типичные ошибки при регистрации</h2>
+  <h2><span class="lx-h2-accent">Риски</span> и типичные ошибки при регистрации</h2>
   <p>Основной риск — отказ, и он остаётся даже при профессиональном сопровождении. Задача подрядчика — снизить вероятность типовых ошибок, а не отменить решение эксперта. Ниже — ошибки, которые встречаются чаще всего; они описаны на основе положений закона и регламента, а не конкретных историй клиентов.</p>
 <?php include __DIR__ . '/blocks/lireate-reg-risks-cards.inc.php'; ?>
 </section>
@@ -371,7 +372,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="refusal-1493">
   <span class="lx-section-label">Отказ и возражения</span>
-  <h2>Отказ Роспатента, ст. 1493 ГК РФ и что делать дальше</h2>
+  <h2><span class="lx-h2-accent">Отказ</span> Роспатента, ст. 1493 ГК РФ и что делать дальше</h2>
   <p>Отказ по вашей заявке — решение об отказе в государственной регистрации по основаниям ст. 1483 ГК РФ. Это не конец истории: в пределах срока можно подать <strong>возражение заявителя</strong> по ст. 1500 ГК РФ, доработать обозначение и подать новую заявку или согласиться с отказом. Пошлины за уже пройденные этапы, как правило, не возвращаются — это риск, который снижается проверкой до подачи.</p>
   <p><strong>Ст. 1493 ГК РФ — другая процедура.</strong> Это право любого лица подать письменное обращение против <em>чужой</em> заявки после публикации сведений о ней и до принятия решения о регистрации. Если вы увидели в бюллетене ФИПС заявку конкурента, сходную с вашим брендом, обращение по ст. 1493 учитывается при экспертизе (ст. 1499 ГК РФ). Календарного срока «3 или 5 месяцев» в ст. 1493 нет — важно успеть до решения о регистрации чужого знака.</p>
   <h3>После отказа по вашей заявке</h3>
@@ -389,7 +390,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="queries">
   <span class="lx-section-label">Запросы</span>
-  <h2>Частые вопросы из поиска о регистрации бренда</h2>
+  <h2>Частые вопросы из поиска о <span class="lx-h2-accent">регистрации</span> бренда</h2>
   <p>Ниже — формулировки, с которыми к нам приходят до консультации. Ответы краткие; детали зависят от вашего обозначения и классов МКТУ.</p>
 
   <h3>Бренд на Wildberries и маркетплейсы</h3>
@@ -404,7 +405,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <aside class="lx-bottom-cta lx-glass lx-reveal" aria-label="Заявка на сопровождение регистрации" style="margin-top:40px;padding:28px 26px;border-radius:22px;">
   <span class="lx-section-label">Следующий шаг</span>
-  <h2 style="margin:8px 0 12px;font-size:clamp(1.35rem,3vw,1.75rem);">Регистрация под ключ с прозрачной сметой</h2>
+  <h2><span class="lx-h2-accent">Регистрация</span> под ключ с прозрачной сметой</h2>
   <p style="margin:0 0 18px;font-size:16px;line-height:1.7;">Проверка знака, подача в Роспатент и ответы экспертизе. Вознаграждение LIREATE и госпошлины — отдельными строками в договоре. Итог процедуры зависит от экспертизы: отказ возможен, и мы не продаём «100% регистрацию».</p>
   <ul class="lx-checklist" style="margin-bottom:20px;">
     <li>смета и сроки-ориентир — после брифа;</li>
@@ -420,7 +421,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <section class="lx-section lx-reveal" id="related">
   <span class="lx-section-label">LIREATE</span>
-  <h2>Смежные услуги LIREATE</h2>
+  <h2>Смежные <span class="lx-h2-accent">услуги</span> <span class="lx-h2-word">LIREATE</span></h2>
   <p>Регистрация — начало, а не конец работы с товарным знаком. Вот что обычно нужно рядом.</p>
   <div class="lx-related-grid">
     <a class="lx-related-card" href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/"><span class="lx-related-card-type">Услуга</span><strong>Регистрация товарного знака с финансовой гарантией</strong></a>

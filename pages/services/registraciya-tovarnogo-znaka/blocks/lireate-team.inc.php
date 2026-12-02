@@ -34,7 +34,12 @@ $lx_team_heading = isset($lx_team_data['heading']) ? (string) $lx_team_data['hea
 ?>
 <section class="lx-section lx-reveal" id="team">
   <span class="lx-section-label">LIREATE</span>
-  <h2><?php echo htmlspecialchars($lx_team_heading, ENT_QUOTES, 'UTF-8'); ?></h2>
+  <h2><?php
+    $lx_team_h2 = htmlspecialchars($lx_team_heading, ENT_QUOTES, 'UTF-8');
+    $lx_team_h2 = preg_replace('/^Команда\\b/u', '<span class="lx-h2-accent">Команда</span>', $lx_team_h2, 1);
+    $lx_team_h2 = preg_replace('/\\bLIREATE\\b/u', '<span class="lx-h2-word">LIREATE</span>', $lx_team_h2);
+    echo $lx_team_h2;
+  ?></h2>
   <div class="lx-team-grid lx-team-grid--roster">
     <?php foreach ($lx_team_members as $lx_member) : ?>
     <article class="lx-team-card">

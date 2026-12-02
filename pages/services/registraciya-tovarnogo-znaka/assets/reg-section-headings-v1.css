@@ -1,0 +1,62 @@
+/* registraciya-tovarnogo-znaka — h2 как на главной (после photo-v4 / reg-blocks-v6). Только эта страница. */
+body.lx-tm-white.registraciya-pilot-v2 main .lx-section > h2,
+body.lx-tm-white.registraciya-pilot-v2 main section.lx-section h2,
+body.lx-tm-white.registraciya-pilot-v2 main .lx-reg-pricing-v2-title,
+body.lx-tm-white.registraciya-pilot-v2 main .lireate-vk-cases-head h2,
+body.lx-tm-white.registraciya-pilot-v2 main .lx-reg-expertise h2,
+body.lx-tm-white.registraciya-pilot-v2 main .lx-bottom-cta > h2,
+body.lx-tm-white.registraciya-pilot-v2 main .lx-mid-cta h2 {
+  font: 800 clamp(34px, 4vw, 58px) / 1.05 "Inter Tight", Manrope, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  letter-spacing: -0.06em !important;
+  line-height: 1.05 !important;
+  color: var(--tw-ink, #1f212c) !important;
+  max-width: 860px;
+  margin: 10px 0 16px;
+  text-wrap: balance;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main .lx-h2-accent {
+  color: var(--tw-red, #e32020);
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main .lx-h2-word {
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: inherit;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title {
+  display: block;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title-main {
+  display: block;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title-subline {
+  display: block;
+  margin-top: 10px;
+  font-family: "Inter Tight", Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.48em;
+  font-weight: 600 !important;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #4a4f5c !important;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title-subline .lx-h2-word {
+  color: inherit !important;
+  font-weight: inherit !important;
+}
+
+@media (max-width: 390px) {
+  body.lx-tm-white.registraciya-pilot-v2 main .lx-section > h2,
+  body.lx-tm-white.registraciya-pilot-v2 main section.lx-section h2 {
+    font-size: clamp(30px, 8.2vw, 40px) !important;
+  }
+}

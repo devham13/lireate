@@ -35,7 +35,7 @@ $lx_h_yt = isset($lx_highlight['youtube_id']) ? $lx_highlight['youtube_id'] : ''
 ?>
 <section class="lx-section lx-reveal" id="review-highlight" aria-labelledby="review-highlight-title">
   <span class="lx-section-label">Опыт</span>
-  <h2 id="review-highlight-title">Отзыв о работе с товарным знаком</h2>
+  <h2 id="review-highlight-title"><span class="lx-h2-accent">Отзыв</span> о работе с товарным знаком</h2>
   <article class="lx-review-highlight-card">
     <?php if ($lx_h_poster !== '') : ?>
     <a class="lx-review-highlight-media" href="<?php echo htmlspecialchars($lx_h_watch !== '' ? $lx_h_watch : '#', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">

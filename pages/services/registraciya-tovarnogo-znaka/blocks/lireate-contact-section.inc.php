@@ -33,7 +33,7 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
   <div class="lx-contact">
     <div>
       <span class="lx-section-label">Контакт</span>
-      <h2>Заявка и мессенджеры</h2>
+      <h2><span class="lx-h2-accent">Заявка</span> и мессенджеры</h2>
       <p>Телефон: <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></p>
       <div class="lx-msg-grid">
         <a class="lx-msg-btn" id="link-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram" data-lx-ym-goal="perehod_v_telegramm"><span>Telegram</span></a>
