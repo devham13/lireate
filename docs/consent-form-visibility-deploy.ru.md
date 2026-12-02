@@ -31,5 +31,5 @@ touch "$DOCROOT/template/main.php"
 
 ## Проверка live
 
-- `/registraciya_tovarnogo_znaka/`: две галочки с `/private_data` и `/politika_konfidencialnosti`; mock submit без галочек — ошибка, с галочками — payload с `consent_request=1`.
-- `/patent/`: в `form.ajax_form` внутри `#lireate-patent-v4` появляются те же галочки (JS-fallback после legacy main.js).
+- `/registraciya_tovarnogo_znaka/`: одна галочка ПДн с `/private_data` и `/politika_konfidencialnosti`; mock submit без галочки — ошибка, с галочкой — `consent_request=1` (marketing hidden off).
+- `/patent/`: в `form.ajax_form` внутри `#lireate-patent-v4` — та же одна галочка (JS-fallback).

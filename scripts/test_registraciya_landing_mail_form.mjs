@@ -57,6 +57,8 @@ assert.doesNotMatch(formHtml, /name="phone"/);
 assert.match(formHtml, /data-lx-lead-handler="landing"/);
 assert.match(formHtml, /lireate_lead_consent_fields_path/);
 assert.match(formHtml, /data-lireate-consent-managed="1"/);
+assert.match(formHtml, /lx_consent_hide_marketing_checkbox = true/);
+assert.doesNotMatch(formHtml, /lireate-consent-marketing-combined/);
 
 const mockNoPd = {
   querySelectorAll: () => [],

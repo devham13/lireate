@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PHP render: landing contact form must output consent_request + marketing fields."""
+"""PHP render: landing contact form — only PD consent checkbox (no marketing UI)."""
 
 from __future__ import print_function
 
@@ -42,12 +42,15 @@ include %r;
         'name="consent_request"',
         "/private_data",
         "/politika_konfidencialnosti",
-        "lireate-consent-marketing-combined",
         'id="lf-consent"',
+        'name="consent_marketing_data"',
     ):
         if needle not in html:
             print("FAIL missing:", needle)
             return 1
+    if "lireate-consent-marketing-combined" in html:
+        print("FAIL: marketing checkbox must be hidden on registraciya landing")
+        return 1
     print("ok registraciya consent php render")
     return 0
 

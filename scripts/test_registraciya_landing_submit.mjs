@@ -103,7 +103,8 @@ assert.doesNotMatch(landingJs, /t\.me.*submit|telegram.*submit/i);
 
 assert.match(formHtml, /lireate_lead_consent_fields_path/);
 assert.match(formHtml, /data-lireate-consent-managed="1"/);
-assert.match(formHtml, /lireate-lead-consent-fields\.inc\.php/);
+assert.match(formHtml, /lx_consent_hide_marketing_checkbox = true/);
+assert.doesNotMatch(formHtml, /lireate-consent-marketing-combined/);
 assert.match(formHtml, /lx-landing-messengers/);
 assert.match(formHtml, /data-lx-tz-placement="contact"/);
 assert.doesNotMatch(formHtml, /lx-form-alt/);

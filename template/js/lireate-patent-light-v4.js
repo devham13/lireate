@@ -52,24 +52,17 @@
         continue;
       }
       var pdId = 'lp4-consent-pd-' + i;
-      var mktId = 'lp4-consent-mkt-' + i;
       var wrap = document.createElement('div');
       wrap.className = 'lp4-form-consents lx-consent-stack';
       wrap.innerHTML =
         '<label class="lx-consent" for="' + pdId + '">' +
         '<input type="checkbox" id="' + pdId + '" name="consent_request" value="1" required>' +
         '<span class="lx-consent-text">Согласен на <a href="/private_data" target="_blank" rel="noopener noreferrer">обработку персональных данных</a> и с <a href="/politika_konfidencialnosti" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>.</span></label>' +
-        '<label class="lx-consent lx-consent--marketing" for="' + mktId + '">' +
-        '<input type="checkbox" class="lireate-consent-marketing-combined" id="' + mktId + '" value="1">' +
-        '<span class="lx-consent-text">Я согласен(-на) на <a href="/marketing-data-consent.html" target="_blank" rel="noopener noreferrer">обработку контактных данных для рекламы</a> и <a href="/advertising-consent.html" target="_blank" rel="noopener noreferrer">получение рекламы ЛИРЕЙТ</a> по телефону и, если указан, email.</span></label>' +
         '<input type="hidden" name="consent_marketing_data" value="" disabled="disabled">' +
         '<input type="hidden" name="consent_ads" value="" disabled="disabled">';
       form.insertBefore(wrap, submit);
       form.setAttribute('data-lireate-consent-managed', '1');
       form.setAttribute('data-lireate-skip-legacy-consent', '1');
-      if (typeof window.lireateBindMarketingConsent === 'function') {
-        window.lireateBindMarketingConsent(form);
-      }
     }
   }
   if (document.readyState === 'loading') {
