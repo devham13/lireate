@@ -118,7 +118,17 @@
   }
 
   function revealStagger(block) {
-    var groups = block.querySelectorAll('[data-lx-reg-stagger]');
+    var groups = [];
+    if (block && block.getAttribute && block.getAttribute('data-lx-reg-stagger')) {
+      groups.push(block);
+    }
+    if (block && block.querySelectorAll) {
+      block.querySelectorAll('[data-lx-reg-stagger]').forEach(function (group) {
+        if (groups.indexOf(group) < 0) {
+          groups.push(group);
+        }
+      });
+    }
     groups.forEach(function (group) {
       var children = group.children;
       for (var i = 0; i < children.length; i++) {
