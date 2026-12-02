@@ -40,7 +40,7 @@ const blogListCssBody = fs.existsSync(blogListCssRepo)
     : null;
 const blogLightV4CssPath = path.join(REPO, 'template/page/news/lireate-blog-light-v4.css');
 const blogLightV4CssBody = fs.existsSync(blogLightV4CssPath) ? fs.readFileSync(blogLightV4CssPath) : null;
-const BLOG_CSS_VERSION = '20261202-news8cover1';
+const BLOG_CSS_VERSION = '20261128d1';
 
 const homeWidths = [
   { w: 1024, tag: '1024' },
