@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'scripts/*performance*'
+      - 'scripts/lireate_home_light_v4_install_lib.py'
+      - 'scripts/lireate_home_light_v4_install.py'
+      - 'scripts/test_lireate_home_performance_rebundle.py'
+      - 'template/css/lireate-home-light-v4.css'
       - 'scripts/lireate_hosting_services_cron.sh'
       - 'pages/blog/_shared/**'
       - 'template/css/lireate-performance.css'
