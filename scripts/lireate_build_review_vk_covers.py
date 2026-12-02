@@ -12,7 +12,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 REPO = Path(__file__).resolve().parents[1]
 REVIEWS_JSON = REPO / "pages" / "services" / "_shared" / "reviews.json"
@@ -48,6 +48,24 @@ import numpy as np  # noqa: E402
 
 # Кадры только между 12% и 88% длительности (без интро/аутро).
 FRAME_PERCENTS = tuple(0.12 + i * (0.76 / 11) for i in range(12))
+# Если весь ролик в начале — заставка, добираем кадры из середины (50–72%).
+MID_FRAME_PERCENTS = (
+    0.42,
+    0.45,
+    0.48,
+    0.50,
+    0.52,
+    0.54,
+    0.56,
+    0.58,
+    0.60,
+    0.62,
+    0.64,
+    0.66,
+    0.68,
+    0.70,
+    0.72,
+)
 
 
 def vk_watch(vk_ref: str) -> str:
@@ -174,13 +192,18 @@ def download_youtube_thumb(yid: str, dest: Path) -> bool:
     return False
 
 
-def extract_frames_at_percents(video: Path, out_dir: Path) -> list[Path]:
+def extract_frames_at_percents(
+    video: Path,
+    out_dir: Path,
+    percents: tuple[float, ...] = FRAME_PERCENTS,
+    tag: str = "p",
+) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     dur = probe_duration(video)
     paths: list[Path] = []
-    for i, pct in enumerate(FRAME_PERCENTS):
-        t = max(0.3, dur * pct)
-        dest = out_dir / ("p_%02d.jpg" % i)
+    for i, pct in enumerate(percents):
+        t = max(0.3, min(dur - 0.2, dur * pct))
+        dest = out_dir / ("%s_%02d.jpg" % (tag, i))
         subprocess.check_call(
             [
                 "ffmpeg",
@@ -213,11 +236,52 @@ def load_gray(path: Path):
     return cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
 
 
+def content_crop_bgr(bgr):
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    mask = gray > 28
+    if float(mask.mean()) < 0.02:
+        return bgr
+    ys, xs = np.where(mask)
+    h, w = bgr.shape[:2]
+    pad = 6
+    y0 = max(0, int(ys.min()) - pad)
+    y1 = min(h, int(ys.max()) + pad)
+    x0 = max(0, int(xs.min()) - pad)
+    x1 = min(w, int(xs.max()) + pad)
+    if y1 <= y0 or x1 <= x0:
+        return bgr
+    return bgr[y0:y1, x0:x1]
+
+
+def is_lr_circle_splash(bgr) -> bool:
+    """Интро VK-клипа: красные углы + тёмный круг с LR в центре."""
+    h, w = bgr.shape[:2]
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    red = cv2.inRange(hsv, (0, 110, 70), (12, 255, 255)) | cv2.inRange(hsv, (165, 110, 70), (180, 255, 255))
+
+    def corner_ratio(y0: int, y1: int, x0: int, x1: int) -> float:
+        return float(red[y0:y1, x0:x1].mean() / 255.0)
+
+    corners = [
+        corner_ratio(0, h // 3, 0, w // 3),
+        corner_ratio(0, h // 3, 2 * w // 3, w),
+        corner_ratio(2 * h // 3, h, 0, w // 3),
+        corner_ratio(2 * h // 3, h, 2 * w // 3, w),
+    ]
+    if max(corners) < 0.10:
+        return False
+    gray = cv2.cvtColor(bgr[h // 5 : 4 * h // 5, w // 5 : 4 * w // 5], cv2.COLOR_BGR2GRAY)
+    if gray.size and float((gray < 75).mean()) > 0.38:
+        return True
+    return False
+
+
 def is_brand_splash(path: Path) -> bool:
     """Заставка LIREATE / титул с крупным текстом — не кадр клиента."""
     bgr = load_bgr(path)
     if bgr is None:
         return False
+    bgr = content_crop_bgr(bgr)
     h, w = bgr.shape[:2]
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     dark_ratio = float((gray < 55).mean())
@@ -226,7 +290,7 @@ def is_brand_splash(path: Path) -> bool:
     center_white = float((gray[cy0:cy1, cx0:cx1] > 200).mean())
     lap = float(cv2.Laplacian(gray, cv2.CV_64F).var())
     # Тёмный фон + белый титул «LIREATE / На защите…»
-    if dark_ratio > 0.88 and 0.035 <= center_white <= 0.18 and lap > 100:
+    if dark_ratio > 0.88 and 0.008 <= center_white <= 0.18 and lap > 100:
         return True
     top = bgr[int(h * 0.05) : int(h * 0.62), int(w * 0.06) : int(w * 0.94)]
     gray_top = cv2.cvtColor(top, cv2.COLOR_BGR2GRAY)
@@ -237,13 +301,18 @@ def is_brand_splash(path: Path) -> bool:
     blue = cv2.inRange(hsv, (95, 35, 25), (135, 255, 220))
     blue_ratio = float(blue.mean() / 255.0)
     # Типичная заставка: тёмно-синий фон + красная L + много белого текста
-    if red_ratio > 0.06 and blue_ratio > 0.22:
+    if dark_ratio > 0.28 and red_ratio > 0.06 and blue_ratio > 0.22:
         return True
-    if white > 0.22 and red_ratio > 0.04:
+    if dark_ratio > 0.35 and white > 0.22 and red_ratio > 0.04:
         return True
     edges = cv2.Canny(gray, 60, 180)
     edge_dense = float(edges.mean() / 255.0)
-    if edge_dense > 0.14 and white > 0.18 and red_ratio > 0.03:
+    if dark_ratio > 0.35 and edge_dense > 0.14 and white > 0.18 and red_ratio > 0.03:
+        return True
+    if is_lr_circle_splash(bgr):
+        return True
+    # Почти чёрный кадр с малым количеством белого текста по центру
+    if dark_ratio > 0.90 and 0.008 <= center_white <= 0.22:
         return True
     return False
 
@@ -252,9 +321,9 @@ def pink_ratio(bgr) -> float:
     if bgr is None:
         return 0.0
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
-    # розовый / magenta слайд
-    mask1 = cv2.inRange(hsv, (140, 40, 80), (175, 255, 255))
-    mask2 = cv2.inRange(hsv, (0, 40, 80), (12, 255, 255))
+    # Розовый фон слайда (не кожа/одежда в кадре)
+    mask1 = cv2.inRange(hsv, (145, 70, 140), (175, 255, 255))
+    mask2 = cv2.inRange(hsv, (0, 70, 140), (10, 255, 255))
     return float((mask1 | mask2).mean() / 255.0)
 
 
@@ -267,7 +336,7 @@ def frame_score(path: Path) -> float:
     score = float(cv2.Laplacian(img, cv2.CV_64F).var())
     white = float((img > 225).mean())
     score -= white * 700.0
-    score -= pink_ratio(bgr) * 5000.0
+    score -= pink_ratio(bgr) * 1200.0
     cy0, cy1 = int(h * 0.15), int(h * 0.88)
     cx0, cx1 = int(w * 0.12), int(w * 0.88)
     crop = img[cy0:cy1, cx0:cx1]
@@ -290,21 +359,25 @@ def pick_best_frame(frames: list[Path]) -> Path | None:
     if not frames:
         return None
     non_splash = [p for p in frames if not is_brand_splash(p)]
-    pool = non_splash if non_splash else frames
-    scored = sorted(((frame_score(p), p) for p in pool), reverse=True)
-    if not scored:
+    if not non_splash:
         return None
+    scored = sorted(((frame_score(p), p) for p in non_splash), reverse=True)
     best_score, best = scored[0]
-    if is_brand_splash(best) or best_score < 80:
+    if is_brand_splash(best) or best_score < -800:
         return None
     return best
 
 
-def platform_thumbnail(item: dict, url: str, dest: Path) -> bool:
-    yid = item.get("youtube_id")
-    if yid and download_youtube_thumb(yid, dest):
-        return True
-    return download_yt_dlp_thumbnail(url, dest)
+def pick_frame_from_video(video: Path, item_dir: Path) -> Path | None:
+    d1 = item_dir / "frames"
+    frames = extract_frames_at_percents(video, d1, FRAME_PERCENTS, "p")
+    chosen = pick_best_frame(frames)
+    if chosen and not is_brand_splash(chosen):
+        return chosen
+    d2 = item_dir / "frames_mid"
+    mid = extract_frames_at_percents(video, d2, MID_FRAME_PERCENTS, "m")
+    all_frames = [p for p in (frames + mid) if p.is_file()]
+    return pick_best_frame(all_frames)
 
 
 def rounded_rect_mask(size: tuple[int, int], radius: int) -> Image.Image:
@@ -337,13 +410,36 @@ def brand_background() -> Image.Image:
 
 
 def draw_brand_header(draw: ImageDraw.ImageDraw, y: int) -> None:
-    f_logo = ImageFont.truetype(FONT_BOLD, 48)
-    f_sub = ImageFont.truetype(FONT_BOLD, 36)
-    x = 44
+    f_logo = ImageFont.truetype(FONT_BOLD, 40)
+    f_sub = ImageFont.truetype(FONT_BOLD, 32)
+    x = 36
     draw.text((x, y), "L", font=f_logo, fill="#E32020")
     bbox = draw.textbbox((x, y), "L", font=f_logo)
     draw.text((bbox[2] - 4, y), "IREATE", font=f_logo, fill="#FFFFFF")
-    draw.text((x, y + 62), "ОТЗЫВ КЛИЕНТА", font=f_sub, fill="#F3F8FF")
+    draw.text((x, y + 50), "ОТЗЫВ КЛИЕНТА", font=f_sub, fill="#F3F8FF")
+
+
+def build_content_tile(frame: Image.Image, box_w: int, box_h: int) -> Image.Image:
+    """Кадр на почти всю высоть: cover для портрета, для горизонтали — crop + размытый фон."""
+    frame = frame.convert("RGB")
+    fw, fh = frame.size
+    tile = Image.new("RGB", (box_w, box_h), "#0b1220")
+    bg = ImageOps.fit(frame, (box_w, box_h), method=Image.Resampling.LANCZOS)
+    bg = bg.filter(ImageFilter.GaussianBlur(26))
+    bg = ImageEnhance.Brightness(bg).enhance(0.48)
+    tile.paste(bg, (0, 0))
+    if fw > fh * 1.08:
+        # Центральный портретный crop по высоте кадра
+        crop_h = fh
+        crop_w = min(fw, max(int(fh * 0.78), int(fw * 0.55)))
+        left = max(0, (fw - crop_w) // 2)
+        cropped = frame.crop((left, 0, left + crop_w, crop_h))
+        fg = ImageOps.fit(cropped, (box_w, box_h), method=Image.Resampling.LANCZOS)
+        tile.paste(fg, (0, 0))
+    else:
+        fg = ImageOps.fit(frame, (box_w, box_h), method=Image.Resampling.LANCZOS)
+        tile.paste(fg, (0, 0))
+    return tile
 
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
@@ -377,21 +473,21 @@ def compose_horizontal(frame_path: Path) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
     bg = brand_background()
     draw = ImageDraw.Draw(bg)
-    draw_brand_header(draw, 44)
+    draw_brand_header(draw, 28)
 
-    box_w = 632
-    box_h = 600
-    fitted = ImageOps.contain(frame, (box_w, box_h), Image.Resampling.LANCZOS)
-    px = (W - fitted.width) // 2
-    py = 196 + (box_h - fitted.height) // 2
-    paste_with_shadow(bg, fitted, px, py)
+    box_w = W - 40
+    box_h = H - 118
+    tile = build_content_tile(frame, box_w, box_h)
+    px = (W - box_w) // 2
+    py = 108
+    paste_with_shadow(bg, tile, px, py, radius=18)
     return bg
 
 
 def compose_vertical_clip(frame_path: Path) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
     fw, fh = frame.size
-    if fh >= fw:
+    if fh >= fw * 0.95:
         return ImageOps.fit(frame, (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
     return compose_horizontal(frame_path)
 
@@ -404,7 +500,7 @@ def save_pair(img: Image.Image, webp: Path, jpg: Path) -> None:
 def main() -> int:
     reviews = json.loads(REVIEWS_JSON.read_text(encoding="utf-8"))
     COVERS_DIR.mkdir(parents=True, exist_ok=True)
-    if WORK.exists():
+    if os.environ.get("LIREATE_COVERS_KEEP_WORK") != "1" and WORK.exists():
         shutil.rmtree(WORK)
     WORK.mkdir(parents=True, exist_ok=True)
     only = os.environ.get("LIREATE_COVERS_ONLY", "").strip()
@@ -427,7 +523,11 @@ def main() -> int:
 
         is_native_clip = rid in VK_CLIP_OVERRIDE
         webp = COVERS_DIR / ("%s.webp" % rid)
-        if is_native_clip and webp.is_file() and os.environ.get("LIREATE_COVERS_FORCE_CLIPS") != "1":
+        force_clip = rid in VK_CLIP_OVERRIDE and (
+            os.environ.get("LIREATE_COVERS_FORCE_CLIPS") == "1"
+            or rid in {s.strip() for s in os.environ.get("LIREATE_COVERS_FORCE_CLIP_IDS", "").split(",") if s.strip()}
+        )
+        if is_native_clip and webp.is_file() and not force_clip:
             print("skip native clip", rid)
             continue
 
@@ -437,19 +537,11 @@ def main() -> int:
         frame_path: Path | None = None
 
         if download_video(url, video):
-            frames = extract_frames_at_percents(video, item_dir / "frames")
-            if frames:
-                frame_path = pick_best_frame(frames)
+            frame_path = pick_frame_from_video(video, item_dir)
+            if frame_path:
+                shutil.copy2(frame_path, item_dir / "chosen.jpg")
 
-        thumb = item_dir / "platform_thumb.jpg"
         if frame_path is None or is_brand_splash(frame_path):
-            if platform_thumbnail(item, url, thumb):
-                if not is_brand_splash(thumb):
-                    frame_path = thumb
-                elif frame_path is None:
-                    frame_path = thumb
-
-        if frame_path is None:
             print("fail download", rid)
             continue
 

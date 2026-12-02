@@ -13,7 +13,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[1]
 COVERS = REPO / "pages/services/registraciya-tovarnogo-znaka/assets/reviews/covers"
 REVIEWS_JSON = REPO / "pages/services/_shared/reviews.json"
-DEFAULT_OUT = Path("/opt/cursor/artifacts/reviews-vk-covers-v4/covers-contact-sheet.png")
+DEFAULT_OUT = Path("/opt/cursor/artifacts/reviews-vk-covers-v5/covers-contact-sheet.png")
 
 COLS = 5
 CELL_W = 180
