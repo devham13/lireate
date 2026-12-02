@@ -153,7 +153,144 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-panel
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-aside-mark {
-  color: rgba(212, 175, 90, 0.55);
+  display: none;
+}
+
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-panel-aside::before {
+  content: 'Кратко';
+  display: block;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c5d4ea;
+}
+
+/* —— C: cases + pricing в тёмном контейнере (без декоративной колонки) —— */
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-reg-cde-visual,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cde-visual {
+  display: none !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-reg-v6-shell,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-shell {
+  display: block;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-reg-v6-main,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(22px, 4vw, 42px) clamp(16px, 3.5vw, 36px) clamp(28px, 4vw, 44px);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #0c1424 0%, #18243a 48%, #101820 100%) !important;
+  color: #e6ecf5;
+  box-shadow: 0 28px 60px rgba(15, 23, 36, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-reg-v6-main::before,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 92% 8%, rgba(227, 32, 32, 0.18), transparent 55%);
+  opacity: 0.9;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-reg-v6-main > *,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-section-label,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-section-label {
+  color: #ffffff !important;
+  background: #8b1520 !important;
+  border: 1px solid rgba(255, 235, 180, 0.75) !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-head h2,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief h2,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cost-table-title {
+  color: #ffffff !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-lead,
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-featured-head,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main > p,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cost-factors,
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-pricing-brief-total {
+  color: #e6ecf5 !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-footer {
+  margin-top: 8px;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-table-wrap {
+  border-radius: 14px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cost-scheme {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    grid-template-columns: unset;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tablist label.lx-reg-brand-tab {
+    flex: 0 0 auto;
+    min-width: max-content;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-case-text {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}
+
+html.lireate-theme-light-v4.lx-reg-layout-c,
+body.lireate-theme-light-v4.lx-reg-layout-c {
+  overflow-x: hidden;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c main.lx-page-main {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-media:empty,
+body.lireate-theme-light-v4 .lireate-vk-case-thumb:empty {
+  display: none !important;
 }
 
 body.lireate-theme-light-v4 .lx-reg-c-hero-photos {

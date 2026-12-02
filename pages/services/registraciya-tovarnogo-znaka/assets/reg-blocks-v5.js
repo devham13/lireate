@@ -38,8 +38,15 @@
     if (original.indexOf('₽') < 0) {
       suffix = '';
     }
+    var motionOff = reduceMotion;
+    try {
+      motionOff = motionOff || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+      motionOff = motionOff;
+    }
+    motionOff = motionOff || html.classList.contains('lx-no-motion');
     el.setAttribute('data-lx-reg-count-done', '1');
-  if (reduceMotion) {
+    if (motionOff) {
       return;
     }
     var start = null;

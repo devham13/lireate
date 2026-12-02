@@ -22,7 +22,7 @@ $lx_v = $lx_v6;
   </div>
 <?php elseif ($lx_v === 'd' || $lx_v === 'e') : /* фото в карточках D и journey E */ ?>
 <?php endif; ?>
-<?php elseif ($lx_block === 'cases') : ?>
+<?php elseif ($lx_block === 'cases' && $lx_v !== 'c') : ?>
   <div class="lx-reg-cde-cases-strip">
     <?php
     foreach (array('umnye', 'svoya', 'yugry') as $lx_ck) {
@@ -31,11 +31,11 @@ $lx_v = $lx_v6;
         }
     }
     ?>
-    <?php if ($lx_v === 'c' && !empty($lx_t['alyona'])) {
+    <?php if ($lx_v === 'e' && !empty($lx_t['alyona'])) {
         lx_reg_v6_render_figure($lx_t['alyona'], 'lx-reg-cde-team-mini');
     } ?>
   </div>
-<?php elseif ($lx_block === 'pricing-brief') : ?>
+<?php elseif ($lx_block === 'pricing-brief' && $lx_v !== 'c') : ?>
   <div class="lx-reg-cde-pricing-visual">
     <?php if ($lx_doc !== '') : ?>
     <figure class="lx-reg-cde-fig lx-reg-cde-fig--doc">
