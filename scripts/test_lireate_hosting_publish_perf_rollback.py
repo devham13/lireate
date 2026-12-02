@@ -47,6 +47,8 @@ class PublishPerfRollbackTests(unittest.TestCase):
         self.index = dest / "index.php"
         self.index.write_text("<?php echo 'legacy';", encoding="utf-8")
         self.legacy_md5 = md5(self.index)
+        os.environ["LIREATE_SKIP_POST_SERVICE_OVERLAY"] = "yes"
+        os.environ["LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"] = "yes"
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)

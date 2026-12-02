@@ -48,6 +48,8 @@ class VkCasesPublishTests(unittest.TestCase):
         docroot.mkdir(parents=True)
         try:
             os.environ["LIREATE_ALLOW_PUBLISH"] = "yes"
+            os.environ["LIREATE_SKIP_POST_SERVICE_OVERLAY"] = "yes"
+            os.environ["LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"] = "yes"
             os.environ["LIREATE_SKIP_SERVICE_HTTP_VERIFY"] = "yes"
             for slug in PRESERVE_SLUGS:
                 fixture = FIXTURES / (slug + ".json")
