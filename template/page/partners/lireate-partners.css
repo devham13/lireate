@@ -459,6 +459,10 @@ body.lireate-partners-body:has(.lireate-partners-page) .container.content {
   body.lireate-partners-body .container.content:has(.lireate-partners-page) {
     padding-left: 270px !important;
   }
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .content:has(.lireate-partners-page),
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .container.content:has(.lireate-partners-page) {
+    padding-left: 0 !important;
+  }
 }
 
 @media (max-width: 1150px) {

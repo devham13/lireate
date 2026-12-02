@@ -77,6 +77,19 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn("footer.lx-site-footer .lx-site-footer-inner", css)
         self.assertIn("max-width: min(var(--max", css)
 
+    def test_cms_footer_no_double_sidebar_inset_on_desktop(self):
+        """CMS pages: same fix as home #222 — body shift without footer margin-left."""
+        css = CMS_CSS.read_text(encoding="utf-8")
+        self.assertIn("Prod: legacy .container.content{padding-left:270px}", css)
+        self.assertIn("body.lsv7-managed уже с margin-left", css)
+        self.assertIn(":not(.lsv7-managed):has(#leftSideBar)", css)
+        self.assertIn("margin-left: 0 !important", css)
+        self.assertNotRegex(
+            css,
+            r"body\.lireate-theme-light-v4:has\(#leftSideBar\) > footer\.lx-site-footer[\s\S]{0,120}"
+            r"margin-left:\s*var\(--lsv7-width",
+        )
+
     def test_lu_viewport_topbar_breakpoint_documented_at_1150(self):
         """Home subnav hide breakpoint must match theme #topBar (1150px in vendored lu-shell CSS)."""
         la = ROOT / "tests/fixtures/live-render/live-assets/template/css"

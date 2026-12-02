@@ -456,6 +456,10 @@ body.lireate-contacts-body:has(.lireate-contacts-page) .container.content {
   body.lireate-contacts-body .container.content:has(.lireate-contacts-page) {
     padding-left: 270px !important;
   }
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .content:has(.lireate-contacts-page),
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .container.content:has(.lireate-contacts-page) {
+    padding-left: 0 !important;
+  }
 }
 
 @media (max-width: 1150px) {
