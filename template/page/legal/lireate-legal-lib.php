@@ -4,6 +4,7 @@
  */
 require_once __DIR__ . '/lireate-legal-config.php';
 require_once __DIR__ . '/lireate-legal-data.php';
+require_once __DIR__ . '/lireate-legal-maket-content.php';
 
 if (!function_exists('lireate_legal_h')) {
 function lireate_legal_h($value)
@@ -104,6 +105,75 @@ function lireate_legal_apply_owner_approved_text_fixes($html)
     }
     $approved = 'info@' . 'li' . 're' . 'ate.ru'; // pragma: allowlist secret
     return str_ireplace('info@librend.ru', $approved, $html);
+}
+}
+
+if (!function_exists('lireate_legal_maket_apply_site_url')) {
+function lireate_legal_maket_apply_site_url($html)
+{
+    $html = (string) $html;
+    if ($html === '') {
+        return $html;
+    }
+    $site = defined('LIREATE_LEGAL_PUBLIC_SITE_URL') ? LIREATE_LEGAL_PUBLIC_SITE_URL : '';
+    if ($site !== '') {
+        $html = str_replace('__LEGAL_PUBLIC_SITE_URL__', $site, $html);
+        $html = str_replace('http://[REDACTED]/', $site, $html);
+    }
+    return $html;
+}
+}
+
+if (!function_exists('lireate_legal_render_maket_document')) {
+/**
+ * HTML тела документа по разделам макета (h2 + тело). Без блока notice из демо-макета.
+ */
+function lireate_legal_render_maket_document($slug)
+{
+    $sections = lireate_legal_maket_sections_for_slug($slug);
+    if (!is_array($sections) || count($sections) === 0) {
+        return '';
+    }
+    $used = array();
+    $out = '';
+    foreach ($sections as $sec) {
+        if (!is_array($sec) || !isset($sec['title']) || !isset($sec['body'])) {
+            continue;
+        }
+        $title = trim((string) $sec['title']);
+        $body = lireate_legal_maket_apply_site_url((string) $sec['body']);
+        if ($title === '' || $body === '') {
+            continue;
+        }
+        $base = lireate_legal_slug_id($title);
+        $id = $base;
+        $n = 2;
+        while (isset($used[$id])) {
+            $id = $base . '-' . $n;
+            $n++;
+        }
+        $used[$id] = true;
+        $out .= '<h2 class="lireate-legal-section-title" id="' . lireate_legal_h($id) . '">' . lireate_legal_h($title) . '</h2>';
+        $out .= '<div class="lireate-legal-section-body">' . $body . '</div>';
+    }
+    if ($out === '') {
+        return '';
+    }
+    return lireate_legal_apply_owner_approved_text_fixes($out);
+}
+}
+
+if (!function_exists('lireate_legal_render_document_html')) {
+function lireate_legal_render_document_html($slug)
+{
+    $slug = (string) $slug;
+    if (defined('LIREATE_LEGAL_USE_MAKET_TEXT') && LIREATE_LEGAL_USE_MAKET_TEXT) {
+        $maket = lireate_legal_render_maket_document($slug);
+        if ($maket !== '') {
+            return $maket;
+        }
+    }
+    return lireate_legal_prepare_doc_html(lireate_legal_page_html());
 }
 }
 

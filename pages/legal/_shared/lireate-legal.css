@@ -204,6 +204,24 @@ html.lireate-legal-html {
   font-weight: 700;
 }
 
+.lireate-legal-docbody .lireate-legal-section-title:first-child {
+  margin-top: 0;
+}
+
+.lireate-legal-section-body ul {
+  padding-left: 22px;
+  margin: 10px 0 0;
+}
+
+.lireate-legal-section-body li {
+  padding-left: 5px;
+  margin: 8px 0;
+}
+
+.lireate-legal-section-body li::marker {
+  color: var(--ll-red);
+}
+
 .lireate-legal-contact {
   margin-top: 42px;
   background: var(--ll-pale);

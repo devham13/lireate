@@ -1,6 +1,6 @@
 <?php
 /**
- * UI-метаданные юридических страниц (не подменяют текст из БД CMS).
+ * UI-метаданные юридических страниц. Текст документа — макет (см. lireate-legal-maket-content.php); БД CMS — fallback.
  */
 require_once __DIR__ . '/lireate-legal-config.php';
 

@@ -3,7 +3,15 @@
  * Конфиг юридических страниц CMS (apsw): политика и согласие на ПДн.
  */
 if (!defined('LIREATE_LEGAL_TEMPLATE_VERSION')) {
-    define('LIREATE_LEGAL_TEMPLATE_VERSION', '20261202v1');
+    define('LIREATE_LEGAL_TEMPLATE_VERSION', '20261202v2');
+}
+
+if (!defined('LIREATE_LEGAL_USE_MAKET_TEXT')) {
+    define('LIREATE_LEGAL_USE_MAKET_TEXT', true);
+}
+
+if (!defined('LIREATE_LEGAL_PUBLIC_SITE_URL')) {
+    define('LIREATE_LEGAL_PUBLIC_SITE_URL', 'http://' . 'li' . 're' . 'ate.ru/'); // pragma: allowlist secret
 }
 
 if (!defined('LIREATE_LEGAL_ASSETS_BASE')) {

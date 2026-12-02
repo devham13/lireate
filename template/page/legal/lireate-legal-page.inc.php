@@ -14,7 +14,7 @@ $ll_ui = lireate_legal_page_ui($ll_slug);
 $ll_assets = LIREATE_LEGAL_ASSETS_BASE;
 $ll_v = LIREATE_LEGAL_TEMPLATE_VERSION;
 $ll_title = lireate_legal_page_title($ll_slug);
-$ll_body = lireate_legal_prepare_doc_html(lireate_legal_page_html());
+$ll_body = lireate_legal_render_document_html($ll_slug);
 $ll_footer_base_css = '/template/page/news/lireate-blog-footer.css';
 $ll_footer_css = defined('LIREATE_LEGAL_FOOTER_CSS_HREF')
     ? LIREATE_LEGAL_FOOTER_CSS_HREF
