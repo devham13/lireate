@@ -5,7 +5,7 @@
  * after news: live /news + подмена CSS ветки + пост-обработка HTML (как lireate_blog_list_display_tag).
  *
  * Usage:
- *   LIREATE_PUBLIC_SITE_URL=https://… node scripts/capture_home_center_news8.mjs /opt/cursor/artifacts/home-center-news8-v4 [before|after|all]
+ *   LIREATE_PUBLIC_SITE_URL=https://… node scripts/capture_home_center_news8.mjs /opt/cursor/artifacts/home-center-news8-v5 [before|after|all]
  */
 import { chromium } from 'playwright';
 import fs from 'fs';
@@ -38,6 +38,9 @@ const blogListCssBody = fs.existsSync(blogListCssRepo)
   : fs.existsSync(blogListCssTpl)
     ? fs.readFileSync(blogListCssTpl)
     : null;
+const blogLightV4CssPath = path.join(REPO, 'template/page/news/lireate-blog-light-v4.css');
+const blogLightV4CssBody = fs.existsSync(blogLightV4CssPath) ? fs.readFileSync(blogLightV4CssPath) : null;
+const BLOG_CSS_VERSION = '20261202-news8cover1';
 
 const homeWidths = [
   { w: 1024, tag: '1024' },
@@ -119,6 +122,49 @@ async function installNewsAfterRoutes(page) {
       });
     });
   }
+  if (blogLightV4CssBody) {
+    await page.route('**/lireate-blog-light-v4.css*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/css',
+        body: blogLightV4CssBody,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    });
+  }
+}
+
+async function firstNumericCardIndex(page) {
+  return page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.lireate-blog-list-grid .lireate-blog-list-card')];
+    for (let i = 0; i < cards.length; i++) {
+      const tag = cards[i].querySelector('.lireate-blog-list-card-tag');
+      if (tag && /^\d+$/.test((tag.textContent || '').trim())) return i;
+    }
+    return -1;
+  });
+}
+
+async function shotGridNumericRegion(page, file, vpWidth, cardIndex) {
+  await page.evaluate((idx) => {
+    const cards = [...document.querySelectorAll('.lireate-blog-list-grid .lireate-blog-list-card')];
+    const target = idx >= 0 ? cards[idx] : cards[0];
+    target?.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }, cardIndex);
+  await page.waitForTimeout(500);
+  const clip = await page.evaluate(({ vpWidth }) => {
+    const grid = document.querySelector('.lireate-blog-list-grid');
+    if (!grid) return null;
+    const gr = grid.getBoundingClientRect();
+    const h = Math.min(520, Math.max(380, gr.height * 0.62));
+    const y = Math.max(8, Math.min(gr.top, window.innerHeight - h - 8));
+    return { x: 0, y, width: vpWidth, height: h };
+  }, { vpWidth });
+  if (clip) {
+    await page.screenshot({ path: file, clip });
+  } else {
+    await page.locator('.lireate-blog-list-grid').first().screenshot({ path: file });
+  }
 }
 
 async function homeMetric(page) {
@@ -174,6 +220,10 @@ async function newsPageMeta(page) {
     const titleEl = document.querySelector('.lireate-blog-list-featured-title');
     const timeEl = document.querySelector('.lireate-blog-list-featured time');
     const coverImg = document.querySelector('.lireate-blog-list-featured-cover img.lireate-blog-list-cover-img');
+    const coverFit = coverImg ? getComputedStyle(coverImg).objectFit : '';
+    const coverBox = document.querySelector('.lireate-blog-list-featured-cover');
+    const coverBoxH = coverBox ? Math.round(coverBox.getBoundingClientRect().height) : 0;
+    const coverImgH = coverImg ? Math.round(coverImg.getBoundingClientRect().height) : 0;
     const tags = [...document.querySelectorAll('.lireate-blog-list-card-tag')].map((el) =>
       (el.textContent || '').trim()
     );
@@ -184,6 +234,9 @@ async function newsPageMeta(page) {
       featuredDatetime: timeEl ? timeEl.getAttribute('datetime') : '',
       coverSrc: coverImg ? coverImg.getAttribute('src') || '' : '',
       coverVisible: coverImg ? coverImg.getBoundingClientRect().width > 40 : false,
+      featuredCoverObjectFit: coverFit,
+      featuredCoverBoxHeight: coverBoxH,
+      featuredCoverImgHeight: coverImgH,
       sidebarVisible: sideRect ? sideRect.width > 40 : false,
       sidebarWidth: sideRect ? Math.round(sideRect.width) : 0,
       numericCount: numeric.length,
@@ -234,7 +287,7 @@ async function shotHome(page, file, url, phase) {
   await page.screenshot({ path: file, fullPage: false });
 }
 
-async function shotNews(page, file, closeupFile, phase) {
+async function shotNews(page, file, paths, phase, gridCardIndex) {
   if (phase === 'after') {
     await installNewsAfterRoutes(page);
   }
@@ -242,23 +295,44 @@ async function shotNews(page, file, closeupFile, phase) {
   await page.locator('.lireate-blog-list-featured').first().waitFor({ state: 'visible', timeout: 60000 });
   await page.locator('.lireate-blog-list-featured-cover img').first().waitFor({ state: 'visible', timeout: 60000 }).catch(() => {});
   if (phase === 'after') {
+    await page.evaluate(({ ver }) => {
+      const href = `/template/page/news/lireate-blog-light-v4.css?v=${ver}`;
+      let el = document.querySelector('link[href*="lireate-blog-light-v4.css"]');
+      if (!el) {
+        el = document.createElement('link');
+        el.rel = 'stylesheet';
+        el.type = 'text/css';
+        document.head.appendChild(el);
+      }
+      el.href = href;
+    }, { ver: BLOG_CSS_VERSION });
+    await page.waitForTimeout(400);
     await applyBranchNewsTagFilter(page);
   }
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(1200);
+  const numericIdx = gridCardIndex ?? (await firstNumericCardIndex(page));
   const meta = await newsPageMeta(page);
+  meta.gridNumericCardIndex = numericIdx;
   await page.screenshot({ path: file, fullPage: false });
   const featured = page.locator('.lireate-blog-list-featured').first();
   if ((await featured.count()) > 0) {
     await featured.scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
-    await featured.screenshot({ path: closeupFile });
+    await featured.screenshot({ path: paths.featuredCloseup });
   }
+  const featuredCover = page.locator('.lireate-blog-list-featured-cover').first();
+  if ((await featuredCover.count()) > 0) {
+    await featuredCover.screenshot({ path: paths.featuredCover });
+  }
+  const vp = page.viewportSize();
+  await shotGridNumericRegion(page, paths.gridNumeric, vp?.width || 1440, numericIdx);
   return meta;
 }
 
 const browser = await chromium.launch({ headless: true });
 let exitCode = 0;
 const beforeFeaturedByTag = {};
+const gridAnchorByTag = {};
 
 try {
   for (const phase of phases) {
@@ -274,15 +348,16 @@ try {
 
     for (const { w, h, tag } of newsWidths) {
       const page = await browser.newPage({ viewport: { width: w, height: h || 900 } });
-      const closeupPath = path.join(outDir, `news-${tag}-${phase}-featured-closeup.png`);
-      const meta = await shotNews(
-        page,
-        path.join(outDir, `news-${tag}-${phase}.png`),
-        closeupPath,
-        phase
-      );
+      const newsPaths = {
+        featuredCloseup: path.join(outDir, `news-${tag}-${phase}-featured-closeup.png`),
+        featuredCover: path.join(outDir, `news-${tag}-${phase}-featured-cover.png`),
+        gridNumeric: path.join(outDir, `news-${tag}-${phase}-grid-numeric-closeup.png`),
+      };
+      const anchor = phase === 'after' ? gridAnchorByTag[tag] : undefined;
+      const meta = await shotNews(page, path.join(outDir, `news-${tag}-${phase}.png`), newsPaths, phase, anchor);
       if (phase === 'before') {
         beforeFeaturedByTag[tag] = meta;
+        if (meta.gridNumericCardIndex >= 0) gridAnchorByTag[tag] = meta.gridNumericCardIndex;
       } else {
         const before = beforeFeaturedByTag[tag];
         const sameFeatured =
@@ -316,6 +391,20 @@ try {
 
 report.generatedAt = new Date().toISOString();
 report.homeCssVersionExpected = HOME_CSS_VERSION;
+report.blogCssVersionExpected = BLOG_CSS_VERSION;
+report.pixelCompare = {};
+for (const tag of ['1440', '390']) {
+  const gridB = path.join(outDir, `news-${tag}-before-grid-numeric-closeup.png`);
+  const gridA = path.join(outDir, `news-${tag}-after-grid-numeric-closeup.png`);
+  const covB = path.join(outDir, `news-${tag}-before-featured-cover.png`);
+  const covA = path.join(outDir, `news-${tag}-after-featured-cover.png`);
+  report.pixelCompare[`news-${tag}-grid`] = fs.existsSync(gridB) && fs.existsSync(gridA)
+    ? fs.readFileSync(gridB).equals(fs.readFileSync(gridA)) ? 'identical' : 'different'
+    : 'missing';
+  report.pixelCompare[`news-${tag}-featured-cover`] = fs.existsSync(covB) && fs.existsSync(covA)
+    ? fs.readFileSync(covB).equals(fs.readFileSync(covA)) ? 'identical' : 'different'
+    : 'missing';
+}
 fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 console.log('OK capture', phaseArg, outDir);
 process.exit(exitCode);

@@ -51,7 +51,7 @@ if (!defined('LIREATE_BLOG_READING_WPM')) {
 }
 
 if (!defined('LIREATE_BLOG_TEMPLATE_VERSION')) {
-    define('LIREATE_BLOG_TEMPLATE_VERSION', '20261128d1');
+    define('LIREATE_BLOG_TEMPLATE_VERSION', '20261202-news8cover1');
 }
 
 if (!defined('LIREATE_BLOG_LIST_TITLE')) {
