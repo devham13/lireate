@@ -52,7 +52,10 @@ $lx_modal_success = isset($lx_modal_success)
       <?php
       $lx_consent_pd_id = 'lx-modal-consent';
       $lx_consent_inc = __DIR__ . '/lireate-lead-consent-fields.inc.php';
-      if (is_file($lx_consent_inc)) {
+      if (!is_file($lx_consent_inc) && function_exists('lireate_lead_consent_fields_path')) {
+          $lx_consent_inc = lireate_lead_consent_fields_path(__DIR__);
+      }
+      if ($lx_consent_inc !== '' && is_file($lx_consent_inc)) {
           require $lx_consent_inc;
       }
       ?>

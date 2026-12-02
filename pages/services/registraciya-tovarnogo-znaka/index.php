@@ -505,7 +505,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 $lx_modal_tomail = 'Заявка: расчёт регистрации товарного знака (модальное окно)';
 $lx_modal_consent_form = 'tz-landing-registraciya-modal';
 $lx_modal_success = 'Заявка принята. Специалист свяжется с вами, чтобы уточнить детали для расчёта';
-require dirname(__DIR__) . '/_shared/lireate-service-request-modal.inc.php';
+require __DIR__ . '/blocks/lireate-service-request-modal.inc.php';
 ?>
 
 <?php include __DIR__ . '/lireate-service-footer.inc.php'; ?>
