@@ -1,0 +1,202 @@
+/* #risks — карточки с раскрытием */
+body.lireate-theme-light-v4 #risks .lx-reg-risks-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-card {
+  min-width: 0;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-details {
+  border-radius: 16px;
+  border: 1px solid #dce4f2;
+  background: linear-gradient(165deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 4px 18px rgba(31, 33, 44, 0.06);
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-details:hover {
+  transform: translateY(-3px);
+  border-color: rgba(58, 134, 255, 0.3);
+  box-shadow: 0 12px 32px rgba(31, 33, 44, 0.09);
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-details[open] {
+  border-color: rgba(227, 32, 32, 0.22);
+  background: linear-gradient(165deg, #fff8f8 0%, #ffffff 45%, #f3f8ff 100%);
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-summary {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 48px 16px 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-summary::-webkit-details-marker {
+  display: none;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-summary::after {
+  content: '+';
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: #3a86ff;
+  border: 1px solid #c2d9fb;
+  background: #f3f8ff;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s ease,
+    border-color 0.28s ease,
+    background 0.28s ease;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-details[open] .lx-reg-risks-summary::after {
+  content: '−';
+  color: #e32020;
+  border-color: rgba(227, 32, 32, 0.35);
+  background: #fff5f5;
+  transform: rotate(180deg);
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-num {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #b81818;
+  background: rgba(227, 32, 32, 0.1);
+  border: 1px solid rgba(227, 32, 32, 0.2);
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-head {
+  flex: 1;
+  min-width: 0;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-title {
+  margin: 0 0 6px;
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #1f212c;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-teaser {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4a5168;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-details[open] .lx-reg-risks-panel {
+  grid-template-rows: 1fr;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-panel-inner {
+  overflow: hidden;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-panel-inner {
+  min-height: 0;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-panel-inner > p {
+  margin: 0;
+  padding: 0 18px 16px 70px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3d4354;
+}
+
+body.lireate-theme-light-v4 #risks .lx-reg-risks-panel-inner > p + p {
+  padding-top: 0;
+  padding-bottom: 18px;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 #risks [data-lx-reg-stagger] > .lx-reg-risks-card {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 #risks [data-lx-reg-stagger] > .lx-reg-risks-card.lx-reg-stagger-visible {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.lx-reg-motion-ready) body.lireate-theme-light-v4 #risks [data-lx-reg-stagger] > .lx-reg-risks-card {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.lx-reg-motion-ready) body.lireate-theme-light-v4 #risks .lx-reg-risks-details:not([open]) .lx-reg-risks-panel {
+  display: block;
+  grid-template-rows: 1fr;
+}
+
+html:not(.lx-reg-motion-ready) body.lireate-theme-light-v4 #risks .lx-reg-risks-details:not([open]) .lx-reg-risks-panel-inner > p {
+  padding-left: 18px;
+}
+
+@media (max-width: 480px) {
+  body.lireate-theme-light-v4 #risks .lx-reg-risks-summary {
+    padding-right: 44px;
+    padding-left: 14px;
+  }
+
+  body.lireate-theme-light-v4 #risks .lx-reg-risks-panel-inner > p {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  body.lireate-theme-light-v4 #risks .lx-reg-risks-teaser {
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lireate-theme-light-v4 #risks .lx-reg-risks-details,
+  body.lireate-theme-light-v4 #risks .lx-reg-risks-summary::after,
+  html.lx-reg-motion-ready body.lireate-theme-light-v4 #risks [data-lx-reg-stagger] > .lx-reg-risks-card,
+  body.lireate-theme-light-v4 #risks .lx-reg-risks-panel {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
