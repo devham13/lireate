@@ -521,7 +521,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 <?php if (!empty($lx_reg_v6_preview)) : ?>
 <aside class="lx-reg-v6-preview-switch" aria-label="Превью раскладки reg-blocks">
   <span>Раскладка:</span>
-  <a href="?regv=c"<?php echo $lx_reg_layout_v === 'c' ? ' aria-current="true"' : ''; ?>>C · dark</a>
+  <a href="<?php echo htmlspecialchars($path, ENT_QUOTES, 'UTF-8'); ?>"<?php echo ($lx_reg_layout_v === 'c') ? ' aria-current="true"' : ''; ?>>C · dark (default)</a>
   <a href="?regv=d"<?php echo $lx_reg_layout_v === 'd' ? ' aria-current="true"' : ''; ?>>D · stories</a>
   <a href="?regv=e"<?php echo $lx_reg_layout_v === 'e' ? ' aria-current="true"' : ''; ?>>E · journey</a>
 </aside>

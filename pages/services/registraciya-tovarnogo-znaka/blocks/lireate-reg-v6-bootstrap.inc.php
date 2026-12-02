@@ -3,7 +3,7 @@
  * Превью-раскладки reg-blocks: ?regv=a|b| legacy; v7: ?regv=c|d|e (canonical/SEO без изменений).
  */
 if (!isset($lx_reg_layout_v)) {
-    $lx_reg_layout_v = 'a';
+    $lx_reg_layout_v = 'c';
     if (isset($_GET['regv'])) {
         $lx_reg_v_raw = strtolower((string) $_GET['regv']);
         if ($lx_reg_v_raw === 'a' || $lx_reg_v_raw === 'b' || $lx_reg_v_raw === 'c' || $lx_reg_v_raw === 'd' || $lx_reg_v_raw === 'e') {

@@ -107,19 +107,25 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc::before {
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > .lx-section-label {
   color: #ffffff !important;
-  background: rgba(227, 32, 32, 0.42) !important;
+  background: #8b1520 !important;
   border: 1px solid rgba(255, 235, 180, 0.75) !important;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > h2 {
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > .lx-reg-brand-lead {
   color: #e6ecf5 !important;
-  opacity: 1;
+  opacity: 1 !important;
+}
+
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > .lx-reg-brand-lead,
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > h2,
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > .lx-section-label {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-panel-title {
@@ -173,16 +179,24 @@ body.lireate-theme-light-v4 .lx-reg-c-hero-fig {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
-body.lireate-theme-light-v4 .lx-reg-c-hero-fig .lx-reg-v6-fig-cap {
-  background: linear-gradient(180deg, rgba(12, 20, 36, 0.85), #0f1728);
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-c-hero-fig .lx-reg-v6-fig-cap {
+  background: #0c1424;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 12px 12px;
 }
 
-body.lireate-theme-light-v4 .lx-reg-c-hero-fig .lx-reg-v6-fig-name {
-  color: #fff;
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-c-hero-fig .lx-reg-v6-fig-name {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
-body.lireate-theme-light-v4 .lx-reg-c-hero-fig .lx-reg-v6-fig-role {
-  color: #b8c5da;
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-c-hero-fig .lx-reg-v6-fig-role {
+  color: #e6ecf5;
+  font-size: 13px;
+  line-height: 1.35;
+  margin-top: 2px;
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-stage {
@@ -284,6 +298,28 @@ body.lireate-theme-light-v4.lx-reg-layout-d #brand-benefits .lx-reg-brand-switch
   visibility: visible !important;
   position: relative !important;
   transform: none !important;
+  pointer-events: auto !important;
+}
+
+/* A/B/C/E: одна вкладка — одна панель (не ломать D-карточки) */
+html.lx-reg-motion-ready body.lireate-theme-light-v4:not(.lx-reg-layout-d) #brand-benefits .lx-reg-brand-tabs-enhanced .lx-reg-brand-panel:not(.lx-reg-brand-panel--active) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  inset: 0;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4:not(.lx-reg-layout-d) #brand-benefits .lx-reg-brand-tabs-enhanced .lx-reg-brand-panel.lx-reg-brand-panel--active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+  height: auto !important;
+  overflow: visible !important;
   pointer-events: auto !important;
 }
 

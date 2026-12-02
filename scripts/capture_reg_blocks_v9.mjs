@@ -29,23 +29,25 @@ async function settle(page) {
       li.classList.remove('lx-reg-aside-queued');
       li.classList.add('lx-reg-aside-in');
     });
-    document.querySelectorAll('[data-lx-reg-d-card]').forEach((card, idx) => {
-      const btn = card.querySelector('[data-lx-reg-d-toggle]');
-      const body = card.querySelector('.lx-reg-d-card-body');
-      if (!btn || !body) return;
-      const open = idx === 0;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) body.removeAttribute('hidden');
-      else body.setAttribute('hidden', '');
-    });
-    document.querySelectorAll('[data-lx-reg-brand-panel]').forEach((panel) => {
-      panel.removeAttribute('hidden');
-      panel.classList.remove('lx-reg-panel-leave');
-      panel.classList.add('lx-reg-brand-panel--active', 'lx-reg-panel-active');
-      panel.style.opacity = '1';
-      panel.style.visibility = 'visible';
-      panel.style.position = 'relative';
-    });
+    const layoutMatch = document.body.className.match(/\blx-reg-layout-([cde])\b/);
+    const layoutV = layoutMatch ? layoutMatch[1] : '';
+    if (layoutV === 'd') {
+      document.querySelectorAll('[data-lx-reg-d-card]').forEach((card, idx) => {
+        const btn = card.querySelector('[data-lx-reg-d-toggle]');
+        const body = card.querySelector('.lx-reg-d-card-body');
+        if (!btn || !body) return;
+        const open = idx === 0;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) body.removeAttribute('hidden');
+        else body.setAttribute('hidden', '');
+      });
+    } else if (layoutV === 'c' || layoutV === 'e') {
+      const mp = document.getElementById('lx-reg-brand-tab-mp');
+      if (mp) {
+        mp.checked = true;
+        mp.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
   });
   await new Promise((r) => setTimeout(r, 1200));
 }

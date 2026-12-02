@@ -46,25 +46,18 @@ async function settle(page) {
     const layoutMatch = document.body.className.match(/\blx-reg-layout-([cde])\b/);
     const layoutV = layoutMatch ? layoutMatch[1] : '';
     document.querySelectorAll('[data-lx-reg-brand-panel]').forEach((panel) => {
-      panel.removeAttribute('hidden');
-      panel.classList.remove('lx-reg-panel-leave');
-      if (layoutV === 'e') {
-        const on = panel.getAttribute('data-lx-reg-brand-panel') === 'mp';
-        panel.classList.toggle('lx-reg-brand-panel--active', on);
-        panel.classList.toggle('lx-reg-panel-active', on);
-        panel.style.opacity = on ? '1' : '0';
-        panel.style.visibility = on ? 'visible' : 'hidden';
-        panel.style.position = on ? 'relative' : 'absolute';
-        panel.style.pointerEvents = on ? 'auto' : 'none';
-      } else if (layoutV === 'd') {
-        panel.classList.add('lx-reg-brand-panel--active', 'lx-reg-panel-active');
-        panel.style.opacity = '1';
-        panel.style.visibility = 'visible';
-        panel.style.position = 'relative';
-      }
+      panel.style.removeProperty('opacity');
+      panel.style.removeProperty('visibility');
+      panel.style.removeProperty('position');
+      panel.style.removeProperty('pointer-events');
     });
-    const mp = document.getElementById('lx-reg-brand-tab-mp');
-    if (mp && layoutV === 'e') mp.checked = true;
+    if (layoutV === 'c' || layoutV === 'e') {
+      const mp = document.getElementById('lx-reg-brand-tab-mp');
+      if (mp) {
+        mp.checked = true;
+        mp.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
   });
   await new Promise((r) => setTimeout(r, 1200));
 }
