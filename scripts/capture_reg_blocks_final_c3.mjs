@@ -171,10 +171,11 @@ for (const vp of [
       const el = document.getElementById(blockId);
       if (!el) return null;
       const rect = el.getBoundingClientRect();
+      /* captureBeyondViewport: clip в координатах документа (не viewport) */
       return {
         x: 0,
-        y: Math.max(0, rect.top),
-        width: window.innerWidth,
+        y: Math.max(0, Math.floor(window.scrollY + rect.top)),
+        width: Math.round(window.innerWidth),
         height: Math.max(1, Math.ceil(rect.height)),
       };
     }, id);
