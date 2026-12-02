@@ -46,7 +46,8 @@ VK_CLIP_OVERRIDE = {
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
-FRAME_PERCENTS = (0.20, 0.25, 0.30, 0.35, 0.40)
+# Кадры только между 12% и 88% длительности (без интро/аутро).
+FRAME_PERCENTS = tuple(0.12 + i * (0.76 / 11) for i in range(12))
 
 
 def vk_watch(vk_ref: str) -> str:
@@ -132,17 +133,44 @@ def download_video(url: str, dest: Path) -> bool:
         return False
 
 
+def download_url_to_file(url: str, dest: Path, min_size: int = 3000) -> bool:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            data = resp.read()
+        dest.write_bytes(data)
+        return dest.is_file() and dest.stat().st_size > min_size
+    except Exception:
+        return False
+
+
+def download_yt_dlp_thumbnail(url: str, dest: Path) -> bool:
+    try:
+        thumb_url = (
+            subprocess.check_output(
+                [str(YTDLP), "--print", "thumbnail", "--no-playlist", url],
+                stderr=subprocess.DEVNULL,
+                timeout=90,
+            )
+            .decode()
+            .strip()
+            .splitlines()[0]
+        )
+        if thumb_url:
+            return download_url_to_file(thumb_url, dest)
+    except Exception:
+        pass
+    return False
+
+
 def download_youtube_thumb(yid: str, dest: Path) -> bool:
     for url in (
+        "https://i.ytimg.com/vi/%s/maxresdefault.jpg" % yid,
         "https://i.ytimg.com/vi/%s/hqdefault.jpg" % yid,
         "https://i.ytimg.com/vi/%s/mqdefault.jpg" % yid,
     ):
-        try:
-            urllib.request.urlretrieve(url, dest)
-            if dest.stat().st_size > 3000:
-                return True
-        except Exception:
-            continue
+        if download_url_to_file(url, dest):
+            return True
     return False
 
 
@@ -185,6 +213,32 @@ def load_gray(path: Path):
     return cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
 
 
+def is_brand_splash(path: Path) -> bool:
+    """Заставка LIREATE / титул с крупным текстом — не кадр клиента."""
+    bgr = load_bgr(path)
+    if bgr is None:
+        return False
+    h, w = bgr.shape[:2]
+    top = bgr[int(h * 0.05) : int(h * 0.62), int(w * 0.06) : int(w * 0.94)]
+    gray = cv2.cvtColor(top, cv2.COLOR_BGR2GRAY)
+    white = float((gray > 210).mean())
+    hsv = cv2.cvtColor(top, cv2.COLOR_BGR2HSV)
+    red = cv2.inRange(hsv, (0, 90, 90), (12, 255, 255)) | cv2.inRange(hsv, (165, 90, 90), (180, 255, 255))
+    red_ratio = float(red.mean() / 255.0)
+    blue = cv2.inRange(hsv, (95, 35, 25), (135, 255, 220))
+    blue_ratio = float(blue.mean() / 255.0)
+    # Типичная заставка: тёмно-синий фон + красная L + много белого текста
+    if red_ratio > 0.06 and blue_ratio > 0.22:
+        return True
+    if white > 0.22 and red_ratio > 0.04:
+        return True
+    edges = cv2.Canny(gray, 60, 180)
+    edge_dense = float(edges.mean() / 255.0)
+    if edge_dense > 0.14 and white > 0.18 and red_ratio > 0.03:
+        return True
+    return False
+
+
 def pink_ratio(bgr) -> float:
     if bgr is None:
         return 0.0
@@ -218,14 +272,30 @@ def frame_score(path: Path) -> float:
     # горизонтальный кадр с логотипом / лицом предпочтительнее «титула»
     if w > h * 1.12:
         score += 150.0
+    if is_brand_splash(path):
+        score -= 25000.0
     return score
 
 
-def pick_best_frame(frames: list[Path]) -> Path:
+def pick_best_frame(frames: list[Path]) -> Path | None:
     if not frames:
-        raise RuntimeError("no frames")
-    scored = sorted(((frame_score(p), p) for p in frames), reverse=True)
-    return scored[0][1]
+        return None
+    non_splash = [p for p in frames if not is_brand_splash(p)]
+    pool = non_splash if non_splash else frames
+    scored = sorted(((frame_score(p), p) for p in pool), reverse=True)
+    if not scored:
+        return None
+    best_score, best = scored[0]
+    if is_brand_splash(best) or best_score < 80:
+        return None
+    return best
+
+
+def platform_thumbnail(item: dict, url: str, dest: Path) -> bool:
+    yid = item.get("youtube_id")
+    if yid and download_youtube_thumb(yid, dest):
+        return True
+    return download_yt_dlp_thumbnail(url, dest)
 
 
 def rounded_rect_mask(size: tuple[int, int], radius: int) -> Image.Image:
@@ -258,13 +328,13 @@ def brand_background() -> Image.Image:
 
 
 def draw_brand_header(draw: ImageDraw.ImageDraw, y: int) -> None:
-    f_logo = ImageFont.truetype(FONT_BOLD, 44)
-    f_sub = ImageFont.truetype(FONT_BOLD, 24)
+    f_logo = ImageFont.truetype(FONT_BOLD, 48)
+    f_sub = ImageFont.truetype(FONT_BOLD, 36)
     x = 44
     draw.text((x, y), "L", font=f_logo, fill="#E32020")
     bbox = draw.textbbox((x, y), "L", font=f_logo)
     draw.text((bbox[2] - 4, y), "IREATE", font=f_logo, fill="#FFFFFF")
-    draw.text((x, y + 56), "ОТЗЫВ КЛИЕНТА", font=f_sub, fill="#F3F8FF")
+    draw.text((x, y + 62), "ОТЗЫВ КЛИЕНТА", font=f_sub, fill="#F3F8FF")
 
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
@@ -294,28 +364,18 @@ def paste_with_shadow(base: Image.Image, fitted: Image.Image, px: int, py: int, 
     base.paste(fitted, (px, py), mask)
 
 
-def compose_horizontal(frame_path: Path, client: str) -> Image.Image:
+def compose_horizontal(frame_path: Path) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
-    fw, fh = frame.size
     bg = brand_background()
     draw = ImageDraw.Draw(bg)
-    draw_brand_header(draw, 48)
+    draw_brand_header(draw, 44)
 
-    box_w = 624
-    box_h = 500
+    box_w = 632
+    box_h = 600
     fitted = ImageOps.contain(frame, (box_w, box_h), Image.Resampling.LANCZOS)
     px = (W - fitted.width) // 2
-    py = 200 + (box_h - fitted.height) // 2
+    py = 196 + (box_h - fitted.height) // 2
     paste_with_shadow(bg, fitted, px, py)
-
-    f_client = ImageFont.truetype(FONT_REG, 24)
-    lines = wrap_text(draw, client, f_client, W - 88)
-    line_h = 32
-    block_h = line_h * len(lines)
-    ty = H - 48 - block_h
-    for line in lines:
-        draw.text((44, ty), line, font=f_client, fill="#FFFFFF")
-        ty += line_h
     return bg
 
 
@@ -324,7 +384,7 @@ def compose_vertical_clip(frame_path: Path) -> Image.Image:
     fw, fh = frame.size
     if fh >= fw:
         return ImageOps.fit(frame, (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
-    return compose_horizontal(frame_path, "")
+    return compose_horizontal(frame_path)
 
 
 def save_pair(img: Image.Image, webp: Path, jpg: Path) -> None:
@@ -371,11 +431,14 @@ def main() -> int:
             frames = extract_frames_at_percents(video, item_dir / "frames")
             if frames:
                 frame_path = pick_best_frame(frames)
-        yid = item.get("youtube_id")
-        if frame_path is None and yid:
-            thumb = item_dir / "yt_thumb.jpg"
-            if download_youtube_thumb(yid, thumb):
-                frame_path = thumb
+
+        thumb = item_dir / "platform_thumb.jpg"
+        if frame_path is None or is_brand_splash(frame_path):
+            if platform_thumbnail(item, url, thumb):
+                if not is_brand_splash(thumb):
+                    frame_path = thumb
+                elif frame_path is None:
+                    frame_path = thumb
 
         if frame_path is None:
             print("fail download", rid)
@@ -385,7 +448,7 @@ def main() -> int:
             out = compose_vertical_clip(frame_path)
             mode = "clip"
         else:
-            out = compose_horizontal(frame_path, author)
+            out = compose_horizontal(frame_path)
             mode = "tpl"
 
         jpg = COVERS_DIR / ("%s.jpg" % rid)

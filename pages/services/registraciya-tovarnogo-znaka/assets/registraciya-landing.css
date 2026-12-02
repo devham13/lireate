@@ -316,6 +316,12 @@ body.registraciya-landing-body #reviews.lx-section {
 /* Вертикальные обложки видеоотзывов (9:16), 1.2–1.5 карточки на 390px */
 body.registraciya-landing-body .lx-reviews-rail-track {
   gap: 14px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+body.registraciya-landing-body .lx-reviews-rail-viewport {
+  scroll-padding-left: 18px;
+  scroll-padding-right: 18px;
 }
 body.registraciya-landing-body .lx-review-frame {
   flex: 0 0 clamp(228px, 68vw, 280px);
