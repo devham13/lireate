@@ -75,3 +75,97 @@
     setTimeout(ensurePatentFormConsents, 0);
   }
 })();
+
+/** /patent, /patent_prom_obr: legacy .modal-mail gets second checkbox from global main.js — drop marketing only here. */
+(function () {
+  'use strict';
+  var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+  if (path !== '/patent' && path !== '/patent_prom_obr') {
+    return;
+  }
+
+  function marketingOff(form) {
+    var m = form.querySelector('input[name="consent_marketing_data"]');
+    var a = form.querySelector('input[name="consent_ads"]');
+    if (m) {
+      m.disabled = true;
+      m.value = '';
+    }
+    if (a) {
+      a.disabled = true;
+      a.value = '';
+    }
+  }
+
+  function stripMarketingInModalForm(form) {
+    if (!form || form.getAttribute('data-lireate-patent-modal-consent') === '1') {
+      return;
+    }
+    var marketingInputs = form.querySelectorAll('input.lireate-consent-marketing-combined');
+    var i;
+    for (i = 0; i < marketingInputs.length; i++) {
+      var lab = marketingInputs[i].closest('label');
+      if (lab) {
+        lab.parentNode.removeChild(lab);
+      }
+    }
+    var labels = form.querySelectorAll('label');
+    var l;
+    for (l = 0; l < labels.length; l++) {
+      var lab = labels[l];
+      if (lab.querySelector && lab.querySelector('input.lireate-consent-marketing-combined') && lab.parentNode) {
+        lab.parentNode.removeChild(lab);
+      }
+    }
+    if (!form.querySelector('input[name="consent_marketing_data"]')) {
+      var hm = document.createElement('input');
+      hm.type = 'hidden';
+      hm.name = 'consent_marketing_data';
+      hm.value = '';
+      hm.disabled = true;
+      form.appendChild(hm);
+    }
+    if (!form.querySelector('input[name="consent_ads"]')) {
+      var ha = document.createElement('input');
+      ha.type = 'hidden';
+      ha.name = 'consent_ads';
+      ha.value = '';
+      ha.disabled = true;
+      form.appendChild(ha);
+    }
+    marketingOff(form);
+    form.setAttribute('data-lireate-patent-modal-consent', '1');
+  }
+
+  function scanModal() {
+    var modal = document.querySelector('.modal-mail');
+    if (!modal) {
+      return;
+    }
+    var forms = modal.querySelectorAll('form.ajax_form');
+    for (var f = 0; f < forms.length; f++) {
+      stripMarketingInModalForm(forms[f]);
+    }
+  }
+
+  function schedule() {
+    scanModal();
+    window.setTimeout(scanModal, 0);
+    window.setTimeout(scanModal, 400);
+    window.setTimeout(scanModal, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule);
+  } else {
+    schedule();
+  }
+
+  var modalRoot = document.querySelector('.modal-mail');
+  if (modalRoot && typeof MutationObserver !== 'undefined') {
+    var obs = new MutationObserver(function () {
+      scanModal();
+    });
+    obs.observe(modalRoot, { childList: true, subtree: true });
+  }
+})();
