@@ -231,7 +231,15 @@ async function shotArticleHero(page, slug, w) {
       hScroll: document.documentElement.scrollWidth > window.innerWidth + 2,
     };
   });
-  return { slug: slug.slug, width: w, file, ...grid };
+  return {
+    slug: slug.slug,
+    width: w,
+    file,
+    mainW: grid.mainW,
+    gridLeft: grid.grid?.left ?? null,
+    gridWidth: grid.grid?.width ?? null,
+    hScroll: grid.hScroll,
+  };
 }
 
 const browser = await chromium.launch({ headless: true });
