@@ -1038,6 +1038,20 @@ body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .container.conten
     width: 100% !important;
     max-width: 100% !important;
   }
+  /* Прод: v7 JS не вешает .lsv7-managed — сдвигаем body, иначе .wrap центрируется по 100vw. */
+  html:has(#leftSideBar) body.lireate-home-light-v4.lireate-theme-light-v4:not(.lsv7-managed) {
+    margin-left: var(--lsv7-width, 270px) !important;
+    width: calc(100% - var(--lsv7-width, 270px)) !important;
+    max-width: calc(100% - var(--lsv7-width, 270px)) !important;
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .lh4-root .wrap,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lh4-root .wrap {
+    width: min(var(--max), 100%);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
 }
 
 /* Home: CMS #leftSideBar stays visible — v7 JS does not add .lsv7-managed; inset footer beside it. */
