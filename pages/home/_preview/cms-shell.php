@@ -30,6 +30,7 @@ $metrika_id = '52622734'; // pragma: allowlist secret
   <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="canonical" href="/">
   <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261129s1">
   <link rel="stylesheet" href="/template/css/lireate-home-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/pages/services/_shared/lireate-service-dark.css?v=20261125c">
   <?php require $repo_root . '/template/page/home/lireate-home-schema-live.inc.php'; ?>
@@ -45,7 +46,7 @@ $metrika_id = '52622734'; // pragma: allowlist secret
   </script>
   <script src="/template/js/lireate-utm.js?v=20261117b1"></script>
 </head>
-<body class="cms-default lireate-home-light-v4 lireate-theme-light-v4 lireate-home-preview">
+<body class="cms-default lireate-home-light-v4 lireate-theme-light-v4 lireate-home-preview lireate-public-cms-chrome lsv7-managed lsv7-sidebar-present">
 <?php
 require_once $repo_root . '/pages/_shared/lireate-public-cms-chrome-lib.php';
 lireate_public_cms_include_chrome();

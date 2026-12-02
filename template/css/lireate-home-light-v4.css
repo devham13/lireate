@@ -994,6 +994,52 @@ body.lireate-home-light-v4.lireate-theme-light-v4 footer.lx-site-footer .lx-site
   color:#94a3b8 !important;
 }
 
+/* Home: legacy .container.content{padding-left:270px} + lsv7 body{margin-left} = двойной сдвиг (как /docs/, patent).
+ * На проде v7 JS не вешает .lsv7-managed — те же правила для :has(#leftSideBar); preview оставляет .lsv7-managed. */
+body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .container.content,
+body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .container.content {
+  text-align: left !important;
+  padding-right: 0 !important;
+  max-width: none !important;
+}
+@media (min-width: 1151px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .wrapper-ap,
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .wrapper,
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .content,
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .container.content,
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .page_container,
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .lireate-public-cms-content,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .wrapper-ap,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .wrapper,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .content,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .container.content,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .page_container,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lireate-public-cms-content {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .lh4-root,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lh4-root {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-inline: clamp(20px, 3vw, 48px);
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .lh4-root .lh4-subnav,
+  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) .lireate-public-cms-content > .lh4-subnav,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lh4-root .lh4-subnav,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lireate-public-cms-content > .lh4-subnav {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 /* Home: CMS #leftSideBar stays visible — v7 JS does not add .lsv7-managed; inset footer beside it. */
 @media (min-width: 1151px) {
   body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) footer.lx-site-footer {

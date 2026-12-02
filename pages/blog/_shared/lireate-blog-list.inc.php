@@ -139,8 +139,10 @@ if (document.body) { document.body.classList.add('lireate-blog-body'); document.
         <span class="lireate-blog-list-featured-label">Свежий материал</span>
       </a>
       <div class="lireate-blog-list-featured-body">
-        <?php if (!empty($lb_featured['tag'])) : ?>
-        <p class="lireate-blog-list-card-rubric"><a href="<?php echo lireate_blog_h($lb_featured['tag_url']); ?>"><?php echo lireate_blog_h($lb_featured['tag']); ?></a></p>
+        <?php
+        $lb_featured_tag_label = !empty($lb_featured['tag']) ? lireate_blog_list_display_tag($lb_featured['tag']) : '';
+        if ($lb_featured_tag_label !== '') : ?>
+        <p class="lireate-blog-list-card-rubric"><a href="<?php echo lireate_blog_h($lb_featured['tag_url']); ?>"><?php echo lireate_blog_h($lb_featured_tag_label); ?></a></p>
         <?php endif; ?>
         <?php if (!empty($lb_featured['date_display'])) : ?>
         <p class="lireate-blog-list-card-date"><time datetime="<?php echo lireate_blog_h($lb_featured['date_iso']); ?>"><?php echo lireate_blog_h($lb_featured['date_display']); ?></time></p>
@@ -184,8 +186,10 @@ if (document.body) { document.body.classList.add('lireate-blog-body'); document.
             <?php if ($cover !== '') : ?>
             <img class="lireate-blog-list-cover-img" src="<?php echo lireate_blog_h($cover); ?>" alt="<?php echo lireate_blog_h(!empty($card['title']) ? $card['title'] : 'Обложка статьи блога LIREATE'); ?>" width="640" height="360" loading="lazy" decoding="async">
             <?php endif; ?>
-            <?php if (!empty($card['tag'])) : ?>
-            <span class="lireate-blog-list-card-tag"><?php echo lireate_blog_h($card['tag']); ?></span>
+            <?php
+            $lb_card_tag_label = !empty($card['tag']) ? lireate_blog_list_display_tag($card['tag']) : '';
+            if ($lb_card_tag_label !== '') : ?>
+            <span class="lireate-blog-list-card-tag"><?php echo lireate_blog_h($lb_card_tag_label); ?></span>
             <?php endif; ?>
           </a>
           <div class="lireate-blog-list-card-body">
