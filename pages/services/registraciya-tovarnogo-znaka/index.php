@@ -74,6 +74,16 @@ $schema_graph = [
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
 <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/registraciya-light-v4.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-stages-accordion.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v1.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v3.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v4.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v5.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v6.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v7.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v8.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-pricing-v2.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-risks-cards.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-cta-messengers.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="/template/css/lireate-service-mobile-bar.css?v=20261111svc1" /><!-- lireate_design_service_mobile_bar_css_v1 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +95,8 @@ $schema_graph = [
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body registraciya-landing-body registraciya-pilot-v2 lx-tm-white lireate-theme-light-v4 lireate-svc-topnav-center">
+<?php require_once __DIR__ . '/blocks/lireate-reg-v6-bootstrap.inc.php'; ?>
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body registraciya-landing-body registraciya-pilot-v2 lx-tm-white lireate-theme-light-v4 lireate-svc-topnav-center lx-reg-layout-<?php echo htmlspecialchars($lx_reg_layout_v, ENT_QUOTES, 'UTF-8'); ?>">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
 <div class="lx-nav-shell">
@@ -94,6 +105,8 @@ $schema_graph = [
     <nav class="lx-nav-links lx-nav-links--pilot" aria-label="Разделы страницы">
       <a href="#journey">Путь</a>
       <a href="#included">Что входит</a>
+      <a href="#brand-benefits">Зачем</a>
+      <a href="#check-prep">Проверка</a>
       <a href="#program">Этапы</a>
       <a href="#terms">Сроки</a>
       <a href="#pricing">Стоимость</a>
@@ -218,7 +231,10 @@ $schema_graph = [
   </div>
 </section>
 
+<?php include __DIR__ . '/blocks/lireate-reg-brand-benefits.inc.php'; ?>
+<?php include __DIR__ . '/blocks/lireate-reg-check-prep.inc.php'; ?>
 <?php include __DIR__ . '/blocks/lireate-vk-cases.inc.php'; ?>
+<?php include __DIR__ . '/blocks/lireate-reg-expertise-notes.inc.php'; ?>
 <?php include __DIR__ . '/blocks/lireate-contact-form.inc.php'; ?>
 <?php include __DIR__ . '/blocks/lireate-pricing-brief.inc.php'; ?>
 <?php
@@ -230,13 +246,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <span class="lx-section-label">Когда нужна</span>
   <h2>Регистрация товарного знака: когда нужна услуга под ключ</h2>
   <p>Товарный знак — это обозначение, которое отличает ваши товары или услуги от чужих. Исключительное право на него удостоверяется свидетельством и возникает после государственной регистрации в Роспатенте (ст. 1477 и 1480 ГК РФ). Пока знак не зарегистрирован, у вас есть название, логотип и репутация, но нет права, которое можно предъявить конкуренту, маркетплейсу или таможне.</p>
-  <p>Базовое сопровождение LIREATE — это проверка, подача и ведение заявки до решения Роспатента с прозрачной сметой. Ниже — типичные ситуации, в которых регистрация «под ключ» уместна, и случаи, когда лучше сначала обсудить задачу отдельно.</p>
-
-  <h3>Логотип и название бренда перед выходом на рынок</h3>
-  <p>Чаще всего к нам приходят до запуска: готов логотип, выбрано название, есть сайт или макет упаковки. Регистрируют словесное обозначение, изображение или комбинированный знак — выбор зависит от того, как бренд будет встречаться покупателю. Если название и логотип используются порознь, иногда имеет смысл подавать две заявки. Это решение принимается на этапе проверки, до уплаты пошлин.</p>
-
-  <h3>Маркетплейсы и договоры с партнёрами</h3>
-  <p>Площадки, дистрибьюторы и крупные покупатели всё чаще просят подтвердить права на бренд. Сам по себе документ о подаче заявки и свидетельство — разные вещи: свидетельство выдаётся только после положительного решения. Мы не обещаем «справку за сутки» или срок, которого нет в регламенте. Если у вас горит запуск на площадке, расскажите об этом на старте — подскажем, какие документы реально получить до решения Роспатента, а какие нет.</p>
+  <p>Базовое сопровождение LIREATE — это проверка, подача и ведение заявки до решения Роспатента с прозрачной сметой. Типичные ситуации — маркетплейсы, свой продукт, франшиза — разобраны в блоке <a href="#brand-benefits">«Что даст регистрация вашему бренду»</a> выше; здесь — другие поводы обратиться.</p>
 
   <h3>Ребрендинг и расширение линейки</h3>
   <p>Компания растёт, появляются новые товары и услуги, а знак был зарегистрирован под старый перечень. Охрана ограничена классами МКТУ, указанными в заявке (ст. 1492 ГК РФ). Новая категория товаров — повод проверить, закрывает ли её действующий знак, или нужна дополнительная заявка либо отдельный класс. Для ребрендинга то же правило: новое обозначение — это новая заявка со своей проверкой.</p>
@@ -260,8 +270,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <p style="margin:0 0 16px;font-size:15px;line-height:1.65;">Решение о регистрации принимает Роспатент — мы не обещаем свидетельство. После короткого брифа пришлём разбивку: госпошлины по этапам и вознаграждение LIREATE отдельными строками, без гарантий исхода экспертизы.</p>
   <div class="lx-hero-cta" style="margin-bottom:0;">
     <a class="lx-btn lx-btn-primary lx-cta-glow" href="#contact">Оставить заявку на смету</a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Telegram</span></a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>MAX</span></a>
+<?php $lx_cta_tz_placement = 'smeta'; include __DIR__ . '/blocks/lireate-reg-cta-messengers.inc.php'; ?>
   </div>
 </aside>
 
@@ -283,41 +292,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 </section>
 
 <section class="lx-section lx-reveal" id="pricing">
-  <span class="lx-section-label">Стоимость</span>
-  <h2>Стоимость регистрации: госпошлины и услуги LIREATE</h2>
-  <p>Полная стоимость складывается из двух частей: пошлины Роспатента (они известны заранее) и вознаграждение за сопровождение (определяется после брифа). Пошлины ниже взяты из официальной таблицы Роспатента, опубликованной 03.10.2025: <a href="https://rospatent.gov.ru/ru/activities/dues/table" target="_blank" rel="noopener noreferrer">rospatent.gov.ru/ru/activities/dues/table</a>. Перед платежом сверяйте суммы с таблицей и с <a href="https://new.fips.ru/podacha-zayavki/kalkulyator-poshlin/" target="_blank" rel="noopener noreferrer">калькулятором пошлин ФИПС</a>: размеры могут меняться.</p>
-
-  <h3>Ориентир госпошлин Роспатента (1 класс МКТУ, этапы)</h3>
-  <div class="lx-price-grid">
-    <div class="lx-price-card"><strong>4 000 ₽</strong><span>п. 2.1 — регистрация заявки и формальная экспертиза (+1 000 ₽ за каждый класс свыше 1)</span></div>
-    <div class="lx-price-card"><strong>13 000 ₽</strong><span>п. 2.4 — экспертиза обозначения по существу (+2 500 ₽ за класс свыше 1; +500 ₽ за каждое наименование свыше 10 в одном классе)</span></div>
-    <div class="lx-price-card"><strong>18 000 ₽</strong><span>п. 2.11 — регистрация знака и свидетельство в электронной форме (+2 000 ₽ за класс свыше 5)</span></div>
-    <div class="lx-price-card"><strong>35 000 ₽</strong><span>минимум за базовый цикл: 4 000 + 13 000 + 18 000 — один класс, до 10 позиций, электронное свидетельство</span></div>
-  </div>
-  <p>Эти 35 000 ₽ — не стоимость услуг LIREATE, а то, что в любом случае уходит в бюджет за один класс при минимальном объёме. В эту сумму не входят платные поиски ФИПС, дополнительные классы и позиции, ответы на отказы и продление. Пошлины по п. 2.1 и 2.4 вносятся до экспертизы по существу, пошлина по п. 2.11 — после положительного решения. Разбор сумм — в материале о <a href="/kakie_gosposhlinyi_neobxodimo_oplatit_za_registraciyu_tovarnogo_znaka/">госпошлинах за регистрацию товарного знака</a>.</p>
-
-  <h3>Из чего складывается смета сопровождения</h3>
-  <p>Размер вознаграждения определяется договором, и мы не публикуем «фиксированный прайс на всё»: цена зависит от объёма. Обычно смета состоит из нескольких строк, которые мы показываем отдельно:</p>
-  <ul class="lx-checklist">
-    <li>проверка обозначения и заключение о рисках;</li>
-    <li>подбор классов МКТУ и составление перечня товаров и услуг;</li>
-    <li>подготовка и подача заявки;</li>
-    <li>ведение переписки с экспертизой и подготовка ответов;</li>
-    <li>сопровождение до решения Роспатента (объём фиксируется в договоре).</li>
-  </ul>
-  <p>Отдельной строкой, от нашего вознаграждения не зависящей, всегда идут пошлины Роспатента. Если в смете они «растворены» в общей цифре, вы не сможете проверить, сколько на самом деле стоит сопровождение, — просите разбивку.</p>
-
-  <h3>Допклассы МКТУ и ускоренная экспертиза</h3>
-  <p>Дополнительные классы увеличивают пошлины за подачу и экспертизу. Пошлина за регистрацию и электронное свидетельство увеличивается с шестого класса. Длинный перечень в одном классе повышает пошлину по п. 2.4. Для примера, по формулам таблицы Роспатента:</p>
-  <div class="lx-card-grid">
-    <article class="lx-card"><h3>1 класс, до 10 позиций</h3><p>4 000 + 13 000 + 18 000 = <strong>35 000 ₽</strong></p></article>
-    <article class="lx-card"><h3>3 класса, до 10 позиций в каждом</h3><p>(4 000 + 2×1 000) + (13 000 + 2×2 500) + 18 000 = 6 000 + 18 000 + 18 000 = <strong>42 000 ₽</strong></p></article>
-    <article class="lx-card"><h3>1 класс, 12 позиций</h3><p>4 000 + (13 000 + 2×500) + 18 000 = <strong>36 000 ₽</strong></p></article>
-  </div>
-  <p>Это арифметика по таблице, а не оферта: итоговую сумму мы считаем под ваш перечень. Что касается ускорения, отдельной пошлины «за ускорение» в блоке пошлин для товарных знаков нет. Реальный инструмент — платный поиск ФИПС по обозначению: в материалах ФИПС отмечено, что результаты поиска могут сократить срок первой корреспонденции экспертизы по существу. Тарифы публикует ФИПС в прейскуранте, а не Роспатент в таблице п. 2; пример документа — <a href="https://www.fips.ru/about/vptb-otdelenie-vserossiyskaya-patentno-tekhnicheskaya-biblioteka/tematicheskie-vstrechi/pamyatka032026-1.pdf" target="_blank" rel="noopener noreferrer">памятка ВПТБ ФИПС</a>. Мы не обещаем конкретного срока при использовании поиска.</p>
-
-  <h3>Калькулятор / таблица-ориентир</h3>
-  <p>Если вам нужна быстрая прикидка по пошлинам для своего количества классов, воспользуйтесь официальным <a href="https://new.fips.ru/podacha-zayavki/kalkulyator-poshlin/" target="_blank" rel="noopener noreferrer">калькулятором пошлин ФИПС</a>, а общие нормы смотрите в <a href="https://www.consultant.ru/document/cons_doc_LAW_82755/" target="_blank" rel="noopener noreferrer">ПП РФ № 941 с Положением о пошлинах</a>. Примечание: в тексте приказа № 483 в приложении могут встречаться устаревшие суммы — ориентируйтесь на таблицу на сайте Роспатента. Смета LIREATE по вашему знаку — после брифа, с отдельными строками для пошлин и вознаграждения.</p>
+<?php include __DIR__ . '/blocks/lireate-reg-pricing-fees-v2.inc.php'; ?>
 </section>
 
 <aside class="lx-mid-cta lx-glass lx-reveal" aria-label="Заявка: смета пошлин и сопровождения" style="margin-top:28px;padding:22px 24px;">
@@ -327,8 +302,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <div class="lx-hero-cta" style="margin-bottom:0;">
     <a class="lx-btn lx-btn-primary" href="#contact">Запросить расчёт и условия</a>
     <a class="lx-btn lx-btn-ghost" href="#program">Как проходит регистрация</a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в MAX</span></a>
+<?php $lx_cta_tz_placement = 'pricing'; include __DIR__ . '/blocks/lireate-reg-cta-messengers.inc.php'; ?>
   </div>
 </aside>
 
@@ -373,7 +347,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
     <p style="margin:0 0 16px;font-size:15px;line-height:1.65;">После брифа назовём диапазон сроков без обещания фиксированной даты — решение принимает Роспатент.</p>
     <div class="lx-hero-cta" style="margin-bottom:0;">
       <a class="lx-btn lx-btn-primary" href="#contact" data-lx-tz-form-open="terms">Уточнить сроки и смету</a>
-      <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_whatsapp, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="whatsapp" data-lx-tz-messenger="whatsapp" data-lx-tz-placement="terms" data-lx-ym-goal="perehod_v_messendzher"><span>WhatsApp</span></a>
+<?php $lx_cta_tz_placement = 'terms'; include __DIR__ . '/blocks/lireate-reg-cta-messengers.inc.php'; ?>
     </div>
   </aside>
 </section>
@@ -390,18 +364,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <span class="lx-section-label">Риски</span>
   <h2>Риски и типичные ошибки при регистрации</h2>
   <p>Основной риск — отказ, и он остаётся даже при профессиональном сопровождении. Задача подрядчика — снизить вероятность типовых ошибок, а не отменить решение эксперта. Ниже — ошибки, которые встречаются чаще всего; они описаны на основе положений закона и регламента, а не конкретных историй клиентов.</p>
-  <h3>Сходство с чужими знаками</h3>
-  <p>Сходство оценивается по звучанию, написанию, смыслу и общему впечатлению, а также по однородности товаров и услуг. Поэтому одно и то же слово может быть зарегистрировано в разных сферах и отклонено в одной. Предварительная проверка по реестру и анализ специалиста дают разные уровни уверенности: проверка по <a href="/findtz/">/findtz/</a> показывает очевидные совпадения, а вывод о риске строится уже на сопоставлении конкретных знаков. Мы показываем вам результат проверки и честно оцениваем, стоит ли подавать заявку в нынешнем виде или имеет смысл доработать обозначение.</p>
-
-  <h3>Неверный перечень товаров и услуг</h3>
-  <p>Перечень — часть заявки, и менять его существенно после подачи нельзя. Роспатент проверяет, что вы заявляете, а не то, что подразумевали. Мы формулируем позиции так, чтобы они соответствовали реальной деятельности и были понятны эксперту. Если вы планируете выйти на новые категории, мы обсуждаем это заранее — дополнительный класс в начале дешевле, чем отдельная заявка позднее.</p>
-
-  <h3>Пропуск сроков оплаты пошлин</h3>
-  <p>Пошлины — часть процедуры, а не формальность. Мы фиксируем сроки платежей и напоминаем о них. Платите только по реквизитам и коду действия, которые мы подтвердили: бюджетные платежи не любят «примерно правильных» данных.</p>
-
-  <h3>Самостоятельная подача без поиска</h3>
-  <p>Самостоятельная подача законна и иногда оправданна — если знак простой, а перечень узкий и вы готовы разбираться. Проблема возникает, когда подачу совмещают с экономией на проверке. Подготовку документов, способы подачи и расчёт пошлин разобрали в <a href="/kak-zaregistrirovat-tovarnyy-znak-samostoyatelno-2026/">пошаговой инструкции по самостоятельной регистрации товарного знака</a>. Предварительную проверку можно заказать на <a href="/findtz/">странице проверки товарного знака</a>; отдельная услуга — <a href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/">регистрация товарного знака с финансовой гарантией</a>.</p>
-  <p>Если зарубежный рынок входит в ваши планы, помните: право на товарный знак территориально. Регистрация в России не создаёт охраны в Китае или других странах; для КНР см. <a href="/registraciya_tovarnogo_znaka_v_kitae/">регистрацию товарного знака в Китае</a>.</p>
+<?php include __DIR__ . '/blocks/lireate-reg-risks-cards.inc.php'; ?>
 </section>
 
 <?php include __DIR__ . '/blocks/lireate-team.inc.php'; ?>
@@ -420,10 +383,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <p>Подготовка и подача обращения по ст. 1493, а также возражение заявителя на отказ — отдельные услуги LIREATE. Подробный маршрут по чужим заявкам: <a href="/vozrazhenie_protiv_registracii_tovarnogo_znaka/">возражение против регистрации товарного знака</a>.</p>
   <div class="lx-hero-cta" style="margin-top:20px;">
     <a class="lx-btn lx-btn-primary" href="#contact">Обсудить отказ или чужую заявку</a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram" data-lx-ym-goal="perehod_v_telegramm"><span>Telegram</span></a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_whatsapp, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="whatsapp" data-lx-ym-goal="perehod_v_messendzher"><span>WhatsApp</span></a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max" data-lx-ym-goal="perehod_v_messendzher"><span>Max</span></a>
-    <a class="lx-btn lx-btn-ghost" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
+<?php $lx_cta_tz_placement = 'refusal'; include __DIR__ . '/blocks/lireate-reg-cta-messengers.inc.php'; ?>
   </div>
 </section>
 
@@ -453,8 +413,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   </ul>
   <div class="lx-hero-cta" style="margin-bottom:14px;">
     <a class="lx-btn lx-btn-primary lx-cta-glow" href="#contact">Получить консультацию</a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Telegram</span></a>
-    <a class="lx-btn lx-btn-ghost lx-btn--with-icon" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>MAX</span></a>
+<?php $lx_cta_tz_placement = 'bottom'; include __DIR__ . '/blocks/lireate-reg-cta-messengers.inc.php'; ?>
   </div>
   <p style="margin:0;font-size:13px;">Форма расчёта — в начале страницы в блоке «Получить расчёт регистрации».</p>
 </aside>
@@ -497,6 +456,11 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-timeline.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-reviews.js', $lx_service_asset_dir); ?>"></script>
 <?php include __DIR__ . '/lireate-lead-scripts.inc.php'; ?>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v1.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v3.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v5.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v6.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v8.js', $lx_service_asset_dir); ?>"></script>
 <script src="assets/registraciya-landing.js"></script>
 <script src="assets/registraciya-pilot-v2.js"></script>
 <script src="<?php echo lireate_service_asset_href('assets/registraciya-white-v3.js', $lx_service_asset_dir); ?>"></script><!-- lireate_tm_white_v3 -->
@@ -506,5 +470,13 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <script defer src="/template/js/lireate-service-mobile-bar.js?v=20261111svc3"></script>
 
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.js', $lx_service_asset_dir); ?>"></script><!-- lireate_light_v4 -->
+<?php if (!empty($lx_reg_v6_preview)) : ?>
+<aside class="lx-reg-v6-preview-switch" aria-label="Превью раскладки reg-blocks">
+  <span>Раскладка:</span>
+  <a href="<?php echo htmlspecialchars($path, ENT_QUOTES, 'UTF-8'); ?>"<?php echo ($lx_reg_layout_v === 'c') ? ' aria-current="true"' : ''; ?>>C · dark (default)</a>
+  <a href="?regv=d"<?php echo $lx_reg_layout_v === 'd' ? ' aria-current="true"' : ''; ?>>D · stories</a>
+  <a href="?regv=e"<?php echo $lx_reg_layout_v === 'e' ? ' aria-current="true"' : ''; ?>>E · journey</a>
+</aside>
+<?php endif; ?>
 </body>
 </html>

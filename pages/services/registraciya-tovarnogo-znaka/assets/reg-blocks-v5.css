@@ -1,0 +1,253 @@
+/* registraciya — motion v5 (JS-initiated; visible without JS) */
+
+body.lireate-theme-light-v4 {
+  --lx-reg-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --lx-reg-dur-mid: 0.38s;
+  --lx-reg-dur-fast: 0.22s;
+}
+
+/* —— scroll reveal (only after html.lx-reg-motion-ready) —— */
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-reveal].lx-reg-reveal-armed:not(.lx-reg-reveal-visible) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-reveal] {
+  transition:
+    opacity var(--lx-reg-dur-mid) var(--lx-reg-ease-spring),
+    transform var(--lx-reg-dur-mid) var(--lx-reg-ease-spring);
+  will-change: opacity, transform;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-reveal].lx-reg-reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.42s var(--lx-reg-ease-spring),
+    transform 0.42s var(--lx-reg-ease-spring),
+    box-shadow var(--lx-reg-dur-fast) var(--lx-reg-ease-spring);
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-stagger] > *.lx-reg-stagger-visible {
+  opacity: 1;
+  transform: none;
+}
+
+html.lx-reg-motion-off body.lireate-theme-light-v4 [data-lx-reg-reveal],
+html.lx-reg-motion-off body.lireate-theme-light-v4 [data-lx-reg-stagger] > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* —— вкладки: скользящий индикатор —— */
+body.lireate-theme-light-v4 .lx-reg-brand-tablist {
+  position: relative;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-tab-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 6px 20px rgba(31, 33, 44, 0.1),
+    inset 0 -2px 0 #e32020;
+  transform: translate(0, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s var(--lx-reg-ease-spring),
+    width 0.45s var(--lx-reg-ease-spring),
+    height 0.45s var(--lx-reg-ease-spring),
+    opacity 0.2s ease;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-tab-indicator.lx-reg-brand-tab-indicator--ready {
+  opacity: 1;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-input:nth-of-type(1):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-mp'],
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-input:nth-of-type(2):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-product'],
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-input:nth-of-type(3):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-franchise'] {
+  color: #1f212c;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-panels {
+  position: relative;
+  min-height: 120px;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-panel {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(12px, 0, 0);
+  transition:
+    opacity 0.4s var(--lx-reg-ease-spring),
+    transform 0.4s var(--lx-reg-ease-spring),
+    visibility 0s linear 0.4s;
+  pointer-events: none;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced .lx-reg-brand-panel.lx-reg-brand-panel--active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list li {
+  opacity: 1;
+  color: #3d4354;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-panel--active .lx-reg-brand-aside-list li.lx-reg-aside-queued {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-aside-list li.lx-reg-aside-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s var(--lx-reg-ease-spring),
+    transform 0.35s var(--lx-reg-ease-spring);
+}
+
+/* —— типографика шагов стоимости —— */
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-step {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--lx-reg-dur-fast) var(--lx-reg-ease-spring),
+    box-shadow var(--lx-reg-dur-fast) var(--lx-reg-ease-spring),
+    border-color var(--lx-reg-dur-fast) var(--lx-reg-ease-spring);
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-step::before {
+  content: counter(lx-cost-step, decimal-leading-zero);
+  counter-increment: lx-cost-step;
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(58, 134, 255, 0.35);
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-scheme {
+  counter-reset: lx-cost-step;
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-step--work::before {
+  content: '03';
+  color: rgba(227, 32, 32, 0.28);
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-amount .lx-reg-count {
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1f212c;
+  font-variant-numeric: tabular-nums;
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-pricing-brief-total strong .lx-reg-count {
+  font-size: 1.15em;
+  color: #e32020;
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-step:hover,
+body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-step:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(58, 134, 255, 0.12);
+  border-color: #3a86ff;
+}
+
+/* check-prep cards */
+body.lireate-theme-light-v4 #check-prep .lx-reg-check-col {
+  transition:
+    transform var(--lx-reg-dur-fast) var(--lx-reg-ease-spring),
+    box-shadow var(--lx-reg-dur-fast) var(--lx-reg-ease-spring);
+}
+
+body.lireate-theme-light-v4 #check-prep .lx-reg-check-col:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(31, 33, 44, 0.09);
+}
+
+body.lireate-theme-light-v4 #check-prep .lx-reg-check-col-title {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* —— кейсы: hover + image zoom —— */
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card,
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card--featured {
+  transition:
+    transform var(--lx-reg-dur-mid) var(--lx-reg-ease-spring),
+    box-shadow var(--lx-reg-dur-mid) var(--lx-reg-ease-spring);
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-media,
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-thumb-wrap {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-media img,
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-thumb img {
+  transition: transform 0.55s var(--lx-reg-ease-spring);
+  will-change: transform;
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-cases-grid .lireate-vk-case-card:hover,
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card--featured:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(31, 33, 44, 0.11);
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card:hover .lireate-vk-case-media img,
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card:hover .lireate-vk-case-thumb img {
+  transform: scale(1.04);
+}
+
+body.lireate-theme-light-v4 #brand-benefits .lx-reg-brand-panel-title {
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-reveal],
+  html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-stagger] > *,
+  body.lireate-theme-light-v4 .lx-reg-brand-tab-indicator,
+  body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card,
+  body.lireate-theme-light-v4 #pricing-brief .lx-reg-cost-step {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

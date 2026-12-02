@@ -34,16 +34,87 @@ foreach ($lx_vk_cases as $lx_case_row) {
 if (empty($lx_vk_cases_renderable)) {
     return;
 }
+
+$lx_vk_featured_facts = array(
+    'https://vk.com/wall-134889129_4187' => array(
+        array('label' => 'Задача', 'text' => 'Зарегистрировать словесное обозначение «UMNYE SKAZKI / УМНЫЕ СКАЗКИ» в 9, 16, 35 и 41 классах МКТУ.'),
+        array('label' => 'Сложность', 'text' => 'Роспатент дважды вынес отказ по заявке (по публикации в группе LIREATE).'),
+        array('label' => 'Действия', 'text' => 'Детали переписки в посте не раскрыты — в ВК описан исход после отказов.'),
+        array('label' => 'Результат', 'text' => 'Бренд зарегистрирован (UMNYE SKAZKI / УМНЫЕ СКАЗКИ).'),
+    ),
+    'https://vk.com/wall-134889129_4134' => array(
+        array('label' => 'Задача', 'text' => 'Зарегистрировать слоган «Лучше себя, а не лучше кого-то» для бренда одежды «Своя культура».'),
+        array('label' => 'Сложность', 'text' => 'Шестая регистрация товарного знака для владельца бренда «Своя культура».'),
+        array('label' => 'Действия', 'text' => 'В посте указана регистрация нового слогана — без отдельного перечня этапов.'),
+        array('label' => 'Результат', 'text' => 'Новый слоган известного бренда одежды зарегистрирован.'),
+    ),
+);
+
+$lx_vk_featured = array();
+$lx_vk_other = array();
+foreach ($lx_vk_cases_renderable as $lx_case_row) {
+    $lx_url = isset($lx_case_row['url']) ? $lx_case_row['url'] : '';
+    if ($lx_url !== '' && isset($lx_vk_featured_facts[$lx_url])) {
+        $lx_vk_featured[] = $lx_case_row;
+    } else {
+        $lx_vk_other[] = $lx_case_row;
+    }
+}
 ?>
 <link rel="stylesheet" href="/_shared/lireate-vk-cases.css?v=2026-11-10-cases-v3">
-<section class="lx-section lx-reveal lireate-vk-cases" id="cases" aria-labelledby="lireate-vk-cases-title">
+<section class="lx-section lireate-vk-cases lireate-vk-cases--v3 lx-reg-reveal-block" id="cases" aria-labelledby="lireate-vk-cases-title" data-lx-reg-reveal>
+  <div class="lx-reg-v6-shell">
+  <?php $lx_reg_v6_block = 'cases'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
+  <div class="lx-reg-v6-main">
   <div class="lireate-vk-cases-head">
     <span class="lx-section-label">Практика</span>
     <h2 id="lireate-vk-cases-title">Наши кейсы</h2>
-    <p class="lireate-vk-cases-lead">Реальные ситуации из группы LIREATE ВКонтакте — без выдуманных цифр и имён.</p>
+    <p class="lireate-vk-cases-lead">Реальные ситуации из группы LIREATE ВКонтакте — без выдуманных цифр и имён. Две истории ниже разобраны по шагам; остальные — в той же ленте.</p>
   </div>
-  <div class="lireate-vk-cases-grid">
-<?php foreach ($lx_vk_cases_renderable as $lx_case) :
+<?php if (!empty($lx_vk_featured)) : ?>
+  <p class="lireate-vk-cases-featured-head">Подтверждённые кейсы с подробностями</p>
+  <div class="lireate-vk-cases-featured-list" data-lx-reg-stagger>
+<?php foreach ($lx_vk_featured as $lx_case) :
+    $lx_img = isset($lx_case['image']) ? $lx_case['image'] : '';
+    $lx_dt = isset($lx_case['datetime']) ? $lx_case['datetime'] : '';
+    $lx_date_label = isset($lx_case['date_label']) ? $lx_case['date_label'] : $lx_dt;
+    $lx_title = $lx_case['title'];
+    $lx_url = isset($lx_case['url']) ? $lx_case['url'] : '';
+    $lx_facts = isset($lx_vk_featured_facts[$lx_url]) ? $lx_vk_featured_facts[$lx_url] : array();
+    ?>
+    <article class="lireate-vk-case-card lireate-vk-case-card--featured">
+      <div class="lireate-vk-case-featured-inner">
+        <div class="lireate-vk-case-body">
+<?php if ($lx_dt !== '') : ?>
+          <time class="lireate-vk-case-date" datetime="<?php echo htmlspecialchars($lx_dt, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lx_date_label, ENT_QUOTES, 'UTF-8'); ?></time>
+<?php endif; ?>
+          <h3 class="lireate-vk-case-title"><?php echo htmlspecialchars($lx_title, ENT_QUOTES, 'UTF-8'); ?></h3>
+<?php if (!empty($lx_facts)) : ?>
+          <dl class="lireate-vk-case-facts">
+<?php foreach ($lx_facts as $lx_fact) : ?>
+            <div class="lireate-vk-case-fact-row">
+              <dt><?php echo htmlspecialchars($lx_fact['label'], ENT_QUOTES, 'UTF-8'); ?></dt>
+              <dd><?php echo htmlspecialchars($lx_fact['text'], ENT_QUOTES, 'UTF-8'); ?></dd>
+            </div>
+<?php endforeach; ?>
+          </dl>
+<?php endif; ?>
+<?php if ($lx_url !== '') : ?>
+          <a class="lireate-vk-case-link" href="<?php echo htmlspecialchars($lx_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">Подробнее в ВК</a>
+<?php endif; ?>
+        </div>
+<?php if ($lx_img !== '') : ?>
+        <div class="lireate-vk-case-thumb" data-lireate-case-media="img">
+          <img class="lireate-vk-case-img" src="<?php echo htmlspecialchars($lx_img, ENT_QUOTES, 'UTF-8'); ?>" alt="" width="160" height="90" loading="lazy" decoding="async" onerror="lireateVkCaseImgError(this)">
+        </div>
+<?php endif; ?>
+      </div>
+    </article>
+<?php endforeach; ?>
+  </div>
+<?php endif; ?>
+  <div class="lireate-vk-cases-grid" data-lx-reg-stagger>
+<?php foreach ($lx_vk_other as $lx_case) :
     $lx_img = isset($lx_case['image']) ? $lx_case['image'] : '';
     $lx_dt = isset($lx_case['datetime']) ? $lx_case['datetime'] : '';
     $lx_date_label = isset($lx_case['date_label']) ? $lx_case['date_label'] : $lx_dt;
@@ -51,10 +122,12 @@ if (empty($lx_vk_cases_renderable)) {
     $lx_text = isset($lx_case['text']) ? $lx_case['text'] : '';
     $lx_url = isset($lx_case['url']) ? $lx_case['url'] : '';
     ?>
-    <article class="lireate-vk-case-card">
+    <article class="lireate-vk-case-card<?php echo ($lx_img !== '') ? '' : ' lireate-vk-case-card--no-media'; ?>">
+<?php if ($lx_img !== '') : ?>
       <div class="lireate-vk-case-media" data-lireate-case-media="img">
         <img class="lireate-vk-case-img" src="<?php echo htmlspecialchars($lx_img, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($lx_title, ENT_QUOTES, 'UTF-8'); ?>" width="400" height="225" loading="lazy" decoding="async" onerror="lireateVkCaseImgError(this)">
       </div>
+<?php endif; ?>
       <div class="lireate-vk-case-body">
 <?php if ($lx_dt !== '') : ?>
         <time class="lireate-vk-case-date" datetime="<?php echo htmlspecialchars($lx_dt, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lx_date_label, ENT_QUOTES, 'UTF-8'); ?></time>
@@ -73,25 +146,21 @@ if (empty($lx_vk_cases_renderable)) {
   <div class="lireate-vk-cases-footer">
     <a class="lireate-vk-cases-all lireate-vk-cases-all--lx" href="https://vk.com/lireate" target="_blank" rel="noopener noreferrer">Все кейсы</a>
   </div>
+  </div>
+  </div>
 </section>
 <script>
 function lireateVkCaseImgError(img) {
-  if (!img || !img.parentElement) {
+  if (!img) {
     return;
   }
+  var media = img.closest('.lireate-vk-case-media, .lireate-vk-case-thumb');
   var card = img.closest('.lireate-vk-case-card');
-  var topic = '';
-  if (card) {
-    var h = card.querySelector('.lireate-vk-case-title');
-    if (h) {
-      topic = h.textContent || '';
-    }
+  if (media) {
+    media.parentNode.removeChild(media);
   }
-  var wrap = document.createElement('div');
-  wrap.className = 'lireate-vk-case-media lireate-vk-case-media--placeholder';
-  wrap.setAttribute('data-lireate-case-media', 'placeholder');
-  var safe = topic.replace(/</g, '') || 'Кейс LIREATE';
-  wrap.innerHTML = '<div class="lireate-vk-case-ph-inner" aria-hidden="true"><span class="lireate-vk-case-ph-icon"></span><span class="lireate-vk-case-ph-badge">Кейс</span></div><p class="lireate-vk-case-ph-topic">' + safe + '</p>';
-  img.parentElement.replaceWith(wrap);
+  if (card) {
+    card.classList.add('lireate-vk-case-card--no-media');
+  }
 }
 </script>

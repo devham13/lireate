@@ -1,0 +1,192 @@
+/* registraciya — v7 fixes: mobile bento, aside, editorial hi-res, no overflow */
+
+body.lireate-theme-light-v4.registraciya-landing-body,
+body.lireate-theme-light-v4 .lireate-svc-page {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* mobile-first: одна колонка shell */
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-shell {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 901px) {
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-shell {
+    grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1.5fr);
+    gap: clamp(18px, 3vw, 28px);
+  }
+}
+
+@media (max-width: 900px) {
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-visual {
+    order: 0;
+  }
+  body.lireate-theme-light-v4 .lx-reg-v6-main {
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* A · mobile bento 2×2, без боковой колонки */
+@media (max-width: 900px) {
+  body.lireate-theme-light-v4 .lx-reg-v6-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-bento-span2,
+  body.lireate-theme-light-v4 .lx-reg-v6-bento-wide {
+    grid-column: span 2;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-bento-tall {
+    grid-row: auto;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-bento--brand .lx-reg-v6-case-tile img {
+    aspect-ratio: 16 / 9;
+    max-height: 112px;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-fig-media img {
+    aspect-ratio: 1 / 1;
+    max-height: 128px;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-fig-role {
+    display: none;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-fig-cap {
+    padding: 6px 8px 8px;
+  }
+
+  body.lireate-theme-light-v4 .lx-reg-v6-fig-name {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+
+/* A · 1440 bento — ровные ячейки, cover */
+@media (min-width: 901px) {
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento--brand {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(130px, auto);
+    align-items: stretch;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento-tall {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-fig {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-fig-media {
+    flex: 1 1 auto;
+    min-height: 120px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-fig-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    object-fit: cover;
+    aspect-ratio: auto;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento-tall .lx-reg-v6-fig-cap {
+    flex: 0 0 auto;
+  }
+}
+
+/* B — без 100vw и без растягивания мелких VK */
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-visual--brand-benefits,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-visual--cases,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-visual--expertise-notes {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-editorial-hero,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-editorial-cases {
+  margin: 0 0 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e0eaf6;
+  box-shadow: 0 12px 36px rgba(31, 33, 44, 0.06);
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-editorial-hero .lx-reg-v6-fig-media img,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-editorial-cases .lx-reg-v6-fig-media img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #brand-benefits .lx-reg-v6-main,
+body.lireate-theme-light-v4.lx-reg-layout-b #cases .lx-reg-v6-main {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #expertise-notes.lx-reg-expertise {
+  padding-top: 22px;
+  overflow: visible;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #expertise-notes .lx-reg-v6-bleed--team {
+  position: relative;
+  height: auto;
+  inset: auto;
+  max-height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #expertise-notes .lx-reg-v6-bleed--team .lx-reg-v6-fig-media img {
+  max-height: 240px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* aside контраст */
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list {
+  color: #3d4354;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list li {
+  opacity: 1;
+  color: #3d4354;
+}
+
+/* parallax: не раздувать картинки на узком экране */
+@media (max-width: 900px) {
+  body.lireate-theme-light-v4 [data-lx-reg-parallax] img {
+    transform: none !important;
+  }
+}
