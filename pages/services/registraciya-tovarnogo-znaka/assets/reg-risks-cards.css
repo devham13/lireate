@@ -115,6 +115,10 @@ body.lireate-theme-light-v4 #risks .lx-reg-risks-teaser {
   color: #4a5168;
 }
 
+body.lireate-theme-light-v4 #risks .lx-reg-risks-details[open] .lx-reg-risks-teaser {
+  display: none;
+}
+
 body.lireate-theme-light-v4 #risks .lx-reg-risks-panel {
   display: grid;
   grid-template-rows: 0fr;

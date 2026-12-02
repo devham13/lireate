@@ -1,13 +1,19 @@
 /* CTA: убрать голубую подложку у ряда кнопок, аккуратный перенос */
-body.lireate-theme-light-v4.lireate-svc-page .lx-mid-cta .lx-hero-cta,
+body.lireate-theme-light-v4.lireate-svc-page aside.lx-mid-cta .lx-hero-cta,
 body.lireate-theme-light-v4.lireate-svc-page .lx-bottom-cta .lx-hero-cta,
-body.lireate-theme-light-v4.lireate-svc-page #refusal-1493 .lx-hero-cta {
+body.lireate-theme-light-v4.lireate-svc-page #refusal-1493 .lx-hero-cta,
+body.lireate-theme-light-v4.lireate-svc-page #terms .lx-hero-cta,
+body.lireate-theme-light-v4.lireate-svc-page aside.lx-mid-cta > .lx-hero-cta {
   background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
   padding: 0;
   border-radius: 0;
   width: 100%;
   max-width: 100%;
   align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 body.lireate-theme-light-v4 .lx-hero-cta .lx-btn--with-icon[data-lx-icon="phone"] .lx-svg-icon {
@@ -17,7 +23,8 @@ body.lireate-theme-light-v4 .lx-hero-cta .lx-btn--with-icon[data-lx-icon="phone"
 @media (max-width: 480px) {
   body.lireate-theme-light-v4 .lx-mid-cta .lx-hero-cta .lx-btn,
   body.lireate-theme-light-v4 .lx-bottom-cta .lx-hero-cta .lx-btn,
-  body.lireate-theme-light-v4 #refusal-1493 .lx-hero-cta .lx-btn {
+  body.lireate-theme-light-v4 #refusal-1493 .lx-hero-cta .lx-btn,
+  body.lireate-theme-light-v4 #terms .lx-hero-cta .lx-btn {
     flex: 1 1 calc(50% - 6px);
     min-width: 0;
     justify-content: center;
@@ -26,7 +33,8 @@ body.lireate-theme-light-v4 .lx-hero-cta .lx-btn--with-icon[data-lx-icon="phone"
 
   body.lireate-theme-light-v4 .lx-mid-cta .lx-hero-cta .lx-btn-primary,
   body.lireate-theme-light-v4 .lx-bottom-cta .lx-hero-cta .lx-btn-primary,
-  body.lireate-theme-light-v4 #refusal-1493 .lx-hero-cta .lx-btn-primary {
+  body.lireate-theme-light-v4 #refusal-1493 .lx-hero-cta .lx-btn-primary,
+  body.lireate-theme-light-v4 #terms .lx-hero-cta .lx-btn-primary {
     flex: 1 1 100%;
   }
 }

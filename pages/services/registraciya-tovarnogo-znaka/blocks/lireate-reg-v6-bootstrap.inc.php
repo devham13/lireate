@@ -13,11 +13,8 @@ if (!isset($lx_reg_layout_v)) {
 }
 
 $lx_reg_v6_preview = false;
-if (isset($_SERVER['HTTP_HOST'])) {
-    $lx_reg_v6_host = (string) $_SERVER['HTTP_HOST'];
-    if (strpos($lx_reg_v6_host, '127.0.0.1') !== false || strpos($lx_reg_v6_host, 'localhost') !== false) {
-        $lx_reg_v6_preview = true;
-    }
+if (isset($_GET['debug']) && (string) $_GET['debug'] === '1') {
+    $lx_reg_v6_preview = true;
 }
 if (isset($_GET['regv'])) {
     $lx_reg_v6_preview = true;
