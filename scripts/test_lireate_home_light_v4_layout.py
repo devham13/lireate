@@ -141,6 +141,19 @@ class HomeLightV4HeaderPlaywrightTests(unittest.TestCase):
                 page.close()
             browser.close()
 
+    def test_home_footer_no_double_sidebar_inset_on_desktop(self):
+        """Prod: body margin-left + footer margin-left caused 270px white gap; footer uses width 100% in content pane."""
+        css = HOME_CSS.read_text(encoding="utf-8")
+        self.assertIn("Home footer: body :not(.lsv7-managed)", css)
+        self.assertNotRegex(
+            css,
+            r"body\.lireate-home-light-v4[\s\S]{0,400}footer\.lx-site-footer[\s\S]{0,200}"
+            r"margin-left:\s*var\(--lsv7-width",
+        )
+        self.assertIn(":not(.lsv7-managed):has(#leftSideBar)", css)
+        self.assertIn("footer.lx-site-footer .lx-site-footer-inner", css)
+        self.assertIn("max-width: min(var(--max", css)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1054,17 +1054,30 @@ body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .container.conten
   }
 }
 
-/* Home: CMS #leftSideBar stays visible — v7 JS does not add .lsv7-managed; inset footer beside it. */
+/* Home footer: body :not(.lsv7-managed) already shifts right for #leftSideBar — do not double-inset (was +270px gap). */
 @media (min-width: 1151px) {
-  body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) footer.lx-site-footer {
+  html:has(#leftSideBar)
+    body.lireate-home-light-v4.lireate-theme-light-v4:not(.lsv7-managed):has(#leftSideBar)
+    footer.lx-site-footer {
     box-sizing: border-box;
-    margin-left: var(--lsv7-width, 270px) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: clamp(20px, 3vw, 48px);
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed:has(#leftSideBar) footer.lx-site-footer {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
     width: calc(100vw - var(--lsv7-width, 270px)) !important;
     max-width: calc(100vw - var(--lsv7-width, 270px)) !important;
     padding-inline: clamp(20px, 3vw, 48px);
   }
   body.lireate-home-light-v4.lireate-theme-light-v4:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner {
-    max-width: 1080px;
+    width: 100%;
+    max-width: min(var(--max, 1280px), 100%);
     margin-inline: auto;
+    box-sizing: border-box;
   }
 }
