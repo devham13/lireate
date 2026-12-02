@@ -27,7 +27,7 @@ $(function(){
         if (!target.length) return;
         var container = $('<div class="lireate-consents" style="margin:12px 0;font-size:14px;line-height:1.5;text-align:left;color:#e8ecf5"></div>'); /* lireate-consent-pd-only-v1 */
         container.append('<input type="hidden" name="consent_form" value="legacy-' + index + '">');
-        container.append('<label style="display:block;margin:8px 0;font-weight:normal"><input type="checkbox" name="consent_request" value="1" required style="margin-right:6px">Я даю <a href="/processing-consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных для ответа на обращение</a>. <a href="/politika_konfidencialnosti" target="_blank" rel="noopener">Политика конфиденциальности</a>.</label>');
+        container.append('<label style="display:block;margin:8px 0;font-weight:normal"><input type="checkbox" name="consent_request" value="1" required style="margin-right:6px"><span class="lireate-consent-text">Я даю <a href="/processing-consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных для ответа на обращение</a>. <a href="/politika_konfidencialnosti" target="_blank" rel="noopener">Политика конфиденциальности</a>.</span></label>');
         container.append('<input type="hidden" name="consent_marketing_data" value="" disabled="disabled">');
         container.append('<input type="hidden" name="consent_ads" value="" disabled="disabled">');
         container.append('<div class="lireate-consent-error" role="alert" style="display:none;color:#b00020">Подтвердите согласие для ответа на обращение.</div>');

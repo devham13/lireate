@@ -23,6 +23,7 @@ PATCH_ROOT = REPO / "deploy-patches" / "forms-consent-2026-11-20"
 PATCH_FILES = [
     PATCH_ROOT / "template/js/main.js.consent.patch",
     PATCH_ROOT / "template/js/main.js.consent-pd-only.patch",
+    PATCH_ROOT / "template/js/main.js.consent-label-span.patch",
     PATCH_ROOT / "template/js/main.js.consent-skip-managed.patch",
     PATCH_ROOT / "template/js/main.js.consent-submit-unstick.patch",
     PATCH_ROOT / "template/css/lireate-home-modal-lu.css",

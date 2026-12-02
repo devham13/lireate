@@ -261,3 +261,11 @@ body.lireate-cms-page-dark .modal.mbg .lireate-consents label input[type="checkb
   margin: 2px 0 0 !important;
   flex-shrink: 0;
 }
+
+body.lireate-home-dark .modal.modal-mail .lireate-consents label .lireate-consent-text,
+body.lireate-cms-page-dark .modal.modal-mail .lireate-consents label .lireate-consent-text,
+body.lireate-home-dark .modal.mbg .lireate-consents label .lireate-consent-text,
+body.lireate-cms-page-dark .modal.mbg .lireate-consents label .lireate-consent-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
