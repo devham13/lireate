@@ -17,7 +17,7 @@ const outDir = process.argv[2];
 const phaseArg = process.argv[3] || 'all';
 const liveBase = (process.env.LIREATE_PUBLIC_SITE_URL || '').replace(/\/$/, '');
 const HOME_CSS_VERSION = '20261202-homecenter2';
-const BLOG_CSS_VERSION = '20261202-newsfeat1';
+const BLOG_CSS_VERSION = '20261202-newsfeat2';
 const IMBALANCE_MAX = 32;
 const FEATURED_OVERLAP_MAX_PX = 2;
 
@@ -42,6 +42,8 @@ const blogListCssBody = fs.existsSync(blogListCssRepo)
     : null;
 const blogLightV4CssPath = path.join(REPO, 'template/page/news/lireate-blog-light-v4.css');
 const blogLightV4CssBody = fs.existsSync(blogLightV4CssPath) ? fs.readFileSync(blogLightV4CssPath) : null;
+const qaV6CssPath = path.join(REPO, 'template/css/lireate-qa-v6.css');
+const qaV6CssBody = fs.existsSync(qaV6CssPath) ? fs.readFileSync(qaV6CssPath) : null;
 
 const viewports = [
   { w: 1024, tag: '1024' },
@@ -80,6 +82,16 @@ async function installNewsAfterRoutes(page) {
         status: 200,
         contentType: 'text/css',
         body: blogLightV4CssBody,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    });
+  }
+  if (qaV6CssBody) {
+    await page.route('**/lireate-qa-v6.css*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/css',
+        body: qaV6CssBody,
         headers: { 'Cache-Control': 'no-store' },
       });
     });
