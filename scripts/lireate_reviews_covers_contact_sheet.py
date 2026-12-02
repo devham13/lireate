@@ -13,14 +13,42 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[1]
 COVERS = REPO / "pages/services/registraciya-tovarnogo-znaka/assets/reviews/covers"
 REVIEWS_JSON = REPO / "pages/services/_shared/reviews.json"
-DEFAULT_OUT = Path("/opt/cursor/artifacts/reviews-vk-covers-v5/covers-contact-sheet.png")
+DEFAULT_OUT = Path("/opt/cursor/artifacts/reviews-vk-covers-v6/covers-contact-sheet.png")
 
 COLS = 5
 CELL_W = 180
 CELL_H = 320
 PAD = 12
-LABEL_H = 22
+LABEL_H = 40
 BG = (20, 26, 46)
+LABEL_MAX_W = CELL_W - 4
+MAX_LABEL_LINES = 2
+
+
+def wrap_label(draw, text: str, font, max_w: int, max_lines: int) -> list[str]:
+    words = text.replace("\n", " ").split()
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if draw.textlength(trial, font=font) <= max_w:
+            cur = trial
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+        if len(lines) >= max_lines:
+            break
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+    if len(lines) == max_lines and len(words) > len(" ".join(lines).split()):
+        last = lines[-1]
+        while last and draw.textlength(last + "…", font=font) > max_w:
+            last = last[:-1]
+        lines[-1] = (last + "…") if last else "…"
+    return lines or [text[:18] + "…"]
 
 
 def main() -> int:
@@ -66,8 +94,8 @@ def main() -> int:
                 (it.get("author", rid) for it in data["items"] if it.get("id") == rid),
                 rid,
             )
-            label = author if len(author) <= 28 else author[:25] + "…"
-            draw.text((x0, y0 + CELL_H + 4), label, fill=(243, 248, 255), font=font)
+            for li, line in enumerate(wrap_label(draw, author, font, LABEL_MAX_W, MAX_LABEL_LINES)):
+                draw.text((x0, y0 + CELL_H + 4 + li * 16), line, fill=(243, 248, 255), font=font)
 
     sheet.save(out, "PNG", optimize=True)
     print("saved", out, "cells", len(ids) - len(missing), "missing", len(missing))

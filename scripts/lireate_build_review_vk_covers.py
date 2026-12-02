@@ -75,6 +75,18 @@ def vk_watch(vk_ref: str) -> str:
     return "https://vk.com/video%s_%s" % (oid, vid)
 
 
+def youtube_id_for_item(item: dict) -> str | None:
+    yid = item.get("youtube_id")
+    if yid:
+        return str(yid)
+    rid = item.get("id", "")
+    if rid.startswith("video-"):
+        tail = rid[len("video-") :]
+        if re.match(r"^[\w-]{10,13}$", tail):
+            return tail
+    return None
+
+
 def media_url(item: dict) -> str | None:
     rid = item.get("id", "")
     vk_ref = VK_CLIP_OVERRIDE.get(rid) or VK_VIDEO_MAP.get(rid)
@@ -276,6 +288,27 @@ def is_lr_circle_splash(bgr) -> bool:
     return False
 
 
+def frame_dark_ratio(path: Path) -> float:
+    gray = load_gray(path)
+    if gray is None:
+        return 1.0
+    return float((gray < 55).mean())
+
+
+def is_reject_frame(path: Path) -> bool:
+    """Интро/заставка: splash LIREATE или >60% тёмных пикселей."""
+    if is_brand_splash(path):
+        return True
+    if frame_dark_ratio(path) > 0.60:
+        return True
+    return False
+
+
+def is_reject_youtube_still(path: Path) -> bool:
+    """Авто-кадры i.ytimg: без OCR; отбраковываем почти чёрные hq1/sd1."""
+    return frame_dark_ratio(path) > 0.93
+
+
 def is_brand_splash(path: Path) -> bool:
     """Заставка LIREATE / титул с крупным текстом — не кадр клиента."""
     bgr = load_bgr(path)
@@ -350,34 +383,153 @@ def frame_score(path: Path) -> float:
     # горизонтальный кадр с логотипом / лицом предпочтительнее «титула»
     if w > h * 1.12:
         score += 150.0
-    if is_brand_splash(path):
+    if is_reject_frame(path):
         score -= 25000.0
     return score
 
 
-def pick_best_frame(frames: list[Path]) -> Path | None:
+def pick_best_frame(frames: list[Path], *, youtube_still: bool = False) -> Path | None:
     if not frames:
         return None
-    non_splash = [p for p in frames if not is_brand_splash(p)]
-    if not non_splash:
+    reject = is_reject_youtube_still if youtube_still else is_reject_frame
+    good = [p for p in frames if not reject(p)]
+    if youtube_still and good:
+        non_splash = [p for p in good if not is_brand_splash(p)]
+        if non_splash:
+            good = non_splash
+    if not good and youtube_still:
+        ranked = sorted(((frame_dark_ratio(p), -frame_score(p), p) for p in frames))
+        good = [ranked[0][2]] if ranked else []
+    if not good:
         return None
-    scored = sorted(((frame_score(p), p) for p in non_splash), reverse=True)
-    best_score, best = scored[0]
-    if is_brand_splash(best) or best_score < -800:
+    prefer = {"maxres2": 0, "maxres3": 0, "hq2": 1, "hq3": 2, "maxres1": 3, "maxresdefault": 4, "hqdefault": 5}
+
+    def sort_key(p: Path) -> tuple:
+        name = p.stem
+        pref = next((v for k, v in prefer.items() if name == k or name.startswith(k)), 9)
+        return (frame_dark_ratio(p), pref, -frame_score(p))
+
+    good.sort(key=sort_key)
+    best = good[0]
+    if reject(best) and not youtube_still:
+        return None
+    if not youtube_still and frame_score(best) < -800:
         return None
     return best
 
 
+def extract_frames_at_times(video: Path, out_dir: Path, times_sec: tuple[float, ...], tag: str = "t") -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dur = probe_duration(video)
+    paths: list[Path] = []
+    for i, t in enumerate(times_sec):
+        if t >= dur - 0.15:
+            continue
+        dest = out_dir / ("%s_%02d.jpg" % (tag, i))
+        subprocess.check_call(
+            [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                "%.3f" % max(0.5, t),
+                "-i",
+                str(video),
+                "-frames:v",
+                "1",
+                "-q:v",
+                "2",
+                str(dest),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if dest.is_file() and dest.stat().st_size > 800:
+            paths.append(dest)
+    return paths
+
+
+def timeline_seconds(dur: float) -> tuple[float, ...]:
+    times: set[float] = set()
+    for t in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 28, 32, 38, 45, 55, 65, 75):
+        if t < dur - 0.2:
+            times.add(float(t))
+    for t in range(16, int(min(dur, 120)), 4):
+        times.add(float(t))
+    return tuple(sorted(times))
+
+
 def pick_frame_from_video(video: Path, item_dir: Path) -> Path | None:
+    dur = probe_duration(video)
+    d0 = item_dir / "frames_time"
+    time_frames = extract_frames_at_times(video, d0, timeline_seconds(dur), "t")
+    chosen = pick_best_frame(time_frames)
+    if chosen:
+        return chosen
     d1 = item_dir / "frames"
     frames = extract_frames_at_percents(video, d1, FRAME_PERCENTS, "p")
     chosen = pick_best_frame(frames)
-    if chosen and not is_brand_splash(chosen):
+    if chosen:
         return chosen
     d2 = item_dir / "frames_mid"
     mid = extract_frames_at_percents(video, d2, MID_FRAME_PERCENTS, "m")
-    all_frames = [p for p in (frames + mid) if p.is_file()]
+    all_frames = [p for p in (time_frames + frames + mid) if p.is_file()]
     return pick_best_frame(all_frames)
+
+
+YOUTUBE_STILL_SUFFIXES = (
+    "maxresdefault",
+    "hqdefault",
+    "mqdefault",
+    "sddefault",
+    "hq1",
+    "hq2",
+    "hq3",
+    "sd1",
+    "sd2",
+    "sd3",
+    "maxres1",
+    "maxres2",
+    "maxres3",
+)
+
+
+def download_youtube_stills(yid: str, out_dir: Path) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths: list[Path] = []
+    for suffix in YOUTUBE_STILL_SUFFIXES:
+        url = "https://i.ytimg.com/vi/%s/%s.jpg" % (yid, suffix)
+        dest = out_dir / ("%s.jpg" % suffix)
+        if download_url_to_file(url, dest, min_size=1800):
+            paths.append(dest)
+    return paths
+
+
+def focal_portrait_crop(frame: Image.Image, out_w: int, out_h: int) -> Image.Image:
+    """Вертикальный 9:16: центр на лице или по середине кадра."""
+    frame = frame.convert("RGB")
+    fw, fh = frame.size
+    arr = np.array(frame)
+    gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+    cx, cy = fw // 2, fh // 2
+    cascade_path = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
+    if cascade_path.is_file():
+        cascade = cv2.CascadeClassifier(str(cascade_path))
+        faces = cascade.detectMultiScale(gray, 1.12, 5, minSize=(36, 36))
+        if len(faces):
+            x, y, w, h = max(faces, key=lambda f: f[2] * f[3])
+            cx = x + w // 2
+            cy = y + h // 2 - int(h * 0.12)
+    target_ar = out_w / float(out_h)
+    if fw / float(fh) > target_ar:
+        crop_h = fh
+        crop_w = int(min(fw, crop_h * target_ar))
+    else:
+        crop_w = fw
+        crop_h = int(min(fh, crop_w / target_ar))
+    left = max(0, min(fw - crop_w, cx - crop_w // 2))
+    top = max(0, min(fh - crop_h, cy - crop_h // 2))
+    cropped = frame.crop((left, top, left + crop_w, top + crop_h))
+    return ImageOps.fit(cropped, (out_w, out_h), method=Image.Resampling.LANCZOS)
 
 
 def rounded_rect_mask(size: tuple[int, int], radius: int) -> Image.Image:
@@ -420,26 +572,30 @@ def draw_brand_header(draw: ImageDraw.ImageDraw, y: int) -> None:
 
 
 def build_content_tile(frame: Image.Image, box_w: int, box_h: int) -> Image.Image:
-    """Кадр на почти всю высоть: cover для портрета, для горизонтали — crop + размытый фон."""
+    """Полная высота: портрет — cover; горизонталь — лицо 9:16 + размытый фон."""
     frame = frame.convert("RGB")
     fw, fh = frame.size
     tile = Image.new("RGB", (box_w, box_h), "#0b1220")
     bg = ImageOps.fit(frame, (box_w, box_h), method=Image.Resampling.LANCZOS)
-    bg = bg.filter(ImageFilter.GaussianBlur(26))
-    bg = ImageEnhance.Brightness(bg).enhance(0.48)
+    bg = bg.filter(ImageFilter.GaussianBlur(28))
+    bg = ImageEnhance.Brightness(bg).enhance(0.45)
     tile.paste(bg, (0, 0))
-    if fw > fh * 1.08:
-        # Центральный портретный crop по высоте кадра
-        crop_h = fh
-        crop_w = min(fw, max(int(fh * 0.78), int(fw * 0.55)))
-        left = max(0, (fw - crop_w) // 2)
-        cropped = frame.crop((left, 0, left + crop_w, crop_h))
-        fg = ImageOps.fit(cropped, (box_w, box_h), method=Image.Resampling.LANCZOS)
-        tile.paste(fg, (0, 0))
+    if fw > fh * 1.05:
+        fg = focal_portrait_crop(frame, box_w, box_h)
     else:
         fg = ImageOps.fit(frame, (box_w, box_h), method=Image.Resampling.LANCZOS)
-        tile.paste(fg, (0, 0))
+    tile.paste(fg, (0, 0))
     return tile
+
+
+def draw_header_gradient(base: Image.Image) -> Image.Image:
+    overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    header_h = 116
+    for row in range(header_h):
+        a = int(215 - row * 1.45)
+        draw.line([(0, row), (W, row)], fill=(12, 18, 32, max(0, min(255, a))))
+    return Image.alpha_composite(base.convert("RGBA"), overlay).convert("RGB")
 
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
@@ -471,25 +627,97 @@ def paste_with_shadow(base: Image.Image, fitted: Image.Image, px: int, py: int, 
 
 def compose_horizontal(frame_path: Path) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
-    bg = brand_background()
+    tile = build_content_tile(frame, W, H)
+    bg = draw_header_gradient(tile)
     draw = ImageDraw.Draw(bg)
-    draw_brand_header(draw, 28)
-
-    box_w = W - 40
-    box_h = H - 118
-    tile = build_content_tile(frame, box_w, box_h)
-    px = (W - box_w) // 2
-    py = 108
-    paste_with_shadow(bg, tile, px, py, radius=18)
+    draw_brand_header(draw, 12)
     return bg
 
 
 def compose_vertical_clip(frame_path: Path) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
+    if is_reject_frame_from_image(frame):
+        return compose_horizontal(frame_path)
     fw, fh = frame.size
     if fh >= fw * 0.95:
-        return ImageOps.fit(frame, (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+        tile = ImageOps.fit(frame, (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+        bg = draw_header_gradient(tile)
+        draw = ImageDraw.Draw(bg)
+        draw_brand_header(draw, 12)
+        return bg
     return compose_horizontal(frame_path)
+
+
+def is_reject_frame_from_image(frame: Image.Image) -> bool:
+    tmp = WORK / "_tmp_reject.jpg"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    frame.save(tmp, "JPEG", quality=90)
+    return is_reject_frame(tmp)
+
+
+def uses_youtube_stills(item: dict) -> bool:
+    yid = item.get("youtube_id")
+    if not yid:
+        return False
+    rid = item.get("id", "")
+    if rid in VK_VIDEO_MAP or rid in VK_CLIP_OVERRIDE:
+        return False
+    if item.get("rutube_id"):
+        return False
+    return True
+
+
+def pick_frame_from_cached_video(video: Path, item_dir: Path) -> tuple[Path | None, str]:
+    if not video.is_file() or video.stat().st_size < 5000:
+        return None, ""
+    chosen = pick_frame_from_video(video, item_dir)
+    if chosen and not is_reject_frame(chosen):
+        return chosen, "video"
+    return None, "video-no-good-frame"
+
+
+def pick_frame_for_item(item: dict, item_dir: Path, url: str | None) -> tuple[Path | None, str]:
+    video = item_dir / "video.mp4"
+    yid = youtube_id_for_item(item)
+
+    def try_stills(tag: str) -> tuple[Path | None, str]:
+        if not yid:
+            return None, ""
+        stills = download_youtube_stills(yid, item_dir / "yt_stills")
+        chosen = pick_best_frame(stills, youtube_still=True)
+        if chosen:
+            return chosen, tag
+        return None, "youtube-stills-unusable"
+
+    if uses_youtube_stills(item):
+        got = try_stills("yt-stills")
+        if got[0]:
+            return got
+        return None, got[1] or "youtube-stills-unusable"
+
+    chosen, src = pick_frame_from_cached_video(video, item_dir)
+    if chosen:
+        return chosen, src + "-cache"
+
+    if url and download_video(url, video):
+        chosen, src = pick_frame_from_cached_video(video, item_dir)
+        if chosen:
+            return chosen, src
+        got = try_stills("yt-stills-after-bad-video")
+        if got[0]:
+            return got
+        return None, src or "video-no-good-frame"
+
+    chosen, src = pick_frame_from_cached_video(video, item_dir)
+    if chosen:
+        return chosen, src + "-cache"
+
+    got = try_stills("yt-stills-fallback")
+    if got[0]:
+        return got
+    if url:
+        return None, "download-failed"
+    return None, "no-media"
 
 
 def save_pair(img: Image.Image, webp: Path, jpg: Path) -> None:
@@ -497,8 +725,22 @@ def save_pair(img: Image.Image, webp: Path, jpg: Path) -> None:
     img.save(webp, "WEBP", quality=84, method=6)
 
 
+def write_failures_report(failures: list[dict[str, str]]) -> None:
+    out_dir = Path("/opt/cursor/artifacts/reviews-vk-covers-v6")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md_path = out_dir / "cover-failures.md"
+    lines = ["# Обложки: не удалось собрать\n", ""]
+    if not failures:
+        lines.append("Все 25 обложек собраны.\n")
+    else:
+        for row in failures:
+            lines.append("- **%s** (%s): %s\n" % (row.get("id"), row.get("author", ""), row.get("reason", "")))
+    md_path.write_text("".join(lines), encoding="utf-8")
+
+
 def main() -> int:
     reviews = json.loads(REVIEWS_JSON.read_text(encoding="utf-8"))
+    failures: list[dict[str, str]] = []
     COVERS_DIR.mkdir(parents=True, exist_ok=True)
     if os.environ.get("LIREATE_COVERS_KEEP_WORK") != "1" and WORK.exists():
         shutil.rmtree(WORK)
@@ -516,34 +758,31 @@ def main() -> int:
             print("skip no url", rid)
             continue
 
-        vk_ref = VK_CLIP_OVERRIDE.get(rid) or VK_VIDEO_MAP.get(rid)
-        if vk_ref:
-            item.update(vk_urls(vk_ref))
-            item.pop("youtube_id", None)
-
         is_native_clip = rid in VK_CLIP_OVERRIDE
         webp = COVERS_DIR / ("%s.webp" % rid)
         force_clip = rid in VK_CLIP_OVERRIDE and (
             os.environ.get("LIREATE_COVERS_FORCE_CLIPS") == "1"
             or rid in {s.strip() for s in os.environ.get("LIREATE_COVERS_FORCE_CLIP_IDS", "").split(",") if s.strip()}
         )
-        if is_native_clip and webp.is_file() and not force_clip:
+        force_all = os.environ.get("LIREATE_COVERS_FORCE_ALL") == "1"
+        if is_native_clip and webp.is_file() and not force_clip and not force_all:
             print("skip native clip", rid)
             continue
 
         item_dir = WORK / rid
         item_dir.mkdir(parents=True, exist_ok=True)
-        video = item_dir / "video.mp4"
-        frame_path: Path | None = None
+        frame_path, src = pick_frame_for_item(item, item_dir, url)
 
-        if download_video(url, video):
-            frame_path = pick_frame_from_video(video, item_dir)
-            if frame_path:
-                shutil.copy2(frame_path, item_dir / "chosen.jpg")
-
-        if frame_path is None or is_brand_splash(frame_path):
-            print("fail download", rid)
+        still_src = src.startswith("yt-stills")
+        bad = frame_path is None or (
+            is_reject_youtube_still(frame_path) if still_src else is_reject_frame(frame_path)
+        )
+        if bad:
+            failures.append({"id": rid, "author": author, "reason": src if frame_path else "no-frame"})
+            print("fail", rid, src)
             continue
+
+        shutil.copy2(frame_path, item_dir / "chosen.jpg")
 
         if is_native_clip:
             out = compose_vertical_clip(frame_path)
@@ -556,10 +795,9 @@ def main() -> int:
         save_pair(out, webp, jpg)
         item["poster_url"] = "%s/%s.webp" % (PUBLIC_PREFIX, rid)
         item["poster_url_jpg"] = "%s/%s.jpg" % (PUBLIC_PREFIX, rid)
-        if vk_ref and not item.get("date"):
-            item["date"] = "2020-02-01"
-        print("ok", rid, mode)
+        print("ok", rid, mode, src)
 
+    write_failures_report(failures)
     reviews["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     reviews["notes"] = (
         "Видеоотзывы: VK (video_ext), Rutube (play/embed) при точном совпадении на канале Лирейт; "

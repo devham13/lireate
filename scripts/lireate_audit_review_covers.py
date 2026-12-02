@@ -51,8 +51,16 @@ def main() -> int:
             continue
         inner = audit_dir / ("%s-inner.jpg" % rid)
         inner_crop_path(jpg, inner)
-        if mod.is_brand_splash(inner):
-            bad.append("%s (%s) splash" % (rid, item.get("author", "")))
+        chosen = COVERS / "_work" / rid / "chosen.jpg"
+        yt_stills = COVERS / "_work" / rid / "yt_stills"
+        if chosen.is_file() and yt_stills.is_dir() and any(yt_stills.glob("*.jpg")):
+            check = mod.is_reject_youtube_still
+        elif chosen.is_file():
+            check = mod.is_reject_frame
+        else:
+            check = mod.is_brand_splash
+        if check(inner):
+            bad.append("%s (%s) reject" % (rid, item.get("author", "")))
     print("checked", len(data.get("items", [])), "bad", len(bad))
     for line in bad:
         print(" ", line)
