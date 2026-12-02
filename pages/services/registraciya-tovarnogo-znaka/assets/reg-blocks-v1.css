@@ -1,0 +1,239 @@
+/* registraciya — смысловые блоки v1 (Light V4) */
+body.lireate-theme-light-v4 .lx-reg-brand-lead,
+body.lireate-theme-light-v4 .lx-reg-check-lead,
+body.lireate-theme-light-v4 .lx-reg-brand-more,
+body.lireate-theme-light-v4 .lx-reg-check-more {
+  color: #4a5168;
+  max-width: 58rem;
+  line-height: 1.65;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-switcher {
+  margin-top: 20px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid #d8e4f4;
+  background: #fff;
+  color: #1f212c;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-tab:focus,
+body.lireate-theme-light-v4 .lx-reg-brand-tab:focus-within {
+  outline: 2px solid #3a86ff;
+  outline-offset: 2px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-input:nth-of-type(1):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-mp'],
+body.lireate-theme-light-v4 .lx-reg-brand-input:nth-of-type(2):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-product'],
+body.lireate-theme-light-v4 .lx-reg-brand-input:nth-of-type(3):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-franchise'] {
+  background: #f3f8ff;
+  border-color: #a9c9f5;
+  box-shadow: inset 0 -3px 0 #e32020;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-panel {
+  padding: 22px 24px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-panel-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 800;
+  color: #1f212c;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-panel p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-note {
+  font-size: 14px;
+  color: #4a5168;
+}
+
+/* С CSS: одна панель; без JS/CSS — все панели видны */
+@media screen {
+  body.lireate-theme-light-v4 .lx-reg-brand-switcher .lx-reg-brand-panel {
+    display: block;
+    margin-top: 0;
+  }
+  body.lireate-theme-light-v4 .lx-reg-brand-input:nth-of-type(1):checked ~ .lx-reg-brand-panels .lx-reg-brand-panel:not(#lx-reg-brand-panel-mp),
+  body.lireate-theme-light-v4 .lx-reg-brand-input:nth-of-type(2):checked ~ .lx-reg-brand-panels .lx-reg-brand-panel:not(#lx-reg-brand-panel-product),
+  body.lireate-theme-light-v4 .lx-reg-brand-input:nth-of-type(3):checked ~ .lx-reg-brand-panels .lx-reg-brand-panel:not(#lx-reg-brand-panel-franchise) {
+    display: none;
+  }
+}
+
+body.lireate-theme-light-v4 .lx-reg-check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  body.lireate-theme-light-v4 .lx-reg-check-grid {
+    grid-template-columns: 1fr;
+  }
+  body.lireate-theme-light-v4 .lx-reg-brand-tablist {
+    flex-direction: column;
+  }
+  body.lireate-theme-light-v4 .lx-reg-brand-tab {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+}
+
+body.lireate-theme-light-v4 .lx-reg-check-col {
+  padding: 22px 24px;
+  border-radius: 18px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-check-col-title {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+body.lireate-theme-light-v4 .lx-reg-check-cta {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-scheme {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+@media (max-width: 768px) {
+  body.lireate-theme-light-v4 .lx-reg-cost-scheme {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-step {
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid #e3ebf8;
+  background: #f3f8ff;
+  min-width: 0;
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-amount {
+  margin: 0 0 6px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-amount strong {
+  font-size: 1.35rem;
+  color: #1f212c;
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4a5168;
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-step--work {
+  background: #fff;
+  border-style: dashed;
+}
+
+body.lireate-theme-light-v4 .lx-reg-cost-factors {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e8eef6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body.lireate-theme-light-v4 .lx-reg-expertise {
+  margin: 28px 0;
+  padding: 22px 24px;
+  border-radius: 20px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-expertise h2 {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  margin: 6px 0 12px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-expertise-split {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-card--featured {
+  border: 1px solid #c2d9fb;
+  box-shadow: 0 12px 32px rgba(31, 33, 44, 0.06);
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-facts {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-facts li {
+  margin: 0 0 8px;
+  padding-left: 0;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-facts strong {
+  color: #1f212c;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-cases-featured-head {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  color: #4a5168;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lireate-theme-light-v4 .lx-reg-brand-tab {
+    transition: none;
+  }
+}
