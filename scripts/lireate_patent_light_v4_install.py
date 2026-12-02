@@ -280,7 +280,12 @@ def main():
         if not php:
             raise RuntimeError('No PHP binary: pass --php-bin')
         for rel in [MAIN] + [p for p in FILES if p.suffix == '.php']:
-            result = subprocess.run([php, '-l', str(docroot / rel)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            result = subprocess.run(
+                [php, '-l', str(docroot / rel)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                universal_newlines=True,
+            )
             if result.returncode != 0:
                 raise RuntimeError('PHP lint failed in ' + str(rel) + ': ' + result.stdout + result.stderr)
     except Exception:
