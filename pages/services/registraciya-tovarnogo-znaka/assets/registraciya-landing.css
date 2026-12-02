@@ -316,15 +316,24 @@ body.registraciya-landing-body #reviews.lx-section {
 /* Вертикальные обложки видеоотзывов (9:16), 1.2–1.5 карточки на 390px */
 body.registraciya-landing-body .lx-reviews-rail-track {
   gap: 14px;
-  padding-left: 18px;
-  padding-right: 18px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 body.registraciya-landing-body .lx-reviews-rail-viewport {
-  padding-left: 18px;
-  padding-right: 4px;
+  padding-left: 20px;
+  padding-right: 8px;
   box-sizing: border-box;
-  scroll-padding-left: 18px;
-  scroll-padding-right: 18px;
+  scroll-padding-left: 20px;
+  scroll-padding-right: 20px;
+}
+@media (max-width: 480px) {
+  body.registraciya-landing-body .lx-reviews-rail {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body.registraciya-landing-body .lx-reviews-rail-viewport {
+    padding-left: 20px;
+  }
 }
 body.registraciya-landing-body .lx-review-frame {
   flex: 0 0 clamp(228px, 68vw, 280px);
