@@ -12,8 +12,11 @@ body.lireate-theme-light-v4 .lx-reg-brand-panel-layout {
   body.lireate-theme-light-v4 .lx-reg-brand-panel-layout {
     grid-template-columns: 1fr;
   }
+  body.lireate-theme-light-v4 .lx-reg-brand-panel-main {
+    order: 1;
+  }
   body.lireate-theme-light-v4 .lx-reg-brand-panel-aside {
-    order: -1;
+    order: 2;
   }
 }
 

@@ -79,6 +79,8 @@ $schema_graph = [
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v4.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v5.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v6.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v7.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v8.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="/template/css/lireate-service-mobile-bar.css?v=20261111svc1" /><!-- lireate_design_service_mobile_bar_css_v1 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -506,6 +508,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 <script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v3.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v5.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v6.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v8.js', $lx_service_asset_dir); ?>"></script>
 <script src="assets/registraciya-landing.js"></script>
 <script src="assets/registraciya-pilot-v2.js"></script>
 <script src="<?php echo lireate_service_asset_href('assets/registraciya-white-v3.js', $lx_service_asset_dir); ?>"></script><!-- lireate_tm_white_v3 -->
@@ -516,10 +519,11 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.js', $lx_service_asset_dir); ?>"></script><!-- lireate_light_v4 -->
 <?php if (!empty($lx_reg_v6_preview)) : ?>
-<aside class="lx-reg-v6-preview-switch" aria-label="Превью раскладки v6">
+<aside class="lx-reg-v6-preview-switch" aria-label="Превью раскладки reg-blocks">
   <span>Раскладка:</span>
-  <a href="?regv=a"<?php echo $lx_reg_layout_v === 'a' ? ' aria-current="true"' : ''; ?>>A · bento</a>
-  <a href="?regv=b"<?php echo $lx_reg_layout_v === 'b' ? ' aria-current="true"' : ''; ?>>B · editorial</a>
+  <a href="?regv=c"<?php echo $lx_reg_layout_v === 'c' ? ' aria-current="true"' : ''; ?>>C · dark</a>
+  <a href="?regv=d"<?php echo $lx_reg_layout_v === 'd' ? ' aria-current="true"' : ''; ?>>D · stories</a>
+  <a href="?regv=e"<?php echo $lx_reg_layout_v === 'e' ? ' aria-current="true"' : ''; ?>>E · journey</a>
 </aside>
 <?php endif; ?>
 </body>

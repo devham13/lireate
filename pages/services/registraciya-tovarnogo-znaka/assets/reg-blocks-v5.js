@@ -202,7 +202,7 @@
   }
 
   function animateAside(panel) {
-    if (!panel || reduceMotion) {
+    if (!panel) {
       return;
     }
     var list = panel.querySelector('.lx-reg-brand-aside-list');
@@ -210,17 +210,35 @@
       return;
     }
     var items = list.querySelectorAll('li');
+    if (reduceMotion) {
+      items.forEach(function (li) {
+        li.classList.remove('lx-reg-aside-queued');
+        li.classList.add('lx-reg-aside-in');
+      });
+      return;
+    }
     items.forEach(function (li, idx) {
       li.classList.remove('lx-reg-aside-in');
-      void li.offsetWidth;
+      li.classList.add('lx-reg-aside-queued');
       window.setTimeout(function () {
+        li.classList.remove('lx-reg-aside-queued');
         li.classList.add('lx-reg-aside-in');
       }, 40 + idx * 55);
     });
   }
 
+  function settleAsideForCapture() {
+    document.querySelectorAll('.lx-reg-brand-aside-list li').forEach(function (li) {
+      li.classList.remove('lx-reg-aside-queued');
+      li.classList.add('lx-reg-aside-in');
+    });
+  }
+
   function initBrandMotion(root) {
     if (!root) {
+      return;
+    }
+    if (document.body && document.body.classList.contains('lx-reg-layout-d')) {
       return;
     }
     var indicator = root.querySelector('[data-lx-reg-tab-indicator]');

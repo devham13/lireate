@@ -115,17 +115,22 @@ html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-tabs-enhanced
   pointer-events: auto;
 }
 
-html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-aside-list li {
-  opacity: 0.4;
-  transform: translate3d(0, 6px, 0);
-  transition:
-    opacity 0.35s var(--lx-reg-ease-spring),
-    transform 0.35s var(--lx-reg-ease-spring);
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list li {
+  opacity: 1;
+  color: #3d4354;
+}
+
+html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-panel--active .lx-reg-brand-aside-list li.lx-reg-aside-queued {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
 }
 
 html.lx-reg-motion-ready body.lireate-theme-light-v4 .lx-reg-brand-aside-list li.lx-reg-aside-in {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 0.35s var(--lx-reg-ease-spring),
+    transform 0.35s var(--lx-reg-ease-spring);
 }
 
 /* —— типографика шагов стоимости —— */

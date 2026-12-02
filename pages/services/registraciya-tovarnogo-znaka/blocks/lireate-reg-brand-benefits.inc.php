@@ -3,15 +3,22 @@
  * Блок «Что даст регистрация вашему бренду» — вкладки без обязательного JS (radio + CSS).
  */
 ?>
-<section class="lx-section lx-reg-brand lx-reg-reveal-block" id="brand-benefits" aria-labelledby="lx-reg-brand-title" data-lx-reg-reveal>
+<?php
+$lx_reg_brand_layout = isset($lx_reg_layout_v) ? $lx_reg_layout_v : 'a';
+$lx_reg_brand_vcde = ($lx_reg_brand_layout === 'c' || $lx_reg_brand_layout === 'd' || $lx_reg_brand_layout === 'e');
+?>
+<section class="lx-section lx-reg-brand lx-reg-reveal-block<?php echo $lx_reg_brand_vcde ? ' lx-reg-brand--v' . htmlspecialchars($lx_reg_brand_layout, ENT_QUOTES, 'UTF-8') : ''; ?>" id="brand-benefits" aria-labelledby="lx-reg-brand-title" data-lx-reg-reveal>
   <div class="lx-reg-v6-shell">
   <?php $lx_reg_v6_block = 'brand-benefits'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
   <div class="lx-reg-v6-main">
   <span class="lx-section-label">Зачем регистрировать</span>
   <h2 id="lx-reg-brand-title">Что даст регистрация вашему бренду</h2>
   <p class="lx-reg-brand-lead">Три типичные ситуации — выберите близкую. Решение о регистрации принимает Роспатент; свидетельство помогает подтвердить права, но не гарантирует отсутствие споров или блокировок на площадках.</p>
+<?php if ($lx_reg_brand_layout === 'e') {
+    include __DIR__ . '/lireate-reg-e-journey.inc.php';
+} ?>
 
-  <div class="lx-reg-brand-stage">
+  <div class="lx-reg-brand-stage<?php echo $lx_reg_brand_vcde ? ' lx-reg-brand-stage--' . htmlspecialchars($lx_reg_brand_layout, ENT_QUOTES, 'UTF-8') : ''; ?>">
     <span class="lx-reg-brand-watermark" aria-hidden="true">®</span>
   <div class="lx-reg-brand-switcher" data-lx-reg-brand-tabs>
     <input class="lx-reg-brand-input" type="radio" name="lx-reg-brand-tab" id="lx-reg-brand-tab-mp" checked>
@@ -32,7 +39,18 @@
     </div>
 
     <div class="lx-reg-brand-panels">
-      <article class="lx-reg-brand-panel" id="lx-reg-brand-panel-mp" role="tabpanel" aria-labelledby="lx-reg-brand-tab-mp-label" data-lx-reg-brand-panel="mp">
+      <article class="lx-reg-brand-panel<?php echo $lx_reg_brand_layout === 'd' ? ' lx-reg-d-card' : ''; ?>" id="lx-reg-brand-panel-mp" role="tabpanel" aria-labelledby="lx-reg-brand-tab-mp-label" data-lx-reg-brand-panel="mp"<?php echo $lx_reg_brand_layout === 'd' ? ' data-lx-reg-d-card' : ''; ?>>
+        <?php if ($lx_reg_brand_layout === 'd') {
+            $lx_story_key = 'mp';
+            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
+        } ?>
+        <?php if ($lx_reg_brand_layout === 'd') : ?>
+        <button type="button" class="lx-reg-d-card-head" data-lx-reg-d-toggle aria-expanded="false" aria-controls="lx-reg-d-body-mp">
+          <span class="lx-reg-d-card-eyebrow">Ситуация</span>
+          <span class="lx-reg-d-card-title">Маркетплейсы</span>
+        </button>
+        <div class="lx-reg-d-card-body" id="lx-reg-d-body-mp" hidden>
+        <?php endif; ?>
         <div class="lx-reg-brand-panel-layout">
           <div class="lx-reg-brand-panel-main">
         <h3 class="lx-reg-brand-panel-title">Подтвердите права на бренд для площадок и партнёров</h3>
@@ -50,9 +68,21 @@
             </ul>
           </aside>
         </div>
+        <?php if ($lx_reg_brand_layout === 'd') : ?></div><?php endif; ?>
       </article>
 
-      <article class="lx-reg-brand-panel" id="lx-reg-brand-panel-product" role="tabpanel" aria-labelledby="lx-reg-brand-tab-product-label" data-lx-reg-brand-panel="product">
+      <article class="lx-reg-brand-panel<?php echo $lx_reg_brand_layout === 'd' ? ' lx-reg-d-card' : ''; ?>" id="lx-reg-brand-panel-product" role="tabpanel" aria-labelledby="lx-reg-brand-tab-product-label" data-lx-reg-brand-panel="product"<?php echo $lx_reg_brand_layout === 'd' ? ' data-lx-reg-d-card' : ''; ?>>
+        <?php if ($lx_reg_brand_layout === 'd') {
+            $lx_story_key = 'product';
+            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
+        } ?>
+        <?php if ($lx_reg_brand_layout === 'd') : ?>
+        <button type="button" class="lx-reg-d-card-head" data-lx-reg-d-toggle aria-expanded="false" aria-controls="lx-reg-d-body-product">
+          <span class="lx-reg-d-card-eyebrow">Ситуация</span>
+          <span class="lx-reg-d-card-title">Свой продукт</span>
+        </button>
+        <div class="lx-reg-d-card-body" id="lx-reg-d-body-product" hidden>
+        <?php endif; ?>
         <div class="lx-reg-brand-panel-layout">
           <div class="lx-reg-brand-panel-main">
         <h3 class="lx-reg-brand-panel-title">Логотип и название перед выходом на рынок</h3>
@@ -70,9 +100,21 @@
             </ul>
           </aside>
         </div>
+        <?php if ($lx_reg_brand_layout === 'd') : ?></div><?php endif; ?>
       </article>
 
-      <article class="lx-reg-brand-panel" id="lx-reg-brand-panel-franchise" role="tabpanel" aria-labelledby="lx-reg-brand-tab-franchise-label" data-lx-reg-brand-panel="franchise">
+      <article class="lx-reg-brand-panel<?php echo $lx_reg_brand_layout === 'd' ? ' lx-reg-d-card' : ''; ?>" id="lx-reg-brand-panel-franchise" role="tabpanel" aria-labelledby="lx-reg-brand-tab-franchise-label" data-lx-reg-brand-panel="franchise"<?php echo $lx_reg_brand_layout === 'd' ? ' data-lx-reg-d-card' : ''; ?>>
+        <?php if ($lx_reg_brand_layout === 'd') {
+            $lx_story_key = 'franchise';
+            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
+        } ?>
+        <?php if ($lx_reg_brand_layout === 'd') : ?>
+        <button type="button" class="lx-reg-d-card-head" data-lx-reg-d-toggle aria-expanded="false" aria-controls="lx-reg-d-body-franchise">
+          <span class="lx-reg-d-card-eyebrow">Ситуация</span>
+          <span class="lx-reg-d-card-title">Франшиза</span>
+        </button>
+        <div class="lx-reg-d-card-body" id="lx-reg-d-body-franchise" hidden>
+        <?php endif; ?>
         <div class="lx-reg-brand-panel-layout">
           <div class="lx-reg-brand-panel-main">
         <h3 class="lx-reg-brand-panel-title">Знак в договорах с партнёрами и франчайзи</h3>
@@ -90,6 +132,7 @@
             </ul>
           </aside>
         </div>
+        <?php if ($lx_reg_brand_layout === 'd') : ?></div><?php endif; ?>
       </article>
     </div>
   </div>
