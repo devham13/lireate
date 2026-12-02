@@ -1,0 +1,160 @@
+/* Этапы #program — SEO-safe <details> аккордеон */
+body.lireate-theme-light-v4 #program .lx-reg-stages-accordion {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-panel {
+  border: 1px solid #dce4f2;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(31, 33, 44, 0.06);
+  overflow: hidden;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-panel[open] {
+  border-color: rgba(58, 134, 255, 0.35);
+  box-shadow: 0 8px 28px rgba(31, 33, 44, 0.08);
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-summary::-webkit-details-marker {
+  display: none;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-summary::marker {
+  content: '';
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-summary:focus {
+  outline: none;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-summary:focus-visible {
+  outline: 2px solid #3a86ff;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-toggle {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 8px;
+  border: 1px solid #dce4f2;
+  background: #f3f8ff;
+  position: relative;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-toggle::before,
+body.lireate-theme-light-v4 #program .lx-reg-stage-toggle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  background: #1f212c;
+  border-radius: 1px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-toggle::after {
+  transform: rotate(90deg);
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-panel[open] .lx-reg-stage-toggle::after {
+  transform: rotate(90deg) scaleX(0);
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-heading {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #1f212c;
+  flex: 1 1 auto;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-panel[open] .lx-reg-stage-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-body-inner {
+  overflow: hidden;
+  padding: 0 18px 18px 58px;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-body-inner p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3d4354;
+}
+
+body.lireate-theme-light-v4 #program .lx-reg-stage-body-inner p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  body.lireate-theme-light-v4 #program .lx-reg-stage-summary {
+    padding: 14px 14px;
+    gap: 10px;
+  }
+
+  body.lireate-theme-light-v4 #program .lx-reg-stage-body-inner {
+    padding: 0 14px 16px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lireate-theme-light-v4 #program .lx-reg-stage-body,
+  body.lireate-theme-light-v4 #program .lx-reg-stage-toggle,
+  body.lireate-theme-light-v4 #program .lx-reg-stage-toggle::before,
+  body.lireate-theme-light-v4 #program .lx-reg-stage-toggle::after {
+    transition: none !important;
+  }
+
+  body.lireate-theme-light-v4 #program .lx-reg-stage-panel:not([open]) .lx-reg-stage-body {
+    opacity: 1;
+  }
+}
+
+/* Без JS: закрытые details скрывают контент нативно; открытый — видим */
+@supports not (selector(::details-content)) {
+  body.lireate-theme-light-v4 #program .lx-reg-stage-panel:not([open]) .lx-reg-stage-body {
+    display: none;
+  }
+
+  body.lireate-theme-light-v4 #program .lx-reg-stage-panel[open] .lx-reg-stage-body {
+    display: block;
+    opacity: 1;
+    grid-template-rows: unset;
+  }
+}
