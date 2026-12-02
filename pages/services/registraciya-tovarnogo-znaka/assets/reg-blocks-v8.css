@@ -16,7 +16,7 @@ body.lireate-theme-light-v4.lx-reg-layout-e #brand-benefits .lx-reg-cde-visual--
 /* —— портреты: лицо целиком —— */
 body.lireate-theme-light-v4 img.lx-reg-photo-person {
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 16%;
 }
 
 body.lireate-theme-light-v4 img.lx-reg-photo-case {
@@ -67,7 +67,11 @@ body.lireate-theme-light-v4 .lx-reg-c-hero-fig .lx-reg-v6-fig-media img {
   max-height: none;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 16%;
+}
+
+body.lireate-theme-light-v4 .lx-reg-c-hero-fig .lx-reg-v6-fig-media {
+  padding-top: 4px;
 }
 
 body.lireate-theme-light-v4 .lx-reg-cde-pricing-portrait .lx-reg-v6-fig-media {
@@ -102,10 +106,11 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc::before {
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > .lx-section-label {
-  color: #fff3cf !important;
-  background: rgba(227, 32, 32, 0.28) !important;
-  border: 1px solid rgba(212, 175, 90, 0.65) !important;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  color: #ffffff !important;
+  background: rgba(227, 32, 32, 0.42) !important;
+  border: 1px solid rgba(255, 235, 180, 0.75) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > h2 {
@@ -113,7 +118,8 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > h
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-lead {
-  color: #f0f4fc;
+  color: #ffffff;
+  opacity: 0.92;
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-panel-title {
@@ -470,7 +476,7 @@ body.lireate-theme-light-v4 .lx-reg-e-step-media img {
 }
 
 body.lireate-theme-light-v4 .lx-reg-e-step-media--person img {
-  object-position: center 12%;
+  object-position: center 16%;
 }
 
 body.lireate-theme-light-v4 .lx-reg-e-step-label {
