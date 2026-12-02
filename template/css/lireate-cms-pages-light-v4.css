@@ -460,7 +460,6 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
   html:has(#leftSideBar) body.lireate-portfolio-body:not(.lsv7-managed):has(#leftSideBar),
   html:has(#leftSideBar) body.lireate-reviews-body:not(.lsv7-managed):has(#leftSideBar),
   html:has(#leftSideBar) body.lireate-cms-page-dark:not(.lsv7-managed):has(#leftSideBar),
-  html:has(#leftSideBar) body.lireate-svc-body:not(.lsv7-managed):has(#leftSideBar),
   html:has(#leftSideBar) body.lireate-partners-body:not(.lsv7-managed):has(#leftSideBar) {
     margin-left: var(--lsv7-width, 270px) !important;
     width: calc(100% - var(--lsv7-width, 270px)) !important;
@@ -478,7 +477,6 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
   html:has(#leftSideBar) body.lireate-portfolio-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
   html:has(#leftSideBar) body.lireate-reviews-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
   html:has(#leftSideBar) body.lireate-cms-page-dark:not(.lsv7-managed):has(#leftSideBar) .container.content,
-  html:has(#leftSideBar) body.lireate-svc-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
   html:has(#leftSideBar) body.lireate-team-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
   html:has(#leftSideBar) body.lireate-about-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
   html:has(#leftSideBar) body.lireate-contacts-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
@@ -507,7 +505,6 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
   html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) .container.content,
   html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) .container.content,
   html:has(#leftSideBar) body.lireate-cms-page-dark.lsv7-managed:has(#leftSideBar) .container.content,
-  html:has(#leftSideBar) body.lireate-svc-body.lsv7-managed:has(#leftSideBar) .container.content,
   html:has(#leftSideBar) body.lireate-team-body.lsv7-managed:has(#leftSideBar) .page_container,
   html:has(#leftSideBar) body.lireate-about-body.lsv7-managed:has(#leftSideBar) .page_container,
   html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .page_container,
@@ -572,9 +569,7 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
   body.lireate-theme-light-v4:has(#leftSideBar) #blog footer.lx-site-footer,
   body.lireate-blog-body:has(#leftSideBar) #blog footer.lx-site-footer,
   body.lireate-team-body:has(#leftSideBar) .page_container > section#lireate-team footer.lx-site-footer,
-  body.lireate-about-body:has(#leftSideBar) .page_container > section footer.lx-site-footer,
-  body.lireate-svc-body:has(#leftSideBar) footer.lx-site-footer,
-  body.lireate-theme-light-v4.lireate-svc-body:has(#leftSideBar) footer.lx-site-footer {
+  body.lireate-about-body:has(#leftSideBar) .page_container > section footer.lx-site-footer {
     box-sizing: border-box;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -616,16 +611,7 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
     padding-inline: clamp(20px, 3vw, 48px);
   }
 
-  html:has(#leftSideBar) body.lireate-svc-body.lxq-patent-tasks.lsv7-managed:has(#leftSideBar) > footer.lx-patent-footer-bar,
-  html:has(#leftSideBar) body.lireate-svc-body.lsv7-managed:has(#leftSideBar) > footer.lx-patent-footer-bar,
-  html:has(#leftSideBar) body.lireate-svc-body.lxq-patent-tasks.lsv7-managed:has(#leftSideBar) .lx-patent-footer-shell,
-  html:has(#leftSideBar) body.lireate-svc-body.lxq-patent-tasks.lsv7-managed:has(#leftSideBar) footer.lx-patent-footer-bar {
-    margin-left: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-inline: clamp(20px, 3vw, 48px);
-    box-sizing: border-box;
-  }
+  /* patentnye-zadachi (/patentnye-zadachi/): вне cms footer patch — свой lx-patent-footer-bar. */
   body.lireate-theme-light-v4:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner,
   body.lireate-team-body:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner,
   body.lireate-blog-body:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner {

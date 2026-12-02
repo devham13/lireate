@@ -11,6 +11,10 @@ import { fileURLToPath } from 'url';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const liveBase = (process.env.LIREATE_PUBLIC_SITE_URL || '').replace(/\/$/, '');
+if (!liveBase) {
+  console.error('BLOCKER: set LIREATE_PUBLIC_SITE_URL (prod origin, no trailing slash)');
+  process.exit(2);
+}
 const outDir = process.argv[2];
 const phase = process.argv[3] || 'before';
 const nc = Date.now();
@@ -145,35 +149,53 @@ async function interceptPatches(context) {
 }
 
 const ARTICLE_FALLBACK = [
-  '/otvet_na_pretenziyu_pravoobladatelya_tovarnogo_znaka_poryadok_srok_30_dney_i_obrazec',
-  '/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta',
-  '/kak_zapolnit_zayavku_na_tovarnyiy_znak',
+  '/kak_nayti_tovarnyy_znak_po_nomeru_svidetelstva_poshagovaya_proverka/',
+  '/komu_prinadlezhit_tovarnyy_znak_kak_nayti_pravoobladatelya_po_nazvaniyu_i_inn/',
+  '/sayt_s_patentami_gde_iskat_patentyi_rf_i_kak_otkryit_nuzhnyy_dokument/',
 ];
 
+function articleUrl(p) {
+  const path = p.startsWith('/') ? p : `/${p}`;
+  const sep = path.includes('?') ? '&' : '?';
+  return `${liveBase}${path}${sep}nc=${nc}`;
+}
+
 async function discoverArticles(page) {
-  const hrefs = [];
   await page.goto(`${liveBase}/news?nc=${nc}`, { waitUntil: 'load', timeout: 120000 });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1200);
   const fromList = await page.evaluate(() => {
     const out = [];
-    document.querySelectorAll('a[href]').forEach((a) => {
-      const h = a.getAttribute('href') || '';
-      if (!h || h.includes('news') || h.startsWith('#') || h.includes('max.ru')) return;
-      if (h.includes('category=') || h.includes('page=')) return;
-      if (h.length < 12 || h.includes('template/')) return;
-      const path = h.split('?')[0];
-      if (path === '/' || path === '/news' || path === '/news/') return;
-      if (!out.includes(path)) out.push(path);
+    const sel = '.lireate-blog-card a[href], .lireate-blog-list-page .lireate-blog-card__link, a.lireate-blog-card__link';
+    document.querySelectorAll(sel).forEach((a) => {
+      let h = a.getAttribute('href') || '';
+      if (!h || h.startsWith('#') || h.includes('t.me') || h.includes('vk.ru')) return;
+      if (h.includes('page=') || h.includes('category=')) return;
+      try {
+        if (h.startsWith('http')) h = new URL(h).pathname;
+      } catch {
+        return;
+      }
+      if (h === '/news' || h === '/news/') return;
+      if (h.length < 10) return;
+      if (!out.includes(h)) out.push(h);
     });
     return out.slice(0, 3);
   });
-  for (const p of fromList.length ? fromList : ARTICLE_FALLBACK) {
-    hrefs.push(p);
-  }
-  return hrefs.slice(0, 3).map((h, i) => ({
+  const paths = fromList.length >= 3 ? fromList : ARTICLE_FALLBACK;
+  return paths.slice(0, 3).map((h, i) => ({
     slug: `article-${i + 1}`,
-    path: h.startsWith('/') ? h : `/${h}`,
+    path: h.endsWith('/') ? h : `${h}/`,
+    url: null,
   }));
+}
+
+async function waitRevealSettle(page) {
+  await page.waitForTimeout(300);
+  await page.evaluate(async () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = reduce ? 200 : 1200;
+    await new Promise((r) => setTimeout(r, wait));
+  });
 }
 
 async function footerLocator(page) {
@@ -202,7 +224,7 @@ async function shotFooter(page, slug, w) {
       document.querySelector('footer');
     if (f) f.scrollIntoView({ block: 'end', inline: 'nearest' });
   });
-  await page.waitForTimeout(500);
+  await waitRevealSettle(page);
   const m = await metrics(page);
   const file = path.join(outDir, `${slug}-${w}-${phase}.png`);
   await page.screenshot({ path: file, fullPage: false });
@@ -210,36 +232,56 @@ async function shotFooter(page, slug, w) {
   return { slug, width: w, file, bytes: st, viewport: 'full', ...m };
 }
 
-async function shotArticleHero(page, slug, w) {
-  const h = w === 390 ? 844 : 900;
-  await page.setViewportSize({ width: w, height: h });
-  await page.goto(`${liveBase}${slug.path}${slug.path.includes('?') ? '&' : '?'}nc=${nc}`, {
-    waitUntil: 'load',
-    timeout: 120000,
-  });
-  await page.waitForTimeout(600);
-  const file = path.join(outDir, `${slug.slug}-hero-${w}-${phase}.png`);
-  await page.screenshot({ path: file, fullPage: false });
-  const grid = await page.evaluate(() => {
-    const g = document.querySelector('.lireate-blog-grid');
+async function articleMetrics(page) {
+  return page.evaluate(() => {
     const main = document.querySelector('.lireate-blog-main');
-    const gr = g?.getBoundingClientRect();
+    const title = document.querySelector('h1.lireate-blog-h1, #articleBox h1');
+    const is404 = /404|not found/i.test(document.title + (title?.textContent || ''));
     const mr = main?.getBoundingClientRect();
     return {
-      grid: gr ? { left: Math.round(gr.left), width: Math.round(gr.width) } : null,
       mainW: mr ? Math.round(mr.width) : null,
+      is404,
+      title: document.title?.slice(0, 80),
       hScroll: document.documentElement.scrollWidth > window.innerWidth + 2,
     };
   });
-  return {
-    slug: slug.slug,
-    width: w,
-    file,
-    mainW: grid.mainW,
-    gridLeft: grid.grid?.left ?? null,
-    gridWidth: grid.grid?.width ?? null,
-    hScroll: grid.hScroll,
-  };
+}
+
+async function gotoArticle(page, slug) {
+  const url = articleUrl(slug.path);
+  const resp = await page.goto(url, { waitUntil: 'load', timeout: 120000 });
+  await page.waitForTimeout(800);
+  const hasBlog = (await page.locator('.lireate-blog-page').count()) > 0;
+  if (!hasBlog || (resp && resp.status() >= 400)) {
+    throw new Error(`not article ${url} status=${resp?.status()}`);
+  }
+}
+
+async function shotArticleHero(page, slug, w) {
+  const h = w === 390 ? 844 : 900;
+  await page.setViewportSize({ width: w, height: h });
+  await gotoArticle(page, slug);
+  const file = path.join(outDir, `${slug.slug}-hero-${w}-${phase}.png`);
+  await page.screenshot({ path: file, fullPage: false });
+  const am = await articleMetrics(page);
+  return { slug: slug.slug, width: w, file, kind: 'hero', path: slug.path, ...am };
+}
+
+async function shotArticleMid(page, slug, w) {
+  const h = w === 390 ? 844 : 900;
+  await page.setViewportSize({ width: w, height: h });
+  await gotoArticle(page, slug);
+  const mid = page.locator('.lireate-blog-prose h2, .lireate-blog-main h2').first();
+  if ((await mid.count()) > 0) {
+    await mid.scrollIntoViewIfNeeded({ timeout: 30000 });
+  } else {
+    await page.evaluate(() => window.scrollTo(0, Math.floor(document.body.scrollHeight * 0.45)));
+  }
+  await waitRevealSettle(page);
+  const file = path.join(outDir, `${slug.slug}-mid-${w}-${phase}.png`);
+  await page.screenshot({ path: file, fullPage: false });
+  const am = await articleMetrics(page);
+  return { slug: slug.slug, width: w, file, kind: 'mid', path: slug.path, ...am };
 }
 
 const browser = await chromium.launch({ headless: true });
@@ -272,14 +314,25 @@ for (const p of MENU_PAGES) {
   }
 }
 
+fs.writeFileSync(
+  path.join(outDir, 'articles-urls.json'),
+  JSON.stringify(
+    articles.map((a) => ({ slug: a.slug, path: a.path, url: articleUrl(a.path) })),
+    null,
+    2,
+  ),
+);
+
 for (const art of articles) {
   for (const w of widths) {
-    try {
-      const row = await shotArticleHero(page, art, w);
-      allRows.push(row);
-      console.log(JSON.stringify(row));
-    } catch (e) {
-      console.error('article fail', art.slug, w, e.message);
+    for (const fn of [shotArticleHero, shotArticleMid]) {
+      try {
+        const row = await fn(page, art, w);
+        allRows.push(row);
+        console.log(JSON.stringify(row));
+      } catch (e) {
+        console.error('article fail', art.slug, fn.name, w, e.message);
+      }
     }
   }
   try {
