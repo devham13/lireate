@@ -1,4 +1,5 @@
 name: PHP 5.6 compatibility
+# PR #221 CI gate
 
 on:
   push:
