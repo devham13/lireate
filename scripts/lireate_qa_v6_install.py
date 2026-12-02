@@ -60,6 +60,10 @@ _ASSET_DEPLOYED_BLOB = {
 _ASSET_V70_BLOB = {
     'template/css/lireate-qa-v6.css': 'b21fe7e9544e1b12bac6750b3f83210d269651f2',
 }
+# #220 blog cover contain (main 1701771+).
+_ASSET_NEWSFEAT2_BLOB = {
+    'template/css/lireate-qa-v6.css': 'fc89ef949c3fb3ce41ff27fad4cc1ee27a824c686017e810fa82574b0517e39b',
+}
 ASSET_LIVE = frozenset(Path(p) for p in ASSETS)
 # Reviewed main-branch blobs (pre-PR #131 for company pages).
 _CMS_MAIN_BLOB = {
@@ -407,6 +411,9 @@ def asset_allowed_set(live_key):
     v70 = _ASSET_V70_BLOB.get(live_key)
     if v70:
         allowed.add(v70)
+    newsfeat = _ASSET_NEWSFEAT2_BLOB.get(live_key)
+    if newsfeat:
+        allowed.add(newsfeat)
     return allowed
 
 def asset_live_allowed(old, live_key):
