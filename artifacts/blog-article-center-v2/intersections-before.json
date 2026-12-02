@@ -1,0 +1,1558 @@
+{
+  "generatedAt": "2026-12-02T15:59:55.349762+00:00",
+  "mode": "before",
+  "rows": [
+    {
+      "label": "kompensatsiya",
+      "width": 1440,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/kompensatsiya-1440x900.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 652.234375,
+          "right": 1104,
+          "bottom": 6983.125,
+          "width": 536,
+          "height": 6330.890625
+        },
+        "toc": {
+          "left": 1152,
+          "top": 102,
+          "right": 1412,
+          "bottom": 926.703125,
+          "width": 260,
+          "height": 824.703125
+        },
+        "maxCard": {
+          "left": 1152,
+          "top": 942.703125,
+          "right": 1412,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 1152,
+          "top": 102,
+          "right": 1412,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 1031.84375
+        },
+        "floatingWidget": {
+          "left": 1363,
+          "top": 813,
+          "right": 1426,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/kompensatsiya-1920x1080.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 158,
+      "proseCenterDeltaPx": 58,
+      "sidebarVisibleHeightPx": 1080,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 1080,
+          "width": 270,
+          "height": 1080
+        },
+        "prose": {
+          "left": 698,
+          "top": 665.515625,
+          "right": 1338,
+          "bottom": 6179.390625,
+          "width": 640,
+          "height": 5513.875
+        },
+        "toc": {
+          "left": 1386,
+          "top": 102,
+          "right": 1762,
+          "bottom": 750.359375,
+          "width": 376,
+          "height": 648.359375
+        },
+        "maxCard": {
+          "left": 1386,
+          "top": 766.359375,
+          "right": 1762,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 167.890625
+        },
+        "aside": {
+          "left": 1386,
+          "top": 102,
+          "right": 1762,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 832.25
+        },
+        "floatingWidget": {
+          "left": 1843,
+          "top": 993,
+          "right": 1906,
+          "bottom": 1056,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 2560,
+      "height": 1440,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/kompensatsiya-2560x1440.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 478,
+      "proseCenterDeltaPx": 58,
+      "sidebarVisibleHeightPx": 1440,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 1440,
+          "width": 270,
+          "height": 1440
+        },
+        "prose": {
+          "left": 1018,
+          "top": 665.515625,
+          "right": 1658,
+          "bottom": 6179.390625,
+          "width": 640,
+          "height": 5513.875
+        },
+        "toc": {
+          "left": 1706,
+          "top": 102,
+          "right": 2082,
+          "bottom": 750.359375,
+          "width": 376,
+          "height": 648.359375
+        },
+        "maxCard": {
+          "left": 1706,
+          "top": 766.359375,
+          "right": 2082,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 167.890625
+        },
+        "aside": {
+          "left": 1706,
+          "top": 102,
+          "right": 2082,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 832.25
+        },
+        "floatingWidget": {
+          "left": 2483,
+          "top": 1353,
+          "right": 2546,
+          "bottom": 1416,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1024,
+      "height": 768,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/kompensatsiya-1024x768.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": -164,
+      "sidebarVisibleHeightPx": 768,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 768,
+          "width": 292,
+          "height": 768
+        },
+        "prose": {
+          "left": 28,
+          "top": 725.515625,
+          "right": 668,
+          "bottom": 6239.390625,
+          "width": 640,
+          "height": 5513.875
+        },
+        "toc": {
+          "left": 716,
+          "top": 162,
+          "right": 996,
+          "bottom": 908.328125,
+          "width": 280,
+          "height": 746.328125
+        },
+        "maxCard": {
+          "left": 716,
+          "top": 924.328125,
+          "right": 996,
+          "bottom": 1115.46875,
+          "width": 280,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 716,
+          "top": 162,
+          "right": 996,
+          "bottom": 1115.46875,
+          "width": 280,
+          "height": 953.46875
+        },
+        "floatingWidget": {
+          "left": 947,
+          "top": 681,
+          "right": 1010,
+          "bottom": 744,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 390,
+      "height": 844,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/kompensatsiya-390x844.png",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 390,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 844,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 844,
+          "width": 292,
+          "height": 844
+        },
+        "prose": {
+          "left": 16,
+          "top": 764.625,
+          "right": 374,
+          "bottom": 9223.125,
+          "width": 358,
+          "height": 8458.5
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 313,
+          "top": 757,
+          "right": 376,
+          "bottom": 820,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 360,
+      "height": 800,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/kompensatsiya-360x800.png",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 360,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 800,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "prose": {
+          "left": 16,
+          "top": 750.671875,
+          "right": 344,
+          "bottom": 9819.0625,
+          "width": 328,
+          "height": 9068.390625
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 283,
+          "top": 713,
+          "right": 346,
+          "bottom": 776,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1440,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "fullpage-reference",
+      "screenshot": "artifacts/blog-article-center-v2/before/fullpage/kompensatsiya-1440x900-fullpage.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 652.234375,
+          "right": 1104,
+          "bottom": 6983.125,
+          "width": 536,
+          "height": 6330.890625
+        },
+        "toc": {
+          "left": 1152,
+          "top": 102,
+          "right": 1412,
+          "bottom": 926.703125,
+          "width": 260,
+          "height": 824.703125
+        },
+        "maxCard": {
+          "left": 1152,
+          "top": 942.703125,
+          "right": 1412,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 1152,
+          "top": 102,
+          "right": 1412,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 1031.84375
+        },
+        "floatingWidget": {
+          "left": 1363,
+          "top": 813,
+          "right": 1426,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 360,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 360,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 900,
+          "width": 292,
+          "height": 900
+        },
+        "prose": {
+          "left": 16,
+          "top": 750.671875,
+          "right": 344,
+          "bottom": 9819.0625,
+          "width": 328,
+          "height": 9068.390625
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 283,
+          "top": 813,
+          "right": 346,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 390,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 390,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 900,
+          "width": 292,
+          "height": 900
+        },
+        "prose": {
+          "left": 16,
+          "top": 764.625,
+          "right": 374,
+          "bottom": 9223.125,
+          "width": 358,
+          "height": 8458.5
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 313,
+          "top": 813,
+          "right": 376,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 768,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 768,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 900,
+          "width": 292,
+          "height": 900
+        },
+        "prose": {
+          "left": 16,
+          "top": 839.71875,
+          "right": 752,
+          "bottom": 5911.21875,
+          "width": 736,
+          "height": 5071.5
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 691,
+          "top": 813,
+          "right": 754,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1024,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": -164,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 900,
+          "width": 292,
+          "height": 900
+        },
+        "prose": {
+          "left": 28,
+          "top": 725.515625,
+          "right": 668,
+          "bottom": 6239.390625,
+          "width": 640,
+          "height": 5513.875
+        },
+        "toc": {
+          "left": 716,
+          "top": 162,
+          "right": 996,
+          "bottom": 908.328125,
+          "width": 280,
+          "height": 746.328125
+        },
+        "maxCard": {
+          "left": 716,
+          "top": 924.328125,
+          "right": 996,
+          "bottom": 1115.46875,
+          "width": 280,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 716,
+          "top": 162,
+          "right": 996,
+          "bottom": 1115.46875,
+          "width": 280,
+          "height": 953.46875
+        },
+        "floatingWidget": {
+          "left": 947,
+          "top": 813,
+          "right": 1010,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1280,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 686.921875,
+          "right": 944,
+          "bottom": 9054.375,
+          "width": 376,
+          "height": 8367.453125
+        },
+        "toc": {
+          "left": 992,
+          "top": 136,
+          "right": 1252,
+          "bottom": 960.703125,
+          "width": 260,
+          "height": 824.703125
+        },
+        "maxCard": {
+          "left": 992,
+          "top": 976.703125,
+          "right": 1252,
+          "bottom": 1167.84375,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 992,
+          "top": 136,
+          "right": 1252,
+          "bottom": 1167.84375,
+          "width": 260,
+          "height": 1031.84375
+        },
+        "floatingWidget": {
+          "left": 1203,
+          "top": 813,
+          "right": 1266,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1366,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 657.828125,
+          "right": 1030,
+          "bottom": 7776,
+          "width": 462,
+          "height": 7118.171875
+        },
+        "toc": {
+          "left": 1078,
+          "top": 102,
+          "right": 1338,
+          "bottom": 926.703125,
+          "width": 260,
+          "height": 824.703125
+        },
+        "maxCard": {
+          "left": 1078,
+          "top": 942.703125,
+          "right": 1338,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 1078,
+          "top": 102,
+          "right": 1338,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 1031.84375
+        },
+        "floatingWidget": {
+          "left": 1289,
+          "top": 813,
+          "right": 1352,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1440,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 652.234375,
+          "right": 1104,
+          "bottom": 6983.125,
+          "width": 536,
+          "height": 6330.890625
+        },
+        "toc": {
+          "left": 1152,
+          "top": 102,
+          "right": 1412,
+          "bottom": 926.703125,
+          "width": 260,
+          "height": 824.703125
+        },
+        "maxCard": {
+          "left": 1152,
+          "top": 942.703125,
+          "right": 1412,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 1152,
+          "top": 102,
+          "right": 1412,
+          "bottom": 1133.84375,
+          "width": 260,
+          "height": 1031.84375
+        },
+        "floatingWidget": {
+          "left": 1363,
+          "top": 813,
+          "right": 1426,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 1920,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 158,
+      "proseCenterDeltaPx": 58,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 698,
+          "top": 665.515625,
+          "right": 1338,
+          "bottom": 6179.390625,
+          "width": 640,
+          "height": 5513.875
+        },
+        "toc": {
+          "left": 1386,
+          "top": 102,
+          "right": 1762,
+          "bottom": 750.359375,
+          "width": 376,
+          "height": 648.359375
+        },
+        "maxCard": {
+          "left": 1386,
+          "top": 766.359375,
+          "right": 1762,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 167.890625
+        },
+        "aside": {
+          "left": 1386,
+          "top": 102,
+          "right": 1762,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 832.25
+        },
+        "floatingWidget": {
+          "left": 1843,
+          "top": 813,
+          "right": 1906,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "kompensatsiya",
+      "width": 2560,
+      "height": 900,
+      "mode": "before",
+      "path": "/kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet/",
+      "shotKind": "metrics-only",
+      "screenshot": "",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 478,
+      "proseCenterDeltaPx": 58,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 1018,
+          "top": 665.515625,
+          "right": 1658,
+          "bottom": 6179.390625,
+          "width": 640,
+          "height": 5513.875
+        },
+        "toc": {
+          "left": 1706,
+          "top": 102,
+          "right": 2082,
+          "bottom": 750.359375,
+          "width": 376,
+          "height": 648.359375
+        },
+        "maxCard": {
+          "left": 1706,
+          "top": 766.359375,
+          "right": 2082,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 167.890625
+        },
+        "aside": {
+          "left": 1706,
+          "top": 102,
+          "right": 2082,
+          "bottom": 934.25,
+          "width": 376,
+          "height": 832.25
+        },
+        "floatingWidget": {
+          "left": 2483,
+          "top": 813,
+          "right": 2546,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "pretenziya",
+      "width": 1440,
+      "height": 900,
+      "mode": "before",
+      "path": "/otvet_na_pretenziyu_pravoobladatelya_tovarnogo_znaka_poryadok_srok_30_dney_i_obrazec/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/pretenziya-1440x900.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 651.140625,
+          "right": 1104,
+          "bottom": 7215.9375,
+          "width": 536,
+          "height": 6564.796875
+        },
+        "toc": {
+          "left": 1152,
+          "top": 136,
+          "right": 1412,
+          "bottom": 1231.421875,
+          "width": 260,
+          "height": 1095.421875
+        },
+        "maxCard": {
+          "left": 1152,
+          "top": 1247.421875,
+          "right": 1412,
+          "bottom": 1438.5625,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 1152,
+          "top": 136,
+          "right": 1412,
+          "bottom": 1438.5625,
+          "width": 260,
+          "height": 1302.5625
+        },
+        "floatingWidget": {
+          "left": 1363,
+          "top": 813,
+          "right": 1426,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "pretenziya",
+      "width": 390,
+      "height": 844,
+      "mode": "before",
+      "path": "/otvet_na_pretenziyu_pravoobladatelya_tovarnogo_znaka_poryadok_srok_30_dney_i_obrazec/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/pretenziya-390x844.png",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 390,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 844,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 844,
+          "width": 292,
+          "height": 844
+        },
+        "prose": {
+          "left": 16,
+          "top": 743.03125,
+          "right": 374,
+          "bottom": 9674.03125,
+          "width": 358,
+          "height": 8931
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 313,
+          "top": 757,
+          "right": 376,
+          "bottom": 820,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "proverka",
+      "width": 1440,
+      "height": 900,
+      "mode": "before",
+      "path": "/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/proverka-1440x900.png",
+      "paddingRightPx": 28,
+      "asideRightGapPx": 28,
+      "proseCenterDeltaPx": 116,
+      "sidebarVisibleHeightPx": 900,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        },
+        "max_widget": null,
+        "aside_widget": {
+          "area": 3087,
+          "xOverlap": 49,
+          "yOverlap": 63
+        }
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 270,
+          "bottom": 900,
+          "width": 270,
+          "height": 900
+        },
+        "prose": {
+          "left": 568,
+          "top": 686.234375,
+          "right": 1104,
+          "bottom": 7726.25,
+          "width": 536,
+          "height": 7040.015625
+        },
+        "toc": {
+          "left": 1152,
+          "top": 136,
+          "right": 1412,
+          "bottom": 1153.046875,
+          "width": 260,
+          "height": 1017.046875
+        },
+        "maxCard": {
+          "left": 1152,
+          "top": 1169.046875,
+          "right": 1412,
+          "bottom": 1360.1875,
+          "width": 260,
+          "height": 191.140625
+        },
+        "aside": {
+          "left": 1152,
+          "top": 136,
+          "right": 1412,
+          "bottom": 1360.1875,
+          "width": 260,
+          "height": 1224.1875
+        },
+        "floatingWidget": {
+          "left": 1363,
+          "top": 813,
+          "right": 1426,
+          "bottom": 876,
+          "width": 63,
+          "height": 63
+        }
+      }
+    },
+    {
+      "label": "proverka",
+      "width": 390,
+      "height": 844,
+      "mode": "before",
+      "path": "/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta/",
+      "shotKind": "viewport",
+      "screenshot": "artifacts/blog-article-center-v2/before/viewport/proverka-390x844.png",
+      "paddingRightPx": 16,
+      "asideRightGapPx": 390,
+      "proseCenterDeltaPx": 0,
+      "sidebarVisibleHeightPx": 844,
+      "overlaps": {
+        "prose_sidebar": null,
+        "prose_toc": null,
+        "prose_max": null,
+        "toc_sidebar": null,
+        "max_sidebar": null,
+        "toc_widget": null,
+        "max_widget": null,
+        "aside_widget": null
+      },
+      "horizontalScroll": false,
+      "boxes": {
+        "sidebar": {
+          "left": -306.6000061035156,
+          "top": 0,
+          "right": -14.600006103515625,
+          "bottom": 844,
+          "width": 292,
+          "height": 844
+        },
+        "prose": {
+          "left": 16,
+          "top": 743.03125,
+          "right": 374,
+          "bottom": 9759.921875,
+          "width": 358,
+          "height": 9016.890625
+        },
+        "toc": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "maxCard": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "aside": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "floatingWidget": {
+          "left": 313,
+          "top": 757,
+          "right": 376,
+          "bottom": 820,
+          "width": 63,
+          "height": 63
+        }
+      }
+    }
+  ]
+}

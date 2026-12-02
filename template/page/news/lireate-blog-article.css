@@ -950,9 +950,11 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     width: 100%;
     margin: 0;
     display: grid;
+    /* col3: elastic gap; col4: aside flush to page right rail (page padding = viewport inset). */
     grid-template-columns:
       var(--lb-article-rail-left)
       minmax(0, var(--lb-article-col-max))
+      minmax(0, 1fr)
       minmax(var(--lb-aside-col-min), var(--lb-aside-col-max));
     column-gap: var(--lb-grid-gap);
     row-gap: 40px;
@@ -970,13 +972,21 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   #articleBox .lireate-blog-page .lireate-blog-aside,
   .lireate-blog-page > .lireate-blog-grid > .lireate-blog-aside {
     display: flex;
-    grid-column: 3;
-    justify-self: end;
+    grid-column: 4;
+    justify-self: stretch;
     width: 100%;
     max-width: var(--lb-aside-col-max);
     min-width: var(--lb-aside-col-min);
     position: sticky;
     top: 24px;
+  }
+
+  #articleBox .lireate-blog-page .lireate-blog-aside .lireate-blog-toc-card,
+  #articleBox .lireate-blog-page .lireate-blog-aside .lireate-blog-subscribe-card--aside,
+  .lireate-blog-page > .lireate-blog-grid > .lireate-blog-aside .lireate-blog-toc-card,
+  .lireate-blog-page > .lireate-blog-grid > .lireate-blog-aside .lireate-blog-subscribe-card--aside {
+    width: 100%;
+    box-sizing: border-box;
   }
 
   #articleBox .lireate-blog-page > .lireate-blog-breadcrumbs,
@@ -1004,5 +1014,14 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
 @media (max-width: 1023px) {
   body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     --lb-rail-pad-right: clamp(16px, 3vw, 28px);
+  }
+}
+
+/* Floating avatar/messenger dock: sit left of the article aside rail (TOC + MAX). */
+@media (min-width: 1024px) {
+  body.lireate-blog-body:has(#articleBox .lireate-blog-page) #floatingBlock,
+  body.lireate-blog-body:has(.lireate-blog-page) #floatingBlock {
+    right: calc(var(--lb-aside-col-max, 300px) + var(--lb-rail-pad-right, 12px) + 12px) !important;
+    left: auto !important;
   }
 }
