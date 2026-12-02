@@ -119,10 +119,12 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
     $lx_text = isset($lx_case['text']) ? $lx_case['text'] : '';
     $lx_url = isset($lx_case['url']) ? $lx_case['url'] : '';
     ?>
-    <article class="lireate-vk-case-card">
+    <article class="lireate-vk-case-card<?php echo ($lx_img !== '') ? '' : ' lireate-vk-case-card--no-media'; ?>">
+<?php if ($lx_img !== '') : ?>
       <div class="lireate-vk-case-media" data-lireate-case-media="img">
         <img class="lireate-vk-case-img" src="<?php echo htmlspecialchars($lx_img, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($lx_title, ENT_QUOTES, 'UTF-8'); ?>" width="400" height="225" loading="lazy" decoding="async" onerror="lireateVkCaseImgError(this)">
       </div>
+<?php endif; ?>
       <div class="lireate-vk-case-body">
 <?php if ($lx_dt !== '') : ?>
         <time class="lireate-vk-case-date" datetime="<?php echo htmlspecialchars($lx_dt, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lx_date_label, ENT_QUOTES, 'UTF-8'); ?></time>
@@ -144,22 +146,16 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
 </section>
 <script>
 function lireateVkCaseImgError(img) {
-  if (!img || !img.parentElement) {
+  if (!img) {
     return;
   }
+  var media = img.closest('.lireate-vk-case-media, .lireate-vk-case-thumb');
   var card = img.closest('.lireate-vk-case-card');
-  var topic = '';
-  if (card) {
-    var h = card.querySelector('.lireate-vk-case-title');
-    if (h) {
-      topic = h.textContent || '';
-    }
+  if (media) {
+    media.parentNode.removeChild(media);
   }
-  var wrap = document.createElement('div');
-  wrap.className = 'lireate-vk-case-media lireate-vk-case-media--placeholder';
-  wrap.setAttribute('data-lireate-case-media', 'placeholder');
-  var safe = topic.replace(/</g, '') || 'Кейс LIREATE';
-  wrap.innerHTML = '<div class="lireate-vk-case-ph-inner" aria-hidden="true"><span class="lireate-vk-case-ph-icon"></span><span class="lireate-vk-case-ph-badge">Кейс</span></div><p class="lireate-vk-case-ph-topic">' + safe + '</p>';
-  img.parentElement.replaceWith(wrap);
+  if (card) {
+    card.classList.add('lireate-vk-case-card--no-media');
+  }
 }
 </script>

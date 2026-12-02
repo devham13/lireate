@@ -1,0 +1,85 @@
+/* registraciya — polish v4 fixes (layout, cases grid, line-clamp) */
+
+/* brand — двухколоночная сцена */
+body.lireate-theme-light-v4 .lx-reg-brand-panel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  body.lireate-theme-light-v4 .lx-reg-brand-panel-layout {
+    grid-template-columns: 1fr;
+  }
+  body.lireate-theme-light-v4 .lx-reg-brand-panel-aside {
+    order: -1;
+  }
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-panel-aside {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f3f8ff 0%, #fff 55%);
+  border: 1px solid #d4e2f4;
+  min-height: 100%;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-aside-mark {
+  margin: 0 0 10px;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(227, 32, 32, 0.18);
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list {
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3d4354;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list li {
+  margin: 0 0 10px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-aside-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* cases — сетка 2×2, текст */
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-cases-grid {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: none;
+  min-height: 0;
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-text::after {
+  display: none !important;
+  content: none !important;
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card--no-media .lireate-vk-case-body {
+  padding-top: 20px;
+}
+
+body.lireate-theme-light-v4 #cases.lireate-vk-cases--v3 .lireate-vk-case-card--no-media {
+  border-top: 3px solid #3a86ff;
+}
