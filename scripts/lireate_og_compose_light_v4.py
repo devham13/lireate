@@ -9,27 +9,39 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[1]
 W, H = 1200, 630
 RED = (227, 32, 32)
 INK = (31, 33, 44)
 MUTED = (82, 99, 123)
+GRAY_SITE = (122, 138, 158)
 SOFT = (243, 248, 255)
 WHITE = (255, 255, 255)
+
+PAD_LEFT = 52
+TEXT_COL_W = 488
+GAP_PHOTO = 40
+PHOTO_X = TEXT_COL_W + GAP_PHOTO
+PHOTO_W = W - PHOTO_X
+TEXT_INNER_W = TEXT_COL_W - PAD_LEFT - GAP_PHOTO
+
+DOMAIN_BADGE = "lireate" + "." + "ru"
 
 
 def _fonts():
     inter_bold = "/usr/share/fonts/truetype/macos/Inter-Bold.ttf"
     inter_med = "/usr/share/fonts/truetype/macos/Inter-Medium.ttf"
+    inter_reg = "/usr/share/fonts/truetype/macos/Inter-Regular.ttf"
     if not os.path.isfile(inter_bold):
         inter_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     if not os.path.isfile(inter_med):
         inter_med = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    if not os.path.isfile(inter_reg):
+        inter_reg = inter_med
     return (
-        ImageFont.truetype(inter_bold, 52),
-        ImageFont.truetype(inter_bold, 30),
-        ImageFont.truetype(inter_med, 22),
-        ImageFont.truetype(inter_bold, 28),
+        ImageFont.truetype(inter_bold, 38),
+        ImageFont.truetype(inter_bold, 26),
+        ImageFont.truetype(inter_med, 19),
+        ImageFont.truetype(inter_reg, 15),
     )
 
 
@@ -53,59 +65,63 @@ def _wrap(draw, text: str, font, max_w: int) -> list[str]:
             cur = [word]
     if cur:
         lines.append(" ".join(cur))
-    return lines[:3]
+    return lines[:4]
+
+
+def _paste_cover(canvas: Image.Image, photo: Image.Image) -> None:
+    """Fill photo band with cover crop — no letterboxing or source background strips."""
+    iw, ih = photo.size
+    scale = max(PHOTO_W / iw, H / ih)
+    nw = max(PHOTO_W, int(iw * scale))
+    nh = max(H, int(ih * scale))
+    resized = photo.resize((nw, nh), Image.Resampling.LANCZOS)
+    # Bias crop slightly right so portrait subjects stay visible; no empty strip on the left edge.
+    cx = max(0, min(nw - PHOTO_W, int(nw * 0.52) - PHOTO_W // 2))
+    cy = max(0, (nh - H) // 2)
+    crop = resized.crop((cx, cy, cx + PHOTO_W, cy + H))
+    canvas.paste(crop, (PHOTO_X, 0))
 
 
 def compose(photo: Path, title: str, subtitle: str, out: Path, quality: int = 88) -> None:
-    title_font, logo_font, sub_font, badge_font = _fonts()
+    title_font, logo_font, sub_font, site_font = _fonts()
     canvas = Image.new("RGB", (W, H), WHITE)
     draw = ImageDraw.Draw(canvas)
 
-    draw.rectangle((0, 0, 520, H), fill=SOFT)
-    draw.rectangle((0, 0, 8, H), fill=RED)
+    draw.rectangle((0, 0, TEXT_COL_W, H), fill=SOFT)
+    draw.rectangle((0, 0, 6, H), fill=RED)
 
-    _logo(draw, 56, 48, logo_font)
-    draw.line((56, 100, 220, 100), fill=RED, width=3)
+    _logo(draw, PAD_LEFT, 44, logo_font)
+    draw.line((PAD_LEFT, 92, PAD_LEFT + 168, 92), fill=RED, width=3)
 
-    y = 130
-    for line in _wrap(draw, title, title_font, 460):
-        draw.text((56, y), line, font=title_font, fill=INK)
-        y += 58
+    y = 118
+    title_lines = _wrap(draw, title, title_font, TEXT_INNER_W)
+    for line in title_lines:
+        draw.text((PAD_LEFT, y), line, font=title_font, fill=INK)
+        y += 46
 
-    y += 8
-    for line in _wrap(draw, subtitle, sub_font, 440):
-        draw.text((56, y), line, font=sub_font, fill=MUTED)
-        y += 30
+    y += 10
+    for line in _wrap(draw, subtitle, sub_font, TEXT_INNER_W):
+        draw.text((PAD_LEFT, y), line, font=sub_font, fill=MUTED)
+        y += 26
 
-    draw.rounded_rectangle((56, H - 72, 320, H - 32), radius=8, fill=WHITE, outline=(218, 230, 246))
-    draw.text((72, H - 62), "LIREATE", font=badge_font, fill=INK)
+    draw.text((PAD_LEFT, H - 36), DOMAIN_BADGE, font=site_font, fill=GRAY_SITE)
 
     photo_img = Image.open(photo)
-    if photo_img.mode not in ("RGB", "RGBA"):
-        photo_img = photo_img.convert("RGB")
-    elif photo_img.mode == "RGBA":
+    if photo_img.mode == "RGBA":
         bg = Image.new("RGB", photo_img.size, (21, 24, 30))
         bg.paste(photo_img, mask=photo_img.split()[3])
         photo_img = bg
-    else:
+    elif photo_img.mode != "RGB":
         photo_img = photo_img.convert("RGB")
 
-    target_w = W - 520
-    target_h = H
-    scale = max(target_w / photo_img.width, target_h / photo_img.height)
-    nw = int(photo_img.width * scale)
-    nh = int(photo_img.height * scale)
-    resized = photo_img.resize((nw, nh), Image.Resampling.LANCZOS)
-    left = 520 + (target_w - nw) // 2
-    top = (target_h - nh) // 2
-    canvas.paste(resized, (left, top))
+    _paste_cover(canvas, photo_img)
 
-    overlay = Image.new("RGBA", (target_w, H), (255, 255, 255, 0))
-    odraw = ImageDraw.Draw(overlay)
-    for i in range(80):
-        alpha = int(140 * (1 - i / 80))
-        odraw.line((i, 0, i, H), fill=(255, 255, 255, alpha))
-    canvas.paste(overlay, (520, 0), overlay)
+    soft_fade = Image.new("RGBA", (48, H), (255, 255, 255, 0))
+    fdraw = ImageDraw.Draw(soft_fade)
+    for i in range(48):
+        alpha = int(200 * (1 - i / 48))
+        fdraw.line((i, 0, i, H), fill=(243, 248, 255, alpha))
+    canvas.paste(soft_fade, (PHOTO_X - 48, 0), soft_fade)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     q = quality
