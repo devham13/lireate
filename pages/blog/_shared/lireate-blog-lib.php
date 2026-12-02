@@ -969,6 +969,43 @@ function lireate_blog_list_display_tag($tag)
 }
 }
 
+if (!function_exists('lireate_blog_list_resolve_tag_label')) {
+/**
+ * Подпись рубрики: имя категории из строки или справочника rubrics, не сырой id.
+ *
+ * @param array<string, mixed> $row
+ * @return string
+ */
+function lireate_blog_list_resolve_tag_label($row)
+{
+    if (!is_array($row)) {
+        return '';
+    }
+    $catId = 0;
+    if (isset($row['category'])) {
+        $catId = (int) $row['category'];
+    } elseif (isset($row['category_id'])) {
+        $catId = (int) $row['category_id'];
+    }
+    $tag = lireate_blog_list_row_get(
+        $row,
+        array('category_name', 'tag', 'rubric', 'cat_name'),
+        ''
+    );
+    $tag = trim((string) $tag);
+    if ($tag !== '' && !preg_match('/^\d+$/', $tag)) {
+        return $tag;
+    }
+    if ($catId > 0 && function_exists('lireate_blog_list_category_label_map')) {
+        $map = lireate_blog_list_category_label_map();
+        if (isset($map[$catId])) {
+            return (string) $map[$catId];
+        }
+    }
+    return '';
+}
+}
+
 if (!function_exists('lireate_blog_list_normalize_row')) {
 function lireate_blog_list_normalize_row($row)
 {
@@ -981,11 +1018,8 @@ function lireate_blog_list_normalize_row($row)
         return null;
     }
     $seo = '/' . trim((string) $seo, '/') . '/';
-    $tag = lireate_blog_list_row_get(
-        $row,
-        array('category_name', 'category', 'tag', 'rubric', 'cat_name'),
-        ''
-    );
+    $tag = lireate_blog_list_resolve_tag_label($row);
+    $tag = lireate_blog_list_display_tag($tag);
     $tag_url = lireate_blog_list_row_get($row, array('category_url', 'cat_url', 'tag_url'), '');
     $author = lireate_blog_list_row_get($row, array('author', 'author_name'), '');
     if ($author === '') {
