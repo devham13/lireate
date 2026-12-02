@@ -18,6 +18,7 @@ scripts/.lireate-php56-docker-wrap.sh
 .dev-docroot/
 .dev-docroot-blog/
 .dev-docroot-patent/
+.dev-docroot-legal/
 output/
 .cursor/nero-network-handoff.md
 .cursor/nero-network-fragments/
