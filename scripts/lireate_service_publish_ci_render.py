@@ -88,8 +88,9 @@ def main():
     autopub.mkdir(parents=True)
     state_file = autopub / "state" / "services-published.json"
     os.environ["LIREATE_ALLOW_PUBLISH"] = "yes"
-    # CI docroot has no CMS template/main.php; overlay is covered by unit tests.
+    # CI docroot has no CMS template/main.php; overlay/guard covered by unit tests.
     os.environ["LIREATE_SKIP_POST_SERVICE_OVERLAY"] = "yes"
+    os.environ["LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"] = "yes"
     failed = []
     slugs = list_slugs()
     print("service publish CI render: {0} slug(s), php={1}".format(len(slugs), php_bin))

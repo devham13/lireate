@@ -707,7 +707,7 @@ def _publish_slug(
             if o_rc != 0:
                 _print_status("BLOCKER", o_msg)
                 return 1
-        else:
+        elif not _truthy("LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"):
             from lireate_hosting_service_sidebar_guard import (
                 rollback_service_files_from_backup,
                 standalone_index_has_sidebar_v7,
