@@ -820,3 +820,45 @@ body.lireate-docs-body.lireate-theme-light-v4 .container.content {
     background: #fff !important;
   }
 }
+
+/* Юридические apsw-страницы: политика / согласие */
+body.lireate-legal-body.lireate-theme-light-v4,
+html.lireate-legal-html body.lireate-legal-body.lireate-theme-light-v4 {
+  background: #fff !important;
+  color: #1f212c !important;
+}
+body.lireate-legal-body.lireate-theme-light-v4 .wrapper,
+body.lireate-legal-body.lireate-theme-light-v4 .page_container,
+body.lireate-legal-body.lireate-theme-light-v4 .container.content,
+body.lireate-cms-page-dark.lireate-legal-body.lireate-theme-light-v4 .wrapper,
+body.lireate-cms-page-dark.lireate-legal-body.lireate-theme-light-v4 .page_container,
+body.lireate-cms-page-dark.lireate-legal-body.lireate-theme-light-v4 .container.content {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #1f212c !important;
+}
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-page {
+  background: #fff !important;
+  color: #1f212c !important;
+}
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-h1,
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-section-title,
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-contact-title {
+  color: #1f212c !important;
+}
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-lead,
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-docbody,
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-hero-aside,
+body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-contact-text {
+  color: #52637b !important;
+}
+@media (max-width: 1150px) {
+  body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-page {
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+  body.lireate-legal-body.lireate-theme-light-v4 .lireate-legal-wrap {
+    width: 100%;
+    padding-inline: 4px;
+  }
+}

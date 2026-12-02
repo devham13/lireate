@@ -15,6 +15,10 @@ HOME_LIGHT_V4_BODY_COND = (
     "preg_match('#^/(?:index\\.php)?$#', parse_url((string)$_SERVER['REQUEST_URI'], PHP_URL_PATH)?:''))) "
     "echo ' lireate-home-light-v4 lireate-theme-light-v4';?>"
 )
+LEGAL_BODY_COND = (
+    "<?php if(in_array($temp['page'], array('politika_konfidencialnosti','private_data'), true)) "
+    "echo ' lireate-legal-body lireate-theme-light-v4';?>"
+)
 
 
 def _insert_after_pos(text, pos, snippet):
@@ -197,6 +201,23 @@ def patch_home_light_v4_suppress_dark_body(text):
             changed = True
 
     return planned, changed
+
+
+def patch_legal_body_conditional(text):
+    """Insert legal body classes after home snippet if present, else after about/docs."""
+    if LEGAL_BODY_COND in text:
+        return text, False
+    if HOME_LIGHT_V4_BODY_COND in text:
+        pos = text.find(HOME_LIGHT_V4_BODY_COND) + len(HOME_LIGHT_V4_BODY_COND)
+    elif ABOUT_BODY_COND in text:
+        pos = text.find(ABOUT_BODY_COND) + len(ABOUT_BODY_COND)
+    elif TEAM_BODY_COND in text:
+        pos = text.find(TEAM_BODY_COND) + len(TEAM_BODY_COND)
+    elif DOCS_BODY_COND in text:
+        pos = text.find(DOCS_BODY_COND) + len(DOCS_BODY_COND)
+    else:
+        pos = cms_default_insert_pos(text)
+    return _insert_after_pos(text, pos, LEGAL_BODY_COND)
 
 
 def patch_home_light_v4_body_conditional(text):
