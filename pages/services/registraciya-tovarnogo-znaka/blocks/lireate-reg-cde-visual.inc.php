@@ -20,18 +20,7 @@ $lx_v = $lx_v6;
     }
     ?>
   </div>
-<?php elseif ($lx_v === 'd') : /* фото — в карточках панелей */ ?>
-<?php else : /* E: journey в основном блоке */ ?>
-  <div class="lx-reg-e-visual-doc">
-    <?php if ($lx_doc !== '') : ?>
-    <figure class="lx-reg-cde-fig lx-reg-cde-fig--doc">
-      <img src="<?php echo lx_reg_v6_href($lx_doc); ?>" alt="Регистрация товарного знака под ключ — LIREATE" loading="lazy" decoding="async" width="1200" height="630">
-    </figure>
-    <?php endif; ?>
-    <?php if (!empty($lx_t['anna'])) {
-        lx_reg_v6_render_figure($lx_t['anna'], 'lx-reg-cde-fig--portrait');
-    } ?>
-  </div>
+<?php elseif ($lx_v === 'd' || $lx_v === 'e') : /* фото в карточках D и journey E */ ?>
 <?php endif; ?>
 <?php elseif ($lx_block === 'cases') : ?>
   <div class="lx-reg-cde-cases-strip">

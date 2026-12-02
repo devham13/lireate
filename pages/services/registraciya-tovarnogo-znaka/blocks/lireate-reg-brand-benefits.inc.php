@@ -40,18 +40,21 @@ $lx_reg_brand_vcde = ($lx_reg_brand_layout === 'c' || $lx_reg_brand_layout === '
 
     <div class="lx-reg-brand-panels">
       <article class="lx-reg-brand-panel<?php echo $lx_reg_brand_layout === 'd' ? ' lx-reg-d-card' : ''; ?>" id="lx-reg-brand-panel-mp" role="tabpanel" aria-labelledby="lx-reg-brand-tab-mp-label" data-lx-reg-brand-panel="mp"<?php echo $lx_reg_brand_layout === 'd' ? ' data-lx-reg-d-card' : ''; ?>>
-        <?php if ($lx_reg_brand_layout === 'd') {
-            $lx_story_key = 'mp';
-            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
-        } ?>
         <?php if ($lx_reg_brand_layout === 'd') : ?>
         <button type="button" class="lx-reg-d-card-head" data-lx-reg-d-toggle aria-expanded="false" aria-controls="lx-reg-d-body-mp">
           <span class="lx-reg-d-card-eyebrow">Ситуация</span>
           <span class="lx-reg-d-card-title">Маркетплейсы</span>
         </button>
         <div class="lx-reg-d-card-body" id="lx-reg-d-body-mp" hidden>
-        <?php endif; ?>
+        <div class="lx-reg-d-card-layout">
+        <?php
+            $lx_story_key = 'mp';
+            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
+        ?>
+        <div class="lx-reg-brand-panel-layout lx-reg-d-panel-stack">
+        <?php else : ?>
         <div class="lx-reg-brand-panel-layout">
+        <?php endif; ?>
           <div class="lx-reg-brand-panel-main">
         <h3 class="lx-reg-brand-panel-title">Подтвердите права на бренд для площадок и партнёров</h3>
         <p>Площадки, дистрибьюторы и крупные покупатели всё чаще просят подтвердить права на бренд. Сам по себе документ о подаче заявки и свидетельство — разные вещи: свидетельство выдаётся только после положительного решения Роспатента.</p>
@@ -68,22 +71,25 @@ $lx_reg_brand_vcde = ($lx_reg_brand_layout === 'c' || $lx_reg_brand_layout === '
             </ul>
           </aside>
         </div>
-        <?php if ($lx_reg_brand_layout === 'd') : ?></div><?php endif; ?>
+        <?php if ($lx_reg_brand_layout === 'd') : ?></div></div></div><?php endif; ?>
       </article>
 
       <article class="lx-reg-brand-panel<?php echo $lx_reg_brand_layout === 'd' ? ' lx-reg-d-card' : ''; ?>" id="lx-reg-brand-panel-product" role="tabpanel" aria-labelledby="lx-reg-brand-tab-product-label" data-lx-reg-brand-panel="product"<?php echo $lx_reg_brand_layout === 'd' ? ' data-lx-reg-d-card' : ''; ?>>
-        <?php if ($lx_reg_brand_layout === 'd') {
-            $lx_story_key = 'product';
-            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
-        } ?>
         <?php if ($lx_reg_brand_layout === 'd') : ?>
         <button type="button" class="lx-reg-d-card-head" data-lx-reg-d-toggle aria-expanded="false" aria-controls="lx-reg-d-body-product">
           <span class="lx-reg-d-card-eyebrow">Ситуация</span>
           <span class="lx-reg-d-card-title">Свой продукт</span>
         </button>
         <div class="lx-reg-d-card-body" id="lx-reg-d-body-product" hidden>
-        <?php endif; ?>
+        <div class="lx-reg-d-card-layout">
+        <?php
+            $lx_story_key = 'product';
+            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
+        ?>
+        <div class="lx-reg-brand-panel-layout lx-reg-d-panel-stack">
+        <?php else : ?>
         <div class="lx-reg-brand-panel-layout">
+        <?php endif; ?>
           <div class="lx-reg-brand-panel-main">
         <h3 class="lx-reg-brand-panel-title">Логотип и название перед выходом на рынок</h3>
         <p>Чаще всего к нам приходят до запуска: готов логотип, выбрано название, есть сайт или макет упаковки. Регистрируют словесное обозначение, изображение или комбинированный знак — выбор зависит от того, как бренд будет встречаться покупателю.</p>
@@ -100,22 +106,25 @@ $lx_reg_brand_vcde = ($lx_reg_brand_layout === 'c' || $lx_reg_brand_layout === '
             </ul>
           </aside>
         </div>
-        <?php if ($lx_reg_brand_layout === 'd') : ?></div><?php endif; ?>
+        <?php if ($lx_reg_brand_layout === 'd') : ?></div></div></div><?php endif; ?>
       </article>
 
       <article class="lx-reg-brand-panel<?php echo $lx_reg_brand_layout === 'd' ? ' lx-reg-d-card' : ''; ?>" id="lx-reg-brand-panel-franchise" role="tabpanel" aria-labelledby="lx-reg-brand-tab-franchise-label" data-lx-reg-brand-panel="franchise"<?php echo $lx_reg_brand_layout === 'd' ? ' data-lx-reg-d-card' : ''; ?>>
-        <?php if ($lx_reg_brand_layout === 'd') {
-            $lx_story_key = 'franchise';
-            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
-        } ?>
         <?php if ($lx_reg_brand_layout === 'd') : ?>
         <button type="button" class="lx-reg-d-card-head" data-lx-reg-d-toggle aria-expanded="false" aria-controls="lx-reg-d-body-franchise">
           <span class="lx-reg-d-card-eyebrow">Ситуация</span>
           <span class="lx-reg-d-card-title">Франшиза</span>
         </button>
         <div class="lx-reg-d-card-body" id="lx-reg-d-body-franchise" hidden>
-        <?php endif; ?>
+        <div class="lx-reg-d-card-layout">
+        <?php
+            $lx_story_key = 'franchise';
+            include __DIR__ . '/lireate-reg-d-story-cover.inc.php';
+        ?>
+        <div class="lx-reg-brand-panel-layout lx-reg-d-panel-stack">
+        <?php else : ?>
         <div class="lx-reg-brand-panel-layout">
+        <?php endif; ?>
           <div class="lx-reg-brand-panel-main">
         <h3 class="lx-reg-brand-panel-title">Знак в договорах с партнёрами и франчайзи</h3>
         <p>Зарегистрированный знак фиксирует, какое обозначение вы защищаете, и помогает прописать его в договорах с дистрибьюторами, франчайзи и другими партнёрами. Свидетельство само по себе не заменяет договор о франшизе, лицензии или дистрибуции — юридические условия передачи прав согласуются отдельно.</p>
@@ -132,7 +141,7 @@ $lx_reg_brand_vcde = ($lx_reg_brand_layout === 'c' || $lx_reg_brand_layout === '
             </ul>
           </aside>
         </div>
-        <?php if ($lx_reg_brand_layout === 'd') : ?></div><?php endif; ?>
+        <?php if ($lx_reg_brand_layout === 'd') : ?></div></div></div><?php endif; ?>
       </article>
     </div>
   </div>

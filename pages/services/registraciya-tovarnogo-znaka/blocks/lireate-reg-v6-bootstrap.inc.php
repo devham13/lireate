@@ -88,7 +88,7 @@ if (!function_exists('lx_reg_v6_render_figure')) {
         $cls = 'lx-reg-v6-fig ' . $extra_class;
         echo '<figure class="' . htmlspecialchars($cls, ENT_QUOTES, 'UTF-8') . '">';
         echo '<div class="lx-reg-v6-fig-media">';
-        echo '<img src="' . lx_reg_v6_href($member['photo']) . '" alt="' . htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8') . '" loading="lazy" decoding="async" width="320" height="320">';
+        echo '<img class="lx-reg-photo-person" src="' . lx_reg_v6_href($member['photo']) . '" alt="' . htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8') . '" loading="lazy" decoding="async" width="320" height="400">';
         echo '</div>';
         echo '<figcaption class="lx-reg-v6-fig-cap">';
         echo '<span class="lx-reg-v6-fig-name">' . htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8') . '</span>';

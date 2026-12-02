@@ -9,32 +9,53 @@ $lx_t = isset($lx_reg_v6_team) ? $lx_reg_v6_team : array();
 $lx_c = isset($lx_reg_v6_cases) ? $lx_reg_v6_cases : array();
 $lx_doc = isset($lx_reg_v6_doc_visual) ? $lx_reg_v6_doc_visual : '';
 $lx_steps = array(
-    array('k' => 'brand', 'label' => 'Бренд', 'hint' => 'Название и логотип'),
-    array('k' => 'filing', 'label' => 'Заявка', 'hint' => 'Подача в Роспатент'),
-    array('k' => 'expert', 'label' => 'Роспатент', 'hint' => 'Экспертиза по существу'),
-    array('k' => 'cert', 'label' => 'Свидетельство', 'hint' => 'После положительного решения'),
-    array('k' => 'shield', 'label' => 'Защита', 'hint' => 'Права в договорах и спорах'),
+    array(
+        'k' => 'brand',
+        'label' => 'Бренд',
+        'hint' => 'Название и логотип',
+        'type' => 'case',
+        'case' => 'svoya',
+    ),
+    array(
+        'k' => 'filing',
+        'label' => 'Заявка',
+        'hint' => 'Подача в Роспатент',
+        'type' => 'person',
+        'person' => 'alyona',
+    ),
+    array(
+        'k' => 'expert',
+        'label' => 'Роспатент',
+        'hint' => 'Экспертиза по существу',
+        'type' => 'case',
+        'case' => 'yugry',
+    ),
+    array(
+        'k' => 'cert',
+        'label' => 'Свидетельство',
+        'hint' => 'После положительного решения',
+        'type' => 'doc',
+    ),
+    array(
+        'k' => 'shield',
+        'label' => 'Защита',
+        'hint' => 'Права в договорах и спорах',
+        'type' => 'case',
+        'case' => 'umnye',
+    ),
 );
 ?>
 <ol class="lx-reg-e-journey" data-lx-reg-e-journey aria-label="Путь регистрации товарного знака">
 <?php foreach ($lx_steps as $i => $lx_step) : ?>
   <li class="lx-reg-e-step" data-lx-reg-reveal style="--lx-e-i: <?php echo (int) $i; ?>">
     <span class="lx-reg-e-step-ix" aria-hidden="true"><?php echo (int) ($i + 1); ?></span>
-    <div class="lx-reg-e-step-media">
-      <?php if ($lx_step['k'] === 'brand' && !empty($lx_t['elvira'])) : ?>
-        <img src="<?php echo lx_reg_v6_href($lx_t['elvira']['photo']); ?>" alt="<?php echo htmlspecialchars($lx_t['elvira']['name'], ENT_QUOTES, 'UTF-8'); ?>" width="320" height="320" loading="lazy" decoding="async">
-      <?php elseif ($lx_step['k'] === 'filing' && $lx_doc !== '') : ?>
-        <img src="<?php echo lx_reg_v6_href($lx_doc); ?>" alt="Регистрация товарного знака под ключ — LIREATE" width="640" height="336" loading="lazy" decoding="async">
-      <?php elseif ($lx_step['k'] === 'expert' && !empty($lx_t['anna'])) : ?>
-        <img src="<?php echo lx_reg_v6_href($lx_t['anna']['photo']); ?>" alt="<?php echo htmlspecialchars($lx_t['anna']['name'], ENT_QUOTES, 'UTF-8'); ?>" width="320" height="320" loading="lazy" decoding="async">
-      <?php elseif ($lx_step['k'] === 'cert' && $lx_doc !== '') : ?>
-        <img src="<?php echo lx_reg_v6_href($lx_doc); ?>" alt="Электронное свидетельство Роспатента" width="640" height="336" loading="lazy" decoding="async">
-      <?php elseif ($lx_step['k'] === 'shield') : ?>
-        <?php if (!empty($lx_c['umnye'])) : ?>
-        <img src="<?php echo lx_reg_v6_href($lx_c['umnye']['src']); ?>" alt="<?php echo htmlspecialchars($lx_c['umnye']['alt'], ENT_QUOTES, 'UTF-8'); ?>" width="640" height="360" loading="lazy" decoding="async">
-        <?php elseif (!empty($lx_t['yury'])) : ?>
-        <img src="<?php echo lx_reg_v6_href($lx_t['yury']['photo']); ?>" alt="<?php echo htmlspecialchars($lx_t['yury']['name'], ENT_QUOTES, 'UTF-8'); ?>" width="320" height="320" loading="lazy" decoding="async">
-        <?php endif; ?>
+    <div class="lx-reg-e-step-media lx-reg-e-step-media--<?php echo htmlspecialchars($lx_step['type'], ENT_QUOTES, 'UTF-8'); ?>">
+      <?php if ($lx_step['type'] === 'case' && !empty($lx_c[$lx_step['case']])) : ?>
+        <img class="lx-reg-photo-case" src="<?php echo lx_reg_v6_href($lx_c[$lx_step['case']]['src']); ?>" alt="<?php echo htmlspecialchars($lx_c[$lx_step['case']]['alt'], ENT_QUOTES, 'UTF-8'); ?>" width="640" height="360" loading="lazy" decoding="async">
+      <?php elseif ($lx_step['type'] === 'person' && !empty($lx_t[$lx_step['person']])) : ?>
+        <img class="lx-reg-photo-person" src="<?php echo lx_reg_v6_href($lx_t[$lx_step['person']]['photo']); ?>" alt="<?php echo htmlspecialchars($lx_t[$lx_step['person']]['name'], ENT_QUOTES, 'UTF-8'); ?>" width="320" height="400" loading="lazy" decoding="async">
+      <?php elseif ($lx_step['type'] === 'doc' && $lx_doc !== '') : ?>
+        <img class="lx-reg-photo-doc" src="<?php echo lx_reg_v6_href($lx_doc); ?>" alt="Электронное свидетельство Роспатента" width="640" height="336" loading="lazy" decoding="async">
       <?php endif; ?>
     </div>
     <div class="lx-reg-e-step-copy">
