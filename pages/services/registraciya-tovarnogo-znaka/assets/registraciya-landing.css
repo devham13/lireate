@@ -350,10 +350,39 @@ body.registraciya-landing-body .lx-review-frame--video .lx-review-video-play {
   top: 50%;
   z-index: 2;
 }
-body.registraciya-landing-body .lx-review-tag-pill,
-body.registraciya-landing-body .lx-review-author {
-  position: relative;
-  z-index: 2;
+body.registraciya-landing-body .lx-review-frame--video .lx-review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-tag-pill {
+  position: static;
+  order: 2;
+  align-self: flex-start;
+  margin: 10px 14px 4px;
+  max-width: calc(100% - 28px);
+  text-align: left;
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-author {
+  position: static;
+  order: 3;
+  align-self: flex-start;
+  margin: 0 14px 12px;
+  max-width: calc(100% - 28px);
+  text-align: left;
+  color: var(--tw-ink, #1f212c);
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-chat-preview {
+  order: 1;
+  flex: 0 0 auto;
+}
+body.registraciya-landing-body .lx-reviews-rail {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body.registraciya-landing-body .registraciya-tovarnogo-znaka-page {
+  overflow-x: clip;
+  max-width: 100%;
 }
 body.registraciya-landing-body .lx-reviews-rail-viewport {
   scroll-snap-type: x mandatory;

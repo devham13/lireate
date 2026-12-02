@@ -188,7 +188,7 @@ foreach ($items as $idx => $item) :
         $case = isset($item['case_line']) ? $item['case_line'] : 'Видеоотзыв клиента LIREATE';
         $preview = lx_review_excerpt($case, 120);
         $lx_upload_date = lx_review_upload_date_iso($item);
-        if ($embed && $lx_upload_date !== '' && ($vid || strpos($embed, 'vk.') !== false || strpos($embed, 'video_ext') !== false)) {
+        if ($embed && $lx_upload_date !== '' && ($vid || strpos($embed, 'vk.') !== false || strpos($embed, 'video_ext') !== false || strpos($embed, 'rutube.ru') !== false)) {
             $video_ld[] = [
                 '@type' => 'VideoObject',
                 'name' => 'Видеоотзыв — ' . $author,
