@@ -1,6 +1,6 @@
 --- template/js/main.js
 +++ template/js/main.js
-@@ -17,17 +17,18 @@
+@@ -25,16 +25,16 @@
          }).remove();
          var target = form.find('button[type="submit"], button[id="submit"]').first();
          if (!target.length) return;
@@ -20,14 +20,14 @@
                  container.find('input[type="checkbox"][name]').on('change', function() {
                      var name = this.name;
                      form.find('input[name="' + name + '"]').remove();
-@@ -35,22 +36,8 @@
+@@ -43,22 +43,9 @@
                  return;
              }
          }
 -        bindMarketingCombined(container, form);
          container.insertBefore(target);
      });
--
+ 
 -    function syncMarketingCombined(form, checked) {
 -        form.find('input[name="consent_marketing_data"], input[name="consent_ads"]').remove();
 -        if (checked) {
@@ -42,3 +42,4 @@
 -    }
  
      function consentReady(form) {
+         var box = $(form).find('input[name="consent_request"]');
