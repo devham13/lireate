@@ -98,7 +98,11 @@
   }
 
   function stripMarketingInModalForm(form) {
-    if (!form || form.getAttribute('data-lireate-patent-modal-consent') === '1') {
+    if (!form) {
+      return;
+    }
+    if (form.getAttribute('data-lireate-patent-modal-consent') === '1'
+        && !form.querySelector('input.lireate-consent-marketing-combined')) {
       return;
     }
     var marketingInputs = form.querySelectorAll('input.lireate-consent-marketing-combined');

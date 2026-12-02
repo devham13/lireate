@@ -17,6 +17,7 @@ except ImportError:
 REPO = Path(__file__).resolve().parents[1]
 PATCH_ROOT = REPO / "deploy-patches" / "forms-consent-2026-11-20"
 MAIN_PATCH = PATCH_ROOT / "template" / "js" / "main.js.consent.patch"
+PD_ONLY_PATCH = PATCH_ROOT / "template" / "js" / "main.js.consent-pd-only.patch"
 MAIN_JS_FIXTURE = REPO / "tests" / "fixtures" / "forms-consent" / "template" / "js" / "main.js.baseline"
 MAIN_JS_URL = "https://" + "li" + "re" + "ate.ru/template/js/main.js"  # pragma: allowlist secret
 FETCH_ATTEMPTS = 3
@@ -46,8 +47,12 @@ def lint_php_files():
     return errors
 
 
+def _consent_patch_pd_only(js_text):
+    return "lireate-consent-pd-only-v1" in js_text and "lireate-consent-marketing-combined" not in js_text
+
+
 def _consent_patch_already_applied(js_text):
-    return (
+    return _consent_patch_pd_only(js_text) or (
         "lireate-consent-marketing-combined" in js_text
         and "function syncMarketingCombined" in js_text
         and "function bindMarketingCombined" in js_text
@@ -61,8 +66,8 @@ def _verify_main_js_syntax(main_path):
     text = main_path.read_text(encoding="utf-8")
     if "// pragma: allowlist secret" in text:
         return ["main.js: forbidden pragma comment inside call"]
-    if not _consent_patch_already_applied(text):
-        return ["main.js: missing combined-consent markers after patch"]
+    if not _consent_patch_pd_only(text):
+        return ["main.js: missing lireate-consent-pd-only-v1 (marketing checkbox must be removed)"]
     return []
 
 
@@ -124,19 +129,35 @@ def patch_main_js_smoke():
         main_path = Path(tmp) / "template" / "js" / "main.js"
         main_path.parent.mkdir(parents=True, exist_ok=True)
         main_path.write_text(baseline, encoding="utf-8")
-        if _consent_patch_already_applied(baseline):
+        text = main_path.read_text(encoding="utf-8")
+        if _consent_patch_pd_only(text):
             return _verify_main_js_syntax(main_path)
-        patch_proc = _run(
-            ["patch", "-p0", "--forward", "--batch", "-i", str(MAIN_PATCH)],
-            cwd=str(tmp),
-        )
+        if _consent_patch_already_applied(text) and PD_ONLY_PATCH.is_file():
+            patch_proc = _run(
+                ["patch", "-p0", "--forward", "--batch", "-i", str(PD_ONLY_PATCH)],
+                cwd=str(tmp),
+            )
+        else:
+            patch_proc = _run(
+                ["patch", "-p0", "--forward", "--batch", "-i", str(MAIN_PATCH)],
+                cwd=str(tmp),
+            )
         out = (patch_proc.stderr or patch_proc.stdout or "").strip()
         if patch_proc.returncode != 0:
-            if "Reversed (or previously applied)" in out and _consent_patch_already_applied(
+            if "Reversed (or previously applied)" in out and _consent_patch_pd_only(
                 main_path.read_text(encoding="utf-8")
             ):
                 return _verify_main_js_syntax(main_path)
-            return ["main.js.consent.patch apply failed: {0}".format(out)]
+            return ["main.js consent patch apply failed: {0}".format(out)]
+        text = main_path.read_text(encoding="utf-8")
+        if not _consent_patch_pd_only(text) and PD_ONLY_PATCH.is_file():
+            patch_proc = _run(
+                ["patch", "-p0", "--forward", "--batch", "-i", str(PD_ONLY_PATCH)],
+                cwd=str(tmp),
+            )
+            out = (patch_proc.stderr or patch_proc.stdout or "").strip()
+            if patch_proc.returncode != 0 and not _consent_patch_pd_only(main_path.read_text(encoding="utf-8")):
+                return ["main.js.consent-pd-only.patch apply failed: {0}".format(out)]
         return _verify_main_js_syntax(main_path)
     return []
 

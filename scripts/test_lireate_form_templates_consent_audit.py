@@ -22,6 +22,7 @@ FORM_SOURCES = [
 PATCH_ROOT = REPO / "deploy-patches" / "forms-consent-2026-11-20"
 PATCH_FILES = [
     PATCH_ROOT / "template/js/main.js.consent.patch",
+    PATCH_ROOT / "template/js/main.js.consent-pd-only.patch",
     PATCH_ROOT / "template/js/main.js.consent-skip-managed.patch",
     PATCH_ROOT / "template/js/main.js.consent-submit-unstick.patch",
     PATCH_ROOT / "template/css/lireate-home-modal-lu.css",
@@ -63,8 +64,8 @@ def audit_file(path):
             if not POLICY.search(text):
                 errors.append("{0}: missing /politika_konfidencialnosti link".format(rel))
     if path.name.endswith("lireate-lead-consent-fields.inc.php"):
-        if not MARKETING_COMBINED.search(text):
-            errors.append("{0}: missing combined marketing checkbox".format(rel))
+        if MARKETING_COMBINED.search(text) and "lx_consent_show_marketing_checkbox" not in text:
+            errors.append("{0}: marketing checkbox must be gated by lx_consent_show_marketing_checkbox".format(rel))
         if not MARKETING_OFF.search(text):
             errors.append("{0}: marketing hiddens must default disabled/off".format(rel))
     if path.name.endswith("lireate-lead-consent-fields.inc.php") and not LX_CONSENT_TEXT.search(text):
