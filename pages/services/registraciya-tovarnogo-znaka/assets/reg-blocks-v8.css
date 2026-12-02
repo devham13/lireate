@@ -117,9 +117,9 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > h
   color: #ffffff;
 }
 
-body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-lead {
-  color: #ffffff;
-  opacity: 0.92;
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-v6-main > .lx-reg-brand-lead {
+  color: #e6ecf5 !important;
+  opacity: 1;
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-panel-title {
@@ -197,19 +197,20 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tabli
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  padding: 4px;
-  background: rgba(0, 0, 0, 0.22);
+  padding: 6px;
+  background: #e8eef6;
   border-radius: 14px;
 }
 
-body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tab {
+body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tablist label.lx-reg-brand-tab {
   justify-content: center;
   text-align: center;
   min-height: 52px;
   border-radius: 10px;
-  color: #f2f6fc;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #1f212c !important;
+  background: #ffffff !important;
+  border: 1px solid #dce4f2 !important;
+  box-shadow: 0 2px 8px rgba(31, 33, 44, 0.06) !important;
   font-weight: 700;
 }
 
@@ -219,9 +220,10 @@ body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-input
 html.lx-reg-motion-ready body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tabs-enhanced .lx-reg-brand-input:nth-of-type(1):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-mp'],
 html.lx-reg-motion-ready body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tabs-enhanced .lx-reg-brand-input:nth-of-type(2):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-product'],
 html.lx-reg-motion-ready body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tabs-enhanced .lx-reg-brand-input:nth-of-type(3):checked ~ .lx-reg-brand-tablist label[for='lx-reg-brand-tab-franchise'] {
-  color: #ffffff;
-  background: transparent;
-  border-color: transparent;
+  color: #ffffff !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tab-indicator {
@@ -324,6 +326,14 @@ body.lireate-theme-light-v4 .lx-reg-d-story-media .lx-reg-d-story-img {
   aspect-ratio: 3 / 4;
   max-height: 280px;
   object-fit: cover;
+}
+
+body.lireate-theme-light-v4 .lx-reg-d-story-media .lx-reg-d-story-img.lx-reg-photo-case {
+  object-fit: contain;
+  object-position: center center;
+  background: #f3f8ff;
+  padding: 6px;
+  box-sizing: border-box;
 }
 
 body.lireate-theme-light-v4 .lx-reg-d-story-cap {
