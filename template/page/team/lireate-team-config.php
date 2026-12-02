@@ -46,7 +46,7 @@ if (!defined('LIREATE_TEAM_ASSETS_BASE')) {
 }
 
 if (!defined('LIREATE_TEAM_TEMPLATE_VERSION')) {
-    define('LIREATE_TEAM_TEMPLATE_VERSION', '20261202-cmsfooter1');
+    define('LIREATE_TEAM_TEMPLATE_VERSION', '20261202-cmsfooter2');
 }
 
 if (!defined('LIREATE_TEAM_METRIKA_ID')) {

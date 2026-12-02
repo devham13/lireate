@@ -57,7 +57,12 @@ function metrics(page) {
       const s = sb.getBoundingClientRect();
       if (s.width > 40 && s.left >= -2) sideR = s.right;
     }
-    const foot = document.querySelector('footer.lx-site-footer');
+    const foot =
+      document.querySelector('footer.lx-site-footer') ||
+      document.querySelector('footer.lx-patent-footer-bar') ||
+      document.querySelector('.container.content footer') ||
+      document.querySelector('body > footer') ||
+      document.querySelector('footer');
     const probe =
       document.querySelector('#lireate-home-light-v4 .hero .wrap') ||
       document.querySelector('.lh4-root .hero .wrap') ||
@@ -114,6 +119,18 @@ async function interceptPatches(context) {
       await route.fulfill({ status: 200, contentType: 'text/css; charset=utf-8', body: partnersCssBody });
     });
   }
+  for (const rel of [
+    'template/css/lireate-portfolio-light-v4.css',
+    'template/css/lireate-reviews-light-v4.css',
+  ]) {
+    const fp = path.join(REPO, rel);
+    if (!fs.existsSync(fp)) continue;
+    const body = fs.readFileSync(fp, 'utf8');
+    const name = path.basename(rel);
+    await context.route(`**/${name}**`, async (route) => {
+      await route.fulfill({ status: 200, contentType: 'text/css; charset=utf-8', body });
+    });
+  }
   await context.route('**/lireate-blog-article.css**', async (route) => {
     if (!blogArticleCssBody) {
       await route.continue();
@@ -159,30 +176,38 @@ async function discoverArticles(page) {
   }));
 }
 
+async function footerLocator(page) {
+  for (const sel of [
+    'footer.lx-site-footer',
+    'footer.lx-patent-footer-bar',
+    '.container.content footer',
+    'body > footer',
+    'footer',
+  ]) {
+    const loc = page.locator(sel).first();
+    if ((await loc.count()) > 0) return loc;
+  }
+  return page.locator('footer').last();
+}
+
 async function shotFooter(page, slug, w) {
   const h = w === 390 ? 844 : 900;
   await page.setViewportSize({ width: w, height: h });
-  const foot = page.locator('footer.lx-site-footer').first();
+  const foot = await footerLocator(page);
   await foot.scrollIntoViewIfNeeded({ timeout: 60000 });
+  await page.evaluate(() => {
+    const f =
+      document.querySelector('footer.lx-site-footer') ||
+      document.querySelector('footer.lx-patent-footer-bar') ||
+      document.querySelector('footer');
+    if (f) f.scrollIntoView({ block: 'end', inline: 'nearest' });
+  });
   await page.waitForTimeout(500);
-  const box = await foot.boundingBox();
   const m = await metrics(page);
   const file = path.join(outDir, `${slug}-${w}-${phase}.png`);
-  if (box && box.height > 20) {
-    await page.screenshot({
-      path: file,
-      clip: {
-        x: Math.max(0, box.x - 4),
-        y: Math.max(0, box.y - 8),
-        width: Math.min(w, box.width + 8),
-        height: Math.min(h - box.y, box.height + 16),
-      },
-    });
-  } else {
-    await page.screenshot({ path: file, fullPage: false });
-  }
+  await page.screenshot({ path: file, fullPage: false });
   const st = fs.existsSync(file) ? fs.statSync(file).size : 0;
-  return { slug, width: w, file, bytes: st, ...m };
+  return { slug, width: w, file, bytes: st, viewport: 'full', ...m };
 }
 
 async function shotArticleHero(page, slug, w) {
@@ -197,10 +222,16 @@ async function shotArticleHero(page, slug, w) {
   await page.screenshot({ path: file, fullPage: false });
   const grid = await page.evaluate(() => {
     const g = document.querySelector('.lireate-blog-grid');
+    const main = document.querySelector('.lireate-blog-main');
     const gr = g?.getBoundingClientRect();
-    return gr ? { left: Math.round(gr.left), width: Math.round(gr.width) } : null;
+    const mr = main?.getBoundingClientRect();
+    return {
+      grid: gr ? { left: Math.round(gr.left), width: Math.round(gr.width) } : null,
+      mainW: mr ? Math.round(mr.width) : null,
+      hScroll: document.documentElement.scrollWidth > window.innerWidth + 2,
+    };
   });
-  return { slug: slug.slug, width: w, file, grid };
+  return { slug: slug.slug, width: w, file, ...grid };
 }
 
 const browser = await chromium.launch({ headless: true });

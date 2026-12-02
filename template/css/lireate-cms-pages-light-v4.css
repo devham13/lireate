@@ -582,6 +582,46 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
     max-width: 100% !important;
     padding-inline: clamp(20px, 3vw, 48px);
   }
+
+  body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .page_container:has(.lireate-contacts-page),
+  body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .page_container:has(.lireate-partners-page) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.lireate-contacts-body:has(#leftSideBar) .page_container footer.lx-site-footer,
+  body.lireate-partners-body:has(#leftSideBar) .page_container footer.lx-site-footer {
+    padding-left: clamp(20px, 3vw, 48px) !important;
+    padding-right: clamp(20px, 3vw, 48px) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) .container.content footer:not(.lx-site-footer),
+  body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) .container.content footer:not(.lx-site-footer) {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: clamp(20px, 3vw, 48px);
+  }
+
+  body.lireate-svc-body.lxq-patent-tasks.lsv7-managed:has(#leftSideBar) footer.lx-patent-footer-bar,
+  body.lireate-svc-body:has(#leftSideBar) footer.lx-patent-footer-bar {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: clamp(20px, 3vw, 48px);
+    box-sizing: border-box;
+  }
   body.lireate-theme-light-v4:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner,
   body.lireate-team-body:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner,
   body.lireate-blog-body:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner {

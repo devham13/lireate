@@ -971,6 +971,8 @@ function lireate_blog_list_display_tag($tag)
 
 if (!function_exists('lireate_blog_list_resolve_tag_label')) {
 /**
+ * Подпись рубрики: имя категории из строки или справочника rubrics, не сырой id.
+ *
  * @param array<string, mixed> $row
  * @return string
  */

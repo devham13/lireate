@@ -463,6 +463,14 @@ body.lireate-partners-body:has(.lireate-partners-page) .container.content {
   html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .container.content:has(.lireate-partners-page) {
     padding-left: 0 !important;
   }
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .page_container:has(.lireate-partners-page) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body.lireate-partners-body.lsv7-managed footer.lx-site-footer {
+    padding-left: clamp(20px, 3vw, 48px) !important;
+    padding-right: clamp(20px, 3vw, 48px) !important;
+  }
 }
 
 @media (max-width: 1150px) {

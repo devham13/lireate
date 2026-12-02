@@ -891,21 +891,16 @@ section#articleBox:has(> .lireate-blog-page) {
 }
 
 /* =============================================================================
-   Article desktop layout: viewport-centered main column, TOC+MAX rail at right edge.
-   Chosen model: center of article column aligns with 50vw (visual screen center),
-   not the midpoint between sidebar and aside — aside stays pinned to the right rail.
+   Article desktop: полная ширина контент-панели справа от #leftSideBar (как /news).
+   Main ~820–900px @1440 + aside; без пустого поля справа.
    ============================================================================= */
 body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
-  --lb-article-col-max: 640px;
-  --lb-article-col-half: 320px;
-  --lb-aside-col-min: 240px;
-  --lb-aside-col-max: 300px;
-  --lb-grid-gap: clamp(20px, 2.2vw, 40px);
-  --lb-rail-pad-right: 12px;
-  --lb-article-rail-left: max(
-    16px,
-    calc(50vw - var(--lb-article-col-half) - var(--lsv7-width, 270px) - var(--lb-grid-gap))
-  );
+  --lb-aside-col-min: 200px;
+  --lb-aside-col-max: 220px;
+  --lb-grid-gap: clamp(24px, 3vw, 48px);
+  --lb-content-pad-x: clamp(20px, 3vw, 48px);
+  --lb-article-main-max: 920px;
+  --lb-rail-pad-right: var(--lb-content-pad-x);
 }
 
 @media (min-width: 1024px) {
@@ -939,8 +934,8 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     margin-right: 0 !important;
     padding-top: 32px;
     padding-bottom: 0;
-    padding-left: 0 !important;
-    padding-right: var(--lb-rail-pad-right, 12px) !important;
+    padding-left: var(--lb-content-pad-x) !important;
+    padding-right: var(--lb-content-pad-x) !important;
     box-sizing: border-box;
   }
 
@@ -950,12 +945,7 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     width: 100%;
     margin: 0;
     display: grid;
-    /* col3: elastic gap; col4: aside flush to page right rail (page padding = viewport inset). */
-    grid-template-columns:
-      var(--lb-article-rail-left)
-      minmax(0, var(--lb-article-col-max))
-      minmax(0, 1fr)
-      minmax(var(--lb-aside-col-min), var(--lb-aside-col-max));
+    grid-template-columns: minmax(0, 1fr) minmax(var(--lb-aside-col-min), var(--lb-aside-col-max));
     column-gap: var(--lb-grid-gap);
     row-gap: 40px;
     align-items: start;
@@ -963,16 +953,16 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
 
   #articleBox .lireate-blog-page .lireate-blog-main,
   .lireate-blog-page > .lireate-blog-grid > .lireate-blog-main {
-    grid-column: 2;
+    grid-column: 1;
     min-width: 0;
-    max-width: var(--lb-article-col-max);
+    max-width: min(var(--lb-article-main-max), 100%);
     width: 100%;
   }
 
   #articleBox .lireate-blog-page .lireate-blog-aside,
   .lireate-blog-page > .lireate-blog-grid > .lireate-blog-aside {
     display: flex;
-    grid-column: 4;
+    grid-column: 2;
     justify-self: stretch;
     width: 100%;
     max-width: var(--lb-aside-col-max);
@@ -995,13 +985,20 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   .lireate-blog-page > .lireate-blog-breadcrumbs,
   .lireate-blog-page > .lireate-blog-service-hub,
   .lireate-blog-page > .lireate-blog-related {
-    max-width: var(--lb-article-col-max);
-    width: min(var(--lb-article-col-max), 100%);
-    margin-left: var(--lb-article-rail-left);
-    margin-right: auto;
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
     padding-left: 0;
     padding-right: 0;
     box-sizing: border-box;
+  }
+
+  #articleBox .lireate-blog-page .lireate-blog-collage-hero,
+  #articleBox .lireate-blog-page .lireate-blog-collage-hero img,
+  .lireate-blog-page .lireate-blog-main .lireate-blog-collage-hero {
+    width: 100%;
+    max-width: 100%;
   }
 
   #articleBox .lireate-blog-page .lireate-blog-prose,
@@ -1011,9 +1008,29 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   }
 }
 
+@media (min-width: 1800px) {
+  body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
+    --lb-article-main-max: 1040px;
+    --lb-aside-col-max: 280px;
+  }
+}
+
 @media (max-width: 1023px) {
   body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     --lb-rail-pad-right: clamp(16px, 3vw, 28px);
+  }
+
+  body.lireate-blog-body:has(#articleBox .lireate-blog-page) .lireate-blog-page {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    overflow-x: clip;
+  }
+
+  body.lireate-blog-body:has(#articleBox .lireate-blog-page) .lireate-blog-prose img,
+  body.lireate-blog-body:has(#articleBox .lireate-blog-page) .lireate-blog-collage-hero,
+  body.lireate-blog-body:has(#articleBox .lireate-blog-page) .lireate-blog-collage-hero img {
+    max-width: 100% !important;
+    height: auto !important;
   }
 }
 
