@@ -958,6 +958,17 @@ function lireate_blog_list_excerpt_from_row($row)
 }
 }
 
+if (!function_exists('lireate_blog_list_display_tag')) {
+function lireate_blog_list_display_tag($tag)
+{
+    $t = trim((string) $tag);
+    if ($t === '' || preg_match('/^\d+$/', $t)) {
+        return '';
+    }
+    return $t;
+}
+}
+
 if (!function_exists('lireate_blog_list_normalize_row')) {
 function lireate_blog_list_normalize_row($row)
 {
