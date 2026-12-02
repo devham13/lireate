@@ -312,3 +312,52 @@ body.registraciya-landing-body #reviews.lx-section {
   padding-top: 2.5rem;
   padding-bottom: 2rem;
 }
+
+/* Вертикальные обложки видеоотзывов (9:16), 1.2–1.5 карточки на 390px */
+body.registraciya-landing-body .lx-reviews-rail-track {
+  gap: 14px;
+}
+body.registraciya-landing-body .lx-review-frame {
+  flex: 0 0 clamp(228px, 68vw, 280px);
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-card {
+  min-height: 0;
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-chat-preview {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  background: #0b1220;
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-video-poster,
+body.registraciya-landing-body .lx-review-frame--video .lx-review-video-poster picture {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-video-poster img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center center;
+  background: #0b1220;
+}
+body.registraciya-landing-body .lx-review-frame--video .lx-review-video-play {
+  top: 50%;
+  z-index: 2;
+}
+body.registraciya-landing-body .lx-review-tag-pill,
+body.registraciya-landing-body .lx-review-author {
+  position: relative;
+  z-index: 2;
+}
+body.registraciya-landing-body .lx-reviews-rail-viewport {
+  scroll-snap-type: x mandatory;
+}
+body.registraciya-landing-body .lx-review-frame {
+  scroll-snap-align: start;
+}

@@ -177,8 +177,13 @@ foreach ($items as $idx => $item) :
         $embed = isset($item['embed_url']) ? $item['embed_url'] : ('https://www.youtube.com/embed/' . $vid);
         $watch = isset($item['watch_url']) ? $item['watch_url'] : ($vid ? 'https://www.youtube.com/watch?v=' . $vid : $source);
         $poster = isset($item['poster_url']) ? $item['poster_url'] : '';
+        $poster_jpg = isset($item['poster_url_jpg']) ? $item['poster_url_jpg'] : '';
         if ($poster && strpos($poster, '/template/') === 0 && $vid) {
             $poster = 'https://i.ytimg.com/vi/' . $vid . '/hqdefault.jpg';
+            $poster_jpg = '';
+        }
+        if ($poster_jpg === '' && $poster !== '' && preg_match('/\.webp(\?|$)/i', $poster)) {
+            $poster_jpg = preg_replace('/\.webp(\?.*)?$/i', '.jpg$1', $poster);
         }
         $case = isset($item['case_line']) ? $item['case_line'] : 'Видеоотзыв клиента LIREATE';
         $preview = lx_review_excerpt($case, 120);
@@ -202,7 +207,14 @@ foreach ($items as $idx => $item) :
             aria-haspopup="dialog" aria-label="Открыть видеоотзыв <?php echo htmlspecialchars($author, ENT_QUOTES, 'UTF-8'); ?>">
             <div class="lx-review-chat-preview">
               <?php if ($poster) : ?>
-              <div class="lx-review-video-poster"><img src="<?php echo htmlspecialchars($poster, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars('Видеоотзыв: ' . $author, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" width="280" height="360"></div>
+              <div class="lx-review-video-poster">
+                <picture>
+                  <?php if ($poster_jpg !== '' && $poster !== $poster_jpg) : ?>
+                  <source type="image/webp" srcset="<?php echo htmlspecialchars($poster, ENT_QUOTES, 'UTF-8'); ?>">
+                  <?php endif; ?>
+                  <img src="<?php echo htmlspecialchars($poster_jpg !== '' ? $poster_jpg : $poster, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars('Видеоотзыв: ' . $author, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" decoding="async" width="360" height="640">
+                </picture>
+              </div>
               <?php endif; ?>
               <span class="lx-review-video-play" aria-hidden="true">▶</span>
             </div>
