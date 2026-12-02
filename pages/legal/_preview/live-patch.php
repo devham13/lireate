@@ -24,6 +24,19 @@ function lireate_legal_preview_extract_txt_content($html)
 }
 }
 
+if (!function_exists('lireate_legal_preview_prime_cms_html')) {
+/**
+ * Извлечь HTML документа из live-снимка до рендера оболочки (нужно для lireate_legal_page_html()).
+ */
+function lireate_legal_preview_prime_cms_html($snapshot_html, $slug)
+{
+    $inner = lireate_legal_preview_extract_txt_content($snapshot_html);
+    $GLOBALS['lireate_legal_preview_slug'] = (string) $slug;
+    $GLOBALS['lireate_legal_preview_html'] = $inner;
+    return $inner;
+}
+}
+
 if (!function_exists('lireate_legal_preview_patch_html')) {
 function lireate_legal_preview_patch_html($html, $inner_html, $slug)
 {
@@ -32,7 +45,9 @@ function lireate_legal_preview_patch_html($html, $inner_html, $slug)
         return $html;
     }
     $GLOBALS['lireate_legal_preview_slug'] = $slug;
-    $GLOBALS['lireate_legal_preview_html'] = lireate_legal_preview_extract_txt_content($html);
+    if (!isset($GLOBALS['lireate_legal_preview_html']) || $GLOBALS['lireate_legal_preview_html'] === '') {
+        $GLOBALS['lireate_legal_preview_html'] = lireate_legal_preview_extract_txt_content($html);
+    }
 
     if (!preg_match('/<div class="page_container">/iu', $html, $m, PREG_OFFSET_CAPTURE)) {
         return $html;

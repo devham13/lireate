@@ -14,7 +14,7 @@ ln -sfn "$ROOT/template/css/lireate-light-v4.css" "$DOCROOT/template/css/lireate
 ln -sfn "$ROOT/template/css/lireate-cms-pages-light-v4.css" "$DOCROOT/template/css/lireate-cms-pages-light-v4.css"
 ln -sfn "$ROOT/template/js/lireate-light-v4.js" "$DOCROOT/template/js/lireate-light-v4.js"
 ln -sfn "$ROOT/template/page/news" "$DOCROOT/template/page/news"
-for f in lireate-blog-load.php lireate-blog-lib.php lireate-blog-site-footer.inc.php lireate-blog-footer-light-v4.css; do
+for f in lireate-blog-load.php lireate-blog-lib.php lireate-blog-site-footer.inc.php lireate-blog-footer.css lireate-blog-footer-light-v4.css; do
   ln -sfn "$ROOT/pages/blog/_shared/$f" "$DOCROOT/pages/blog/_shared/$f" 2>/dev/null || true
 done
 ln -sfn "$ROOT/pages/services/_shared/lireate-service-footer.inc.php" "$DOCROOT/pages/services/_shared/lireate-service-footer.inc.php" 2>/dev/null || true

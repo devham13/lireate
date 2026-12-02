@@ -15,6 +15,7 @@ $ll_assets = LIREATE_LEGAL_ASSETS_BASE;
 $ll_v = LIREATE_LEGAL_TEMPLATE_VERSION;
 $ll_title = lireate_legal_page_title($ll_slug);
 $ll_body = lireate_legal_prepare_doc_html(lireate_legal_page_html());
+$ll_footer_base_css = '/template/page/news/lireate-blog-footer.css';
 $ll_footer_css = defined('LIREATE_LEGAL_FOOTER_CSS_HREF')
     ? LIREATE_LEGAL_FOOTER_CSS_HREF
     : '/template/page/news/lireate-blog-footer-light-v4.css';
@@ -25,6 +26,7 @@ $ll_policy_active = ($ll_slug === LIREATE_LEGAL_POLICY_SLUG);
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?php echo lireate_legal_h($ll_assets); ?>/lireate-legal.css?v=<?php echo lireate_legal_h($ll_v); ?>">
+<link rel="stylesheet" href="<?php echo lireate_legal_h($ll_footer_base_css); ?>?v=<?php echo lireate_legal_h($ll_v); ?>">
 <link rel="stylesheet" href="<?php echo lireate_legal_h($ll_footer_css); ?>?v=<?php echo lireate_legal_h($ll_v); ?>">
 <link rel="stylesheet" href="/template/css/lireate-light-v4.css?v=<?php echo lireate_legal_h($ll_v); ?>"><!-- lireate_cms_light_v4 -->
 <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo lireate_legal_h($ll_v); ?>">

@@ -30,7 +30,12 @@ $html = file_get_contents($snapshot);
 $html = preg_replace('/<base\b[^>]*>/i', '', $html);
 $html = lireate_legal_preview_absolutize_root_urls($html, $cms_origin);
 
-$GLOBALS['lireate_legal_preview_slug'] = 'private_data';
+$doc_html = lireate_legal_preview_prime_cms_html($html, 'private_data');
+if ($doc_html === '') {
+    header('Content-Type: text/plain; charset=utf-8', true, 503);
+    echo "Could not extract txt-content from private_data snapshot.\n";
+    exit(1);
+}
 
 ob_start();
 include dirname(__DIR__) . '/_shared/lireate-legal-page.inc.php';

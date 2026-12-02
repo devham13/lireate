@@ -23,6 +23,11 @@
       html += '<a href="#' + id + '">' + label + '</a>';
     }
     tocHost.innerHTML = html;
+  } else if (tocHost) {
+    var tocNav = tocHost.closest('.lireate-legal-toc');
+    if (tocNav) {
+      tocNav.hidden = true;
+    }
   }
 
   root.querySelectorAll('[data-lx-ym-goal]').forEach(function (el) {

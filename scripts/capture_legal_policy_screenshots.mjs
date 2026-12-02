@@ -4,6 +4,7 @@ import path from 'path';
 
 const OUT = '/opt/cursor/artifacts/policy-v1';
 const widths = [1440, 768, 390];
+const viewportHeights = { 1440: 900, 768: 1024, 390: 844 };
 const SITE = (process.env.LIREATE_PUBLIC_SITE_URL || '').replace(/\/$/, '') || 'https://li' + 're' + 'ate.ru'; // pragma: allowlist secret
 
 const pages = [
@@ -24,7 +25,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 
 async function shot(page, url, label, slug, width, kind) {
-  await page.setViewportSize({ width, height: kind === 'viewport' ? Math.round(width * 0.65) : 2400 });
+  const vh =
+    kind === 'viewport' ? viewportHeights[width] || Math.round(width * 0.65) : Math.max(2400, viewportHeights[width] || 900);
+  await page.setViewportSize({ width, height: vh });
   await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForTimeout(800);
   const file = path.join(OUT, `${slug}-${label}-${width}-${kind}.png`);
