@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -45,6 +46,8 @@ VK_CLIP_OVERRIDE = {
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
+FRAME_PERCENTS = (0.20, 0.25, 0.30, 0.35, 0.40)
+
 
 def vk_watch(vk_ref: str) -> str:
     oid, vid = vk_ref.split("_", 1)
@@ -84,18 +87,42 @@ def vk_urls(vk_ref: str) -> dict[str, str]:
     }
 
 
+def probe_duration(video: Path) -> float:
+    try:
+        out = subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(video),
+            ],
+            stderr=subprocess.DEVNULL,
+            timeout=30,
+        )
+        return max(3.0, float(out.decode().strip()))
+    except Exception:
+        return 60.0
+
+
 def download_video(url: str, dest: Path) -> bool:
+    cmd = [
+        str(YTDLP),
+        "-f",
+        "best[height<=720]/best",
+        "--no-playlist",
+        "-o",
+        str(dest),
+        url,
+    ]
+    if "youtube.com" in url or "youtu.be" in url:
+        cmd[1:1] = ["--extractor-args", "youtube:player_client=android,web"]
     try:
         subprocess.check_call(
-            [
-                str(YTDLP),
-                "-f",
-                "best[height<=720]/best",
-                "--no-playlist",
-                "-o",
-                str(dest),
-                url,
-            ],
+            cmd,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             timeout=600,
@@ -105,54 +132,92 @@ def download_video(url: str, dest: Path) -> bool:
         return False
 
 
-def extract_frame_jpegs(video: Path, out_dir: Path, n: int = 12) -> list[Path]:
+def download_youtube_thumb(yid: str, dest: Path) -> bool:
+    for url in (
+        "https://i.ytimg.com/vi/%s/hqdefault.jpg" % yid,
+        "https://i.ytimg.com/vi/%s/mqdefault.jpg" % yid,
+    ):
+        try:
+            urllib.request.urlretrieve(url, dest)
+            if dest.stat().st_size > 3000:
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def extract_frames_at_percents(video: Path, out_dir: Path) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    pattern = str(out_dir / "f_%03d.jpg")
-    subprocess.check_call(
-        [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(video),
-            "-vf",
-            "fps=%f" % max(0.15, n / 120.0),
-            "-frames:v",
-            str(n),
-            "-q:v",
-            "3",
-            pattern,
-        ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    return sorted(out_dir.glob("f_*.jpg"))
+    dur = probe_duration(video)
+    paths: list[Path] = []
+    for i, pct in enumerate(FRAME_PERCENTS):
+        t = max(0.3, dur * pct)
+        dest = out_dir / ("p_%02d.jpg" % i)
+        subprocess.check_call(
+            [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                "%.3f" % t,
+                "-i",
+                str(video),
+                "-frames:v",
+                "1",
+                "-q:v",
+                "2",
+                str(dest),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if dest.is_file() and dest.stat().st_size > 800:
+            paths.append(dest)
+    return paths
+
+
+def load_bgr(path: Path):
+    data = np.fromfile(str(path), dtype=np.uint8)
+    return cv2.imdecode(data, cv2.IMREAD_COLOR)
 
 
 def load_gray(path: Path):
     data = np.fromfile(str(path), dtype=np.uint8)
-    img = cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
-    return img
+    return cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
+
+
+def pink_ratio(bgr) -> float:
+    if bgr is None:
+        return 0.0
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    # розовый / magenta слайд
+    mask1 = cv2.inRange(hsv, (140, 40, 80), (175, 255, 255))
+    mask2 = cv2.inRange(hsv, (0, 40, 80), (12, 255, 255))
+    return float((mask1 | mask2).mean() / 255.0)
 
 
 def frame_score(path: Path) -> float:
     img = load_gray(path)
+    bgr = load_bgr(path)
     if img is None:
         return -1e9
     h, w = img.shape
     score = float(cv2.Laplacian(img, cv2.CV_64F).var())
     white = float((img > 225).mean())
-    score -= white * 800.0
+    score -= white * 700.0
+    score -= pink_ratio(bgr) * 5000.0
+    cy0, cy1 = int(h * 0.15), int(h * 0.88)
+    cx0, cx1 = int(w * 0.12), int(w * 0.88)
+    crop = img[cy0:cy1, cx0:cx1]
+    if crop.size:
+        score -= float((crop > 235).mean()) * 1000.0
     cascade_path = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
     if cascade_path.is_file():
         cascade = cv2.CascadeClassifier(str(cascade_path))
-        faces = cascade.detectMultiScale(img, 1.2, 4, minSize=(40, 40))
-        score += len(faces) * 2500.0
-    # штраф за «лист бумаги» — много белого по центру
-    cy0, cy1 = int(h * 0.2), int(h * 0.85)
-    cx0, cx1 = int(w * 0.15), int(w * 0.85)
-    crop = img[cy0:cy1, cx0:cx1]
-    if crop.size:
-        score -= float((crop > 235).mean()) * 1200.0
+        faces = cascade.detectMultiScale(img, 1.15, 5, minSize=(48, 48))
+        score += len(faces) * 2000.0
+    # горизонтальный кадр с логотипом / лицом предпочтительнее «титула»
+    if w > h * 1.12:
+        score += 150.0
     return score
 
 
@@ -170,14 +235,36 @@ def rounded_rect_mask(size: tuple[int, int], radius: int) -> Image.Image:
     return m
 
 
+def brand_background() -> Image.Image:
+    bg = Image.new("RGB", (W, H), "#141a2e")
+    overlay = Image.new("RGBA", (W, H))
+    ov_draw = ImageDraw.Draw(overlay)
+    for row in range(H):
+        t = row / float(H)
+        r = int(20 + 12 * (1 - t))
+        g = int(24 + 10 * (1 - t))
+        b = int(44 + 18 * (1 - t))
+        a = 255
+        if row < int(H * 0.35):
+            r = min(255, r + int(35 * (1 - t)))
+        ov_draw.line([(0, row), (W, row)], fill=(r, g, b, a))
+    accent = Image.new("RGBA", (W, H), (227, 32, 32, 0))
+    ad = ImageDraw.Draw(accent)
+    ad.ellipse((W - 280, -80, W + 120, 320), fill=(227, 32, 32, 42))
+    ad.ellipse((-120, H - 320, 200, H + 80), fill=(58, 134, 255, 36))
+    base = Image.alpha_composite(bg.convert("RGBA"), overlay)
+    base = Image.alpha_composite(base, accent)
+    return base.convert("RGB")
+
+
 def draw_brand_header(draw: ImageDraw.ImageDraw, y: int) -> None:
-    f_logo = ImageFont.truetype(FONT_BOLD, 46)
-    f_sub = ImageFont.truetype(FONT_BOLD, 22)
-    x = 48
+    f_logo = ImageFont.truetype(FONT_BOLD, 44)
+    f_sub = ImageFont.truetype(FONT_BOLD, 24)
+    x = 44
     draw.text((x, y), "L", font=f_logo, fill="#E32020")
     bbox = draw.textbbox((x, y), "L", font=f_logo)
-    draw.text((bbox[2] - 6, y), "IREATE", font=f_logo, fill="#FFFFFF")
-    draw.text((x, y + 58), "ОТЗЫВ КЛИЕНТА", font=f_sub, fill="#F3F8FF")
+    draw.text((bbox[2] - 4, y), "IREATE", font=f_logo, fill="#FFFFFF")
+    draw.text((x, y + 56), "ОТЗЫВ КЛИЕНТА", font=f_sub, fill="#F3F8FF")
 
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
@@ -194,50 +281,45 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont
             cur = w
     if cur:
         lines.append(cur)
-    return lines[:3]
+    return lines[:4]
+
+
+def paste_with_shadow(base: Image.Image, fitted: Image.Image, px: int, py: int, radius: int = 20) -> None:
+    shadow = Image.new("RGBA", fitted.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    sd.rounded_rectangle((0, 0, fitted.width, fitted.height), radius=radius, fill=(0, 0, 0, 160))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(10))
+    base.paste(shadow, (px + 6, py + 8), shadow)
+    mask = rounded_rect_mask(fitted.size, radius)
+    base.paste(fitted, (px, py), mask)
 
 
 def compose_horizontal(frame_path: Path, client: str) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
     fw, fh = frame.size
-
-    bg = ImageOps.fit(frame, (W, H), method=Image.Resampling.LANCZOS)
-    bg = bg.filter(ImageFilter.GaussianBlur(28))
-    overlay = Image.new("RGBA", (W, H))
-    ov_draw = ImageDraw.Draw(overlay)
-    for row in range(H):
-        t = row / float(H)
-        r = int(31 + (227 - 31) * (1 - t) * 0.35)
-        g = int(33 + (32 - 33) * (1 - t) * 0.35)
-        b = int(44 + (32 - 44) * (1 - t) * 0.35)
-        a = int(140 + 90 * t)
-        ov_draw.line([(0, row), (W, row)], fill=(r, g, b, a))
-    bg = Image.alpha_composite(bg.convert("RGBA"), overlay).convert("RGB")
-
+    bg = brand_background()
     draw = ImageDraw.Draw(bg)
-    draw_brand_header(draw, 56)
+    draw_brand_header(draw, 48)
 
-    box_w = 632
-    box_h = int(box_w * fh / max(fw, 1))
-    box_h = min(box_h, 420)
-    if box_h < 200:
-        box_h = 220
+    box_w = 624
+    box_h = 500
     fitted = ImageOps.contain(frame, (box_w, box_h), Image.Resampling.LANCZOS)
     px = (W - fitted.width) // 2
-    py = 200 + (420 - fitted.height) // 2
-    mask = rounded_rect_mask(fitted.size, 18)
-    bg.paste(fitted, (px, py), mask)
+    py = 200 + (box_h - fitted.height) // 2
+    paste_with_shadow(bg, fitted, px, py)
 
-    f_client = ImageFont.truetype(FONT_REG, 26)
-    lines = wrap_text(draw, client, f_client, W - 96)
-    ty = 680
+    f_client = ImageFont.truetype(FONT_REG, 24)
+    lines = wrap_text(draw, client, f_client, W - 88)
+    line_h = 32
+    block_h = line_h * len(lines)
+    ty = H - 48 - block_h
     for line in lines:
-        draw.text((48, ty), line, font=f_client, fill="#FFFFFF")
-        ty += 34
+        draw.text((44, ty), line, font=f_client, fill="#FFFFFF")
+        ty += line_h
     return bg
 
 
-def compose_vertical_native(frame_path: Path) -> Image.Image:
+def compose_vertical_clip(frame_path: Path) -> Image.Image:
     frame = Image.open(frame_path).convert("RGB")
     fw, fh = frame.size
     if fh >= fw:
@@ -246,8 +328,8 @@ def compose_vertical_native(frame_path: Path) -> Image.Image:
 
 
 def save_pair(img: Image.Image, webp: Path, jpg: Path) -> None:
-    img.save(jpg, "JPEG", quality=84, optimize=True)
-    img.save(webp, "WEBP", quality=82, method=6)
+    img.save(jpg, "JPEG", quality=86, optimize=True)
+    img.save(webp, "WEBP", quality=84, method=6)
 
 
 def main() -> int:
@@ -256,9 +338,13 @@ def main() -> int:
     if WORK.exists():
         shutil.rmtree(WORK)
     WORK.mkdir(parents=True, exist_ok=True)
+    only = os.environ.get("LIREATE_COVERS_ONLY", "").strip()
+    only_set = {s.strip() for s in only.split(",") if s.strip()}
 
     for item in reviews.get("items", []):
         rid = item.get("id", "")
+        if only_set and rid not in only_set:
+            continue
         author = item.get("author", "Клиент")
         url = media_url(item)
         if not url:
@@ -270,40 +356,50 @@ def main() -> int:
             item.update(vk_urls(vk_ref))
             item.pop("youtube_id", None)
 
+        is_native_clip = rid in VK_CLIP_OVERRIDE
+        webp = COVERS_DIR / ("%s.webp" % rid)
+        if is_native_clip and webp.is_file() and os.environ.get("LIREATE_COVERS_FORCE_CLIPS") != "1":
+            print("skip native clip", rid)
+            continue
+
         item_dir = WORK / rid
         item_dir.mkdir(parents=True, exist_ok=True)
         video = item_dir / "video.mp4"
-        if not download_video(url, video):
+        frame_path: Path | None = None
+
+        if download_video(url, video):
+            frames = extract_frames_at_percents(video, item_dir / "frames")
+            if frames:
+                frame_path = pick_best_frame(frames)
+        yid = item.get("youtube_id")
+        if frame_path is None and yid:
+            thumb = item_dir / "yt_thumb.jpg"
+            if download_youtube_thumb(yid, thumb):
+                frame_path = thumb
+
+        if frame_path is None:
             print("fail download", rid)
             continue
 
-        frames = extract_frame_jpegs(video, item_dir / "frames")
-        if not frames:
-            print("fail frames", rid)
-            continue
-        best = pick_best_frame(frames)
-        is_clip = rid in VK_CLIP_OVERRIDE
-        probe = Image.open(best)
-        vertical_native = is_clip or probe.height > probe.width * 1.05
-
-        if vertical_native:
-            out = compose_vertical_native(best)
+        if is_native_clip:
+            out = compose_vertical_clip(frame_path)
+            mode = "clip"
         else:
-            out = compose_horizontal(best, author)
+            out = compose_horizontal(frame_path, author)
+            mode = "tpl"
 
-        webp = COVERS_DIR / ("%s.webp" % rid)
         jpg = COVERS_DIR / ("%s.jpg" % rid)
         save_pair(out, webp, jpg)
         item["poster_url"] = "%s/%s.webp" % (PUBLIC_PREFIX, rid)
         item["poster_url_jpg"] = "%s/%s.jpg" % (PUBLIC_PREFIX, rid)
         if vk_ref and not item.get("date"):
             item["date"] = "2020-02-01"
-        print("ok", rid, "clip" if is_clip else "tpl")
+        print("ok", rid, mode)
 
     reviews["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     reviews["notes"] = (
         "Видеоотзывы: VK (video_ext), Rutube (play/embed) при точном совпадении на канале Лирейт; "
-        "обложки 720×1280. YouTube — если нет пары VK/Rutube."
+        "обложки 720×1280 (шаблон LIREATE + contain-кадр). YouTube — если нет пары VK/Rutube."
     )
     REVIEWS_JSON.write_text(json.dumps(reviews, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0

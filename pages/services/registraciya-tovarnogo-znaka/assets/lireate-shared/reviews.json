@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-02",
-  "notes": "Видеоотзывы: VK (video_ext), Rutube (play/embed) при точном совпадении на канале Лирейт; обложки 720×1280. YouTube — если нет пары VK/Rutube.",
+  "notes": "Видеоотзывы: VK (video_ext), Rutube (play/embed) при точном совпадении на канале Лирейт; обложки 720×1280 (шаблон LIREATE + contain-кадр). YouTube — если нет пары VK/Rutube.",
   "items": [
     {
       "id": "video-AEzy1-l7Ca8",
