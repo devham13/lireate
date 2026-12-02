@@ -345,7 +345,7 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
 
 <script>window.lireateHomeProcessStages=<?php echo json_encode($lh_stages, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;</script>
 <script>
-(function(){function s(f){var c=f.querySelector(".lireate-consent-marketing-combined"),m=f.querySelector('input[name="consent_marketing_data"]'),a=f.querySelector('input[name="consent_ads"]');if(!c||!m||!a)return;if(c.checked){m.disabled=false;a.disabled=false;m.value="1";a.value="1";}else{m.disabled=true;a.disabled=true;m.value="";a.value="";}}function b(f){var c=f&&f.querySelector(".lireate-consent-marketing-combined");if(!c)return;c.addEventListener("change",function(){s(f);});s(f);}document.addEventListener("DOMContentLoaded",function(){var f=document.getElementById("lh4-lead-form");if(f)b(f);var ext="/template/js/lireate-home-consent-marketing.js?v=20261125e";var e=document.createElement("script");e.src=ext;e.onerror=function(){};document.body.appendChild(e);});})();
+/* marketing consent checkbox removed: hidden fields stay disabled off in PHP markup */
 </script>
 <?php if (!$lh_preview) : ?>
 <script>window.lireateMailSpamGuard=<?php echo json_encode($lh_spam_guard); ?>;</script>

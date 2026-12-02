@@ -43,7 +43,6 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
         <input id="lf-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
         <?php
         $lx_consent_pd_id = 'lf-consent';
-        $lx_consent_hide_marketing_checkbox = true;
         if (!function_exists('lireate_lead_consent_fields_path')) {
             $lx_resolve = dirname(__DIR__) . '/lireate-lead-consent-resolve.inc.php';
             if (is_file($lx_resolve)) {

@@ -18,6 +18,10 @@ if ($uri === '/__consent/modal-patent' || $uri === '/__consent/modal-patent/') {
     include __DIR__ . '/modal-patent.php';
     return true;
 }
+if ($uri === '/__consent/home-lead' || $uri === '/__consent/home-lead/') {
+    include __DIR__ . '/home-lead.php';
+    return true;
+}
 
 $path = $root . $uri;
 if ($uri !== '/' && is_file($path)) {
