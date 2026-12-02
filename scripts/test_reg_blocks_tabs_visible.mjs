@@ -12,11 +12,126 @@ const tabs = [
   { id: 'lx-reg-brand-tab-franchise', key: 'franchise' },
 ];
 
+const MIN_TAB_CONTRAST = 4.5;
+
+function parseRgb(css) {
+  if (!css) return null;
+  const m = css.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+
+function luminance([r, g, b]) {
+  const lin = [r, g, b].map((c) => {
+    const x = c / 255;
+    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatio(fg, bg) {
+  const L1 = luminance(fg);
+  const L2 = luminance(bg);
+  const lighter = Math.max(L1, L2);
+  const darker = Math.min(L1, L2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 const browser = await puppeteer.launch({
   executablePath: chrome,
   headless: true,
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 });
+
+async function assertActiveTabContrast(page, vpTag, variant) {
+  const sample = await page.evaluate(() => {
+    function parseRgb(css) {
+      if (!css) return null;
+      const m = css.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      if (!m) return null;
+      return [Number(m[1]), Number(m[2]), Number(m[3])];
+    }
+    function effectiveBg(el) {
+      let node = el;
+      while (node && node !== document.documentElement) {
+        const bg = getComputedStyle(node).backgroundColor;
+        const rgb = parseRgb(bg);
+        if (rgb && !bg.includes('0, 0, 0)') && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+          const alpha = bg.match(/rgba\([^)]+,\s*([\d.]+)\)/);
+          if (alpha && parseFloat(alpha[1]) < 0.05) {
+            node = node.parentElement;
+            continue;
+          }
+          return { rgb, css: bg };
+        }
+        node = node.parentElement;
+      }
+      return { rgb: [255, 255, 255], css: 'white' };
+    }
+    const input = document.querySelector(
+      '#brand-benefits .lx-reg-brand-input:checked'
+    );
+    if (!input) return { error: 'no checked input' };
+    const tab = document.querySelector(`label[for="${input.id}"]`);
+    if (!tab) return { error: 'no active tab label' };
+    const title = tab.querySelector('.lx-reg-brand-tab-title') || tab;
+    const fg = parseRgb(getComputedStyle(title).color);
+    const tabStyle = getComputedStyle(tab);
+    const tabBg = tabStyle.backgroundColor;
+    const tabBgImage = tabStyle.backgroundImage || '';
+    let bgInfo = effectiveBg(tab);
+    const tabBgRgb = parseRgb(tabBg);
+    const hasRedGradient =
+      tabBgImage !== 'none' &&
+      tabBgImage.includes('gradient') &&
+      (tabBgImage.includes('227, 32, 32') ||
+        tabBgImage.includes('215, 25, 32') ||
+        tabBgImage.includes('e32020') ||
+        tabBgImage.includes('d71920'));
+    if (hasRedGradient) {
+      bgInfo = { rgb: [215, 25, 32], css: tabBgImage };
+    } else if (tabBgRgb && tabBg !== 'transparent' && tabBg !== 'rgba(0, 0, 0, 0)') {
+      bgInfo = { rgb: tabBgRgb, css: tabBg };
+    }
+    const tabTransparent =
+      !hasRedGradient &&
+      (!tabBgRgb ||
+        tabBg === 'transparent' ||
+        tabBg === 'rgba(0, 0, 0, 0)' ||
+        (tabBg.match(/rgba/) && parseFloat(tabBg.split(',').pop()) < 0.08));
+    if (tabTransparent) {
+      const ind = document.querySelector('#brand-benefits .lx-reg-brand-tab-indicator');
+      if (ind) {
+        const ir = ind.getBoundingClientRect();
+        const tr = tab.getBoundingClientRect();
+        const overlaps =
+          ir.width > 8 &&
+          ir.height > 8 &&
+          ir.left < tr.right - 2 &&
+          ir.right > tr.left + 2 &&
+          ir.top < tr.bottom - 2 &&
+          ir.bottom > tr.top + 2;
+        const indVis = parseFloat(getComputedStyle(ind).opacity) > 0.35;
+        if (overlaps && indVis) {
+          bgInfo = { rgb: [215, 25, 32], css: '#d71920 (indicator)' };
+        }
+      }
+    }
+    return {
+      text: (title.textContent || '').trim(),
+      fg,
+      bg: bgInfo.rgb,
+      bgCss: bgInfo.css,
+    };
+  });
+  assert.ok(!sample.error, `regv=${variant} ${vpTag}: ${sample.error}`);
+  assert.ok(sample.fg && sample.bg, `regv=${variant} ${vpTag}: missing colors`);
+  const ratio = contrastRatio(sample.fg, sample.bg);
+  assert.ok(
+    ratio >= MIN_TAB_CONTRAST,
+    `regv=${variant} ${vpTag} active tab "${sample.text}" contrast ${ratio.toFixed(2)} < ${MIN_TAB_CONTRAST} (fg rgb ${sample.fg} bg ${sample.bgCss})`
+  );
+}
 
 async function assertTabsLabels390(page, variant) {
   const issues = await page.evaluate(() => {
@@ -126,6 +241,9 @@ for (const variant of variants) {
       if (vp.tag === '390' && variant !== 'd') {
         await assertTabsLabels390(page, variant);
       }
+      if (variant === 'c' && (vp.tag === '390' || vp.tag === '1440')) {
+        await assertActiveTabContrast(page, vp.tag, variant);
+      }
       for (const tab of tabs) {
         const label = await page.$(`label[for="${tab.id}"]`);
         assert.ok(label, `regv=${variant} missing label ${tab.id}`);
@@ -133,6 +251,9 @@ for (const variant of variants) {
         await new Promise((r) => setTimeout(r, 450));
         if (vp.tag === '390' && variant !== 'd') {
           await assertTabsLabels390(page, variant);
+        }
+        if (variant === 'c' && (vp.tag === '390' || vp.tag === '1440')) {
+          await assertActiveTabContrast(page, vp.tag, variant);
         }
         const { count, mode } = await countVisible(page);
         assert.equal(count, 1, `regv=${variant} ${vp.tag} tab ${tab.key}: expected 1 panel (${mode}), got ${count}`);
@@ -152,6 +273,19 @@ for (const variant of variants) {
   });
   await new Promise((r) => setTimeout(r, 400));
   await assertTabsLabels390(page, 'default-c');
+  await assertActiveTabContrast(page, '390', 'default-c');
+  await page.close();
+}
+
+{
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(base, { waitUntil: 'networkidle0', timeout: 120000 });
+  await page.evaluate(() => {
+    document.getElementById('brand-benefits')?.scrollIntoView({ block: 'center' });
+  });
+  await new Promise((r) => setTimeout(r, 400));
+  await assertActiveTabContrast(page, '1440', 'default-c');
   await page.close();
 }
 
