@@ -10,7 +10,7 @@ if (empty($lx_trust_verified) || !is_array($lx_trust_verified)) {
 ?>
 <section class="lx-section lx-trust lx-reveal" id="trust" aria-label="Проверенные факты">
   <span class="lx-section-label">LIREATE</span>
-  <h2>Опыт и факты</h2>
+  <h2><span class="lx-h2-accent">Опыт</span> и факты</h2>
   <ul class="lx-trust-list">
 <?php foreach ($lx_trust_verified as $item) :
     if (empty($item['title'])) {

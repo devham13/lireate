@@ -5,10 +5,7 @@
 ?>
 <div class="lx-reg-pricing-v2" data-lx-reg-reveal>
   <span class="lx-section-label">Стоимость</span>
-  <h2 class="lx-reg-pricing-v2-title">
-    <span class="lx-reg-pricing-v2-title-main">Стоимость регистрации</span>
-    <span class="lx-reg-pricing-v2-title-sub">госпошлины и услуги LIREATE</span>
-  </h2>
+  <h2 class="lx-reg-pricing-v2-title">Стоимость <span class="lx-h2-accent">регистрации</span><span class="lx-reg-pricing-v2-title-subline">госпошлины и услуги <span class="lx-h2-word">LIREATE</span></span></h2>
   <p class="lx-reg-pricing-v2-lead">Полная стоимость складывается из двух частей: пошлины Роспатента (они известны заранее) и вознаграждение за сопровождение (определяется после брифа). Пошлины ниже взяты из официальной таблицы Роспатента, опубликованной 03.10.2025. Перед платежом сверяйте суммы с таблицей и с калькулятором пошлин ФИПС: размеры могут меняться.</p>
 
   <h3 class="lx-reg-pricing-v2-subhead">Ориентир госпошлин Роспатента (1 класс МКТУ, этапы)</h3>

@@ -68,7 +68,7 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
   <div class="lx-reg-v6-main">
   <div class="lireate-vk-cases-head">
     <span class="lx-section-label">Практика</span>
-    <h2 id="lireate-vk-cases-title">Наши кейсы</h2>
+    <h2 id="lireate-vk-cases-title">Наши <span class="lx-h2-accent">кейсы</span></h2>
     <p class="lireate-vk-cases-lead">Реальные ситуации из группы LIREATE ВКонтакте — без выдуманных цифр и имён. Две истории ниже разобраны по шагам; остальные — в той же ленте.</p>
   </div>
 <?php if (!empty($lx_vk_featured)) : ?>

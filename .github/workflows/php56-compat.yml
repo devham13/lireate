@@ -1,5 +1,5 @@
 name: PHP 5.6 compatibility
-# PR #222 footer-center CI gate
+# PR #223 reg service headings + risks CI gate
 
 on:
   push:

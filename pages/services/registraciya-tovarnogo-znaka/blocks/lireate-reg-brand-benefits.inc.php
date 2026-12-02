@@ -12,7 +12,7 @@ $lx_reg_brand_vcde = ($lx_reg_brand_layout === 'c' || $lx_reg_brand_layout === '
   <?php $lx_reg_v6_block = 'brand-benefits'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
   <div class="lx-reg-v6-main">
   <span class="lx-section-label">Зачем регистрировать</span>
-  <h2 id="lx-reg-brand-title">Что даст регистрация вашему бренду</h2>
+  <h2 id="lx-reg-brand-title">Что даст <span class="lx-h2-accent">регистрация</span> вашему бренду</h2>
   <p class="lx-reg-brand-lead">Три типичные ситуации — выберите близкую. Решение о регистрации принимает Роспатент; свидетельство помогает подтвердить права, но не гарантирует отсутствие споров или блокировок на площадках.</p>
 <?php if ($lx_reg_brand_layout === 'e') {
     include __DIR__ . '/lireate-reg-e-journey.inc.php';

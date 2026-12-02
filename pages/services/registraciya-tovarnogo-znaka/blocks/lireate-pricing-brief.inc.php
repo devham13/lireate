@@ -3,7 +3,7 @@
   <?php $lx_reg_v6_block = 'pricing-brief'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
   <div class="lx-reg-v6-main">
   <span class="lx-section-label">Стоимость</span>
-  <h2 id="pricing-brief-title">Из чего складывается стоимость</h2>
+  <h2 id="pricing-brief-title">Из чего складывается <span class="lx-h2-accent">стоимость</span></h2>
   <p>Для одного класса МКТУ, до 10 позиций и электронного свидетельства (таблица Роспатента, публикация 03.10.2025: <a href="https://rospatent.gov.ru/ru/activities/dues/table" target="_blank" rel="noopener noreferrer">rospatent.gov.ru</a>). Госпошлины и вознаграждение LIREATE — разные строки сметы.</p>
 
   <div class="lx-reg-cost-scheme" aria-label="Схема расходов по этапам" data-lx-reg-stagger>
