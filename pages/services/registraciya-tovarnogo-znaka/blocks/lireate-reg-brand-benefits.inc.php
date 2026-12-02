@@ -8,6 +8,8 @@
   <h2 id="lx-reg-brand-title">Что даст регистрация вашему бренду</h2>
   <p class="lx-reg-brand-lead">Три типичные ситуации — выберите близкую. Решение о регистрации принимает Роспатент; свидетельство помогает подтвердить права, но не гарантирует отсутствие споров или блокировок на площадках.</p>
 
+  <div class="lx-reg-brand-stage">
+    <span class="lx-reg-brand-watermark" aria-hidden="true">®</span>
   <div class="lx-reg-brand-switcher" data-lx-reg-brand-tabs>
     <input class="lx-reg-brand-input" type="radio" name="lx-reg-brand-tab" id="lx-reg-brand-tab-mp" checked>
     <input class="lx-reg-brand-input" type="radio" name="lx-reg-brand-tab" id="lx-reg-brand-tab-product">
@@ -50,5 +52,6 @@
         <a class="lx-btn lx-btn-primary" href="#contact" data-lx-tz-form-open="brand_franchise">Обсудить мою ситуацию</a>
       </article>
     </div>
+  </div>
   </div>
 </section>

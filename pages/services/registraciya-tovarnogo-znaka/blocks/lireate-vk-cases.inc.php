@@ -62,7 +62,7 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
 }
 ?>
 <link rel="stylesheet" href="/_shared/lireate-vk-cases.css?v=2026-11-10-cases-v3">
-<section class="lx-section lx-reveal lireate-vk-cases" id="cases" aria-labelledby="lireate-vk-cases-title">
+<section class="lx-section lireate-vk-cases lireate-vk-cases--v3" id="cases" aria-labelledby="lireate-vk-cases-title">
   <div class="lireate-vk-cases-head">
     <span class="lx-section-label">Практика</span>
     <h2 id="lireate-vk-cases-title">Наши кейсы</h2>
