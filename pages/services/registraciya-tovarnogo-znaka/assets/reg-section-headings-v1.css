@@ -34,13 +34,24 @@ body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title {
   display: block;
 }
 
+body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title-main {
+  display: block;
+}
+
 body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title-subline {
   display: block;
-  margin-top: 8px;
-  font: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  color: var(--tw-ink, #1f212c);
+  margin-top: 10px;
+  font-family: "Inter Tight", Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.48em;
+  font-weight: 600 !important;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #4a4f5c !important;
+}
+
+body.lx-tm-white.registraciya-pilot-v2 main #pricing .lx-reg-pricing-v2-title-subline .lx-h2-word {
+  color: inherit !important;
+  font-weight: inherit !important;
 }
 
 @media (max-width: 390px) {
