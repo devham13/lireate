@@ -44,6 +44,8 @@ class HostingPublishTests(unittest.TestCase):
             "DirectoryIndex index.php\n", encoding="utf-8"
         )
         self.docroot.mkdir(parents=True)
+        os.environ["LIREATE_SKIP_POST_SERVICE_OVERLAY"] = "yes"
+        os.environ["LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"] = "yes"
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)

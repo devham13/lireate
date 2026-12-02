@@ -52,6 +52,11 @@ git checkout -B main FETCH_HEAD
 | `lireate_hosting_services_cron.sh` | CRON: git sync → одна новая услуга → опционально пункт меню |
 | `lireate_hosting_publish_service.py` | Копирование каталога услуги в `DOCROOT` (`--apply`) |
 | `lireate_hosting_menu_add.py` | Пункт `leftSideNaviInSection` в шаблоне CMS |
+| `lireate_hosting_service_post_publish.py` | После `--update`: head overlay (sidebar v7, perf) | <!-- pragma: allowlist secret -->
+
+После каждого успешного `--apply` / `--update` публикатор **по умолчанию** запускает post-service overlay (sidebar v7) и проверяет маркеры в `index.php`. При провале — откат и `BLOCKER`. Overlay off: `LIREATE_SKIP_POST_SERVICE_OVERLAY=yes`.
+
+Снимки live `template/parts/leftSideNav.php` и `topBar.php` — `hosting-snapshots/` (сравнение с `DOCROOT`, не автодеплой).
 
 Публикация одной страницы вручную:
 

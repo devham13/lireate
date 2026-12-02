@@ -46,6 +46,8 @@ class ServiceRollbackTests(unittest.TestCase):
         (shared / "lireate-messenger-urls.php").write_text("<?php\n", encoding="utf-8")
         (shared / "service-directory.htaccess").write_text("DirectoryIndex index.php\n", encoding="utf-8")
         self.docroot.mkdir(parents=True)
+        os.environ["LIREATE_SKIP_POST_SERVICE_OVERLAY"] = "yes"
+        os.environ["LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"] = "yes"
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)

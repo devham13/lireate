@@ -213,6 +213,7 @@ def _truthy(name):
     return v in ("1", "yes", "true", "on")
 
 
+
 def _default_autopub_home():
     return Path(os.environ.get("LIREATE_AUTOPUB_HOME") or (Path.home() / "lireate-autopub"))
 
@@ -696,26 +697,27 @@ def _publish_slug(
     state_file.parent.mkdir(parents=True, exist_ok=True)
     state_file.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    if update_mode and not dry_run and os.environ.get("LIREATE_POST_PUBLISH_OVERLAY", "").lower() in (
-        "1",
-        "yes",
-        "true",
-    ):
-        try:
-            from lireate_hosting_service_post_publish import apply_overlays
+    if not dry_run:
+        if not _truthy("LIREATE_SKIP_POST_SERVICE_OVERLAY"):
+            from lireate_hosting_service_overlay import apply_after_service_copy
 
-            overlay_backup = home / "backups" / "post-publish-overlay"
-            rc = apply_overlays(
-                docroot_path,
-                overlay_backup,
-                apply=True,
-                office_repo=office_repo,
+            o_rc, o_msg = apply_after_service_copy(
+                docroot_path, home, office_repo, items_to_copy, backup_root
             )
-            if rc != 0:
-                logging.warning("post_publish overlay returned %s (non-fatal)", rc)
-        except Exception as exc:
-            logging.warning("post_publish overlay failed: %s", exc)
+            if o_rc != 0:
+                _print_status("BLOCKER", o_msg)
+                return 1
+        elif not _truthy("LIREATE_SKIP_SERVICE_SIDEBAR_GUARD"):
+            from lireate_hosting_service_sidebar_guard import (
+                rollback_service_files_from_backup,
+                standalone_index_has_sidebar_v7,
+            )
 
+            index_ok, index_reason = standalone_index_has_sidebar_v7(dest_dir / "index.php")
+            if not index_ok:
+                rollback_service_files_from_backup(items_to_copy, backup_root)
+                _print_status("BLOCKER", index_reason)
+                return 1
     status_word = "UPDATED" if update_mode else "PUBLISHED"
     _print_status(status_word, public_url)
     return 0
