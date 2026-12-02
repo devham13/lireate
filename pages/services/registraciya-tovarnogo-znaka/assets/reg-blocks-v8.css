@@ -225,9 +225,43 @@ body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cost-table-ti
 body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-lead,
 body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-featured-head,
 body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main > p,
-body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cost-factors,
 body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-pricing-brief-total {
   color: #e6ecf5 !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main .lx-reg-cost-factors,
+body.lireate-theme-light-v4.lireate-svc-page.lx-reg-layout-c #pricing-brief .lx-reg-cost-factors {
+  color: #1f212c !important;
+  background: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main .lx-reg-cost-factors strong,
+body.lireate-theme-light-v4.lireate-svc-page.lx-reg-layout-c #pricing-brief .lx-reg-cost-factors strong {
+  color: #1f212c !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main .lx-reg-cost-factors p {
+  color: #1f212c !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main > p a:not(.lx-btn),
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-pricing-brief-total a:not(.lx-btn) {
+  color: #9ec5ff !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-footer .lireate-vk-cases-all--lx {
+  color: #9ec5ff !important;
+  border-color: rgba(158, 197, 255, 0.65) !important;
+  background: transparent !important;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main .lx-reg-cost-factors a:not(.lx-btn) {
+  color: #195acb !important;
+  font-weight: 800;
 }
 
 body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-footer {
@@ -261,20 +295,77 @@ body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-cost-scheme {
 
   body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tablist label.lx-reg-brand-tab {
     flex: 0 0 auto;
+    flex-shrink: 0;
     min-width: max-content;
-    padding: 10px 14px;
+    width: auto;
+    max-width: none;
+    padding: 12px 18px;
     font-size: 12px;
     line-height: 1.25;
     white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-stage {
+    overflow: visible;
+  }
+
+  body.lireate-theme-light-v4 #brand-benefits.lx-reg-brand--vc .lx-reg-brand-tablist {
+    overflow-y: visible;
   }
 
   body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-cases-grid {
     grid-template-columns: 1fr;
   }
 
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-featured-inner {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+    padding: 16px 14px !important;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-thumb {
+    order: -1;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-card--featured {
+    overflow: visible;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-title,
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-facts dd,
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-facts dt,
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-body {
+    overflow: visible;
+    text-overflow: unset;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases.lireate-vk-cases--v3 .lireate-vk-case-text {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
+  }
+
   body.lireate-theme-light-v4.lx-reg-layout-c #cases .lireate-vk-case-text {
     font-size: 14px;
     line-height: 1.55;
+  }
+
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases .lx-reg-v6-main,
+  body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief .lx-reg-v6-main,
+  body.lireate-theme-light-v4.lx-reg-layout-c #cases,
+  body.lireate-theme-light-v4.lx-reg-layout-c #pricing-brief,
+  body.lireate-theme-light-v4.lx-reg-layout-c #brand-benefits {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
