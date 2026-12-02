@@ -57,6 +57,23 @@ if (!function_exists('lireate_seo_render_og_meta')) {
         }
         if ($image !== '') {
             echo '<meta property="og:image" content="' . htmlspecialchars($image, ENT_QUOTES, 'UTF-8') . "\" />\n";
+            echo '<meta property="og:image:width" content="1200" />' . "\n";
+            echo '<meta property="og:image:height" content="630" />' . "\n";
+            $alt = isset($og['image_alt']) ? (string) $og['image_alt'] : '';
+            if ($alt === '' && $title !== '') {
+                $alt = $title;
+            }
+            if ($alt !== '') {
+                echo '<meta property="og:image:alt" content="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . "\" />\n";
+            }
+            echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+            if ($title !== '') {
+                echo '<meta name="twitter:title" content="' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . "\" />\n";
+            }
+            if ($desc !== '') {
+                echo '<meta name="twitter:description" content="' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . "\" />\n";
+            }
+            echo '<meta name="twitter:image" content="' . htmlspecialchars($image, ENT_QUOTES, 'UTF-8') . "\" />\n";
         }
 
         if ($type === 'article' && !empty($GLOBALS['lireate_seo_article']) && is_array($GLOBALS['lireate_seo_article'])) {

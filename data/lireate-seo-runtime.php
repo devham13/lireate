@@ -154,7 +154,7 @@ if (!function_exists('lireate_seo_page_kind')) {
 if (!function_exists('lireate_seo_default_og_image')) {
     function lireate_seo_default_og_image()
     {
-        return lireate_seo_https_url(lireate_seo_public_base() . '/template/images/OG_image.jpg');
+        return lireate_seo_https_url(lireate_seo_public_base() . '/template/images/og/lireate-default-light-v4-v1.jpg');
     }
 }
 

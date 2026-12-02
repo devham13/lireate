@@ -386,12 +386,21 @@ def lint_slug(slug):
     if not re.search(r'<link\s+rel=["\']canonical["\']', html, re.I):
         errors.append("missing canonical link")
 
-    for prop in ("og:title", "og:description", "og:url", "og:type"):
-        if not _meta_content(html, prop=prop):
-            errors.append("missing meta property " + prop)
-    for name in ("twitter:card", "twitter:title", "twitter:description"):
-        if not _meta_content(html, name=name):
-            errors.append("missing meta name " + name)
+    social_via_inc = "lireate_service_echo_social_meta" in raw
+    if social_via_inc:
+        if not _php_assign(raw, "og_description"):
+            errors.append("missing $og_description for lireate_service_echo_social_meta")
+        if not _php_assign(raw, "og_image") and not re.search(r"\$og_image\s*=", raw):
+            errors.append("missing $og_image for lireate_service_echo_social_meta")
+        if not _php_assign(raw, "og_image_alt"):
+            errors.append("missing $og_image_alt for lireate_service_echo_social_meta")
+    else:
+        for prop in ("og:title", "og:description", "og:url", "og:type"):
+            if not _meta_content(html, prop=prop):
+                errors.append("missing meta property " + prop)
+        for name in ("twitter:card", "twitter:title", "twitter:description"):
+            if not _meta_content(html, name=name):
+                errors.append("missing meta name " + name)
 
     if re.search(r'noindex', html, re.I):
         errors.append("contains noindex")
