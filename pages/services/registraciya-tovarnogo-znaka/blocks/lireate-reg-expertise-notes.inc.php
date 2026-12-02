@@ -3,7 +3,7 @@
  * Компактный блок: запросы экспертизы в сопровождении vs отдельные услуги.
  */
 ?>
-<aside class="lx-reg-expertise lx-glass lx-pilot-reveal" id="expertise-notes" aria-labelledby="lx-reg-expertise-title">
+<aside class="lx-reg-expertise lx-glass" id="expertise-notes" aria-labelledby="lx-reg-expertise-title">
   <span class="lx-section-label">Экспертиза</span>
   <h2 id="lx-reg-expertise-title">Если экспертиза направит замечания</h2>
   <p>Изучим документы Роспатента, объясним доводы экспертизы и предложим варианты: ответ в рамках сопровождения «под ключ», уточнение перечня, дополнение материалов. Решение о стратегии принимаете вы.</p>

@@ -3,7 +3,7 @@
  * Блок «Проверка до подачи: что вы узнаете» — две колонки, без обещания регистрации.
  */
 ?>
-<section class="lx-section lx-pilot-reveal lx-reg-check" id="check-prep" aria-labelledby="lx-reg-check-title">
+<section class="lx-section lx-reg-check" id="check-prep" aria-labelledby="lx-reg-check-title">
   <span class="lx-section-label">Проверка</span>
   <h2 id="lx-reg-check-title">Проверка до подачи: что вы узнаете</h2>
   <p class="lx-reg-check-lead">Проверка снижает риск типовых ошибок, но не гарантирует регистрацию: итог всё равно зависит от экспертизы Роспатента. Формат выдачи результата (заключение, консультация) согласуем по договору и задаче.</p>

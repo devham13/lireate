@@ -1,4 +1,24 @@
 /* registraciya — смысловые блоки v1 (Light V4) */
+body.lireate-theme-light-v4 #brand-benefits,
+body.lireate-theme-light-v4 #check-prep,
+body.lireate-theme-light-v4 #cases,
+body.lireate-theme-light-v4 #pricing-brief,
+body.lireate-theme-light-v4 #expertise-notes {
+  scroll-margin-top: clamp(88px, 12vw, 120px);
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand,
+body.lireate-theme-light-v4 .lx-reg-check,
+body.lireate-theme-light-v4 .lx-reg-expertise {
+  opacity: 1;
+  transform: none;
+}
+
+body.lireate-theme-light-v4 .lx-reg-brand-panel {
+  background: #fff;
+  border: 1px solid #e3ebf8;
+  box-shadow: 0 8px 28px rgba(31, 33, 44, 0.05);
+}
 body.lireate-theme-light-v4 .lx-reg-brand-lead,
 body.lireate-theme-light-v4 .lx-reg-check-lead,
 body.lireate-theme-light-v4 .lx-reg-brand-more,
@@ -204,26 +224,98 @@ body.lireate-theme-light-v4 .lx-reg-expertise-split {
   margin-bottom: 16px;
 }
 
+body.lireate-theme-light-v4 .lireate-vk-cases-featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
 body.lireate-theme-light-v4 .lireate-vk-case-card--featured {
   border: 1px solid #c2d9fb;
-  box-shadow: 0 12px 32px rgba(31, 33, 44, 0.06);
+  box-shadow: 0 8px 24px rgba(31, 33, 44, 0.05);
+  overflow: visible;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-featured-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 16px;
+  align-items: start;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  body.lireate-theme-light-v4 .lireate-vk-case-featured-inner {
+    grid-template-columns: 1fr;
+  }
+  body.lireate-theme-light-v4 .lireate-vk-case-thumb {
+    order: -1;
+    max-width: 100%;
+  }
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-card--featured .lireate-vk-case-media {
+  display: none;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-thumb {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8eef6;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-thumb .lireate-vk-case-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }
 
 body.lireate-theme-light-v4 .lireate-vk-case-facts {
   margin: 12px 0 0;
   padding: 0;
-  list-style: none;
   font-size: 14px;
   line-height: 1.55;
 }
 
-body.lireate-theme-light-v4 .lireate-vk-case-facts li {
+body.lireate-theme-light-v4 .lireate-vk-case-fact-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 8px 12px;
   margin: 0 0 8px;
-  padding-left: 0;
+  padding: 0;
 }
 
-body.lireate-theme-light-v4 .lireate-vk-case-facts strong {
+@media (max-width: 480px) {
+  body.lireate-theme-light-v4 .lireate-vk-case-fact-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-facts dt {
+  margin: 0;
+  font-weight: 700;
   color: #1f212c;
+}
+
+body.lireate-theme-light-v4 .lireate-vk-case-facts dd {
+  margin: 0;
+  color: #4a5168;
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.lireate-theme-light-v4 #pricing-brief .lx-price-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  word-break: break-word;
 }
 
 body.lireate-theme-light-v4 .lireate-vk-cases-featured-head {

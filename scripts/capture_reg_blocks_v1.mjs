@@ -41,11 +41,28 @@ const browser = await puppeteer.launch({
 });
 
 async function prime(page) {
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.evaluate(() => {
-    document.querySelectorAll('.lx-reveal, .lx-pilot-reveal').forEach((el) => el.classList.add('lx-active'));
+    document.querySelectorAll('.lx-reveal, .lx-pilot-reveal').forEach((el) => {
+      el.classList.add('lx-active', 'is-visible');
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
     document.documentElement.classList.add('lx-no-motion');
   });
-  await new Promise((r) => setTimeout(r, 350));
+  await new Promise((r) => setTimeout(r, 650));
+}
+
+async function scrollBlockForShot(page, id) {
+  await page.evaluate((blockId) => {
+    const el = document.getElementById(blockId);
+    if (!el) return;
+    const nav = document.querySelector('.lx-nav-shell');
+    const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 96;
+    const top = window.scrollY + el.getBoundingClientRect().top - navH - 20;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  }, id);
+  await new Promise((r) => setTimeout(r, 450));
 }
 
 for (const vp of viewports) {
@@ -61,7 +78,12 @@ for (const vp of viewports) {
 
   const overflow = await page.evaluate(() => {
     const de = document.documentElement;
-    return de.scrollWidth > de.clientWidth + 2;
+    const table = document.querySelector('#pricing-brief .lx-table-wrap');
+    const tableOverflow = table ? table.scrollWidth > table.clientWidth + 2 : false;
+    return {
+      page: de.scrollWidth > de.clientWidth + 2,
+      pricingTable: tableOverflow,
+    };
   });
 
   await page.screenshot({
@@ -75,7 +97,7 @@ for (const vp of viewports) {
 
   fs.writeFileSync(
     path.join(outDir, `overflow-${vp.tag}.txt`),
-    overflow ? 'HORIZONTAL_OVERFLOW' : 'ok',
+    overflow.page ? 'PAGE_HORIZONTAL_OVERFLOW' : overflow.pricingTable ? 'PRICING_TABLE_INNER_SCROLL' : 'ok',
     'utf8',
   );
 
@@ -86,9 +108,21 @@ for (const vp of viewports) {
         fs.writeFileSync(path.join(outDir, `${b.file}-${vp.tag}-MISSING.txt`), 'not found', 'utf8');
         continue;
       }
-      await el.evaluate((node) => node.scrollIntoView({ block: 'center' }));
-      await new Promise((r) => setTimeout(r, 500));
+      await scrollBlockForShot(page, b.id);
+      await page.evaluate(() => {
+        document.querySelectorAll('.lx-nav-shell, .lx-mobile-bar, .lx-dock').forEach((node) => {
+          node.setAttribute('data-lx-capture-hidden', '1');
+          node.style.setProperty('visibility', 'hidden', 'important');
+        });
+      });
+      await new Promise((r) => setTimeout(r, 120));
       await el.screenshot({ path: path.join(outDir, `${b.file}-${vp.tag}.png`) });
+      await page.evaluate(() => {
+        document.querySelectorAll('[data-lx-capture-hidden]').forEach((node) => {
+          node.style.removeProperty('visibility');
+          node.removeAttribute('data-lx-capture-hidden');
+        });
+      });
     }
   }
 
