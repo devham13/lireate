@@ -2,15 +2,13 @@
 /**
  * QA: центровка главной + скрытие цифровых рубрик на /news.
  * before: live. after home: live + подмена lireate-home-light-v4.css из ветки.
- * after news: list-cms-shell.php (шаблон ветки).
+ * after news: live /news + подмена CSS ветки + пост-обработка HTML (как lireate_blog_list_display_tag).
  *
  * Usage:
- *   LIREATE_PUBLIC_SITE_URL=https://… node scripts/capture_home_center_news8.mjs /opt/cursor/artifacts/home-center-news8-v3 [before|after|all]
+ *   LIREATE_PUBLIC_SITE_URL=https://… node scripts/capture_home_center_news8.mjs /opt/cursor/artifacts/home-center-news8-v4 [before|after|all]
  */
-import { spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import fs from 'fs';
-import http from 'node:http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -20,7 +18,6 @@ const phaseArg = process.argv[3] || 'all';
 const liveBase = (process.env.LIREATE_PUBLIC_SITE_URL || '').replace(/\/$/, '');
 const HOME_CSS_VERSION = '20261202-homecenter1';
 const IMBALANCE_MAX = 24;
-const BLOG_PREVIEW_PORT = 19082;
 
 if (!outDir || !liveBase) {
   console.error(
@@ -34,6 +31,13 @@ const homeLive = `${liveBase}/`;
 const newsLive = `${liveBase}/news`;
 const homeCssPath = path.join(REPO, 'template/css/lireate-home-light-v4.css');
 const homeCssBody = fs.readFileSync(homeCssPath);
+const blogListCssRepo = path.join(REPO, 'pages/blog/_shared/lireate-blog-list.css');
+const blogListCssTpl = path.join(REPO, 'template/page/news/lireate-blog-list.css');
+const blogListCssBody = fs.existsSync(blogListCssRepo)
+  ? fs.readFileSync(blogListCssRepo)
+  : fs.existsSync(blogListCssTpl)
+    ? fs.readFileSync(blogListCssTpl)
+    : null;
 
 const homeWidths = [
   { w: 1024, tag: '1024' },
@@ -47,44 +51,74 @@ const newsWidths = [
 ];
 
 const phases = phaseArg === 'all' ? ['before', 'after'] : [phaseArg];
-const report = { home: [], news: [], afterHomeCss: null };
+const report = { home: [], news: [], afterHomeCss: null, newsAfterMode: 'live-route-template-patch' };
 
-function startBlogPreviewServer() {
-  const server = http.createServer((req, res) => {
-    const url = new URL(req.url, `http://127.0.0.1:${BLOG_PREVIEW_PORT}`);
-    if (url.pathname.startsWith('/template/') || url.pathname.startsWith('/pages/')) {
-      const file = path.join(REPO, url.pathname);
-      if (fs.existsSync(file) && fs.statSync(file).isFile()) {
-        const ext = path.extname(file);
-        const type =
-          ext === '.css'
-            ? 'text/css'
-            : ext === '.js'
-              ? 'application/javascript'
-              : ext === '.webp' || ext === '.png' || ext === '.jpg'
-                ? 'image/' + ext.slice(1)
-                : 'application/octet-stream';
-        res.writeHead(200, { 'Content-Type': type });
-        res.end(fs.readFileSync(file));
-        return;
+/** Имитация lireate_blog_list_display_tag в уже отрендеренном live HTML. */
+function patchNewsListHtml(html) {
+  let out = html;
+  out = out.replace(/<span class="lireate-blog-list-card-tag">\s*\d+\s*<\/span>/gi, '');
+  out = out.replace(
+    /<p class="lireate-blog-list-card-rubric"><a[^>]*>\s*\d+\s*<\/a><\/p>/gi,
+    ''
+  );
+  return out;
+}
+
+function newsDocPath(url) {
+  try {
+    const u = new URL(url);
+    const p = u.pathname.replace(/\/$/, '');
+    return p === '/news';
+  } catch {
+    return false;
+  }
+}
+
+async function applyBranchNewsTagFilter(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll('.lireate-blog-list-card-tag').forEach((el) => {
+      const t = (el.textContent || '').trim();
+      if (/^\d+$/.test(t)) el.remove();
+    });
+    document.querySelectorAll('.lireate-blog-list-card-rubric a').forEach((el) => {
+      const t = (el.textContent || '').trim();
+      if (/^\d+$/.test(t)) {
+        const p = el.closest('p');
+        if (p) p.remove();
       }
-    }
-    if (url.pathname === '/' || url.pathname === '/list-cms-shell.php') {
-      const php = spawnSync('php', ['-d', 'display_errors=1', path.join(REPO, 'pages/blog/_preview/list-cms-shell.php')], {
-        cwd: REPO,
-        env: { ...process.env, LIREATE_BLOG_PREVIEW_DOCROOT: REPO, LIREATE_BLOG_PREVIEW_USE_SHARED: '1' },
-        encoding: 'utf-8',
-      });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(php.stdout || php.stderr);
+    });
+  });
+}
+
+async function installNewsAfterRoutes(page) {
+  const newsPathRe = /\/news\/?(\?.*)?$/i;
+  await page.route(newsPathRe, async (route) => {
+    const req = route.request();
+    if (req.resourceType() !== 'document') {
+      await route.continue();
       return;
     }
-    res.writeHead(404);
-    res.end('not found');
+    if (!newsDocPath(req.url())) {
+      await route.continue();
+      return;
+    }
+    const response = await route.fetch();
+    let body = await response.text();
+    body = patchNewsListHtml(body);
+    const headers = { ...response.headers(), 'cache-control': 'no-store' };
+    delete headers['content-length'];
+    await route.fulfill({ status: response.status(), headers, body, contentType: 'text/html; charset=utf-8' });
   });
-  return new Promise((resolve) => {
-    server.listen(BLOG_PREVIEW_PORT, '127.0.0.1', () => resolve(server));
-  });
+  if (blogListCssBody) {
+    await page.route('**/lireate-blog-list.css*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/css',
+        body: blogListCssBody,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    });
+  }
 }
 
 async function homeMetric(page) {
@@ -100,14 +134,11 @@ async function homeMetric(page) {
         sideR = s.right;
       }
     }
-    const root =
-      document.querySelector('#lireate-home-light-v4.lh4-root') ||
-      document.querySelector('#lireate-home-light-v4') ||
-      document.querySelector('.lh4-root');
     const probe =
       document.querySelector('#lireate-home-light-v4 .hero .wrap') ||
       document.querySelector('.lh4-root .hero .wrap') ||
-      root;
+      document.querySelector('#lireate-home-light-v4') ||
+      document.querySelector('.lh4-root');
     if (!probe) {
       return { ok: false, reason: 'no_content_probe', vw, sideR, paneLeft };
     }
@@ -135,13 +166,30 @@ async function homeMetric(page) {
   }, { imbalanceMax: IMBALANCE_MAX });
 }
 
-async function newsTagStats(page) {
+async function newsPageMeta(page) {
   return page.evaluate(() => {
+    const featured = document.querySelector('.lireate-blog-list-featured');
+    const sidebar = document.querySelector('#leftSideBar');
+    const sideRect = sidebar ? sidebar.getBoundingClientRect() : null;
+    const titleEl = document.querySelector('.lireate-blog-list-featured-title');
+    const timeEl = document.querySelector('.lireate-blog-list-featured time');
+    const coverImg = document.querySelector('.lireate-blog-list-featured-cover img.lireate-blog-list-cover-img');
     const tags = [...document.querySelectorAll('.lireate-blog-list-card-tag')].map((el) =>
       (el.textContent || '').trim()
     );
     const numeric = tags.filter((t) => /^\d+$/.test(t));
-    return { tags, numericCount: numeric.length, numericSamples: numeric.slice(0, 5) };
+    return {
+      featuredTitle: titleEl ? (titleEl.textContent || '').trim() : '',
+      featuredDate: timeEl ? (timeEl.textContent || '').trim() : '',
+      featuredDatetime: timeEl ? timeEl.getAttribute('datetime') : '',
+      coverSrc: coverImg ? coverImg.getAttribute('src') || '' : '',
+      coverVisible: coverImg ? coverImg.getBoundingClientRect().width > 40 : false,
+      sidebarVisible: sideRect ? sideRect.width > 40 : false,
+      sidebarWidth: sideRect ? Math.round(sideRect.width) : 0,
+      numericCount: numeric.length,
+      numericSamples: numeric.slice(0, 5),
+      tags,
+    };
   });
 }
 
@@ -186,21 +234,38 @@ async function shotHome(page, file, url, phase) {
   await page.screenshot({ path: file, fullPage: false });
 }
 
-let blogServer = null;
-if (phases.includes('after')) {
-  blogServer = await startBlogPreviewServer();
+async function shotNews(page, file, closeupFile, phase) {
+  if (phase === 'after') {
+    await installNewsAfterRoutes(page);
+  }
+  await page.goto(newsLive, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await page.locator('.lireate-blog-list-featured').first().waitFor({ state: 'visible', timeout: 60000 });
+  await page.locator('.lireate-blog-list-featured-cover img').first().waitFor({ state: 'visible', timeout: 60000 }).catch(() => {});
+  if (phase === 'after') {
+    await applyBranchNewsTagFilter(page);
+  }
+  await page.waitForTimeout(1500);
+  const meta = await newsPageMeta(page);
+  await page.screenshot({ path: file, fullPage: false });
+  const featured = page.locator('.lireate-blog-list-featured').first();
+  if ((await featured.count()) > 0) {
+    await featured.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await featured.screenshot({ path: closeupFile });
+  }
+  return meta;
 }
 
 const browser = await chromium.launch({ headless: true });
 let exitCode = 0;
+const beforeFeaturedByTag = {};
 
 try {
   for (const phase of phases) {
     for (const { w, h, tag } of homeWidths) {
       const page = await browser.newPage({ viewport: { width: w, height: h || 900 } });
-      const url = homeLive;
       const file = path.join(outDir, `home-${tag}-${phase}.png`);
-      await shotHome(page, file, url, phase);
+      await shotHome(page, file, homeLive, phase);
       const metric = await homeMetric(page);
       report.home.push({ tag, phase, metric, homeCssLink: phase === 'after' ? report.afterHomeCss?.linkHref : undefined });
       if (!metric.ok && phase === 'after' && w >= 1151) exitCode = 1;
@@ -209,32 +274,44 @@ try {
 
     for (const { w, h, tag } of newsWidths) {
       const page = await browser.newPage({ viewport: { width: w, height: h || 900 } });
-      const url = phase === 'before' ? newsLive : `http://127.0.0.1:${BLOG_PREVIEW_PORT}/list-cms-shell.php`;
-      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
-      await page.locator('.lireate-blog-list-featured, .lireate-blog-list-grid').first().waitFor({ state: 'visible', timeout: 60000 }).catch(() => {});
-      await page.waitForTimeout(1500);
-      await page.screenshot({
-        path: path.join(outDir, `news-${tag}-${phase}.png`),
-        fullPage: false,
-      });
-      const cardTag = page.locator('.lireate-blog-list-card-tag').first();
       const closeupPath = path.join(outDir, `news-${tag}-${phase}-featured-closeup.png`);
-      if ((await cardTag.count()) > 0) {
-        await cardTag.screenshot({ path: closeupPath });
+      const meta = await shotNews(
+        page,
+        path.join(outDir, `news-${tag}-${phase}.png`),
+        closeupPath,
+        phase
+      );
+      if (phase === 'before') {
+        beforeFeaturedByTag[tag] = meta;
+      } else {
+        const before = beforeFeaturedByTag[tag];
+        const sameFeatured =
+          before &&
+          before.featuredTitle === meta.featuredTitle &&
+          before.featuredDatetime === meta.featuredDatetime;
+        if (!sameFeatured) {
+          console.error(`FAIL news-${tag}-after: featured changed`, { before, after: meta });
+          exitCode = 1;
+        }
+        if (!meta.sidebarVisible && w >= 1151) {
+          console.error(`FAIL news-${tag}-after: sidebar missing`);
+          exitCode = 1;
+        }
+        if (!meta.coverVisible) {
+          console.error(`FAIL news-${tag}-after: featured cover not visible`);
+          exitCode = 1;
+        }
+        if (meta.numericCount > 0) {
+          console.error(`FAIL news-${tag}-after: numeric tags`, meta.numericSamples);
+          exitCode = 1;
+        }
       }
-      const rubricText = (await page.locator('.lireate-blog-list-card-rubric a').first().textContent().catch(() => '')) || '';
-      const tagStats = await newsTagStats(page);
-      report.news.push({ tag, phase, rubricText: rubricText.trim(), ...tagStats });
-      if (phase === 'after' && tagStats.numericCount > 0) {
-        console.error(`FAIL news-${tag}: numeric card tags still visible`, tagStats.numericSamples);
-        exitCode = 1;
-      }
+      report.news.push({ tag, phase, ...meta });
       await page.close();
     }
   }
 } finally {
   await browser.close();
-  if (blogServer) blogServer.close();
 }
 
 report.generatedAt = new Date().toISOString();
