@@ -110,16 +110,20 @@ body.lireate-theme-light-v4 .lireate-blog-list-card-cover{background-color:#eef5
 body.lireate-theme-light-v4 .lireate-blog-list-cover-img{
   display:block;width:100%;max-height:220px;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;background:#eef5ff;
 }
+/* Обложки списка: live assets 860×400 и /small/ 350×163 (~2.15:1); OG-кадр 1200×630 + contain — без обрезки текста на jpg. */
 body.lireate-theme-light-v4 .lireate-blog-list-card-cover:has(.lireate-blog-list-cover-img),
 body.lireate-theme-light-v4 .lireate-blog-list-featured-cover:has(.lireate-blog-list-cover-img){
-  min-height:0;aspect-ratio:16/9;padding:0;display:block;
-  background-image:none!important;background-color:#111827!important;
+  min-height:0;aspect-ratio:1200/630;padding:0;display:flex;align-items:center;justify-content:center;
+  position:relative;isolation:isolate;max-width:100%;width:100%;height:auto;
+  background-image:none!important;background-color:#eef5ff!important;
   overflow:hidden;border-radius:18px;
 }
+body.lireate-theme-light-v4 .lireate-blog-list-card-cover .lireate-blog-list-cover-img,
 body.lireate-theme-light-v4 .lireate-blog-list-featured-cover .lireate-blog-list-cover-img{
-  width:100%;height:100%;min-height:100%;max-height:none;aspect-ratio:16/9;
-  object-fit:cover;object-position:center;display:block;background:transparent;
+  position:relative;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;flex:1 1 auto;
+  object-fit:contain!important;object-position:center!important;display:block;background:transparent;
 }
+body.lireate-theme-light-v4 .lireate-blog-list-featured-body{position:relative;z-index:0;min-width:0}
 body.lireate-blog-body.lireate-theme-light-v4:has(.lireate-blog-list-page) .lx-site-footer,
 body.lireate-theme-light-v4 .lx-site-footer{
   background:#0b0b1f!important;border-top:1px solid rgba(255,255,255,.1)!important;color:#f8fafc!important;
@@ -288,3 +292,24 @@ body.lireate-theme-light-v4 a.leftSideLogo,
  -webkit-mask-image:url(/template/images/logo/logo.svg);mask-image:url(/template/images/logo/logo.svg);
  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
  -webkit-mask-size:contain;mask-size:contain;filter:none!important;opacity:.94!important}
+
+/* /news list: legacy padding-left 270px без .lsv7-managed на проде = сужение и наезд обложки на текст (#214). */
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lireate-blog-body.lireate-theme-light-v4:not(.lsv7-managed):has(.lireate-blog-list-page) {
+    margin-left: var(--lsv7-width, 270px) !important;
+    width: calc(100% - var(--lsv7-width, 270px)) !important;
+    max-width: calc(100% - var(--lsv7-width, 270px)) !important;
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+  }
+  body.lireate-blog-body.lireate-theme-light-v4:has(#leftSideBar) .content:has(.lireate-blog-list-page),
+  body.lireate-blog-body.lireate-theme-light-v4:has(#leftSideBar) .container.content:has(.lireate-blog-list-page),
+  body.lireate-blog-body.lireate-theme-light-v4.lsv7-managed .content:has(.lireate-blog-list-page),
+  body.lireate-blog-body.lireate-theme-light-v4.lsv7-managed .container.content:has(.lireate-blog-list-page) {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}

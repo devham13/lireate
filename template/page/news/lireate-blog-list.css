@@ -198,7 +198,13 @@ body.lireate-blog-body {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 22px;
-  align-items: stretch;
+  align-items: start;
+}
+
+.lireate-blog-list-featured-cover,
+.lireate-blog-list-featured-body {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .lireate-blog-list-featured-cover {

@@ -42,8 +42,15 @@ body .lireate-partners-page .lireate-partners-summary:focus-visible{outline:3px 
 body .lireate-partners-page article.lireate-partners-card:has(details[open]){border-color:#b6d1f3!important;box-shadow:0 14px 37px rgba(25,73,137,.1)!important}
 /* Blog: never show a featureless blue block. A real image, otherwise editorial type treatment. */
 body .lireate-blog-list-page .lireate-blog-list-card-cover,
-body .lireate-blog-list-page .lireate-blog-list-featured-cover{position:relative!important;display:flex!important;align-items:center;justify-content:center;background-color:#edf5ff!important;background-position:center!important;background-size:cover!important;overflow:hidden}
-body .lireate-blog-list-page .lireate-blog-list-cover-img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;position:absolute!important;inset:0!important;z-index:1}
+body .lireate-blog-list-page .lireate-blog-list-featured-cover{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  aspect-ratio:1200/630!important;background-color:#edf5ff!important;background-image:none!important;
+  background-position:center!important;background-size:contain!important;overflow:hidden;
+}
+body .lireate-blog-list-page .lireate-blog-list-cover-img{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;position:relative!important;inset:auto!important;z-index:1;
+}
 body .lireate-blog-list-page .lireate-blog-list-card-cover--fallback,
 body .lireate-blog-list-page .lireate-blog-list-featured-cover--fallback{background-image:linear-gradient(145deg,#f4f9ff,#deecfe)!important}
 body .lireate-blog-list-page .lireate-blog-list-card-cover--fallback::before,

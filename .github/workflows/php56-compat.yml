@@ -125,3 +125,4 @@ jobs:
             printf "LIREATE_DOCROOT=/work/.ci-blog-docroot\n" > /work/.ci-blog.env
             python scripts/lireate_blog_install.py --env-file /work/.ci-blog.env --check
           '
+
