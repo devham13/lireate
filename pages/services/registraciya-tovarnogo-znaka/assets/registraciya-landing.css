@@ -320,6 +320,9 @@ body.registraciya-landing-body .lx-reviews-rail-track {
   padding-right: 18px;
 }
 body.registraciya-landing-body .lx-reviews-rail-viewport {
+  padding-left: 18px;
+  padding-right: 4px;
+  box-sizing: border-box;
   scroll-padding-left: 18px;
   scroll-padding-right: 18px;
 }

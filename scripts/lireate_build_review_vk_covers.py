@@ -219,9 +219,18 @@ def is_brand_splash(path: Path) -> bool:
     if bgr is None:
         return False
     h, w = bgr.shape[:2]
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    dark_ratio = float((gray < 55).mean())
+    cy0, cy1 = int(h * 0.2), int(h * 0.8)
+    cx0, cx1 = int(w * 0.15), int(w * 0.85)
+    center_white = float((gray[cy0:cy1, cx0:cx1] > 200).mean())
+    lap = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+    # Тёмный фон + белый титул «LIREATE / На защите…»
+    if dark_ratio > 0.88 and 0.035 <= center_white <= 0.18 and lap > 100:
+        return True
     top = bgr[int(h * 0.05) : int(h * 0.62), int(w * 0.06) : int(w * 0.94)]
-    gray = cv2.cvtColor(top, cv2.COLOR_BGR2GRAY)
-    white = float((gray > 210).mean())
+    gray_top = cv2.cvtColor(top, cv2.COLOR_BGR2GRAY)
+    white = float((gray_top > 210).mean())
     hsv = cv2.cvtColor(top, cv2.COLOR_BGR2HSV)
     red = cv2.inRange(hsv, (0, 90, 90), (12, 255, 255)) | cv2.inRange(hsv, (165, 90, 90), (180, 255, 255))
     red_ratio = float(red.mean() / 255.0)
