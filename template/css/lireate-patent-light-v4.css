@@ -182,3 +182,8 @@ body.lireate-patent-light-v4.lsv7-managed .wrapper-ap,body.lireate-patent-light-
 body.lireate-patent-light-v4.lsv7-managed #lireate-patent-v4{width:100%;max-width:100%;margin-inline:auto}}
 @media (max-width:1150px){
 body.lireate-patent-light-v4.lsv7-managed .content,body.lireate-patent-light-v4.lsv7-managed .container.content{padding-left:0!important;padding-top:60px!important}}
+#lireate-patent-v4 .lp4-form-consents{margin:12px 0 14px}
+#lireate-patent-v4 label.lx-consent{display:flex!important;align-items:flex-start;gap:10px;margin:8px 0;font-size:13px;line-height:1.45;color:var(--lp-text);font-weight:500;text-align:left}
+#lireate-patent-v4 label.lx-consent input[type="checkbox"]{width:18px;height:18px;min-width:18px;margin:2px 0 0;flex-shrink:0}
+#lireate-patent-v4 label.lx-consent .lx-consent-text{flex:1;min-width:0}
+#lireate-patent-v4 label.lx-consent a{color:var(--lp-blue)!important;font-weight:700}

@@ -17,6 +17,9 @@ function MockFormData() {
 MockFormData.prototype.append = MockFormData.prototype.set = function (k, v) {
   this._m.set(k, String(v));
 };
+MockFormData.prototype.delete = function (k) {
+  this._m.delete(k);
+};
 MockFormData.prototype.get = function (k) {
   return this._m.has(k) ? this._m.get(k) : null;
 };
@@ -27,30 +30,53 @@ const mailApi = mailCtx.window.lireateLeadMail;
 
 assert.equal(mailApi.parseMailPhpResponse('', 200).ok, true);
 
+const landingHidden = [
+  { name: 'mail_token', value: '503066424d5f7b5ad2097703ef3404d2' },
+  { name: 'mail', value: 'mailorder' },
+  { name: 'form-type', value: 'order' },
+  { name: 'tomail', value: 't' },
+  { name: 'consent_form', value: 'tz-landing-registraciya' },
+];
 const landingFdMock = {
   querySelector: (sel) => {
     if (sel === 'input[name="mail_token"]') return { value: '503066424d5f7b5ad2097703ef3404d2' };
     if (sel === 'input[name="fuck_spamers"]') return { value: 'x' };
+    const m = /^input\[type="hidden"\]\[name="([^"]+)"\]$/.exec(sel);
+    if (m) {
+      const hit = landingHidden.find((h) => h.name === m[1]);
+      return hit ? { value: hit.value } : null;
+    }
     return null;
   },
-  querySelectorAll: (sel) => {
-    if (sel === 'input[type="hidden"]') {
-      return [
-        { name: 'mail_token', value: '503066424d5f7b5ad2097703ef3404d2' },
-        { name: 'mail', value: 'mailorder' },
-        { name: 'form-type', value: 'order' },
-        { name: 'tomail', value: 't' },
-        { name: 'consent_form', value: 'tz-landing-registraciya' }
-      ];
-    }
-    return [];
-  }
+  querySelectorAll: (sel) => (sel === 'input[type="hidden"]' ? landingHidden : []),
 };
 
 const fdNoName = mailApi.buildMailLeadBody(landingFdMock, '79600484957', '');
 assert.equal(fdNoName.get('tel'), '79600484957');
-assert.equal(fdNoName.get('consent_request'), '1');
+assert.equal(fdNoName.get('consent_request'), null);
 assert.equal(fdNoName.get('name'), null);
+
+const landingFdConsent = {
+  querySelector: (sel) => {
+    if (sel === 'input[name="consent_request"]') {
+      return { type: 'checkbox', checked: true, value: '1' };
+    }
+    if (sel === 'input[name="consent_marketing_data"]') {
+      return { disabled: true, value: '' };
+    }
+    if (sel === 'input[name="consent_ads"]') {
+      return { disabled: true, value: '' };
+    }
+    return landingFdMock.querySelector(sel);
+  },
+  querySelectorAll: landingFdMock.querySelectorAll.bind(landingFdMock),
+};
+const fdWithConsent = mailApi.buildMailLeadBody(landingFdConsent, '79600484957', 'Иван');
+assert.equal(fdWithConsent.get('consent_request'), '1');
+assert.equal(fdWithConsent.get('name'), 'Иван');
+
+const vNoConsent = mailApi.validateMailLeadForm(landingFdMock);
+assert.equal(vNoConsent.ok, true);
 
 const landingJs = readFileSync(
   path.join(root, 'pages/services/registraciya-tovarnogo-znaka/assets/registraciya-landing.js'),
@@ -75,6 +101,10 @@ assert.match(landingJs, /if \(!sent\)/);
 assert.match(landingJs, /initHeroChannelMenu/);
 assert.doesNotMatch(landingJs, /t\.me.*submit|telegram.*submit/i);
 
+assert.match(formHtml, /lireate_lead_consent_fields_path/);
+assert.match(formHtml, /data-lireate-consent-managed="1"/);
+assert.match(formHtml, /lx_consent_hide_marketing_checkbox = true/);
+assert.doesNotMatch(formHtml, /lireate-consent-marketing-combined/);
 assert.match(formHtml, /lx-landing-messengers/);
 assert.match(formHtml, /data-lx-tz-placement="contact"/);
 assert.doesNotMatch(formHtml, /lx-form-alt/);

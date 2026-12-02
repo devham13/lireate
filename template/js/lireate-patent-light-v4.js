@@ -28,3 +28,50 @@
   window.addEventListener('resize', request, { passive: true });
   sync();
 })();
+
+/** Legacy ajax_form inside patent v4: main.js may strip old checkbox but not inject lx-consent. */
+(function () {
+  'use strict';
+  function ensurePatentFormConsents() {
+    var root = document.getElementById('lireate-patent-v4');
+    if (!root) {
+      return;
+    }
+    var forms = root.querySelectorAll('form.ajax_form');
+    for (var i = 0; i < forms.length; i++) {
+      var form = forms[i];
+      if (form.getAttribute('data-lireate-consent-managed') === '1') {
+        continue;
+      }
+      if (form.querySelector('input[name="consent_request"]')) {
+        form.setAttribute('data-lireate-consent-managed', '1');
+        continue;
+      }
+      var submit = form.querySelector('button[type="submit"], button[id="submit"]');
+      if (!submit) {
+        continue;
+      }
+      var pdId = 'lp4-consent-pd-' + i;
+      var wrap = document.createElement('div');
+      wrap.className = 'lp4-form-consents lx-consent-stack';
+      wrap.innerHTML =
+        '<label class="lx-consent" for="' + pdId + '">' +
+        '<input type="checkbox" id="' + pdId + '" name="consent_request" value="1" required>' +
+        '<span class="lx-consent-text">Согласен на <a href="/private_data" target="_blank" rel="noopener noreferrer">обработку персональных данных</a> и с <a href="/politika_konfidencialnosti" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>.</span></label>' +
+        '<input type="hidden" name="consent_marketing_data" value="" disabled="disabled">' +
+        '<input type="hidden" name="consent_ads" value="" disabled="disabled">';
+      form.insertBefore(wrap, submit);
+      form.setAttribute('data-lireate-consent-managed', '1');
+      form.setAttribute('data-lireate-skip-legacy-consent', '1');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      ensurePatentFormConsents();
+      setTimeout(ensurePatentFormConsents, 0);
+    });
+  } else {
+    ensurePatentFormConsents();
+    setTimeout(ensurePatentFormConsents, 0);
+  }
+})();

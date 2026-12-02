@@ -27,6 +27,8 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
         data-lx-mail-action="<?php echo htmlspecialchars($lx_mail_action, ENT_QUOTES, 'UTF-8'); ?>"
         data-lead-topic="Заявка: расчёт регистрации товарного знака"
         data-lx-success-text="Заявка принята. Специалист свяжется с вами, чтобы уточнить детали для расчёта"
+        data-lireate-consent-managed="1"
+        data-lireate-skip-legacy-consent="1"
         novalidate
       >
         <input type="hidden" name="mail_token" value="503066424d5f7b5ad2097703ef3404d2">
@@ -41,8 +43,21 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
         <input id="lf-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
         <?php
         $lx_consent_pd_id = 'lf-consent';
-        $lx_consent_mkt_id = 'lf-consent-mkt';
-        include dirname(__DIR__, 2) . '/_shared/lireate-lead-consent-fields.inc.php';
+        $lx_consent_hide_marketing_checkbox = true;
+        if (!function_exists('lireate_lead_consent_fields_path')) {
+            $lx_resolve = dirname(__DIR__) . '/lireate-lead-consent-resolve.inc.php';
+            if (is_file($lx_resolve)) {
+                require_once $lx_resolve;
+            }
+        }
+        $lx_consent_inc = function_exists('lireate_lead_consent_fields_path')
+            ? lireate_lead_consent_fields_path(__DIR__)
+            : '';
+        if ($lx_consent_inc === '') {
+            trigger_error('lireate-lead-consent-fields.inc.php not found', E_USER_WARNING);
+        } else {
+            require $lx_consent_inc;
+        }
         ?>
         <button type="submit" class="lx-btn lx-btn-primary lx-form-submit" style="width:100%;margin-top:12px;">Получить расчёт</button>
         <p class="lx-form-success" id="lf-success" role="status" aria-live="polite"></p>

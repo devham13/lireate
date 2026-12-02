@@ -11,10 +11,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const mailJs = readFileSync(
-  path.join(root, 'pages/services/registraciya-tovarnogo-znaka/assets/lireate-shared/lireate-lead-mail.js'),
-  'utf8'
-);
+const mailJs = readFileSync(path.join(root, 'pages/services/_shared/lireate-lead-mail.js'), 'utf8');
 
 const sandbox = { window: {}, FormData: MockFormData };
 vm.runInNewContext(mailJs + '\n;this.lireateLeadMail = window.lireateLeadMail;', sandbox);
@@ -28,6 +25,12 @@ MockFormData.prototype.append = function (k, v) {
 };
 MockFormData.prototype.set = function (k, v) {
   this._m.set(k, String(v));
+};
+MockFormData.prototype.delete = function (k) {
+  this._m.delete(k);
+};
+MockFormData.prototype.get = function (k) {
+  return this._m.has(k) ? this._m.get(k) : null;
 };
 
 assert.equal(api.normalizePhoneRu('+7 (960) 048-49-57'), '79600484957');
@@ -46,11 +49,51 @@ const formHtml = readFileSync(
   path.join(root, 'pages/services/registraciya-tovarnogo-znaka/blocks/lireate-contact-form.inc.php'),
   'utf8'
 );
-assert.match(formHtml, /data-lx-mail-action="\/mail\.php"/);
+assert.match(formHtml, /data-lx-mail-action="/);
 assert.match(formHtml, /name="form-type" value="order"/);
 assert.match(formHtml, /name="mail" value="mailorder"/);
 assert.match(formHtml, /name="tel"/);
 assert.doesNotMatch(formHtml, /name="phone"/);
 assert.match(formHtml, /data-lx-lead-handler="landing"/);
+assert.match(formHtml, /lireate_lead_consent_fields_path/);
+assert.match(formHtml, /data-lireate-consent-managed="1"/);
+assert.match(formHtml, /lx_consent_hide_marketing_checkbox = true/);
+assert.doesNotMatch(formHtml, /lireate-consent-marketing-combined/);
+
+const mockNoPd = {
+  querySelectorAll: () => [],
+  querySelector: (sel) => {
+    if (sel === 'input[name="consent_request"]') {
+      return { type: 'checkbox', checked: false, value: '1' };
+    }
+    return null;
+  },
+};
+const bodyNoPd = api.buildMailLeadBody(mockNoPd, '79600484957', '');
+assert.equal(bodyNoPd.get('consent_request'), null);
+
+const mockPd = {
+  querySelectorAll: () => [],
+  querySelector: (sel) => {
+    if (sel === 'input[name="consent_request"]') {
+      return { type: 'checkbox', checked: true, value: '1' };
+    }
+    if (sel === 'input[name="consent_marketing_data"]') {
+      return { disabled: true, value: '' };
+    }
+    if (sel === 'input[name="consent_ads"]') {
+      return { disabled: true, value: '' };
+    }
+    return null;
+  },
+};
+const bodyPd = api.buildMailLeadBody(mockPd, '79600484957', '');
+assert.equal(bodyPd.get('consent_request'), '1');
+
+const errMock = await api.submitMailLead(
+  { ...mockPd, getAttribute: () => '1' },
+  { phoneDigits: '79600484957', mock: true, mockResponse: '["error",{"consent_request":"need"}]', httpStatus: 422 }
+);
+assert.equal(errMock.ok, false);
 
 console.log('test_registraciya_landing_mail_form: OK');

@@ -10,6 +10,7 @@ REPO = Path(__file__).resolve().parents[1]
 SKIP_FINDTZ_SLUG = "proverka-tovarnogo-znaka"
 
 FORM_SOURCES = [
+    REPO / "pages/services/registraciya-tovarnogo-znaka/blocks/lireate-contact-form.inc.php",
     REPO / "pages/services/_shared/blocks/lireate-contact-section.inc.php",
     REPO / "pages/services/_shared/lireate-lead-consent-fields.inc.php",
     REPO / "template/page/home/lireate-home-page.inc.php",
