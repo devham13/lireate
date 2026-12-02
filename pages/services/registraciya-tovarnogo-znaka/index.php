@@ -87,6 +87,7 @@ $schema_graph = [
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-request-modal.css', $lx_service_asset_dir); ?>?v=20261202-modal1">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body registraciya-landing-body registraciya-pilot-v2 lx-tm-white lireate-theme-light-v4 lireate-svc-topnav-center">
@@ -500,6 +501,13 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 </main>
 
+<?php
+$lx_modal_tomail = 'Заявка: расчёт регистрации товарного знака (модальное окно)';
+$lx_modal_consent_form = 'tz-landing-registraciya-modal';
+$lx_modal_success = 'Заявка принята. Специалист свяжется с вами, чтобы уточнить детали для расчёта';
+require dirname(__DIR__) . '/_shared/lireate-service-request-modal.inc.php';
+?>
+
 <?php include __DIR__ . '/lireate-service-footer.inc.php'; ?>
 <?php include __DIR__ . '/blocks/lireate-sticky-mobile.inc.php'; ?>
 
@@ -519,6 +527,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-timeline.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-reviews.js', $lx_service_asset_dir); ?>"></script>
 <?php include __DIR__ . '/lireate-lead-scripts.inc.php'; ?>
+<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-request-modal.js', $lx_service_asset_dir); ?>?v=20261202-modal1"></script>
 <script src="assets/registraciya-landing.js"></script>
 <script src="assets/registraciya-pilot-v2.js"></script>
 <script src="<?php echo lireate_service_asset_href('assets/registraciya-white-v3.js', $lx_service_asset_dir); ?>"></script><!-- lireate_tm_white_v3 -->
