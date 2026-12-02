@@ -78,6 +78,7 @@ $schema_graph = [
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v3.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v4.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v5.css', $lx_service_asset_dir); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-blocks-v6.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="/template/css/lireate-service-mobile-bar.css?v=20261111svc1" /><!-- lireate_design_service_mobile_bar_css_v1 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,7 +90,8 @@ $schema_graph = [
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body registraciya-landing-body registraciya-pilot-v2 lx-tm-white lireate-theme-light-v4 lireate-svc-topnav-center">
+<?php require_once __DIR__ . '/blocks/lireate-reg-v6-bootstrap.inc.php'; ?>
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body registraciya-landing-body registraciya-pilot-v2 lx-tm-white lireate-theme-light-v4 lireate-svc-topnav-center lx-reg-layout-<?php echo htmlspecialchars($lx_reg_layout_v, ENT_QUOTES, 'UTF-8'); ?>">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
 <div class="lx-nav-shell">
@@ -503,6 +505,7 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 <script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v1.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v3.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v5.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/reg-blocks-v6.js', $lx_service_asset_dir); ?>"></script>
 <script src="assets/registraciya-landing.js"></script>
 <script src="assets/registraciya-pilot-v2.js"></script>
 <script src="<?php echo lireate_service_asset_href('assets/registraciya-white-v3.js', $lx_service_asset_dir); ?>"></script><!-- lireate_tm_white_v3 -->
@@ -512,5 +515,12 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   <script defer src="/template/js/lireate-service-mobile-bar.js?v=20261111svc3"></script>
 
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.js', $lx_service_asset_dir); ?>"></script><!-- lireate_light_v4 -->
+<?php if (!empty($lx_reg_v6_preview)) : ?>
+<aside class="lx-reg-v6-preview-switch" aria-label="Превью раскладки v6">
+  <span>Раскладка:</span>
+  <a href="?regv=a"<?php echo $lx_reg_layout_v === 'a' ? ' aria-current="true"' : ''; ?>>A · bento</a>
+  <a href="?regv=b"<?php echo $lx_reg_layout_v === 'b' ? ' aria-current="true"' : ''; ?>>B · editorial</a>
+</aside>
+<?php endif; ?>
 </body>
 </html>

@@ -63,6 +63,9 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
 ?>
 <link rel="stylesheet" href="/_shared/lireate-vk-cases.css?v=2026-11-10-cases-v3">
 <section class="lx-section lireate-vk-cases lireate-vk-cases--v3 lx-reg-reveal-block" id="cases" aria-labelledby="lireate-vk-cases-title" data-lx-reg-reveal>
+  <div class="lx-reg-v6-shell">
+  <?php $lx_reg_v6_block = 'cases'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
+  <div class="lx-reg-v6-main">
   <div class="lireate-vk-cases-head">
     <span class="lx-section-label">Практика</span>
     <h2 id="lireate-vk-cases-title">Наши кейсы</h2>
@@ -142,6 +145,8 @@ foreach ($lx_vk_cases_renderable as $lx_case_row) {
   </div>
   <div class="lireate-vk-cases-footer">
     <a class="lireate-vk-cases-all lireate-vk-cases-all--lx" href="https://vk.com/lireate" target="_blank" rel="noopener noreferrer">Все кейсы</a>
+  </div>
+  </div>
   </div>
 </section>
 <script>

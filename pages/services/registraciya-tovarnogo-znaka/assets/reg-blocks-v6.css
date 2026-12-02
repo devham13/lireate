@@ -1,0 +1,295 @@
+/* registraciya — v6 photo layouts (A bento / B editorial). Тексты блоков без изменений. */
+
+body.lireate-theme-light-v4 .lx-reg-v6-shell {
+  position: relative;
+  display: grid;
+  gap: clamp(18px, 3vw, 28px);
+  align-items: start;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-shell {
+  grid-template-columns: minmax(200px, 0.95fr) minmax(0, 1.45fr);
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-shell {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 900px) {
+  body.lireate-theme-light-v4 .lx-reg-v6-shell {
+    grid-template-columns: 1fr;
+  }
+  body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-visual {
+    order: -1;
+  }
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-main {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-visual {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* figures */
+body.lireate-theme-light-v4 .lx-reg-v6-fig,
+body.lireate-theme-light-v4 .lx-reg-v6-case-tile,
+body.lireate-theme-light-v4 .lx-reg-v6-doc {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(58, 134, 255, 0.18);
+  box-shadow: 0 14px 40px rgba(31, 33, 44, 0.08);
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-fig-media,
+body.lireate-theme-light-v4 .lx-reg-v6-case-tile,
+body.lireate-theme-light-v4 .lx-reg-v6-doc {
+  position: relative;
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-fig-media img,
+body.lireate-theme-light-v4 .lx-reg-v6-case-tile img,
+body.lireate-theme-light-v4 .lx-reg-v6-doc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-case-tile img {
+  aspect-ratio: 16 / 10;
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-fig-cap {
+  padding: 10px 12px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: linear-gradient(180deg, rgba(243, 248, 255, 0.92) 0%, #fff 100%);
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-fig-name {
+  display: block;
+  font-weight: 800;
+  color: #1f212c;
+  font-size: 13px;
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-fig-role {
+  display: block;
+  margin-top: 2px;
+  color: #4a5168;
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-glass-over {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* —— A: bento —— */
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento-span2 {
+  grid-column: span 2;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento-wide {
+  grid-column: span 2;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento-tall {
+  grid-row: span 2;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-bento-mini .lx-reg-v6-fig-media img {
+  aspect-ratio: 4 / 3;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a #brand-benefits .lx-reg-brand-stage,
+body.lireate-theme-light-v4.lx-reg-layout-a #check-prep .lx-reg-check-col,
+body.lireate-theme-light-v4.lx-reg-layout-a #pricing-brief .lx-reg-cost-step {
+  backdrop-filter: blur(8px);
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a #expertise-notes {
+  overflow: visible;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a #expertise-notes .lx-reg-v6-inset {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  width: min(42%, 168px);
+  z-index: 3;
+  transform: rotate(2deg);
+}
+
+/* duotone hover */
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-case-tile::after,
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-fig-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(58, 134, 255, 0.22) 0%, rgba(227, 32, 32, 0.12) 100%);
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-case-tile:hover::after,
+body.lireate-theme-light-v4.lx-reg-layout-a .lx-reg-v6-fig:hover .lx-reg-v6-fig-media::after {
+  opacity: 1;
+}
+
+/* —— B: editorial —— */
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-visual--brand-benefits,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-visual--cases,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-visual--expertise-notes {
+  margin: 0 calc(50% - 50vw);
+  width: 100vw;
+  max-width: 100vw;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed {
+  position: relative;
+  min-height: clamp(160px, 28vw, 280px);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed-img {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: inherit;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed-img img {
+  width: 100%;
+  min-height: clamp(160px, 28vw, 280px);
+  max-height: 340px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed--duotone::after,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed--team::after,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed--cases::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(31, 33, 44, 0.55) 0%, rgba(58, 134, 255, 0.25) 55%, rgba(227, 32, 32, 0.18) 100%);
+  pointer-events: none;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-editorial-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-editorial-half .lx-reg-v6-fig-media img {
+  aspect-ratio: 3 / 4;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed--doc img,
+body.lireate-theme-light-v4.lx-reg-layout-b .lx-reg-v6-bleed--doc {
+  width: 100%;
+  border-radius: 0;
+  border: 0;
+  margin: 0;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #brand-benefits .lx-reg-v6-main,
+body.lireate-theme-light-v4.lx-reg-layout-b #cases .lx-reg-v6-main {
+  margin-top: -48px;
+  padding: clamp(20px, 3vw, 32px);
+  background: #fff;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -12px 48px rgba(31, 33, 44, 0.06);
+  border: 1px solid #e8eef6;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #brand-benefits h2,
+body.lireate-theme-light-v4.lx-reg-layout-b #cases h2,
+body.lireate-theme-light-v4.lx-reg-layout-b #pricing-brief h2,
+body.lireate-theme-light-v4.lx-reg-layout-b #check-prep h2 {
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #expertise-notes .lx-reg-v6-main {
+  position: relative;
+  z-index: 2;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #expertise-notes.lx-reg-expertise {
+  padding-top: clamp(120px, 22vw, 200px);
+  overflow: hidden;
+}
+
+body.lireate-theme-light-v4.lx-reg-layout-b #expertise-notes .lx-reg-v6-bleed--team {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 58%;
+}
+
+/* parallax hook */
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-parallax] .lx-reg-v6-bleed-img img,
+html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-parallax] .lx-reg-v6-case-tile img {
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* preview switch */
+body.lireate-theme-light-v4 .lx-reg-v6-preview-switch {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 9000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(31, 33, 44, 0.92);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(31, 33, 44, 0.25);
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-preview-switch a {
+  color: #fff;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+body.lireate-theme-light-v4 .lx-reg-v6-preview-switch a[aria-current='true'] {
+  background: #e32020;
+  border-color: #e32020;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-parallax] .lx-reg-v6-bleed-img img,
+  html.lx-reg-motion-ready body.lireate-theme-light-v4 [data-lx-reg-parallax] .lx-reg-v6-case-tile img {
+    transition: none;
+    transform: none !important;
+  }
+}

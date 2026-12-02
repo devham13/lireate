@@ -4,6 +4,9 @@
  */
 ?>
 <section class="lx-section lx-reg-brand lx-reg-reveal-block" id="brand-benefits" aria-labelledby="lx-reg-brand-title" data-lx-reg-reveal>
+  <div class="lx-reg-v6-shell">
+  <?php $lx_reg_v6_block = 'brand-benefits'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
+  <div class="lx-reg-v6-main">
   <span class="lx-section-label">Зачем регистрировать</span>
   <h2 id="lx-reg-brand-title">Что даст регистрация вашему бренду</h2>
   <p class="lx-reg-brand-lead">Три типичные ситуации — выберите близкую. Решение о регистрации принимает Роспатент; свидетельство помогает подтвердить права, но не гарантирует отсутствие споров или блокировок на площадках.</p>
@@ -89,6 +92,8 @@
         </div>
       </article>
     </div>
+  </div>
+  </div>
   </div>
   </div>
 </section>

@@ -4,6 +4,9 @@
  */
 ?>
 <section class="lx-section lx-reg-check lx-reg-reveal-block" id="check-prep" aria-labelledby="lx-reg-check-title" data-lx-reg-reveal>
+  <div class="lx-reg-v6-shell">
+  <?php $lx_reg_v6_block = 'check-prep'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
+  <div class="lx-reg-v6-main">
   <span class="lx-section-label">Проверка</span>
   <h2 id="lx-reg-check-title">Проверка до подачи: что вы узнаете</h2>
   <p class="lx-reg-check-lead">Проверка снижает риск типовых ошибок, но не гарантирует регистрацию: итог всё равно зависит от экспертизы Роспатента. Формат выдачи результата (заключение, консультация) согласуем по договору и задаче.</p>
@@ -33,4 +36,6 @@
   </div>
 
   <p class="lx-reg-check-more"><a href="#risks">Риски и типичные ошибки</a> — развёрнуто ниже на странице.</p>
+  </div>
+  </div>
 </section>

@@ -1,4 +1,7 @@
 <section class="lx-section lx-reg-reveal-block" id="pricing-brief" aria-labelledby="pricing-brief-title" data-lx-reg-reveal>
+  <div class="lx-reg-v6-shell">
+  <?php $lx_reg_v6_block = 'pricing-brief'; include __DIR__ . '/lireate-reg-v6-visual.inc.php'; ?>
+  <div class="lx-reg-v6-main">
   <span class="lx-section-label">Стоимость</span>
   <h2 id="pricing-brief-title">Из чего складывается стоимость</h2>
   <p>Для одного класса МКТУ, до 10 позиций и электронного свидетельства (таблица Роспатента, публикация 03.10.2025: <a href="https://rospatent.gov.ru/ru/activities/dues/table" target="_blank" rel="noopener noreferrer">rospatent.gov.ru</a>). Госпошлины и вознаграждение LIREATE — разные строки сметы.</p>
@@ -46,4 +49,6 @@
   </div>
   <p class="lx-pricing-brief-total">Госпошлины за полный базовый цикл составят <strong><span class="lx-reg-count" data-lx-reg-count="35000">35 000 ₽</span></strong>. <a href="#pricing">Подробная разбивка и допклассы</a>. <a href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/">Регистрация товарного знака с финансовой гарантией</a> — отдельная страница.</p>
   <a class="lx-btn lx-btn-primary lx-cta-to-form" href="#contact" data-lx-tz-form-open="pricing_brief">Получить расчёт по моему знаку</a>
+  </div>
+  </div>
 </section>
