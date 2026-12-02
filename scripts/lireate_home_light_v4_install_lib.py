@@ -448,6 +448,30 @@ def apply_home_patch(docroot, template_path, php_bin=None, skip_lint=False):
     return True, notes, []
 
 
+def rebuild_performance_bundles(docroot, backup_dir=None):
+    """Re-encode main.php CSS bundles after lireate-home-light-v4.css updates (prod serves bundles, not raw file)."""
+    import lireate_hosting_performance_patch as perf
+
+    docroot = Path(docroot).resolve()
+    plan, notes = perf.build_plan(docroot)
+    out_notes = []
+    for note in notes:
+        out_notes.append("performance: {0}".format(note))
+    if not plan:
+        out_notes.append("performance: bundles up to date")
+        return False, out_notes
+    sub = Path(backup_dir) / "performance-rebundle" if backup_dir else None
+    if sub is not None:
+        sub.mkdir(parents=True, exist_ok=True)
+        perf.apply_plan(docroot, plan, sub)
+    else:
+        raise ValueError("performance rebundle requires backup_dir")
+    out_notes.append(
+        "performance: rebundled {0} file(s) (main.php + bundle CSS)".format(len(plan))
+    )
+    return True, out_notes
+
+
 def apply_home_install(office_repo, docroot, php_bin=None, backup_dir=None):
     office_repo = Path(office_repo).resolve()
     docroot = Path(docroot).resolve()
@@ -456,6 +480,9 @@ def apply_home_install(office_repo, docroot, php_bin=None, backup_dir=None):
     validate_home_patch_planned(docroot, template, php_bin=php_bin)
     created = apply_copies(office_repo, docroot, pairs)
     notes = []
+    if backup_dir is not None:
+        _, perf_notes = rebuild_performance_bundles(docroot, backup_dir=backup_dir)
+        notes.extend(perf_notes)
     if backup_dir is not None:
         flag_rel = disable_home_v2_flag(docroot, backup_dir)
         if flag_rel is not None:
