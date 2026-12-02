@@ -621,7 +621,7 @@ if (!function_exists('lireate_seo_prepare_og_globals')) {
         }
         $defaultImage = function_exists('lireate_seo_default_og_image')
             ? lireate_seo_default_og_image()
-            : lireate_seo_https_url($base . '/template/images/OG_image.jpg');
+            : lireate_seo_https_url($base . '/template/images/og/lireate-default-light-v4-v1.jpg');
         $ogImage = $defaultImage;
 
         if ($kind === 'article') {
@@ -696,6 +696,9 @@ if (!function_exists('lireate_seo_prepare_og_globals')) {
                         if (!empty($staticMeta['image'])) {
                             $ogImage = lireate_seo_https_url($base . '/' . ltrim($staticMeta['image'], '/'));
                         }
+                        if (!empty($staticMeta['image_alt'])) {
+                            $GLOBALS['lireate_seo_og_image_alt'] = (string) $staticMeta['image_alt'];
+                        }
                     }
                 }
                 $pageRow = lireate_seo_fetch_page_by_slug($slugOne);
@@ -718,13 +721,17 @@ if (!function_exists('lireate_seo_prepare_og_globals')) {
             }
         }
 
-        $GLOBALS['lireate_seo_og'] = array(
+        $ogRow = array(
             'type' => 'website',
             'title' => $title,
             'description' => $desc,
             'url' => $canonical !== '' ? $canonical : lireate_seo_https_url($base . '/'),
             'image' => $ogImage !== '' ? $ogImage : $defaultImage,
         );
+        if (!empty($GLOBALS['lireate_seo_og_image_alt'])) {
+            $ogRow['image_alt'] = (string) $GLOBALS['lireate_seo_og_image_alt'];
+        }
+        $GLOBALS['lireate_seo_og'] = $ogRow;
     }
 }
 
@@ -818,7 +825,7 @@ if (!function_exists('lireate_seo_bind_news_article')) {
         );
         $fallbackImage = function_exists('lireate_seo_default_og_image')
             ? lireate_seo_default_og_image()
-            : lireate_seo_https_url($base . '/template/images/OG_image.jpg');
+            : lireate_seo_https_url($base . '/template/images/og/lireate-default-light-v4-v1.jpg');
         $GLOBALS['lireate_seo_og'] = array(
             'type' => 'article',
             'title' => $title,
