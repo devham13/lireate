@@ -179,7 +179,8 @@ async function main() {
       }
       await page.waitForFunction(
         () =>
-          document.body.classList.contains('lsv7-managed') ||
+          (document.body.classList.contains('lsv7-managed') &&
+            document.body.classList.contains('lireate-theme-light-v4')) ||
           document.getElementById('leftSideBar'),
         { timeout: 45000 }
       );

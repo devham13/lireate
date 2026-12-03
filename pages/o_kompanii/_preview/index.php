@@ -10,7 +10,7 @@ $_GET['prod_parity'] = '1';
 <head>
 <?php lireate_preview_screenshot_print_head('О компании — preview Light V4', array()); ?>
 </head>
-<?php lireate_preview_screenshot_body_open('cms-default lireate-about-body', array('prod_parity' => true)); ?>
+<?php lireate_preview_screenshot_body_open('cms-default lireate-about-body lireate-company-v5', array('prod_parity' => true)); ?>
 <div class="page_container">
 <?php require $repo . '/template/page/o_kompanii/lireate-about-cms.inc.php'; ?>
 <?php lireate_preview_emit_prod_legacy_footer_css(); ?>
