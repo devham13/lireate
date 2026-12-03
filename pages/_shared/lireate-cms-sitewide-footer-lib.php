@@ -14,7 +14,7 @@ if (!function_exists('lireate_cms_sitewide_footer_version')) {
         if (is_file($head)) {
             require_once $head;
         }
-        return '20261203-cmsfooter5';
+        return '20261203-cmsfooter6';
     }
 }
 

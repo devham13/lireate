@@ -17,6 +17,7 @@ $routes = array(
     '/team' => $repo . '/pages/team/_preview/index.php',
     '/contacts' => $repo . '/pages/kontaktyi/_preview/index.php',
     '/about' => $repo . '/pages/o_kompanii/_preview/index.php',
+    '/o_kompanii' => $repo . '/pages/o_kompanii/_preview/index.php',
     '/docs' => $repo . '/pages/docs/_preview/index.php',
     '/partners' => $repo . '/pages/partners/_preview/index.php',
     '/portfolio' => $repo . '/pages/portfolio/_preview/index.php',

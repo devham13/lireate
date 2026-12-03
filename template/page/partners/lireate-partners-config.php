@@ -7,7 +7,7 @@ if (!defined('LIREATE_PARTNERS_ASSETS_BASE')) {
 }
 
 if (!defined('LIREATE_PARTNERS_TEMPLATE_VERSION')) {
-    define('LIREATE_PARTNERS_TEMPLATE_VERSION', '20261203-cmsfooter5');
+    define('LIREATE_PARTNERS_TEMPLATE_VERSION', '20261203-cmsfooter6');
 }
 
 if (!defined('LIREATE_PARTNERS_METRIKA_ID')) {

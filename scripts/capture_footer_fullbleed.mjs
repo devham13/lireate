@@ -25,6 +25,8 @@ const pages = [
   { slug: 'reviews', url: '/reviews' },
   { slug: 'portfolio', url: '/portfolio' },
   { slug: 'docs', url: '/docs' },
+  { slug: 'partners', url: '/partners' },
+  { slug: 'o_kompanii', url: '/o_kompanii' },
   { slug: 'blog-article', url: '/blog-article' },
   { slug: 'service-reg-tm', url: '/tm' },
 ];
@@ -85,6 +87,12 @@ async function main() {
       if (!res || res.status() >= 400) {
         throw new Error(`${target} HTTP ${res ? res.status() : 'fail'}`);
       }
+      await page.waitForFunction(
+        () =>
+          document.body.classList.contains('lsv7-managed') ||
+          document.getElementById('leftSideBar'),
+        { timeout: 45000 }
+      );
       await page.waitForTimeout(800);
       await page.addStyleTag({
         content:
