@@ -22,6 +22,36 @@ class BlogMessengerTests(unittest.TestCase):
         self.assertIn("Услуга Лирейт по теме статьи", self.layout)
         self.assertIn("lx-btn lx-btn-primary", self.layout)
 
+    def test_default_messenger_row_includes_phone(self):
+        php = (
+            "require_once %s;"
+            "echo lireate_blog_render_default_messenger_buttons_html();"
+        ) % repr(str(LIB))
+        out = self._run_php(php)
+        self.assertIn("lireate-blog-messenger-row", out)
+        self.assertIn("https://t.me/lireate_patent", out)
+        self.assertIn("https://wa.me/79600484957", out)
+        self.assertIn("https://max.ru/channel_lireate", out)
+        self.assertIn("tel:+79600484957", out)
+        self.assertIn("+7 (960) 048-49-57", out)
+        self.assertIn('data-lx-icon="phone"', out)
+
+    def test_strip_prose_messenger_duplicate(self):
+        sample = (
+            '<p>x</p>'
+            '<div class="lireate-blog-messenger-row lireate-svc-page"><div class="lx-msg-grid">'
+            '<a class="lx-msg-btn" href="https://t.me/lireate_patent">T</a></div></div>'
+        )
+        php = (
+            "require_once %s;"
+            "echo lireate_blog_prepare_body_html(%s);"
+        ) % (repr(str(LIB)), repr(sample))
+        out = self._run_php(php)
+        self.assertNotIn("lireate-blog-messenger-row", out)
+
+    def test_layout_renders_service_hub_messenger_hook(self):
+        self.assertIn("lireate_blog_render_default_messenger_buttons_html", self.layout)
+
     def test_replace_consultation_table(self):
         sample = (
             '<p>x</p><table><tbody><tr>'

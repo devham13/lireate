@@ -575,26 +575,122 @@ if (!function_exists('lireate_blog_messenger_buttons_html')) {
  * @param string $max_label
  * @return string
  */
-function lireate_blog_messenger_buttons_html($tg_href, $wa_href, $max_href, $tg_label, $wa_label, $max_label)
-{
+function lireate_blog_messenger_buttons_html(
+    $tg_href,
+    $wa_href,
+    $max_href,
+    $tg_label,
+    $wa_label,
+    $max_label,
+    $tel_href = '',
+    $tel_label = ''
+) {
     $tg_href = htmlspecialchars($tg_href, ENT_QUOTES, 'UTF-8');
     $wa_href = htmlspecialchars($wa_href, ENT_QUOTES, 'UTF-8');
     $max_href = htmlspecialchars($max_href, ENT_QUOTES, 'UTF-8');
     $tg_label = htmlspecialchars($tg_label !== '' ? $tg_label : 'Telegram', ENT_QUOTES, 'UTF-8');
     $wa_label = htmlspecialchars($wa_label !== '' ? $wa_label : 'WhatsApp', ENT_QUOTES, 'UTF-8');
     $max_label = htmlspecialchars($max_label !== '' ? $max_label : 'MAX', ENT_QUOTES, 'UTF-8');
-    return '<div class="lireate-blog-messenger-row lireate-svc-page" aria-label="Связаться с LIREATE">'
+    $tel_href = trim((string) $tel_href);
+    $tel_label = trim((string) $tel_label);
+    $html = '<div class="lireate-blog-messenger-row lireate-svc-page" aria-label="Связаться с LIREATE">'
         . '<div class="lx-msg-grid">'
         . '<a class="lx-msg-btn" href="' . $tg_href . '" target="_blank" rel="noopener noreferrer"'
         . ' data-lx-icon="telegram" data-lx-tz-messenger="telegram" data-lx-tz-placement="article"'
         . ' data-lx-ym-goal="perehod_v_telegramm"><span>' . $tg_label . '</span></a>'
         . '<a class="lx-msg-btn" href="' . $wa_href . '" target="_blank" rel="noopener noreferrer"'
         . ' data-lx-icon="whatsapp" data-lx-tz-messenger="whatsapp" data-lx-tz-placement="article"'
-        . ' data-lx-ym-goal="perehod_v_messendzher"><span>' . $wa_label . '</span></a>'
-        . '<a class="lx-msg-btn lx-msg-btn--max" href="' . $max_href . '" target="_blank" rel="noopener noreferrer"'
+        . ' data-lx-ym-goal="perehod_v_messendzher"><span>' . $wa_label . '</span></a>';
+    if ($tel_href !== '' && $tel_label !== '') {
+        $tel_href_esc = htmlspecialchars($tel_href, ENT_QUOTES, 'UTF-8');
+        $tel_label_esc = htmlspecialchars($tel_label, ENT_QUOTES, 'UTF-8');
+        $html .= '<a class="lx-msg-btn" href="' . $tel_href_esc . '"'
+            . ' data-lx-icon="phone" data-lx-tz-messenger="phone" data-lx-tz-placement="article"'
+            . ' data-lx-ym-goal="klik_po_nomeru_telefona"><span>' . $tel_label_esc . '</span></a>';
+    }
+    $html .= '<a class="lx-msg-btn lx-msg-btn--max" href="' . $max_href . '" target="_blank" rel="noopener noreferrer"'
         . ' data-lx-icon="max" data-lx-tz-messenger="max" data-lx-tz-placement="article"'
         . ' data-lx-ym-goal="perehod_v_messendzher"><span>' . $max_label . '</span></a>'
         . '</div></div>';
+    return $html;
+}
+}
+
+if (!function_exists('lireate_blog_render_default_messenger_buttons_html')) {
+/**
+ * Единый ряд мессенджеров в блоке «Услуга Лирейт» (шаблон, без правки full_story).
+ *
+ * @return string
+ */
+function lireate_blog_render_default_messenger_buttons_html()
+{
+    $tg = defined('LIREATE_BLOG_TELEGRAM_URL') ? LIREATE_BLOG_TELEGRAM_URL : 'https://t.me/lireate_patent';
+    $wa = defined('LIREATE_BLOG_WHATSAPP_URL') ? LIREATE_BLOG_WHATSAPP_URL : 'https://wa.me/79600484957';
+    $max = defined('LIREATE_BLOG_MAX_CHANNEL_URL') ? LIREATE_BLOG_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate';
+    $tel = defined('LIREATE_BLOG_PHONE_TEL') ? LIREATE_BLOG_PHONE_TEL : 'tel:+79600484957';
+    $tel_label = defined('LIREATE_BLOG_PHONE_DISPLAY') ? LIREATE_BLOG_PHONE_DISPLAY : '+7 (960) 048-49-57';
+    return lireate_blog_messenger_buttons_html(
+        $tg,
+        $wa,
+        $max,
+        'Telegram',
+        'WhatsApp',
+        'MAX',
+        $tel,
+        $tel_label
+    );
+}
+}
+
+if (!function_exists('lireate_blog_strip_prose_messenger_rows')) {
+/**
+ * Убрать дубли ряда кнопок из тела статьи (центральный блок в service-hub).
+ *
+ * @param string $html
+ * @return string
+ */
+function lireate_blog_strip_prose_messenger_rows($html)
+{
+    $html = (string) $html;
+    if ($html === '' || stripos($html, 'lireate-blog-messenger-row') === false) {
+        return $html;
+    }
+    return preg_replace(
+        '/<div\s+class="[^"]*\blireate-blog-messenger-row\b[^"]*"[^>]*>.*?<\/div>\s*/is',
+        '',
+        $html
+    );
+}
+}
+
+if (!function_exists('lireate_blog_remove_orphan_consultation_tables')) {
+/**
+ * Удалить остатки legacy-таблиц консультаций без тройки ссылок (после transform).
+ *
+ * @param string $html
+ * @return string
+ */
+function lireate_blog_remove_orphan_consultation_tables($html)
+{
+    $html = (string) $html;
+    if ($html === '' || stripos($html, '<table') === false) {
+        return $html;
+    }
+    if (!preg_match_all('#<table\b[^>]*>.*?</table>#is', $html, $tables)) {
+        return $html;
+    }
+    $out = $html;
+    foreach ($tables[0] as $block) {
+        $low = strtolower($block);
+        if (strpos($low, 't.me') === false || strpos($low, 'wa.me') === false) {
+            continue;
+        }
+        if (strpos($low, 'lireate-blog-messenger-row') !== false) {
+            continue;
+        }
+        $out = str_replace($block, '', $out);
+    }
+    return $out;
 }
 }
 
@@ -667,6 +763,8 @@ function lireate_blog_prepare_body_html($html)
 {
     $html = lireate_blog_ensure_h2_ids($html);
     $html = lireate_blog_replace_messenger_consultation_table($html);
+    $html = lireate_blog_strip_prose_messenger_rows($html);
+    $html = lireate_blog_remove_orphan_consultation_tables($html);
     return lireate_blog_ux_lazy_images($html);
 }
 }
