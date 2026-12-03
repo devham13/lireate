@@ -213,6 +213,11 @@ if (document.body) {
   <section class="lireate-blog-service-hub" aria-labelledby="lireate-blog-service-hub-heading">
     <h2 id="lireate-blog-service-hub-heading" class="lireate-blog-service-hub-title">Услуга Лирейт по теме статьи</h2>
     <p class="lireate-blog-service-hub-lead">Нужна практическая помощь по этому вопросу — подключим юристов бюро, подготовим документы и сопроводим в Роспатенте или суде.</p>
+    <?php
+    if (function_exists('lireate_blog_render_default_messenger_buttons_html')) {
+        echo lireate_blog_render_default_messenger_buttons_html();
+    }
+    ?>
     <a class="lireate-blog-service-hub-cta lx-btn lx-btn-primary" href="<?php echo lireate_blog_h(function_exists('lireate_blog_service_href') ? lireate_blog_service_href($lb_service) : $lb_service['url']); ?>"><?php echo lireate_blog_h($lb_service['title']); ?> →</a>
   </section>
   <?php endif; ?>

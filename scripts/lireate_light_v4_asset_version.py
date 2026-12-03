@@ -2,7 +2,7 @@
 
 LIGHT_V4_ASSET_VERSION = "20261203-cmsfooter8"
 # Blog article/list width v3 — отдельный bump (PR #231), не смешивать с cmsfooter*.
-BLOG_TEMPLATE_VERSION = "20261203-blogwidthv3"
+BLOG_TEMPLATE_VERSION = "20261203-blogmsgall2"
 MAIN_JS_QUERY_VERSION = "20261126r20"
 # Home hero CSS only (template/css/lireate-home-light-v4.css): bumped separately so live
 # cache-bust is a one-line change in template/main.php (head snippet marker

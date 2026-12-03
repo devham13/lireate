@@ -398,7 +398,7 @@ body.lireate-blog-body {
 .lireate-blog-service-hub-title {
   margin: 0 0 8px;
   font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.28rem;
   font-weight: 800;
   color: #1f212c;
 }
@@ -417,9 +417,17 @@ body.lireate-blog-body {
   gap: 12px;
   grid-template-columns: 1fr;
 }
-@media (min-width: 560px) {
+.lireate-blog-messenger-row .lx-msg-grid .lx-msg-btn[data-lx-icon="phone"] span {
+  white-space: nowrap;
+}
+@media (min-width: 480px) {
   .lireate-blog-messenger-row .lx-msg-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 980px) {
+  .lireate-blog-messenger-row .lx-msg-grid {
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   }
 }
 .lireate-blog-service-hub-cta.lx-btn-primary {
@@ -1053,6 +1061,12 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   #articleBox .lireate-blog-page > .lireate-blog-breadcrumbs {
     padding-left: 0 !important;
     padding-right: 0 !important;
+  }
+
+  #articleBox .lireate-blog-page > .lireate-blog-service-hub,
+  .lireate-blog-page > .lireate-blog-service-hub {
+    padding: 20px 22px !important;
+    box-sizing: border-box;
   }
 
   #articleBox .lireate-blog-page .lireate-blog-prose > *,

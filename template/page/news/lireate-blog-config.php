@@ -24,6 +24,22 @@ if (!defined('LIREATE_BLOG_MAX_CHANNEL_URL')) {
     );
 }
 
+if (!defined('LIREATE_BLOG_TELEGRAM_URL')) {
+    define('LIREATE_BLOG_TELEGRAM_URL', 'https://t.me/lireate_patent');
+}
+
+if (!defined('LIREATE_BLOG_WHATSAPP_URL')) {
+    define('LIREATE_BLOG_WHATSAPP_URL', 'https://wa.me/79600484957');
+}
+
+if (!defined('LIREATE_BLOG_PHONE_TEL')) {
+    define('LIREATE_BLOG_PHONE_TEL', 'tel:+79600484957');
+}
+
+if (!defined('LIREATE_BLOG_PHONE_DISPLAY')) {
+    define('LIREATE_BLOG_PHONE_DISPLAY', '+7 (960) 048-49-57');
+}
+
 /** Для локального превью: абсолютный origin обложек (напр. прод-сайт). На бою пусто — относительные /template/... */
 if (!defined('LIREATE_BLOG_PUBLIC_ORIGIN')) {
     define('LIREATE_BLOG_PUBLIC_ORIGIN', '');
@@ -51,7 +67,7 @@ if (!defined('LIREATE_BLOG_READING_WPM')) {
 }
 
 if (!defined('LIREATE_BLOG_TEMPLATE_VERSION')) {
-    define('LIREATE_BLOG_TEMPLATE_VERSION', '20261203-blogwidthv3');
+    define('LIREATE_BLOG_TEMPLATE_VERSION', '20261203-blogmsgall2');
 }
 
 if (!defined('LIREATE_BLOG_LIST_TITLE')) {
