@@ -35,6 +35,7 @@ $lc_footer_css = defined('LIREATE_CONTACTS_FOOTER_CSS_HREF')
 <link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Rubik:wght@400;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?php echo lireate_contacts_h($lc_assets); ?>/lireate-contacts.css?v=<?php echo lireate_contacts_h($lc_v); ?>">
 <link rel="stylesheet" href="<?php echo lireate_contacts_h($lc_footer_css); ?>?v=<?php echo lireate_contacts_h($lc_v); ?>">
+<link rel="stylesheet" href="/template/css/lireate-site-footer-fullbleed-v1.css?v=<?php echo lireate_contacts_h($lc_v); ?>">
 <link rel="stylesheet" href="/template/css/lireate-company-pages-v5.css?v=20261126c">
 <script>
 document.documentElement.classList.add('lireate-contacts-html');
