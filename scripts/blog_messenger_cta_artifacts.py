@@ -149,7 +149,12 @@ async def run_phase(playwright, out: Path, mode: str) -> dict:
                 ok = await shot_element(page, ".lx-msg-grid", out / f"{mode}-ref-msgs-{w}.png")
                 rows.append({"slug": slug, "width": w, "shot": "ref-msgs", "ok": ok})
                 continue
-            await shot_element(page, ".lireate-blog-messenger-row", out / f"{mode}-{slug}-messenger-{w}.png")
+            msg_sel = (
+                ".lireate-blog-messenger-row"
+                if mode == "after"
+                else ".lireate-blog-prose table:has(a[href*='t.me'])"
+            )
+            await shot_element(page, msg_sel, out / f"{mode}-{slug}-messenger-{w}.png")
             await shot_element(page, ".lireate-blog-service-hub", out / f"{mode}-{slug}-hub-{w}.png")
 
         probe = await page.evaluate(PROBE_JS) if slug != "service-ref" else {}
