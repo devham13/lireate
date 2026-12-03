@@ -2556,9 +2556,9 @@ def run_php_list_diag(live_docroot, office_repo=None):
     if footer_css_path.is_file():
         footer_css_text = footer_css_path.read_text(encoding="utf-8", errors="replace")
     footer_fix_ok = FOOTER_FIX_CSS_MARKER in footer_css_text and FOOTER_FIX_CSS_RULE in footer_css_text
-    from lireate_light_v4_asset_version import LIGHT_V4_ASSET_VERSION
+    from lireate_light_v4_asset_version import BLOG_TEMPLATE_VERSION
 
-    footer_v = LIGHT_V4_ASSET_VERSION
+    footer_v = BLOG_TEMPLATE_VERSION
     footer_href = "lireate-blog-footer.css?v={0}".format(footer_v)
     footer_light_href = "lireate-blog-footer-light-v4.css?v={0}".format(footer_v)
     footer_link_ok = footer_href in stdout
