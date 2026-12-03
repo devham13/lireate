@@ -671,13 +671,13 @@ section#articleBox:has(> .lireate-blog-page) {
   margin: 1.4em 0 0.5em !important;
 }
 
-#articleBox .lireate-blog-prose a {
+#articleBox .lireate-blog-prose a:not(.lx-msg-btn):not(.lx-btn) {
   color: #7dd3fc !important;
   text-decoration: underline !important;
   text-underline-offset: 2px;
 }
 
-#articleBox .lireate-blog-prose a:hover {
+#articleBox .lireate-blog-prose a:not(.lx-msg-btn):not(.lx-btn):hover {
   color: #bae6fd !important;
 }
 

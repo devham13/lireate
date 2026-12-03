@@ -184,7 +184,7 @@ body.lireate-theme-light-v4 #articleBox .lireate-blog-prose h2[id],
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose h3,
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose h3[id],
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose h4{color:#1f212c!important;border-color:#dce8f7!important}
-body.lireate-theme-light-v4 #articleBox .lireate-blog-prose a{color:#0f4db8!important}
+body.lireate-theme-light-v4 #articleBox .lireate-blog-prose a:not(.lx-msg-btn):not(.lx-btn){color:#0f4db8!important}
 body.lireate-theme-light-v4 #articleBox .lireate-blog-author-name{color:#1f212c!important}
 body.lireate-theme-light-v4 #articleBox .lireate-blog-author-role,
 body.lireate-theme-light-v4 #articleBox .lireate-blog-published{color:#52637b!important}
@@ -367,17 +367,23 @@ body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog
   width: 20px;
   height: 20px;
 }
-body.lireate-theme-light-v4 .lireate-blog-page a.lireate-blog-service-hub-cta.lx-btn-primary {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-page a.lireate-blog-service-hub-cta.lx-btn.lx-btn-primary,
+body.lireate-theme-light-v4 #articleBox a.lireate-blog-service-hub-cta.lx-btn.lx-btn-primary {
   color: #fff !important;
   text-decoration: none !important;
-  background: #e32020;
-  border: 1px solid #e32020;
+  background: #e32020 !important;
+  border: 1px solid #e32020 !important;
   border-radius: 14px;
-  box-shadow: none;
+  box-shadow: none !important;
+  font-weight: 750 !important;
 }
-body.lireate-theme-light-v4 .lireate-blog-page a.lireate-blog-service-hub-cta.lx-btn-primary:hover {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-page a.lireate-blog-service-hub-cta.lx-btn.lx-btn-primary:hover,
+body.lireate-theme-light-v4 #articleBox a.lireate-blog-service-hub-cta.lx-btn.lx-btn-primary:hover {
   color: #fff !important;
-  background: #c91b1b;
-  border-color: #c91b1b;
+  background: #c91b1b !important;
+  border-color: #c91b1b !important;
   transform: translateY(-2px);
+}
+body.lireate-theme-light-v4 #articleBox .lireate-blog-prose .lireate-blog-messenger-row a.lx-msg-btn {
+  text-decoration: none !important;
 }

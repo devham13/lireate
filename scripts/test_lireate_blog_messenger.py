@@ -40,7 +40,7 @@ class BlogMessengerTests(unittest.TestCase):
         self.assertIn("https://wa.me/79600484957", out)
         self.assertIn("https://max.ru/u/example", out)
         self.assertIn("data-lx-ym-goal", out)
-        self.assertNotIn("<table", out)
+        self.assertEqual(0, out.lower().count("<table"))
 
     def _run_php(self, code):
         import shutil
