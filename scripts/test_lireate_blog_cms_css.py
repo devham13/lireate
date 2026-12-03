@@ -47,12 +47,13 @@ class BlogCmsCssTests(unittest.TestCase):
         self.assertIn("#articleBox .lireate-blog-prose blockquote", self.text)
         self.assertIn("#articleBox .lireate-blog-prose table", self.text)
 
-    def test_desktop_article_symmetric_gap_layout(self):
-        self.assertIn("--lb-article-col-max:", self.text)
+    def test_desktop_article_triple_gap_layout(self):
         self.assertIn("display: contents", self.text)
         self.assertIn("padding-left: var(--lb-grid-gap)", self.text)
+        self.assertIn("--lb-rail-pad-right: var(--lb-grid-gap)", self.text)
         self.assertIn("grid-column: 2", self.text)
         self.assertIn("minmax(0, 1fr)", self.text)
+        self.assertNotIn("minmax(0, var(--lb-article-col-max))", self.text)
 
 
 if __name__ == "__main__":
