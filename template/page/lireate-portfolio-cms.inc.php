@@ -49,11 +49,14 @@ if (!function_exists('lireate_pf_cert_line')) {
         return $out . '</div>';
     }
 }
-$lx_cms_light_head = dirname(dirname(__DIR__)) . '/pages/_shared/lireate-cms-light-v4-head.inc.php';
-if (is_file($lx_cms_light_head)) {
-    require_once $lx_cms_light_head;
-    if (function_exists('lireate_cms_light_v4_print_css')) {
-        lireate_cms_light_v4_print_css(array('/template/css/lireate-portfolio-light-v4.css'));
+$_lx_footer_lib = dirname(dirname(__DIR__)) . '/pages/_shared/lireate-cms-sitewide-footer-lib.php';
+if (!empty($_SERVER['DOCUMENT_ROOT']) && is_file($_SERVER['DOCUMENT_ROOT'] . '/pages/_shared/lireate-cms-sitewide-footer-lib.php')) {
+    $_lx_footer_lib = $_SERVER['DOCUMENT_ROOT'] . '/pages/_shared/lireate-cms-sitewide-footer-lib.php';
+}
+if (is_file($_lx_footer_lib)) {
+    require_once $_lx_footer_lib;
+    if (function_exists('lireate_cms_sitewide_footer_enqueue')) {
+        lireate_cms_sitewide_footer_enqueue(array('/template/css/lireate-portfolio-light-v4.css'));
     }
 }
 echo '<script>if(document.body){document.body.classList.add("lireate-portfolio-preview");}</script>' . "\n";
@@ -888,6 +891,12 @@ tm_certificate.addEventListener('click', function(){
     certificate_box.style.display = 'flex';
 });    
 </script>
+
+<?php
+if (function_exists('lireate_cms_sitewide_footer_render')) {
+    lireate_cms_sitewide_footer_render();
+}
+?>
 
 
 

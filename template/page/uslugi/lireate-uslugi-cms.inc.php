@@ -1,5 +1,15 @@
 <?php
 require_once __DIR__ . '/lireate-uslugi-lib.php';
+$_lu_footer_lib = dirname(dirname(__DIR__)) . '/../pages/_shared/lireate-cms-sitewide-footer-lib.php';
+if (!empty($_SERVER['DOCUMENT_ROOT']) && is_file($_SERVER['DOCUMENT_ROOT'] . '/pages/_shared/lireate-cms-sitewide-footer-lib.php')) {
+    $_lu_footer_lib = $_SERVER['DOCUMENT_ROOT'] . '/pages/_shared/lireate-cms-sitewide-footer-lib.php';
+}
+if (is_file($_lu_footer_lib)) {
+    require_once $_lu_footer_lib;
+    if (function_exists('lireate_cms_sitewide_footer_enqueue')) {
+        lireate_cms_sitewide_footer_enqueue(array('/template/page/uslugi/lireate-uslugi.css'));
+    }
+}
 $lu_groups = lireate_uslugi_groups();
 $lu_v = LIREATE_USLUGI_VERSION;
 $lu_m = lireate_uslugi_messengers();

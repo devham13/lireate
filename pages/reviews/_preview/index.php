@@ -21,11 +21,5 @@ if (!defined('LIREATE_REVIEWS_PREVIEW')) {
 <div class="wrapper"><div class="container content"><div class="page_container">
 <?php require $repo_root . '/template/page/reviews.php'; ?>
 </div></div></div>
-<?php
-$footer = $repo_root . '/pages/services/_shared/lireate-service-footer.inc.php';
-if (is_file($footer)) {
-    include $footer;
-}
-?>
 </body>
 </html>

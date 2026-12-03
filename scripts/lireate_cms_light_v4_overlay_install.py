@@ -24,6 +24,7 @@ SINGLE_FILES = (
     Path('template/page/lireate-reviews-cms.inc.php'),
     Path('template/page/lireate-cms-db.inc.php'),
     Path('pages/_shared/lireate-cms-light-v4-head.inc.php'),
+    Path('pages/_shared/lireate-cms-sitewide-footer-lib.php'),
 )
 
 DIR_TREES = (
@@ -32,6 +33,7 @@ DIR_TREES = (
     Path('template/page/partners'),
     Path('template/page/docs'),
     Path('template/page/kontaktyi'),
+    Path('template/page/uslugi'),
 )
 
 SHARED_PAGE_SECTIONS = (

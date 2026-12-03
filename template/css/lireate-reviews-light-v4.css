@@ -152,15 +152,17 @@ body.lireate-reviews-body.lireate-cms-page-dark .default_text {
   color: #1f212c !important;
   border-color: #dce8f7 !important;
 }
-body.lireate-reviews-body footer,
-body.lireate-reviews-body footer:not(.lx-site-footer),
-body.lireate-reviews-body .footer,
-body.lireate-reviews-body.lireate-cms-page-dark footer,
+body.lireate-reviews-body footer.lx-site-footer,
+body.lireate-reviews-body.lireate-cms-page-dark footer.lx-site-footer,
 body.lireate-theme-light-v4.lireate-reviews-body .lx-site-footer {
   background: #0b0b1f !important;
   background-color: #0b0b1f !important;
   color: #f8fafc !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.lireate-footer-unify-v1.lireate-reviews-body footer:not(.lx-site-footer),
+body.lireate-reviews-body.lsv7-managed footer:not(.lx-site-footer) {
+  display: none !important;
 }
 body.lireate-reviews-body footer a,
 body.lireate-reviews-body .lx-site-footer a {

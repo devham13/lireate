@@ -131,16 +131,18 @@ function lireate_uslugi_icon($name) {
     return isset($icons[$name]) ? $icons[$name] : '';
 }
 
-/** Новый тёмный подвал (как в блоге и на лендингах услуг). */
+/** Полный подвал lx-site-footer (как /team). */
 function lireate_uslugi_render_footer() {
-    $footer = $_SERVER['DOCUMENT_ROOT'] . '/template/page/news/lireate-blog-site-footer.inc.php';
-    $css = $_SERVER['DOCUMENT_ROOT'] . '/template/page/news/lireate-blog-footer.css';
-    if (is_file($css)) {
-        echo '<link rel="stylesheet" href="/template/page/news/lireate-blog-footer.css?v=' . lireate_uslugi_h(LIREATE_USLUGI_VERSION) . '">';
+    $lib = dirname(dirname(__DIR__)) . '/../pages/_shared/lireate-cms-sitewide-footer-lib.php';
+    $doc = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/') : '';
+    if ($doc !== '' && is_file($doc . '/pages/_shared/lireate-cms-sitewide-footer-lib.php')) {
+        $lib = $doc . '/pages/_shared/lireate-cms-sitewide-footer-lib.php';
     }
-    if (is_file($footer)) {
-        include $footer;
-        return true;
+    if (is_file($lib)) {
+        require_once $lib;
+        if (function_exists('lireate_cms_sitewide_footer_render')) {
+            return lireate_cms_sitewide_footer_render();
+        }
     }
     return false;
 }

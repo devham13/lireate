@@ -601,14 +601,17 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
 
   body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) .container.content footer:not(.lx-site-footer),
   body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) .container.content footer:not(.lx-site-footer),
+  body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) .wrapper footer:not(.lx-site-footer),
+  body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) .wrapper footer:not(.lx-site-footer),
   html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) > footer:not(.lx-site-footer),
   html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) > footer:not(.lx-site-footer) {
-    box-sizing: border-box;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-inline: clamp(20px, 3vw, 48px);
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
   }
 
   /* patentnye-zadachi (/patentnye-zadachi/): вне cms footer patch — свой lx-patent-footer-bar. */
@@ -688,6 +691,42 @@ body:not(.lireate-public-cms-chrome) #leftSideBar a.leftSideLogo {
   mask-size: contain;
   filter: none !important;
   opacity: 0.94 !important;
+}
+
+/* Footer unify: uslugi / portfolio / reviews — полный lx-site-footer, скрыть legacy short CMS footer */
+body.lireate-footer-unify-v1 footer.footer-ap,
+body.lireate-footer-unify-v1 .footer-ap,
+body.lireate-footer-unify-v1 .footer-links,
+body.lireate-footer-unify-v1 .footer-links2,
+body.lireate-portfolio-body.lireate-footer-unify-v1 footer:not(.lx-site-footer),
+body.lireate-reviews-body.lireate-footer-unify-v1 footer:not(.lx-site-footer),
+body.lireate-uslugi-body.lireate-footer-unify-v1 footer:not(.lx-site-footer),
+html:has(#leftSideBar) body.lireate-portfolio-body.lireate-footer-unify-v1 > footer:not(.lx-site-footer),
+html:has(#leftSideBar) body.lireate-reviews-body.lireate-footer-unify-v1 > footer:not(.lx-site-footer),
+html:has(#leftSideBar) body.lireate-uslugi-body.lireate-footer-unify-v1 > footer:not(.lx-site-footer) {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+body.lireate-portfolio-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer,
+body.lireate-reviews-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer {
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+body.lireate-uslugi-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer,
+body.lireate-portfolio-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer,
+body.lireate-reviews-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer {
+  margin-top: 32px;
+}
+body.lireate-uslugi-body.lireate-footer-unify-v1 footer.lx-site-footer {
+  background: #0b0b1f !important;
+  color: #f4f6fb !important;
 }
 
 /* CMS reviews / portfolio / team — единая светлая тема (без тёмного rgb(11,16,32)) */
