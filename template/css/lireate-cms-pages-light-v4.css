@@ -690,6 +690,31 @@ body:not(.lireate-public-cms-chrome) #leftSideBar a.leftSideLogo {
   opacity: 0.94 !important;
 }
 
+/* Footer unify: uslugi / portfolio / reviews — полный lx-site-footer, скрыть legacy short CMS footer */
+body.lireate-footer-unify-v1 footer.footer-ap,
+body.lireate-footer-unify-v1 .footer-ap,
+body.lireate-footer-unify-v1 .footer-links,
+body.lireate-footer-unify-v1 .footer-links2,
+html:has(#leftSideBar) body.lireate-portfolio-body.lireate-footer-unify-v1 > footer:not(.lx-site-footer),
+html:has(#leftSideBar) body.lireate-reviews-body.lireate-footer-unify-v1 > footer:not(.lx-site-footer),
+html:has(#leftSideBar) body.lireate-uslugi-body.lireate-footer-unify-v1 > footer:not(.lx-site-footer) {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.lireate-uslugi-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer,
+body.lireate-portfolio-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer,
+body.lireate-reviews-body.lireate-footer-unify-v1 .page_container footer.lx-site-footer {
+  margin-top: 32px;
+}
+body.lireate-uslugi-body.lireate-footer-unify-v1 footer.lx-site-footer {
+  background: #0b0b1f !important;
+  color: #f4f6fb !important;
+}
+
 /* CMS reviews / portfolio / team — единая светлая тема (без тёмного rgb(11,16,32)) */
 html body.lireate-reviews-body.lireate-cms-page-dark,
 html body.lireate-portfolio-body.lireate-cms-page-dark,

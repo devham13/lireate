@@ -31,11 +31,5 @@ if (!function_exists('lireate_cases_portfolio_strip')) {
 <div class="wrapper"><div class="container content"><div class="page_container">
 <?php require $repo_root . '/template/page/portfolio.php'; ?>
 </div></div></div>
-<?php
-$footer = $repo_root . '/pages/services/_shared/lireate-service-footer.inc.php';
-if (is_file($footer)) {
-    include $footer;
-}
-?>
 </body>
 </html>
