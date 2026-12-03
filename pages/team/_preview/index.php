@@ -1,7 +1,7 @@
 <?php
 $repo = dirname(dirname(dirname(__DIR__)));
 if (!defined('LIREATE_NAV_V3_ASSET_QS')) {
-    define('LIREATE_NAV_V3_ASSET_QS', '20261203-cmsfooter6');
+    define('LIREATE_NAV_V3_ASSET_QS', '20261203-blogwidthv3');
 }
 require_once $repo . '/pages/_shared/lireate-preview-bootstrap.php';
 require_once $repo . '/pages/_shared/lireate-preview-screenshot-shell.inc.php';

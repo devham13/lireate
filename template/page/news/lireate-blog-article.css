@@ -388,6 +388,7 @@ body.lireate-blog-body {
 }
 .lireate-blog-service-hub {
   max-width: 1080px;
+  width: 100%;
   margin: 40px auto 0;
   padding: 20px 22px;
   border-radius: 16px;
@@ -899,25 +900,18 @@ section#articleBox:has(> .lireate-blog-page) {
 }
 
 /* =============================================================================
-   Article desktop: симметричные зазоры «меню→статья» и «статья→оглавление» (кол. 1fr).
+   Article desktop: три равных зазора (меню|g|статья 1fr|g|TOC|g|край).
    ============================================================================= */
 body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   --lb-aside-col-min: 240px;
   --lb-aside-col-max: 300px;
+  --lb-article-col-max: 1230px;
   --lb-grid-gap: clamp(20px, 2.2vw, 40px);
-  --lb-article-col-max: 640px;
-  --lb-rail-pad-right: 12px;
-}
-
-@media (min-width: 1400px) {
-  body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
-    --lb-article-col-max: 760px;
-  }
+  --lb-rail-pad-right: var(--lb-grid-gap);
 }
 
 @media (min-width: 1800px) {
   body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
-    --lb-article-col-max: 920px;
     --lb-aside-col-max: 300px;
   }
 }
@@ -955,12 +949,11 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     padding-top: 32px;
     padding-bottom: 0;
     padding-left: var(--lb-grid-gap) !important;
-    padding-right: var(--lb-rail-pad-right, 12px) !important;
+    padding-right: var(--lb-rail-pad-right, var(--lb-grid-gap)) !important;
     box-sizing: border-box;
     grid-template-columns:
-      minmax(0, var(--lb-article-col-max))
-      minmax(var(--lb-aside-col-min), var(--lb-aside-col-max))
-      minmax(0, 1fr);
+      minmax(0, 1fr)
+      minmax(var(--lb-aside-col-min), var(--lb-aside-col-max));
     column-gap: var(--lb-grid-gap);
     row-gap: 40px;
     align-items: start;
@@ -1017,8 +1010,20 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     display: none;
   }
 
+  #articleBox .lireate-blog-collage-hero-wrap,
+  #articleBox .lireate-blog-header--collage-v1 .lireate-blog-collage-hero-wrap,
+  #articleBox .lireate-blog-cover,
+  #articleBox .lireate-blog-main .lireate-blog-cover {
+    max-width: 900px !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+  }
+
   #articleBox .lireate-blog-page .lireate-blog-collage-hero,
   #articleBox .lireate-blog-page .lireate-blog-collage-hero img,
+  #articleBox .lireate-blog-page .lireate-blog-collage-hero-img,
   .lireate-blog-page .lireate-blog-main .lireate-blog-collage-hero {
     width: 100%;
     max-width: 100%;
@@ -1028,6 +1033,77 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   #articleBox .lireate-blog-prose p,
   #articleBox .lireate-blog-prose li {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  }
+
+  /* Prose на всю ширину колонки main (не только hero/картинки). */
+  #articleBox .lireate-blog-page .lireate-blog-main,
+  #articleBox .lireate-blog-page #blog-article,
+  #articleBox .lireate-blog-page .lireate-blog-header,
+  #articleBox .lireate-blog-page .lireate-blog-prose,
+  #articleBox .lireate-blog-page > .lireate-blog-breadcrumbs,
+  #articleBox .lireate-blog-page > .lireate-blog-service-hub,
+  #articleBox .lireate-blog-page > .lireate-blog-related {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #articleBox .lireate-blog-page > .lireate-blog-breadcrumbs {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #articleBox .lireate-blog-page .lireate-blog-prose > *,
+  #articleBox .lireate-blog-page .lireate-blog-prose p,
+  #articleBox .lireate-blog-page .lireate-blog-prose h2,
+  #articleBox .lireate-blog-page .lireate-blog-prose h2[id],
+  #articleBox .lireate-blog-page .lireate-blog-prose h3,
+  #articleBox .lireate-blog-page .lireate-blog-prose h3[id],
+  #articleBox .lireate-blog-page .lireate-blog-prose h4,
+  #articleBox .lireate-blog-page .lireate-blog-prose ul,
+  #articleBox .lireate-blog-page .lireate-blog-prose ol,
+  #articleBox .lireate-blog-page .lireate-blog-prose blockquote,
+  #articleBox .lireate-blog-page .lireate-blog-prose .tableBox,
+  #articleBox .lireate-blog-page .lireate-blog-prose table,
+  #articleBox .lireate-blog-page .lireate-blog-prose figure,
+  #articleBox .lireate-blog-page .lireate-blog-prose .lireate-blog-readmore-card,
+  #articleBox .lireate-blog-page .lireate-blog-h1,
+  #articleBox .lireate-blog-page .lireate-blog-[REDACTED]ed,
+  #articleBox .lireate-blog-page .lireate-blog-author-block {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  #articleBox .lireate-blog-page .lireate-blog-prose h2,
+  #articleBox .lireate-blog-page .lireate-blog-prose h2[id] {
+    width: 100% !important;
+  }
+}
+
+/* >1920: потолок main, TOC вплотную к main, зазор справа от TOC (вариант 3). */
+@media (min-width: 1921px) {
+  #articleBox .lireate-blog-page,
+  .lireate-blog-page:has(.lireate-blog-grid > .lireate-blog-aside) {
+    grid-template-columns:
+      minmax(0, var(--lb-article-col-max, 1230px))
+      minmax(var(--lb-aside-col-min), var(--lb-aside-col-max))
+      minmax(0, 1fr) !important;
+    column-gap: var(--lb-grid-gap) !important;
+  }
+
+  #articleBox .lireate-blog-page .lireate-blog-main,
+  .lireate-blog-page > .lireate-blog-grid > .lireate-blog-main,
+  #articleBox .lireate-blog-page > .lireate-blog-breadcrumbs,
+  #articleBox .lireate-blog-page > .lireate-blog-service-hub,
+  #articleBox .lireate-blog-page > .lireate-blog-related,
+  .lireate-blog-page > .lireate-blog-breadcrumbs,
+  .lireate-blog-page > .lireate-blog-service-hub,
+  .lireate-blog-page > .lireate-blog-related {
+    max-width: var(--lb-article-col-max, 1230px) !important;
+    justify-self: start;
   }
 }
 
