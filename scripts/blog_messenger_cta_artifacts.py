@@ -41,6 +41,7 @@ PROBE_JS = """() => {
     hubBg: st ? st.backgroundColor : '',
     hubClasses: hub ? hub.className : '',
     maxHref: (document.querySelector('.lireate-blog-messenger-row a[data-lx-icon=\"max\"]') || {}).href || '',
+    svgIconCount: document.querySelectorAll('.lireate-blog-messenger-row .lx-svg-icon').length,
   };
 }"""
 
@@ -106,6 +107,10 @@ async def apply_after_article_dom(page) -> None:
         cta.classList.add('lx-btn', 'lx-btn-primary');
       }
     }""")
+    await page.evaluate(
+        "() => window.lireateBlogInitMessengerIcons && window.lireateBlogInitMessengerIcons()"
+    )
+    await page.wait_for_timeout(350)
 
 
 async def shot_element(page, sel: str, path: Path) -> bool:

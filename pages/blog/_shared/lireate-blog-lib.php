@@ -583,7 +583,7 @@ function lireate_blog_messenger_buttons_html($tg_href, $wa_href, $max_href, $tg_
     $tg_label = htmlspecialchars($tg_label !== '' ? $tg_label : 'Telegram', ENT_QUOTES, 'UTF-8');
     $wa_label = htmlspecialchars($wa_label !== '' ? $wa_label : 'WhatsApp', ENT_QUOTES, 'UTF-8');
     $max_label = htmlspecialchars($max_label !== '' ? $max_label : 'MAX', ENT_QUOTES, 'UTF-8');
-    return '<div class="lireate-blog-messenger-row" aria-label="Связаться с LIREATE">'
+    return '<div class="lireate-blog-messenger-row lireate-svc-page" aria-label="Связаться с LIREATE">'
         . '<div class="lx-msg-grid">'
         . '<a class="lx-msg-btn" href="' . $tg_href . '" target="_blank" rel="noopener noreferrer"'
         . ' data-lx-icon="telegram" data-lx-tz-messenger="telegram" data-lx-tz-placement="article"'

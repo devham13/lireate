@@ -89,14 +89,23 @@
     return ICONS[name] || '';
   }
 
-  document.querySelectorAll('.lireate-blog-page [data-lx-icon]').forEach(function (el) {
-    var name = el.getAttribute('data-lx-icon');
-    if (!name || el.querySelector('.lx-svg-icon')) {
-      return;
-    }
-    var html = iconHtml(name);
-    if (html) {
-      el.insertAdjacentHTML('afterbegin', html);
-    }
-  });
+  function initMessengerIcons() {
+    document.querySelectorAll('.lireate-blog-page [data-lx-icon]').forEach(function (el) {
+      var name = el.getAttribute('data-lx-icon');
+      if (!name || el.querySelector('.lx-svg-icon')) {
+        return;
+      }
+      var html = iconHtml(name);
+      if (html) {
+        el.insertAdjacentHTML('afterbegin', html);
+      }
+    });
+  }
+
+  window.lireateBlogInitMessengerIcons = initMessengerIcons;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMessengerIcons);
+  } else {
+    initMessengerIcons();
+  }
 })();

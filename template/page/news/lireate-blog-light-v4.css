@@ -314,8 +314,12 @@ body.lireate-theme-light-v4 a.leftSideLogo,
   }
 }
 
-/* Article prose: messenger buttons (parity with service pages lx-msg-grid). */
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-grid .lx-msg-btn {
+/* Article messenger row — 1:1 с .lireate-svc-page .lx-msg-grid (услуги). */
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn {
   box-sizing: border-box;
   min-width: 0;
   min-height: 50px;
@@ -329,43 +333,56 @@ body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog
   background: #eef6ff;
   color: #0a3d91 !important;
   text-decoration: none !important;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 14px !important;
   font-weight: 750 !important;
+  line-height: 1.25 !important;
   box-shadow: 0 5px 14px rgba(31, 68, 125, 0.08);
   transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn[data-lx-icon="whatsapp"] {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn span {
+  color: inherit !important;
+  font: inherit !important;
+  text-decoration: none !important;
+}
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn[data-lx-icon="whatsapp"] {
   background: #eaf9f0;
   border-color: #aadfc1;
   color: #145d39 !important;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn[data-lx-icon="max"] {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn[data-lx-icon="max"] {
   background: linear-gradient(135deg, #fff0f8, #f2e8ff);
   border-color: #e3b8eb;
   color: #6827a0 !important;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn:hover,
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn:focus-visible {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn:hover,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn:focus-visible {
   transform: translateY(-2px);
   border-color: #db333a;
   box-shadow: 0 9px 20px rgba(31, 68, 125, 0.12);
   text-decoration: none !important;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn[data-lx-icon="whatsapp"]:hover,
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn[data-lx-icon="whatsapp"]:focus-visible {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn[data-lx-icon="whatsapp"]:hover,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn[data-lx-icon="whatsapp"]:focus-visible {
   color: #145d39 !important;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn[data-lx-icon="max"]:hover,
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn[data-lx-icon="max"]:focus-visible {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn[data-lx-icon="max"]:hover,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn[data-lx-icon="max"]:focus-visible {
   color: #6827a0 !important;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn:focus-visible {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn:focus-visible {
   outline: 3px solid #2456a0;
   outline-offset: 3px;
 }
-body.lireate-theme-light-v4 .lireate-blog-page .lireate-blog-prose .lireate-blog-messenger-row .lx-msg-btn .lx-svg-icon {
+body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid .lx-msg-btn .lx-svg-icon {
   flex: none;
   width: 20px;
   height: 20px;
+}
+@media (min-width: 560px) {
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-messenger-row.lireate-svc-page .lx-msg-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
 }
 body.lireate-theme-light-v4 #articleBox .lireate-blog-page a.lireate-blog-service-hub-cta.lx-btn.lx-btn-primary,
 body.lireate-theme-light-v4 #articleBox a.lireate-blog-service-hub-cta.lx-btn.lx-btn-primary {
