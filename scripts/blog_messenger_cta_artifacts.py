@@ -20,7 +20,7 @@ ARTICLES = (
     ("promyshlennyy", "/promyshlennyy-obrazec-ili-tovarnyy-znak-dizayn-tovara/"),
     ("proverka", "/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta/"),
 )
-REF_SERVICE = ("/registraciya_tovarnogo_znaka/", "service-ref")
+REF_SERVICE = ("service-ref", "/registraciya_tovarnogo_znaka/")
 WIDTHS = ((1440, 900), (390, 844))
 
 PROBE_JS = """() => {
