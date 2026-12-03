@@ -1,0 +1,124 @@
+/* lx-site-footer: фон на всю ширину колонки контента (как /uslugi на проде). Только layout. */
+
+body.lireate-theme-light-v4 footer.lx-site-footer,
+body.lsv7-managed footer.lx-site-footer,
+body.lireate-home-light-v4 footer.lx-site-footer,
+body.lireate-svc-body footer.lx-site-footer {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.lireate-theme-light-v4 footer.lx-site-footer .lx-site-footer-inner,
+body.lsv7-managed footer.lx-site-footer .lx-site-footer-inner {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Desktop: от правого края меню до правого края окна */
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lireate-theme-light-v4.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-team-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-blog-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-about-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-docs-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-uslugi-body.lsv7-managed footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed footer.lx-site-footer {
+    box-sizing: border-box;
+    width: calc(100vw - var(--lsv7-width, 270px)) !important;
+    max-width: calc(100vw - var(--lsv7-width, 270px)) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-inline: clamp(20px, 3vw, 48px) !important;
+    border-radius: 0 !important;
+  }
+
+  html:has(#leftSideBar) body.lireate-theme-light-v4:not(.lsv7-managed) footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-team-body:not(.lsv7-managed) footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-contacts-body:not(.lsv7-managed) footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-docs-body:not(.lsv7-managed) footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-portfolio-body:not(.lsv7-managed) footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-reviews-body:not(.lsv7-managed) footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-uslugi-body:not(.lsv7-managed) footer.lx-site-footer {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-inline: clamp(20px, 3vw, 48px) !important;
+    border-radius: 0 !important;
+  }
+
+  body.lireate-theme-light-v4 .page_container footer.lx-site-footer,
+  body.lireate-theme-light-v4 .container.content footer.lx-site-footer,
+  body.lireate-theme-light-v4 #lireate-uslugi footer.lx-site-footer,
+  body.lireate-theme-light-v4 .lireate-svc-page footer.lx-site-footer,
+  body.lireate-theme-light-v4 #lireate-home-light-v4-wrap footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed .page_container footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed .container.content footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed #blog footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed .lu-page footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed .lireate-svc-page footer.lx-site-footer {
+    width: calc(100vw - var(--lsv7-width, 270px)) !important;
+    max-width: calc(100vw - var(--lsv7-width, 270px)) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-inline: clamp(20px, 3vw, 48px) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Услуги: убрать белую «карточку» из lireate-uslugi.css — тёмный full bleed */
+body.lireate-uslugi-body.lireate-footer-unify-v1 .lu-page .lx-site-footer,
+body.lireate-uslugi-body.lsv7-managed .lu-page .lx-site-footer,
+body.lireate-uslugi-body .lu-page .lx-site-footer {
+  margin-top: 24px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: #0b0b1f !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 28px clamp(20px, 3vw, 48px) 32px !important;
+}
+
+@media (min-width: 961px) and (max-width: 1560px) {
+  body.lireate-uslugi-body .lu-page .lx-site-footer {
+    padding-right: clamp(20px, 3vw, 48px) !important;
+  }
+}
+
+/* Mobile: фон во всю ширину экрана */
+@media (max-width: 1150px) {
+  body.lireate-theme-light-v4 footer.lx-site-footer,
+  body.lsv7-managed footer.lx-site-footer,
+  body.lireate-home-light-v4 footer.lx-site-footer,
+  body.lireate-svc-body footer.lx-site-footer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding-inline: clamp(16px, 4vw, 24px) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Услуги без v7: отдельная колонка */
+body.lireate-theme-light-v4.lireate-svc-body footer.lx-site-footer,
+body.lx-tm-white footer.lx-site-footer,
+body.lx-fg-white footer.lx-site-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 0 !important;
+}

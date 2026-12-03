@@ -6,9 +6,10 @@ if (!function_exists('lireate_cms_light_v4_print_css')) {
 function lireate_cms_light_v4_print_css($extra_hrefs)
 {
     static $printed = array();
-    $v = '20261203-cmsfooter4';
+    $v = '20261203-cmsfooter5';
     $base = array(
         '/template/css/lireate-cms-pages-light-v4.css',
+        '/template/css/lireate-site-footer-fullbleed-v1.css',
     );
     if (is_array($extra_hrefs)) {
         $base = array_merge($base, $extra_hrefs);
