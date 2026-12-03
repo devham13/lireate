@@ -55,6 +55,11 @@ class BlogCmsCssTests(unittest.TestCase):
         self.assertIn("minmax(0, 1fr)", self.text)
         self.assertNotIn("minmax(0, var(--lb-article-col-max))", self.text)
 
+    def test_desktop_prose_full_main_width(self):
+        self.assertIn("Prose на всю ширину колонки main", self.text)
+        self.assertIn("#articleBox .lireate-blog-page .lireate-blog-prose p", self.text)
+        self.assertIn("max-width: 100% !important", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()

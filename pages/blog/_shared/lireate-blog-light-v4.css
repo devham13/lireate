@@ -404,3 +404,21 @@ body.lireate-theme-light-v4 #articleBox a.lireate-blog-service-hub-cta.lx-btn.lx
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose .lireate-blog-messenger-row a.lx-msg-btn {
   text-decoration: none !important;
 }
+
+/* Desktop article: beat legacy CMS max-width on prose nodes (#231). */
+@media (min-width: 1024px) {
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose > *,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose p,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose h2,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose h3,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose blockquote,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose table,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page .lireate-blog-prose .lireate-blog-readmore-card,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page > .lireate-blog-service-hub,
+  body.lireate-theme-light-v4 #articleBox .lireate-blog-page > .lireate-blog-related {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+}
