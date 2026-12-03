@@ -20,6 +20,8 @@ const pages = [
   { slug: 'reviews', url: '/reviews' },
   { slug: 'portfolio', url: '/portfolio' },
   { slug: 'docs', url: '/docs' },
+  { slug: 'partners', url: '/partners' },
+  { slug: 'o_kompanii', url: '/o_kompanii' },
   { slug: 'blog-article', url: '/blog-article' },
   { slug: 'service-reg-tm', url: '/tm' },
 ];
@@ -175,7 +177,14 @@ async function main() {
       if (!res || res.status() >= 400) {
         throw new Error(`${target} HTTP ${res ? res.status() : 'fail'}`);
       }
-      await page.waitForTimeout(1200);
+      await page.waitForFunction(
+        () =>
+          (document.body.classList.contains('lsv7-managed') &&
+            document.body.classList.contains('lireate-theme-light-v4')) ||
+          document.getElementById('leftSideBar'),
+        { timeout: 45000 }
+      );
+      await page.waitForTimeout(800);
       await page.addStyleTag({
         content:
           '.lx-mobile-bar{display:none!important} body.lireate-svc-body{padding-bottom:0!important} body.lireate-svc-body footer.lx-site-footer{padding-bottom:32px!important}',

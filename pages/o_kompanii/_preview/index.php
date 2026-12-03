@@ -1,15 +1,19 @@
 <?php
 $repo = dirname(dirname(dirname(__DIR__)));
 require_once $repo . '/pages/_shared/lireate-preview-bootstrap.php';
+require_once $repo . '/pages/_shared/lireate-preview-screenshot-shell.inc.php';
+require_once $repo . '/pages/_shared/lireate-preview-prod-legacy-footer.inc.php';
 $_SERVER['DOCUMENT_ROOT'] = $repo;
+$_GET['prod_parity'] = '1';
 ?><!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>О компании — preview company v5</title>
+<?php lireate_preview_screenshot_print_head('О компании — preview Light V4', array()); ?>
 </head>
-<body class="cms-default lireate-about-body lireate-company-v5 lireate-screenshot-capture">
+<?php lireate_preview_screenshot_body_open('cms-default lireate-about-body lireate-company-v5', array('prod_parity' => true)); ?>
+<div class="page_container">
 <?php require $repo . '/template/page/o_kompanii/lireate-about-cms.inc.php'; ?>
-</body>
+<?php lireate_preview_emit_prod_legacy_footer_css(); ?>
+</div>
+<?php lireate_preview_screenshot_body_close(); ?>
 </html>

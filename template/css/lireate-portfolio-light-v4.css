@@ -170,6 +170,42 @@ body.lireate-theme-light-v4.lireate-portfolio-body .lx-site-footer-title {
 body.lireate-theme-light-v4.lireate-portfolio-body .lx-site-footer a {
   color: #f8fafc !important;
 }
+
+/* Prod: footer вне #portfolio; без theme-light-v4 на body и без .lireate-portfolio-preview ссылки уходили в #195acb */
+body.lireate-portfolio-body footer.lx-site-footer,
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-inner {
+  opacity: 1 !important;
+  filter: none !important;
+  background: #0b0b1f !important;
+  background-color: #0b0b1f !important;
+}
+body.lireate-portfolio-body footer.lx-site-footer * {
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-title,
+body.lireate-portfolio-body footer.lx-site-footer p.lx-site-footer-title {
+  color: #f8fafc !important;
+}
+body.lireate-portfolio-body footer.lx-site-footer p,
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-meta,
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-lead,
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-copy {
+  color: #94a3b8 !important;
+}
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-contact,
+body.lireate-portfolio-body footer.lx-site-footer p.lx-site-footer-contact {
+  color: #f1f5f9 !important;
+}
+body.lireate-portfolio-body footer.lx-site-footer a:not(.lx-site-footer-social-btn),
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-nav a,
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-contact a,
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-requisites summary {
+  color: #f8fafc !important;
+}
+body.lireate-portfolio-body footer.lx-site-footer .lx-site-footer-social-btn {
+  opacity: 1 !important;
+}
 body.lireate-theme-light-v4 .region_list span,
 body.lireate-theme-light-v4 #portfolio .region_list span {
   color: #52637b !important;

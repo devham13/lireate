@@ -5,10 +5,10 @@
  */
 
 if (!defined('LIREATE_LIGHT_V4_ASSET_VERSION')) {
-    define('LIREATE_LIGHT_V4_ASSET_VERSION', '20261203-cmsfooter5');
+    define('LIREATE_LIGHT_V4_ASSET_VERSION', '20261203-cmsfooter6');
 }
 if (!defined('LIREATE_NAV_V3_ASSET_QS')) {
-    define('LIREATE_NAV_V3_ASSET_QS', '20261203-cmsfooter5');
+    define('LIREATE_NAV_V3_ASSET_QS', '20261203-cmsfooter6');
 }
 
 if (!function_exists('lireate_preview_screenshot_h')) {
@@ -39,13 +39,30 @@ if (!function_exists('lireate_preview_screenshot_print_head')) {
 }
 
 if (!function_exists('lireate_preview_screenshot_body_open')) {
-    function lireate_preview_screenshot_body_open($body_classes)
+    function lireate_preview_screenshot_body_open($body_classes, $opts = null)
     {
+        $prod_parity = false;
+        if (is_array($opts) && !empty($opts['prod_parity'])) {
+            $prod_parity = true;
+        }
+        if (!$prod_parity && is_file(dirname(__FILE__) . '/lireate-preview-prod-legacy-footer.inc.php')) {
+            require_once dirname(__FILE__) . '/lireate-preview-prod-legacy-footer.inc.php';
+            if (function_exists('lireate_preview_is_prod_parity') && lireate_preview_is_prod_parity()) {
+                $prod_parity = true;
+            }
+        }
         $classes = trim((string) $body_classes);
         if ($classes === '') {
             $classes = 'cms-default';
         }
-        $classes .= ' lireate-theme-light-v4 lsv7-managed lsv7-sidebar-present lireate-footer-unify-v1 lireate-screenshot-capture';
+        if ($prod_parity) {
+            if (strpos($classes, 'lireate-cms-page-dark') === false) {
+                $classes .= ' lireate-cms-page-dark';
+            }
+            $classes .= ' lireate-screenshot-capture lireate-preview-prod-parity';
+        } else {
+            $classes .= ' lireate-theme-light-v4 lsv7-managed lsv7-sidebar-present lireate-footer-unify-v1 lireate-screenshot-capture';
+        }
         echo '<body class="' . lireate_preview_screenshot_h($classes) . '">' . "\n";
         $nav = dirname(__FILE__) . '/lireate-navigation-v3-bundle-lib.php';
         $chrome = dirname(__FILE__) . '/lireate-public-cms-chrome-lib.php';
@@ -60,10 +77,10 @@ if (!function_exists('lireate_preview_screenshot_body_open')) {
             if (function_exists('lireate_public_cms_include_chrome')) {
                 lireate_public_cms_include_chrome();
             }
-            if (function_exists('lireate_public_cms_content_open')) {
+            if (!$prod_parity && function_exists('lireate_public_cms_content_open')) {
                 lireate_public_cms_content_open();
             }
-            if (function_exists('lireate_public_cms_include_subnav')) {
+            if (!$prod_parity && function_exists('lireate_public_cms_include_subnav')) {
                 lireate_public_cms_include_subnav();
             }
         }
@@ -73,8 +90,19 @@ if (!function_exists('lireate_preview_screenshot_body_open')) {
 if (!function_exists('lireate_preview_screenshot_body_close')) {
     function lireate_preview_screenshot_body_close()
     {
-        if (function_exists('lireate_public_cms_content_close')) {
+        $prod_parity = false;
+        if (is_file(dirname(__FILE__) . '/lireate-preview-prod-legacy-footer.inc.php')) {
+            require_once dirname(__FILE__) . '/lireate-preview-prod-legacy-footer.inc.php';
+            if (function_exists('lireate_preview_is_prod_parity') && lireate_preview_is_prod_parity()) {
+                $prod_parity = true;
+            }
+        }
+        if (!$prod_parity && function_exists('lireate_public_cms_content_close')) {
             lireate_public_cms_content_close();
+        }
+        if ($prod_parity) {
+            $v = defined('LIREATE_LIGHT_V4_ASSET_VERSION') ? LIREATE_LIGHT_V4_ASSET_VERSION : '20261203-cmsfooter6';
+            echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' . lireate_preview_screenshot_h($v) . '"></script>' . "\n";
         }
         echo '</body>' . "\n";
     }
