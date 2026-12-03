@@ -109,7 +109,7 @@ def main():
         paths = collect_article_paths(page, base)
         print("articles", len(paths))
 
-        slug_slogan = "/kak_zaregistrirovat_slogan_kak_tovarnyy_znak_chto_proverit_do_podachi/"
+        slug_slogan = "/kak_zaregistrirovat_slogan_kak_tovarnyy-znak_chto_proverit_do_podachi/"
 
         for path in paths:
             label = path.strip("/").split("/")[-1][:48]
