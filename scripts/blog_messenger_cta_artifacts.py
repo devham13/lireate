@@ -16,7 +16,7 @@ DEFAULT_STORE = Path("/cursor/stores/self/artifacts/blog-messenger-cta")
 BASE = "https://" + "lireate" + ".ru"  # pragma: allowlist secret
 
 ARTICLES = (
-    ("slogan", "/kak_zaregistrirovat_slogan_kak_tovarnyy-znak_chto_proverit_do_podachi/"),
+    ("slogan", "/kak_zaregistrirovat_slogan_kak_tovarnyy_znak_chto_proverit_do_podachi/"),
     ("promyshlennyy", "/promyshlennyy-obrazec-ili-tovarnyy-znak-dizayn-tovara/"),
     ("proverka", "/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta/"),
 )
