@@ -174,13 +174,17 @@ body.lireate-theme-light-v4 .region_list span,
 body.lireate-theme-light-v4 #portfolio .region_list span {
   color: #52637b !important;
 }
-body.lireate-theme-light-v4.lireate-portfolio-body footer:not(.lx-site-footer),
-body.lireate-theme-light-v4.lireate-portfolio-body footer:not(.lx-site-footer) .flex {
+body.lireate-theme-light-v4.lireate-portfolio-body:not(.lireate-footer-unify-v1):not(.lsv7-managed) footer:not(.lx-site-footer),
+body.lireate-theme-light-v4.lireate-portfolio-body:not(.lireate-footer-unify-v1):not(.lsv7-managed) footer:not(.lx-site-footer) .flex {
   background: #f7fbff !important;
 }
-body.lireate-theme-light-v4.lireate-portfolio-body footer:not(.lx-site-footer) a {
+body.lireate-theme-light-v4.lireate-portfolio-body:not(.lireate-footer-unify-v1):not(.lsv7-managed) footer:not(.lx-site-footer) a {
   color: #0f4db8 !important;
   font-weight: 700 !important;
+}
+body.lireate-footer-unify-v1.lireate-portfolio-body footer:not(.lx-site-footer),
+body.lireate-portfolio-body.lsv7-managed footer:not(.lx-site-footer) {
+  display: none !important;
 }
 body.lireate-theme-light-v4 .lx-pf-cases p.lx-pf-cases-title,
 body.lireate-theme-light-v4 #portfolio .lx-pf-cases p.lx-pf-cases-title {
