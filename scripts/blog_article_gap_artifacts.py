@@ -11,11 +11,64 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "artifacts" / "blog-article-gap"
 WIDTHS = [1280, 1440, 1920, 2560]
+SHOT_WIDTHS = (
+    (1440, 900),
+    (1920, 1080),
+    (2560, 1440),
+    (390, 844),
+    (360, 800),
+)
 ARTICLES = (
     ("promyshlennyy", "promyshlennyy-obrazec-ili-tovarnyy-znak-dizayn-tovara"),
     ("kompensatsiya", "kompensatsiya_za_narushenie_avtorskih_prav_kak_podgotovit_raschet"),
     ("proverka", "proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta"),
 )
+QA_JS = """async () => {
+  const vis = (sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const st = window.getComputedStyle(el);
+    return r.width > 8 && r.height > 8 && st.visibility !== 'hidden' && st.display !== 'none';
+  };
+  const sb = document.querySelector('#leftSideBar');
+  const sidebarOk = sb && sb.getBoundingClientRect().left >= -1 && sb.getBoundingClientRect().width >= 200;
+  const prose = document.querySelector('.lireate-blog-prose p, .lireate-blog-prose');
+  const ff = prose ? window.getComputedStyle(prose).fontFamily : '';
+  const inter = /Inter/i.test(ff);
+  const img = document.querySelector(
+    '.lireate-blog-cover img, .lireate-blog-collage-hero-wrap img, [data-lireate-collage-hero] img'
+  );
+  const imgOk = img && img.getBoundingClientRect().width > 40;
+  const aside = document.querySelector('.lireate-blog-aside');
+  const toc = document.querySelector('.lireate-blog-toc-card');
+  let stickyOk = null;
+  if (aside && toc && window.innerWidth >= 1024) {
+    window.scrollTo(0, 0);
+    await new Promise((r) => requestAnimationFrame(r));
+    const t0 = toc.getBoundingClientRect().top;
+    window.scrollTo(0, 1200);
+    await new Promise((r) => setTimeout(r, 150));
+    const t1 = toc.getBoundingClientRect().top;
+    const pos = window.getComputedStyle(aside).position;
+    const topPx = parseFloat(window.getComputedStyle(aside).top) || 24;
+    stickyOk = pos === 'sticky' && t0 > topPx + 40 && t1 >= topPx - 4 && t1 <= topPx + 24;
+  }
+  const mobToc = document.querySelector('.lireate-blog-toc-mobile');
+  const mobOn = mobToc && window.getComputedStyle(mobToc).display !== 'none';
+  const deskAside = aside && window.getComputedStyle(aside).display !== 'none';
+  return {
+    breadcrumbs: vis('.lireate-blog-breadcrumbs'),
+    backButton: vis('.lireate-blog-pill--back'),
+    heroImage: imgOk,
+    sidebarNotClipped: sidebarOk,
+    interFont: inter,
+    tocSticky: stickyOk,
+    mobileTocVisible: mobOn,
+    desktopAsideVisible: deskAside,
+    horizontalScroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  };
+}"""
 MEASURE_JS = """() => {
   const pick = (sel) => {
     const el = document.querySelector(sel);
@@ -113,31 +166,31 @@ def main():
                     rows[-1]["gapDeltaPx"],
                 )
 
-            if label == "promyshlennyy":
-                for w, h, tag in ((1440, 900, "1440"), (1920, 1080, "1920"), (390, 844, "390")):
-                    page.set_viewport_size({"width": w, "height": h})
-                    page.goto(url, wait_until=wait, timeout=120000)
-                    page.evaluate("window.scrollTo(0, 0)")
-                    page.wait_for_timeout(1500)
-                    shot = out_mode / "viewport" / ("%s-%s.png" % (label, tag))
-                    page.screenshot(path=str(shot), full_page=False)
-                    print("shot", shot.relative_to(REPO))
+            for w, h in SHOT_WIDTHS:
+                page.set_viewport_size({"width": w, "height": h})
+                page.goto(url, wait_until=wait, timeout=120000)
+                page.evaluate("window.scrollTo(0, 0)")
+                page.wait_for_timeout(1500)
+                shot = out_mode / "viewport" / ("%s-%s.png" % (label, w))
+                page.screenshot(path=str(shot), full_page=False)
+                print("shot", shot.relative_to(REPO))
 
-        if mode == "after":
-            page.set_viewport_size({"width": 390, "height": 844})
-            slug = ARTICLES[0][1]
-            page.goto("%s/%s/?%s" % (base, slug, nocache), wait_until=wait)
-            page.evaluate("window.scrollTo(0, 0)")
-            page.wait_for_timeout(1000)
-            page.screenshot(path=str(out_mode / "viewport/mobile-390-kompensatsiya.png"), full_page=False)
+        qa_rows = []
+        slug0 = ARTICLES[0][1]
+        url0 = "%s/%s/?%s" % (base, slug0.strip("/"), nocache)
+        for w, h in ((1440, 900), (390, 844), (360, 800)):
+            page.set_viewport_size({"width": w, "height": h})
+            page.goto(url0, wait_until=wait, timeout=120000)
+            page.wait_for_timeout(1200)
+            qa = page.evaluate(QA_JS)
+            qa_rows.append({"width": w, "mode": mode, **qa})
+            print("qa", mode, w, qa)
 
         browser.close()
 
     report_path = OUT / ("gaps-%s.json" % mode)
-    report_path.write_text(
-        json.dumps({"generatedAt": datetime.now(timezone.utc).isoformat(), "mode": mode, "rows": rows}, indent=2),
-        encoding="utf-8",
-    )
+    payload = {"generatedAt": datetime.now(timezone.utc).isoformat(), "mode": mode, "rows": rows, "qa": qa_rows}
+    report_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print("report", report_path)
     return 0
 

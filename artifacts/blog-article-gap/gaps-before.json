@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T06:59:49.468248+00:00",
+  "generatedAt": "2026-12-03T07:08:33.616940+00:00",
   "mode": "before",
   "rows": [
     {
@@ -120,6 +120,47 @@
       "leftGapPx": 48,
       "rightGapPx": 874,
       "gapDeltaPx": -826,
+      "horizontalScroll": false
+    }
+  ],
+  "qa": [
+    {
+      "width": 1440,
+      "mode": "before",
+      "breadcrumbs": true,
+      "backButton": true,
+      "heroImage": true,
+      "sidebarNotClipped": true,
+      "interFont": true,
+      "tocSticky": true,
+      "mobileTocVisible": false,
+      "desktopAsideVisible": true,
+      "horizontalScroll": false
+    },
+    {
+      "width": 390,
+      "mode": "before",
+      "breadcrumbs": true,
+      "backButton": true,
+      "heroImage": true,
+      "sidebarNotClipped": false,
+      "interFont": true,
+      "tocSticky": null,
+      "mobileTocVisible": true,
+      "desktopAsideVisible": false,
+      "horizontalScroll": false
+    },
+    {
+      "width": 360,
+      "mode": "before",
+      "breadcrumbs": true,
+      "backButton": true,
+      "heroImage": true,
+      "sidebarNotClipped": false,
+      "interFont": true,
+      "tocSticky": null,
+      "mobileTocVisible": true,
+      "desktopAsideVisible": false,
       "horizontalScroll": false
     }
   ]

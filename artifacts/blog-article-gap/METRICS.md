@@ -25,14 +25,24 @@ PR #219: **closed**, не смержен (`mergedAt: null`).
 
 Все замеры: `horizontalScroll: false`.
 
-## Скриншоты (ветка / after)
+## Скриншоты viewport
 
-| Viewport | Файл |
-|----------|------|
-| 1440 | `artifacts/blog-article-gap/after/viewport/promyshlennyy-1440.png` |
-| 1920 | `artifacts/blog-article-gap/after/viewport/promyshlennyy-1920.png` |
-| 390 | `artifacts/blog-article-gap/after/viewport/promyshlennyy-390.png` |
+По 3 статьям (`promyshlennyy`, `kompensatsiya`, `proverka`) × ширины **1440, 1920, 2560, 390, 360**:
 
-Референс до (prod): `artifacts/blog-article-gap/before/viewport/promyshlennyy-{1440,1920,390}.png`.
+- `before/viewport/{article}-{width}.png`
+- `after/viewport/{article}-{width}.png`
 
-Скрипт: `python3 scripts/blog_article_gap_artifacts.py before|after`
+## Контакт-листы before | after
+
+`contact-sheets/contact-{1440,1920,2560,390,360}.png` — три статьи в ряд, подписи before/after.
+
+## QA
+
+`VERIFY.md` + поля `qa` в `gaps-before.json` / `gaps-after.json`.
+
+Скрипты:
+
+- `python3 scripts/blog_article_gap_artifacts.py before|after`
+- `python3 scripts/blog_article_gap_contact_sheets.py`
+
+Копия в Agent Store: `/cursor/stores/self/artifacts/blog-article-gap/` (рядом с `blog-article-center*`).
