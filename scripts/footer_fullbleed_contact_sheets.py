@@ -61,9 +61,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("after_dir", type=Path)
     ap.add_argument("--out-dir", type=Path, default=None)
+    ap.add_argument(
+        "--widths",
+        default="1920,390",
+        help="Comma-separated viewport widths for contact sheets (default: 1920,390)",
+    )
     args = ap.parse_args()
     out_dir = args.out_dir or args.after_dir.parent
-    for vw in (1920, 1440, 390):
+    widths = [int(w.strip()) for w in args.widths.split(",") if w.strip()]
+    for vw in widths:
         sheet_for_width(args.after_dir, out_dir / f"contact-sheet-footer-{vw}.png", vw)
 
 

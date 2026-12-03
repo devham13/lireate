@@ -54,6 +54,8 @@ class LightV4SharedAssetVersionTests(unittest.TestCase):
                     continue
                 if name == "LIREATE_HOME_TEMPLATE_VERSION":
                     want = ver.HOME_TEMPLATE_VERSION
+                elif name == "LIREATE_BLOG_TEMPLATE_VERSION":
+                    want = ver.BLOG_TEMPLATE_VERSION
                 else:
                     want = expected
                 self.assertEqual(

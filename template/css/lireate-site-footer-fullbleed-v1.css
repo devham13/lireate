@@ -164,3 +164,153 @@ footer.lx-site-footer {
     padding-right: clamp(16px, 4vw, 24px) !important;
   }
 }
+
+/* v3 prod: reviews/portfolio .page_container max-width:1120 + auto margins; legacy .content padding-right. */
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lsv7-managed .container.content,
+  html:has(#leftSideBar) body.lsv7-managed .container.text-center.content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-team-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-about-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-docs-body.lsv7-managed .page_container,
+  html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed .container.content .page_container,
+  html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed .container.content .page_container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#leftSideBar) body.lsv7-managed .page_container > section:has(> footer.lx-site-footer),
+  html:has(#leftSideBar) body.lsv7-managed .page_container > footer.lx-site-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+}
+
+@media (max-width: 1150px) {
+  html:has(#leftSideBar) body.lsv7-managed .container.content,
+  html:has(#leftSideBar) body.lsv7-managed .container.text-center.content,
+  html:has(#leftSideBar) body.lsv7-managed .page_container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#leftSideBar) body.lsv7-managed .container.content .page_container,
+  html:has(#leftSideBar) body.lireate-reviews-body .page_container,
+  html:has(#leftSideBar) body.lireate-portfolio-body .page_container,
+  html:has(#leftSideBar) body.lireate-team-body .page_container,
+  html:has(#leftSideBar) body.lireate-about-body .page_container,
+  html:has(#leftSideBar) body.lireate-contacts-body .page_container,
+  html:has(#leftSideBar) body.lireate-partners-body .page_container {
+    padding: 0 !important;
+  }
+
+  html:has(#leftSideBar) body.lsv7-managed .page_container > section:has(> footer.lx-site-footer) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+}
+
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lsv7-managed .container.content .page_container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Prod bundle: .page_container padding-right 24px — растягиваем footer в padding-box родителя. */
+html:has(#leftSideBar) body.lsv7-managed .page_container:has(footer.lx-site-footer) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html:has(#leftSideBar) body.lsv7-managed .page_container > section:has(> footer.lx-site-footer) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+html:has(#leftSideBar) body.lireate-team-body.lsv7-managed .page_container:not(:has(.lireate-team-page)),
+html:has(#leftSideBar) body.lireate-about-body.lsv7-managed .page_container:not(:has(.lireate-about-page)),
+html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed .page_container:not(:has(.lireate-contacts-page)),
+html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed .page_container:not(:has(.lireate-partners-page)),
+html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed .page_container,
+html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed .page_container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1150px) {
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed .page_container:has(.lireate-contacts-page),
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed .page_container:has(.lireate-partners-page) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  html:has(#leftSideBar) body.lsv7-managed .page_container > section > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed .page_container > footer.lx-site-footer {
+    width: calc(100% + 48px) !important;
+    max-width: none !important;
+    margin-left: -24px !important;
+    margin-right: -24px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lsv7-managed .page_container > section > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lsv7-managed .page_container > footer.lx-site-footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* team/about: footer в том же .page_container; prod bundle padding-right:24px */
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lireate-team-body.lsv7-managed.lireate-cms-page-dark .page_container:has(.lireate-team-page),
+  html:has(#leftSideBar) body.lireate-about-body.lsv7-managed.lireate-cms-page-dark .page_container:has(.lireate-about-page) {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
