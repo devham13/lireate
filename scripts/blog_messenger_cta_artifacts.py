@@ -44,10 +44,10 @@ PROBE_JS = """() => {
 }"""
 
 
-def patch_route(route, mode: str) -> None:
+async def patch_route(route, mode: str) -> None:
     req = route.request
     if mode != "after":
-        route.continue_()
+        await route.continue_()
         return
     if req.resource_type == "stylesheet" and "lireate-blog" in req.url:
         body = ""
@@ -56,14 +56,18 @@ def patch_route(route, mode: str) -> None:
             if p.is_file():
                 body += p.read_text(encoding="utf-8") + "\n"
         if body:
-            route.fulfill(status=200, headers={"content-type": "text/css"}, body=body)
+            await route.fulfill(status=200, headers={"content-type": "text/css"}, body=body)
             return
     if req.resource_type == "script" and "lireate-blog-article.js" in req.url:
         p = REPO / "pages/blog/_shared/lireate-blog-article.js"
         if p.is_file():
-            route.fulfill(status=200, headers={"content-type": "application/javascript"}, body=p.read_text(encoding="utf-8"))
+            await route.fulfill(
+                status=200,
+                headers={"content-type": "application/javascript"},
+                body=p.read_text(encoding="utf-8"),
+            )
             return
-    route.continue_()
+    await route.continue_()
 
 
 def inject_transform_html(html: str) -> str:
@@ -92,7 +96,10 @@ async def run_phase(playwright, out: Path, mode: str) -> dict:
     browser = await playwright.chromium.launch()
     context = await browser.new_context(viewport={"width": 1440, "height": 900})
     if mode == "after":
-        await context.route("**/*", lambda route: patch_route(route, mode))
+        async def on_route(route):
+            await patch_route(route, mode)
+
+        await context.route("**/*", on_route)
 
     rows = []
     for slug, path in list(ARTICLES) + [REF_SERVICE]:
