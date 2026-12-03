@@ -36,20 +36,39 @@ const widths = [
 ];
 
 async function scrollToBottom(page) {
-  await page.waitForSelector('footer.lx-site-footer', { timeout: 45000 });
+  await page.waitForSelector('footer.lx-site-footer', { timeout: 90000 });
   await page.evaluate(async () => {
     const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+    const footer = document.querySelector('footer.lx-site-footer');
+    if (!footer) {
+      return;
+    }
     let last = 0;
-    for (let i = 0; i < 35; i++) {
+    for (let i = 0; i < 80; i++) {
+      footer.scrollIntoView({ block: 'end', behavior: 'instant' });
       window.scrollTo(0, document.documentElement.scrollHeight);
-      await delay(160);
+      await delay(120);
       const h = document.documentElement.scrollHeight;
-      if (h === last) break;
+      if (h === last) {
+        break;
+      }
       last = h;
     }
-    window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo(0, maxY);
+    await delay(200);
+    let rect = footer.getBoundingClientRect();
+    for (let j = 0; j < 8; j++) {
+      if (rect.bottom > window.innerHeight - 2) {
+        window.scrollBy(0, rect.bottom - window.innerHeight + 2);
+      } else if (rect.top < window.innerHeight - rect.height - 4) {
+        window.scrollBy(0, rect.top - (window.innerHeight - rect.height - 2));
+      }
+      await delay(80);
+      rect = footer.getBoundingClientRect();
+    }
   });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(500);
 }
 
 async function main() {
@@ -67,6 +86,10 @@ async function main() {
         throw new Error(`${target} HTTP ${res ? res.status() : 'fail'}`);
       }
       await page.waitForTimeout(800);
+      await page.addStyleTag({
+        content:
+          '.lx-mobile-bar{display:none!important} body.lireate-svc-body{padding-bottom:0!important} body.lireate-svc-body footer.lx-site-footer{padding-bottom:32px!important}',
+      });
       await scrollToBottom(page);
       const file = path.join(outDir, `${slug}-footer-${w}-after.png`);
       await page.screenshot({ path: file, fullPage: false });
