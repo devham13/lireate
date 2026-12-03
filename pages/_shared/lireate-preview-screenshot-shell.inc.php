@@ -7,6 +7,9 @@
 if (!defined('LIREATE_LIGHT_V4_ASSET_VERSION')) {
     define('LIREATE_LIGHT_V4_ASSET_VERSION', '20261203-cmsfooter8');
 }
+if (!defined('LIREATE_NAV_V3_ASSET_QS')) {
+    define('LIREATE_NAV_V3_ASSET_QS', '20261203-cmsfooter8');
+}
 
 if (!function_exists('lireate_preview_screenshot_h')) {
     function lireate_preview_screenshot_h($s)

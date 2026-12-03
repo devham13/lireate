@@ -304,3 +304,13 @@ html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed .page_container 
     box-sizing: border-box !important;
   }
 }
+
+/* team/about: footer в том же .page_container; prod bundle padding-right:24px */
+@media (min-width: 1151px) {
+  html:has(#leftSideBar) body.lireate-team-body.lsv7-managed.lireate-cms-page-dark .page_container:has(.lireate-team-page),
+  html:has(#leftSideBar) body.lireate-about-body.lsv7-managed.lireate-cms-page-dark .page_container:has(.lireate-about-page) {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    box-sizing: border-box !important;
+  }
+}

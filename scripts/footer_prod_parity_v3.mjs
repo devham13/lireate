@@ -12,7 +12,26 @@ const PROD = (process.env.LIREATE_PUBLIC_SITE_URL || '').replace(/\/$/, '');
 const outRoot =
   process.argv[2] ||
   process.env.LIREATE_FOOTER_V3_OUT ||
-  '/cursor/stores/self/artifacts/footer-prod-parity-v3';
+  '/cursor/stores/self/artifacts/footer-prod-parity-v3-final';
+
+/** Prod ещё без PR: вставляем <link fullbleed> как в шаблоне inc.php (перед company-pages-v5). */
+const HTML_FULLBLEED_INJECT = {
+  contacts: {
+    paths: ['/contacts', '/contacts/'],
+    insertBefore: '/template/css/lireate-company-pages-v5.css',
+  },
+  partners: {
+    paths: ['/partners', '/partners/'],
+    insertBefore: '/template/css/lireate-company-pages-v5.css',
+  },
+  o_kompanii: {
+    paths: ['/o_kompanii', '/o_kompanii/'],
+    insertBefore: '/template/css/lireate-company-pages-v5.css',
+  },
+};
+
+const FULLBLEED_LINK =
+  '<link rel="stylesheet" href="/template/css/lireate-site-footer-fullbleed-v1.css?v=footer-parity-v3-final">';
 
 if (!PROD) {
   console.error('BLOCKER: LIREATE_PUBLIC_SITE_URL');
@@ -117,6 +136,31 @@ function scanPngRowInFooter(pngBuf, footerTop, footerBottom) {
   return best;
 }
 
+function pathSlugForHtml(pathname) {
+  const norm = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
+  for (const [slug, cfg] of Object.entries(HTML_FULLBLEED_INJECT)) {
+    if (cfg.paths.some((p) => p === pathname || p === norm || `${p}/` === pathname)) {
+      return slug;
+    }
+  }
+  return null;
+}
+
+function injectFullbleedLinkHtml(html, insertBeforeHref) {
+  if (html.includes('lireate-site-footer-fullbleed-v1.css')) {
+    return html;
+  }
+  const esc = insertBeforeHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(
+    `<link\\s+rel="stylesheet"\\s+href="${esc}[^"]*"\\s*>`,
+    'i'
+  );
+  if (!re.test(html)) {
+    return html;
+  }
+  return html.replace(re, `${FULLBLEED_LINK}\n$&`);
+}
+
 async function scrollToFooter(page) {
   await page.waitForSelector('footer.lx-site-footer', { timeout: 90000 });
   await page.evaluate(async () => {
@@ -135,7 +179,7 @@ async function scrollToFooter(page) {
   await page.waitForTimeout(500);
 }
 
-async function setupRoutes(context, enableOverride) {
+async function setupRoutes(context, enableOverride, htmlSlug) {
   await context.route('**/*', async (route) => {
     const req = route.request();
     const url = req.url();
@@ -150,6 +194,34 @@ async function setupRoutes(context, enableOverride) {
     if (url.includes('/mail.php') || /amocrm|lireate-amo/i.test(url)) {
       await route.abort();
       return;
+    }
+    if (
+      enableOverride &&
+      req.resourceType() === 'document' &&
+      htmlSlug &&
+      HTML_FULLBLEED_INJECT[htmlSlug]
+    ) {
+      try {
+        const response = await route.fetch();
+        const contentType = response.headers()['content-type'] || '';
+        if (!contentType.includes('text/html')) {
+          await route.fulfill({ response });
+          return;
+        }
+        let body = await response.text();
+        body = injectFullbleedLinkHtml(body, HTML_FULLBLEED_INJECT[htmlSlug].insertBefore);
+        const headers = { ...response.headers() };
+        delete headers['content-length'];
+        await route.fulfill({
+          status: response.status(),
+          headers,
+          body,
+          contentType: 'text/html; charset=utf-8',
+        });
+        return;
+      } catch (e) {
+        console.warn('html inject fail', htmlSlug, e.message);
+      }
     }
     if (!enableOverride || req.resourceType() !== 'stylesheet') {
       await route.continue();
@@ -182,6 +254,7 @@ async function setupRoutes(context, enableOverride) {
 }
 
 async function measurePage(page, slug, vw, vh, tol) {
+  const footerLoc = page.locator('footer.lx-site-footer');
   const layout = await page.evaluate(() => {
     const sb = document.getElementById('leftSideBar');
     const sbRight = sb ? sb.getBoundingClientRect().right : 0;
@@ -209,8 +282,24 @@ async function measurePage(page, slug, vw, vh, tol) {
   const expectRight = layout.clientWidth - 1;
 
   const shot = await page.screenshot({ fullPage: false, type: 'png' });
-  const scan = scanPngRowInFooter(shot, layout.footerTop, layout.footerBottom);
+  let scan = scanPngRowInFooter(shot, layout.footerTop, layout.footerBottom);
   const footerIsDark = parseBgDark(layout.footerBg);
+
+  if (footerIsDark && scan.minX === null) {
+    try {
+      const elShot = await footerLoc.screenshot({ type: 'png', timeout: 15000 });
+      const elScan = scanPngRowInFooter(elShot, 0, PNG.sync.read(elShot).height);
+      if (elScan.minX !== null && layout.footerLeft !== null) {
+        scan = {
+          ...elScan,
+          minX: layout.footerLeft + elScan.minX,
+          maxX: layout.footerLeft + elScan.maxX,
+        };
+      }
+    } catch {
+      /* keep viewport scan */
+    }
+  }
 
   const domPass =
     layout.footerLeft !== null &&
@@ -257,32 +346,9 @@ async function runMode(mode, browser, ncBase) {
         viewport: { width: w, height: h },
         ignoreHTTPSErrors: true,
       });
-      await setupRoutes(ctx, mode === 'after');
+      await setupRoutes(ctx, mode === 'after', mode === 'after' ? slug : null);
       const page = await ctx.newPage();
       const url = `${PROD}${p}${p.includes('?') ? '&' : '?'}nc=${ncBase}-${mode}-${slug}-${w}`;
-      if (mode === 'after') {
-        await page.addInitScript(() => {
-          document.addEventListener(
-            'DOMContentLoaded',
-            () => {
-              if (document.querySelector('link[href*="lireate-site-footer-fullbleed-v1"]')) {
-                return;
-              }
-              const needs = ['lireate-contacts-body', 'lireate-partners-body', 'lireate-about-body'].some((c) =>
-                document.body.classList.contains(c)
-              );
-              if (!needs) {
-                return;
-              }
-              const link = document.createElement('link');
-              link.rel = 'stylesheet';
-              link.href = '/template/css/lireate-site-footer-fullbleed-v1.css?v=parity-v3-inject';
-              document.head.appendChild(link);
-            },
-            { once: true }
-          );
-        });
-      }
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
       await page.waitForFunction(
         () =>
@@ -305,7 +371,7 @@ async function runMode(mode, browser, ncBase) {
       if (shotWidths.includes(w)) {
         const dir = path.join(outRoot, `screenshots/${mode}`);
         fs.mkdirSync(dir, { recursive: true });
-        const file = path.join(dir, `${slug}-footer-${w}-prod.png`);
+        const file = path.join(dir, `${slug}-footer-${w}-${mode === 'after' ? 'after' : 'prod'}.png`);
         await captureFooterShot(page, file, w, h);
       }
       await ctx.close();
@@ -365,6 +431,34 @@ async function main() {
     );
   }
   fs.writeFileSync(path.join(outRoot, 'METRICS.md'), lines.join('\n'));
+
+  const afterShotDir = path.join(outRoot, 'screenshots/after');
+  if (fs.existsSync(afterShotDir)) {
+    try {
+      execFileSync(
+        'python3',
+        [
+          path.join(REPO, 'scripts/footer_fullbleed_contact_sheets.py'),
+          afterShotDir,
+          '--out-dir',
+          outRoot,
+          '--widths',
+          '1920,390',
+        ],
+        { cwd: REPO, stdio: 'inherit' }
+      );
+      for (const vw of [1920, 390]) {
+        const legacy = path.join(outRoot, `contact-sheet-footer-${vw}.png`);
+        const target = path.join(outRoot, `contact-sheet-${vw}.png`);
+        if (fs.existsSync(legacy)) {
+          if (fs.existsSync(target)) fs.unlinkSync(target);
+          fs.renameSync(legacy, target);
+        }
+      }
+    } catch (e) {
+      console.warn('contact sheet:', e.message);
+    }
+  }
 
   if (failsAfter.length) {
     console.error(`FAIL: ${failsAfter.length} after-rows`);
