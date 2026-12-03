@@ -14,7 +14,7 @@ if (!function_exists('lireate_cms_sitewide_footer_version')) {
         if (is_file($head)) {
             require_once $head;
         }
-        return '20261203-cmsfooter4';
+        return '20261203-cmsfooter5';
     }
 }
 
@@ -48,6 +48,8 @@ if (!function_exists('lireate_cms_sitewide_footer_enqueue')) {
         echo '<link rel="stylesheet" href="/template/page/news/lireate-blog-footer.css?v='
             . lireate_cms_sitewide_footer_h($v) . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/page/news/lireate-blog-footer-light-v4.css?v='
+            . lireate_cms_sitewide_footer_h($v) . '">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-site-footer-fullbleed-v1.css?v='
             . lireate_cms_sitewide_footer_h($v) . '">' . "\n";
         echo "<script>if(document.body){document.body.classList.add('lireate-theme-light-v4','lsv7-managed','lireate-footer-unify-v1');}</script>\n";
     }

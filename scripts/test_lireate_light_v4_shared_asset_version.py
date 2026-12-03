@@ -66,6 +66,7 @@ class LightV4SharedAssetVersionTests(unittest.TestCase):
         text = CMS_HEAD.read_text(encoding="utf-8")
         self.assertIn(ver.LIGHT_V4_ASSET_VERSION, text)
         self.assertIn("lireate-cms-pages-light-v4.css", text)
+        self.assertIn("lireate-site-footer-fullbleed-v1.css", text)
 
     def test_no_stale_light_v4_query_on_shared_css_in_repo_php(self):
         """Page inc files must not hardcode old ?v= on shared Light V4 CSS."""

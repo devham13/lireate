@@ -14,6 +14,7 @@ SINGLE_FILES = (
     Path('template/css/lireate-light-v4.css'),
     Path('template/js/lireate-light-v4.js'),
     Path('template/css/lireate-cms-pages-light-v4.css'),
+    Path('template/css/lireate-site-footer-fullbleed-v1.css'),
     Path('template/css/lireate-home-light-v4.css'),
     Path('template/css/lireate-home-preview-chrome.css'),
     Path('template/css/lireate-portfolio-light-v4.css'),
