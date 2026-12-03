@@ -565,10 +565,108 @@ function lireate_blog_ux_lazy_images($html)
 }
 }
 
+if (!function_exists('lireate_blog_messenger_buttons_html')) {
+/**
+ * @param string $tg_href
+ * @param string $wa_href
+ * @param string $max_href
+ * @param string $tg_label
+ * @param string $wa_label
+ * @param string $max_label
+ * @return string
+ */
+function lireate_blog_messenger_buttons_html($tg_href, $wa_href, $max_href, $tg_label, $wa_label, $max_label)
+{
+    $tg_href = htmlspecialchars($tg_href, ENT_QUOTES, 'UTF-8');
+    $wa_href = htmlspecialchars($wa_href, ENT_QUOTES, 'UTF-8');
+    $max_href = htmlspecialchars($max_href, ENT_QUOTES, 'UTF-8');
+    $tg_label = htmlspecialchars($tg_label !== '' ? $tg_label : 'Telegram', ENT_QUOTES, 'UTF-8');
+    $wa_label = htmlspecialchars($wa_label !== '' ? $wa_label : 'WhatsApp', ENT_QUOTES, 'UTF-8');
+    $max_label = htmlspecialchars($max_label !== '' ? $max_label : 'MAX', ENT_QUOTES, 'UTF-8');
+    return '<div class="lireate-blog-messenger-row lireate-svc-page" aria-label="Связаться с LIREATE">'
+        . '<div class="lx-msg-grid">'
+        . '<a class="lx-msg-btn" href="' . $tg_href . '" target="_blank" rel="noopener noreferrer"'
+        . ' data-lx-icon="telegram" data-lx-tz-messenger="telegram" data-lx-tz-placement="article"'
+        . ' data-lx-ym-goal="perehod_v_telegramm"><span>' . $tg_label . '</span></a>'
+        . '<a class="lx-msg-btn" href="' . $wa_href . '" target="_blank" rel="noopener noreferrer"'
+        . ' data-lx-icon="whatsapp" data-lx-tz-messenger="whatsapp" data-lx-tz-placement="article"'
+        . ' data-lx-ym-goal="perehod_v_messendzher"><span>' . $wa_label . '</span></a>'
+        . '<a class="lx-msg-btn lx-msg-btn--max" href="' . $max_href . '" target="_blank" rel="noopener noreferrer"'
+        . ' data-lx-icon="max" data-lx-tz-messenger="max" data-lx-tz-placement="article"'
+        . ' data-lx-ym-goal="perehod_v_messendzher"><span>' . $max_label . '</span></a>'
+        . '</div></div>';
+}
+}
+
+if (!function_exists('lireate_blog_replace_messenger_consultation_table')) {
+/**
+ * Replace legacy 3-cell consultation table with messenger buttons (preserve hrefs from article HTML).
+ *
+ * @param string $html
+ * @return string
+ */
+function lireate_blog_replace_messenger_consultation_table($html)
+{
+    $html = (string) $html;
+    if ($html === '' || stripos($html, '<table') === false) {
+        return $html;
+    }
+    if (!preg_match_all('#<table\b[^>]*>.*?</table>#is', $html, $tables)) {
+        return $html;
+    }
+    $out = $html;
+    foreach ($tables[0] as $block) {
+        $low = strtolower($block);
+        if (strpos($low, 't.me') === false || strpos($low, 'wa.me') === false || strpos($low, 'max.ru') === false) {
+            continue;
+        }
+        if (!preg_match_all('#<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>#is', $block, $links, PREG_SET_ORDER)) {
+            continue;
+        }
+        $tg = '';
+        $wa = '';
+        $max = '';
+        $tg_label = 'Telegram';
+        $wa_label = 'WhatsApp';
+        $max_label = 'MAX';
+        foreach ($links as $ln) {
+            $href = isset($ln[1]) ? trim($ln[1]) : '';
+            $label = isset($ln[2]) ? trim(strip_tags($ln[2])) : '';
+            if ($href === '') {
+                continue;
+            }
+            if (stripos($href, 't.me') !== false) {
+                $tg = $href;
+                if ($label !== '') {
+                    $tg_label = $label;
+                }
+            } elseif (stripos($href, 'wa.me') !== false) {
+                $wa = $href;
+                if ($label !== '') {
+                    $wa_label = $label;
+                }
+            } elseif (stripos($href, 'max.ru') !== false) {
+                $max = $href;
+                if ($label !== '') {
+                    $max_label = $label;
+                }
+            }
+        }
+        if ($tg === '' || $wa === '' || $max === '') {
+            continue;
+        }
+        $repl = lireate_blog_messenger_buttons_html($tg, $wa, $max, $tg_label, $wa_label, $max_label);
+        $out = str_replace($block, $repl, $out);
+    }
+    return $out;
+}
+}
+
 if (!function_exists('lireate_blog_prepare_body_html')) {
 function lireate_blog_prepare_body_html($html)
 {
     $html = lireate_blog_ensure_h2_ids($html);
+    $html = lireate_blog_replace_messenger_consultation_table($html);
     return lireate_blog_ux_lazy_images($html);
 }
 }

@@ -51,6 +51,8 @@ jobs:
           python3 -m unittest scripts.test_lireate_seo_data_install scripts.test_lireate_seo_sitemap_crawl scripts.test_lireate_seo_pages_guard -q
       - name: blog list pagination SEO
         run: python3 -m unittest scripts.test_lireate_blog_list_pagination -q
+      - name: blog messenger table transform markers
+        run: python3 -m unittest scripts.test_lireate_blog_messenger -q
       - name: patent tools fee tests
         run: cd scripts && python3 -m unittest test_lireate_patent_fees -q
       - name: consent marketing combined smoke
