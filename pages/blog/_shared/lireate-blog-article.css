@@ -905,6 +905,7 @@ section#articleBox:has(> .lireate-blog-page) {
 body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   --lb-aside-col-min: 240px;
   --lb-aside-col-max: 300px;
+  --lb-article-col-max: 1230px;
   --lb-grid-gap: clamp(20px, 2.2vw, 40px);
   --lb-rail-pad-right: var(--lb-grid-gap);
 }
@@ -1009,8 +1010,20 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
     display: none;
   }
 
+  #articleBox .lireate-blog-collage-hero-wrap,
+  #articleBox .lireate-blog-header--collage-v1 .lireate-blog-collage-hero-wrap,
+  #articleBox .lireate-blog-cover,
+  #articleBox .lireate-blog-main .lireate-blog-cover {
+    max-width: 900px !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+  }
+
   #articleBox .lireate-blog-page .lireate-blog-collage-hero,
   #articleBox .lireate-blog-page .lireate-blog-collage-hero img,
+  #articleBox .lireate-blog-page .lireate-blog-collage-hero-img,
   .lireate-blog-page .lireate-blog-main .lireate-blog-collage-hero {
     width: 100%;
     max-width: 100%;
@@ -1067,6 +1080,30 @@ body.lireate-blog-body:has(#articleBox .lireate-blog-page) {
   #articleBox .lireate-blog-page .lireate-blog-prose h2,
   #articleBox .lireate-blog-page .lireate-blog-prose h2[id] {
     width: 100% !important;
+  }
+}
+
+/* >1920: потолок main, TOC вплотную к main, зазор справа от TOC (вариант 3). */
+@media (min-width: 1921px) {
+  #articleBox .lireate-blog-page,
+  .lireate-blog-page:has(.lireate-blog-grid > .lireate-blog-aside) {
+    grid-template-columns:
+      minmax(0, var(--lb-article-col-max, 1230px))
+      minmax(var(--lb-aside-col-min), var(--lb-aside-col-max))
+      minmax(0, 1fr) !important;
+    column-gap: var(--lb-grid-gap) !important;
+  }
+
+  #articleBox .lireate-blog-page .lireate-blog-main,
+  .lireate-blog-page > .lireate-blog-grid > .lireate-blog-main,
+  #articleBox .lireate-blog-page > .lireate-blog-breadcrumbs,
+  #articleBox .lireate-blog-page > .lireate-blog-service-hub,
+  #articleBox .lireate-blog-page > .lireate-blog-related,
+  .lireate-blog-page > .lireate-blog-breadcrumbs,
+  .lireate-blog-page > .lireate-blog-service-hub,
+  .lireate-blog-page > .lireate-blog-related {
+    max-width: var(--lb-article-col-max, 1230px) !important;
+    justify-self: start;
   }
 }
 

@@ -53,7 +53,13 @@ class BlogCmsCssTests(unittest.TestCase):
         self.assertIn("--lb-rail-pad-right: var(--lb-grid-gap)", self.text)
         self.assertIn("grid-column: 2", self.text)
         self.assertIn("minmax(0, 1fr)", self.text)
-        self.assertNotIn("minmax(0, var(--lb-article-col-max))", self.text)
+        self.assertIn("--lb-article-col-max: 1230px", self.text)
+
+    def test_desktop_article_wide_cap_and_hero(self):
+        self.assertIn("@media (min-width: 1921px)", self.text)
+        self.assertIn("minmax(0, var(--lb-article-col-max, 1230px))", self.text)
+        self.assertIn("max-width: 900px !important", self.text)
+        self.assertIn("lireate-blog-collage-hero-wrap", self.text)
 
     def test_desktop_prose_full_main_width(self):
         self.assertIn("Prose на всю ширину колонки main", self.text)

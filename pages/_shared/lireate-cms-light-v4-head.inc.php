@@ -6,7 +6,7 @@ if (!function_exists('lireate_cms_light_v4_print_css')) {
 function lireate_cms_light_v4_print_css($extra_hrefs)
 {
     static $printed = array();
-    $v = '20261203-cmsfooter6';
+    $v = '20261203-blogwidthv3';
     $base = array(
         '/template/css/lireate-cms-pages-light-v4.css',
         '/template/css/lireate-site-footer-fullbleed-v1.css',
