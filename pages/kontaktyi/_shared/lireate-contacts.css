@@ -456,6 +456,18 @@ body.lireate-contacts-body:has(.lireate-contacts-page) .container.content {
   body.lireate-contacts-body .container.content:has(.lireate-contacts-page) {
     padding-left: 270px !important;
   }
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .content:has(.lireate-contacts-page),
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .container.content:has(.lireate-contacts-page) {
+    padding-left: 0 !important;
+  }
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .page_container:has(.lireate-contacts-page) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body.lireate-contacts-body.lsv7-managed footer.lx-site-footer {
+    padding-left: clamp(20px, 3vw, 48px) !important;
+    padding-right: clamp(20px, 3vw, 48px) !important;
+  }
 }
 
 @media (max-width: 1150px) {

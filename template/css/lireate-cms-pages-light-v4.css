@@ -445,38 +445,173 @@ body.lireate-theme-light-v4 .lx-site-footer-requisites-panel {
   color: #94a3b8 !important;
 }
 
-/* Подвал на всю ширину справа от #leftSideBar (как на главной). */
+/* Подвал на всю ширину справа от #leftSideBar (как на главной после #222). */
 @media (min-width: 1151px) {
-  /* Прямой потомок body — сдвиг margin-left (главная, лендинги). */
-  body.lireate-theme-light-v4:has(#leftSideBar) > footer.lx-site-footer {
-    box-sizing: border-box;
+  /*
+   * Prod: legacy .container.content{padding-left:270px} без .lsv7-managed — один сдвиг body,
+   * иначе footer margin-left + body/padding = ~540px (team, contacts, …).
+   */
+  html:has(#leftSideBar) body.lireate-theme-light-v4:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-team-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-blog-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-about-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-contacts-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-docs-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-portfolio-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-reviews-body:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-cms-page-dark:not(.lsv7-managed):has(#leftSideBar),
+  html:has(#leftSideBar) body.lireate-partners-body:not(.lsv7-managed):has(#leftSideBar) {
     margin-left: var(--lsv7-width, 270px) !important;
-    width: calc(100vw - var(--lsv7-width, 270px)) !important;
-    max-width: calc(100vw - var(--lsv7-width, 270px)) !important;
+    width: calc(100% - var(--lsv7-width, 270px)) !important;
+    max-width: calc(100% - var(--lsv7-width, 270px)) !important;
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+  }
+
+  html:has(#leftSideBar) body.lireate-theme-light-v4:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-team-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-blog-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-about-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-contacts-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-docs-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-portfolio-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-reviews-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-cms-page-dark:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-team-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-about-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-contacts-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-docs-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-partners-body:not(.lsv7-managed):has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-partners-body:not(.lsv7-managed):has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-theme-light-v4:not(.lsv7-managed):has(#leftSideBar) .wrapper {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /*
+   * Prod team/contacts/…: body.lsv7-managed уже с margin-left; legacy .container.content{padding-left:270px}
+   * даёт второй inset → footLeft ~540–564. Снимаем padding, footer остаётся в content pane.
+   */
+  html:has(#leftSideBar) body.lireate-theme-light-v4.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-team-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-blog-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-about-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-docs-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-cms-page-dark.lsv7-managed:has(#leftSideBar) .container.content,
+  html:has(#leftSideBar) body.lireate-team-body.lsv7-managed:has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-about-body.lsv7-managed:has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-docs-body.lsv7-managed:has(#leftSideBar) .page_container,
+  html:has(#leftSideBar) body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .page_container {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#leftSideBar) body.lireate-theme-light-v4:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-team-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-blog-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-about-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-contacts-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-docs-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-portfolio-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-reviews-body:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer,
+  html:has(#leftSideBar) body.lireate-cms-page-dark:not(.lsv7-managed):has(#leftSideBar) > footer.lx-site-footer {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
     padding-inline: clamp(20px, 3vw, 48px);
   }
+
+  body.lireate-theme-light-v4.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-team-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-blog-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-about-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-docs-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer,
+  body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) > footer.lx-site-footer {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: clamp(20px, 3vw, 48px);
+  }
+
   /*
-   * CMS: footer внутри .container.content / #blog — у контента уже есть inset под
-   * #leftSideBar; второй margin-left даёт щель и белую полосу справа.
+   * CMS: footer внутри .container.content / #blog — контент уже в сдвинутом body; без второго inset.
    */
   body.lireate-theme-light-v4:has(#leftSideBar) .container.content footer.lx-site-footer,
   body.lireate-team-body:has(#leftSideBar) .container.content footer.lx-site-footer,
   body.lireate-blog-body:has(#leftSideBar) .container.content footer.lx-site-footer,
   body.lireate-about-body:has(#leftSideBar) .container.content footer.lx-site-footer,
+  body.lireate-contacts-body:has(#leftSideBar) .container.content footer.lx-site-footer,
+  body.lireate-docs-body:has(#leftSideBar) .container.content footer.lx-site-footer,
   body.lireate-theme-light-v4:has(#leftSideBar) .page_container footer.lx-site-footer,
   body.lireate-team-body:has(#leftSideBar) .page_container footer.lx-site-footer,
   body.lireate-blog-body:has(#leftSideBar) .page_container footer.lx-site-footer,
+  body.lireate-contacts-body:has(#leftSideBar) .page_container footer.lx-site-footer,
+  body.lireate-docs-body:has(#leftSideBar) .page_container footer.lx-site-footer,
+  body.lireate-portfolio-body:has(#leftSideBar) .page_container footer.lx-site-footer,
+  body.lireate-reviews-body:has(#leftSideBar) .page_container footer.lx-site-footer,
   body.lireate-theme-light-v4:has(#leftSideBar) #blog footer.lx-site-footer,
   body.lireate-blog-body:has(#leftSideBar) #blog footer.lx-site-footer,
   body.lireate-team-body:has(#leftSideBar) .page_container > section#lireate-team footer.lx-site-footer,
   body.lireate-about-body:has(#leftSideBar) .page_container > section footer.lx-site-footer {
     box-sizing: border-box;
-    margin-left: -24px !important;
+    margin-left: 0 !important;
     margin-right: 0 !important;
-    width: calc(100vw - var(--lsv7-width, 270px)) !important;
-    max-width: calc(100vw - var(--lsv7-width, 270px)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
     padding-inline: clamp(20px, 3vw, 48px);
   }
+
+  body.lireate-contacts-body.lsv7-managed:has(#leftSideBar) .page_container:has(.lireate-contacts-page),
+  body.lireate-partners-body.lsv7-managed:has(#leftSideBar) .page_container:has(.lireate-partners-page) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.lireate-contacts-body:has(#leftSideBar) .page_container footer.lx-site-footer,
+  body.lireate-partners-body:has(#leftSideBar) .page_container footer.lx-site-footer {
+    padding-left: clamp(20px, 3vw, 48px) !important;
+    padding-right: clamp(20px, 3vw, 48px) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) .container.content footer:not(.lx-site-footer),
+  body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) .container.content footer:not(.lx-site-footer),
+  html:has(#leftSideBar) body.lireate-portfolio-body.lsv7-managed:has(#leftSideBar) > footer:not(.lx-site-footer),
+  html:has(#leftSideBar) body.lireate-reviews-body.lsv7-managed:has(#leftSideBar) > footer:not(.lx-site-footer) {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: clamp(20px, 3vw, 48px);
+  }
+
+  /* patentnye-zadachi (/patentnye-zadachi/): вне cms footer patch — свой lx-patent-footer-bar. */
   body.lireate-theme-light-v4:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner,
   body.lireate-team-body:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner,
   body.lireate-blog-body:has(#leftSideBar) footer.lx-site-footer .lx-site-footer-inner {
