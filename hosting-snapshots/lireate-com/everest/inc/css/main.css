@@ -1,0 +1,35 @@
+@import url("everest.css");
+
+/*    Theme     */
+@import url("theme/fonts.css");
+@import url("theme/buttons.css");
+@import url("theme/colors.css");
+@import url("theme/boxes.css");
+@import url("theme/navi.css");
+@import url("theme/link.css");
+
+
+@import url("other/section_position.css");
+@import url("variables.css");
+
+
+body{
+    font-family:var(--font-family);
+    min-height:100vh;
+    height:1px;
+    background-color: #f5f7fa;
+    color:var(--font-color-1);
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    outline: none;
+}
+
+#page{
+    /*border-top: 1px solid #090a15;*/
+    height:100%;
+}

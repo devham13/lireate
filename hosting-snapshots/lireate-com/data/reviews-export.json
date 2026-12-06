@@ -1,0 +1,184 @@
+[
+  {
+    "id": "1",
+    "company": "ИП Матвеев Павел Владимирович (НЕРУД ГРУПП)",
+    "city": "г.Тула",
+    "img_link": "Неруд_груп.jpg",
+    "videoUrl": "https://www.youtube.com/embed/AEzy1-l7Ca8"
+  },
+  {
+    "id": "2",
+    "company": "ООО \"Экстрим-клуб\"",
+    "city": "г.Курган",
+    "img_link": "лунополис.jpg",
+    "videoUrl": "https://www.youtube.com/embed/3m7YixLDClE"
+  },
+  {
+    "id": "3",
+    "company": "ООО \"РенАвто\"",
+    "city": "г.Ярославль",
+    "img_link": "arivent.jpg",
+    "videoUrl": "https://www.youtube.com/embed/MWi7g1sklS8"
+  },
+  {
+    "id": "4",
+    "company": "ИП Рябинин Дмитрий Анатольевич",
+    "city": "г.Владимир",
+    "img_link": "varter.jpg",
+    "videoUrl": "https://www.youtube.com/embed/Px12egVRVeY"
+  },
+  {
+    "id": "5",
+    "company": "ИП Колтунов Павел",
+    "city": "г.Челябинск",
+    "img_link": "abadec.jpg",
+    "videoUrl": "https://www.youtube.com/embed/lI5alWawyRo"
+  },
+  {
+    "id": "6",
+    "company": "ООО \"Бентакс\" & ООО \"Штайнберг Хеми\"",
+    "city": "г.Новосибирск",
+    "img_link": "bentax.jpg",
+    "videoUrl": "https://www.youtube.com/embed/t1AKrBHElww"
+  },
+  {
+    "id": "7",
+    "company": "ООО \"Авилон\"",
+    "city": "г.Казань",
+    "img_link": "кот.jpg",
+    "videoUrl": "https://www.youtube.com/embed/I2zm71InlQk"
+  },
+  {
+    "id": "8",
+    "company": "ИП Синявская Татьяна Михайловна",
+    "city": "г.Краснодар",
+    "img_link": "ts.jpg",
+    "videoUrl": "https://www.youtube.com/embed/wK96gzXOToA"
+  },
+  {
+    "id": "9",
+    "company": "ИП Осмаев Саид-Эми Адамович",
+    "city": "Чеченская Республика, с. Курчалой",
+    "img_link": "berti.jpg",
+    "videoUrl": "https://www.youtube.com/embed/wzqLQ31iwvs"
+  },
+  {
+    "id": "10",
+    "company": "ИП Амаева Лариса Махмудовна",
+    "city": "г.Грозный ",
+    "img_link": "kingsman.jpg",
+    "videoUrl": "https://www.youtube.com/embed/j2JCaGtOcIo"
+  },
+  {
+    "id": "11",
+    "company": "ИП Силакова Елена Владимировна",
+    "city": "Краснодарский край Усть-Лабинск",
+    "img_link": "доктор_дукин.jpg",
+    "videoUrl": "https://www.youtube.com/embed/U7CRtDjRCHU"
+  },
+  {
+    "id": "12",
+    "company": "ИП Ахметова Карина Юрьевна",
+    "city": "г.Нальчик",
+    "img_link": "doza.jpg",
+    "videoUrl": "https://www.youtube.com/embed/6x78wuIowBk"
+  },
+  {
+    "id": "13",
+    "company": "ИП Зуева Наталья Вячеславовна",
+    "city": "Калининградская область, г. Гвардейск",
+    "img_link": "happy_natka.jpg",
+    "videoUrl": "https://www.youtube.com/embed/H5q7VIv1Fxc"
+  },
+  {
+    "id": "14",
+    "company": "ИП Ахтырский Максим Михайслович",
+    "city": "Московская область г. Коломна",
+    "img_link": "своя_культура.jpg",
+    "videoUrl": "https://www.youtube.com/embed/w-37Ilcfmkk"
+  },
+  {
+    "id": "15",
+    "company": "ИП Кочарян Нуне Артуриковна",
+    "city": "г. Москва",
+    "img_link": "happ_mind.jpg",
+    "videoUrl": "https://www.youtube.com/embed/UJelYNqQSD8"
+  },
+  {
+    "id": "16",
+    "company": "Ип Яковер Андрей Александрович",
+    "city": "г.Азов",
+    "img_link": "шаурма.jpg",
+    "videoUrl": "https://www.youtube.com/embed/2g0HzUrrjGI"
+  },
+  {
+    "id": "17",
+    "company": "ООО \"Курортные отели Элиза\"",
+    "city": "Калининградская область г. Зеленоградск ",
+    "img_link": "hotels.jpg",
+    "videoUrl": "https://www.youtube.com/embed/eHprFWz2mTA"
+  },
+  {
+    "id": "18",
+    "company": "ИП Ивлева Надежда Александровна",
+    "city": "г. Набережные челны",
+    "img_link": "balabuy.jpg",
+    "videoUrl": "https://www.youtube.com/embed/OCnSq2DWU-4"
+  },
+  {
+    "id": "19",
+    "company": "ИП Длужневская Доната Владимировна",
+    "city": "Республика Башкортостан, с. Иглино",
+    "img_link": "strigoon.jpg",
+    "videoUrl": "https://www.youtube.com/embed/kNZuxhDb2Ak"
+  },
+  {
+    "id": "20",
+    "company": "ООО \"Авангард\"",
+    "city": "Вологодская область г. Череповец",
+    "img_link": "avenue.jpg",
+    "videoUrl": "https://www.youtube.com/embed/Tfp1eYKPN-0"
+  },
+  {
+    "id": "21",
+    "company": "ООО \"Торговый дом Эмиз\"",
+    "city": "г. Казань",
+    "img_link": "эмиз.jpg",
+    "videoUrl": "https://www.youtube.com/embed/i53xiPiTHeU"
+  },
+  {
+    "id": "22",
+    "company": "",
+    "city": "Пензенская обл, г. Заречный",
+    "img_link": "atelie.jpg",
+    "videoUrl": "https://www.youtube.com/embed/icQWx1MFR3k"
+  },
+  {
+    "id": "23",
+    "company": "Рыбаков Игорь Николаевич",
+    "city": "г. Солнечногорск",
+    "img_link": "banipk.jpg",
+    "videoUrl": "https://www.youtube.com/embed/GHSxT9liDiE"
+  },
+  {
+    "id": "24",
+    "company": "",
+    "city": "г. Сургут",
+    "img_link": "kidsmile.jpg",
+    "videoUrl": "https://www.youtube.com/embed/EFbDYvhO7X8"
+  },
+  {
+    "id": "25",
+    "company": "",
+    "city": "г. Грозный",
+    "img_link": "WayToy.jpg",
+    "videoUrl": "https://www.youtube.com/embed/wzQMIv12RjM"
+  },
+  {
+    "id": "26",
+    "company": "",
+    "city": "г. Тюмень",
+    "img_link": "Криохакинг.jpg",
+    "videoUrl": "https://www.youtube.com/embed/4ljranPRT1c"
+  }
+]
