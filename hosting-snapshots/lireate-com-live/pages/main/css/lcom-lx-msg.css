@@ -42,3 +42,77 @@
   text-align:center;
 }
 #online .lcom-msg-wrap .lcom-msg-lead{color:#383d62;}
+
+/* Hero (#face): поток документа, без наложений на CTA и плашку */
+#face .lcom-msg-wrap{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:520px;
+  margin:18px 0 14px;
+  clear:both;
+  flex:0 0 100%;
+  box-sizing:border-box;
+}
+#face .lcom-msg-wrap .lcom-msg-lead{
+  margin:0 0 10px;
+  text-align:left;
+  font-size:13px;
+  line-height:1.35;
+}
+#face .lcom-msg-wrap .lx-msg-grid{
+  margin-top:0;
+  max-width:520px;
+}
+#face .refund-offer{
+  margin-top:10px;
+  flex:0 0 100%;
+}
+@media(min-width:1001px){
+  #face .lcom-msg-wrap .lx-msg-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+  }
+}
+@media(max-width:1000px){
+  #face .face-title{
+    max-width:100%;
+    padding-right:12px;
+    padding-left:12px;
+    box-sizing:border-box;
+  }
+  #face .lcom-msg-wrap{
+    max-width:100%;
+    margin:16px 0 12px;
+    padding:14px 12px;
+    background:linear-gradient(180deg,#f5f5ff 0%,#fff 100%);
+    border:1px solid #e7eefb;
+    border-radius:14px;
+    box-shadow:0 6px 24px rgba(60,68,161,.1);
+  }
+  #face .lcom-msg-wrap .lx-msg-grid{
+    max-width:100%;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+  #face .lcom-msg-wrap .lx-msg-btn{
+    font-size:12px;
+    font-weight:700!important;
+    padding:10px 4px;
+    min-height:44px;
+    border-radius:12px;
+  }
+  #face .lcom-msg-wrap .lx-msg-btn span{
+    white-space:nowrap;
+  }
+}
+@media(max-width:400px){
+  #face .lcom-msg-wrap .lx-msg-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  #face .lcom-msg-wrap .lx-msg-btn{
+    font-size:14px;
+    padding:12px 10px;
+  }
+}
