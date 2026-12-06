@@ -121,7 +121,7 @@
                         <div class="services-box">
                             <div>
                                 <h4 class="h4">Регистрация товарного знака «под ключ» </h4>
-                                <p class="price">от 30000р.</p>
+                                <p class="price">от 15&nbsp;000&nbsp;р.</p>
                                 <p class="p2">в стоимость услуг входят все действия, чтобы вы получили свидетельство о государственной регистрации</p>
                             </div>
                             <button class="button-2 js-open-appearForm" data-service='Регистрация товарного знака «под ключ» '>Заказать услугу</button>
