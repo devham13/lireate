@@ -1,37 +1,28 @@
-# lireate.com — снимок главной (Everest)
+# lireate.com — снимки для PR-пайплайна
 
-Снят **2026-12-06** по SSH. На сервере **ничего не менялось** (аудит — только чтение).
-
-## Docroot (ISPmanager + SSH)
+## Live (актуально)
 
 | Параметр | Значение |
 |----------|----------|
-| **lireate.com (панель)** | каталог **everest** (не корень зеркала mirror) |
-| **На диске** | `$LIREATE_DOCROOT/everest` |
-| **PHP** | 5.6.40 (alt) FastCGI (Apache) |
-| **Снимок в git** | `hosting-snapshots/lireate-com/everest/` |
+| **Хостинг** | REG.RU, отдельный аккаунт (server176) |
+| **Docroot** | `hosting-snapshots/lireate-com-live/` (копия `~/www/lireate.com`) |
+| **PHP на проде** | **8.2.36** (alt) FastCGI (Apache) |
+| **DNS lireate.com** | указывает на **live**-сервер (не server324 / everest) |
 
-`tmp_lcom_mirror` — копия для сравнения, **не** document root.
+Доступ Cloud Agent: `LIREATE_COM_LIVE_SSH_USER` + `LIREATE_COM_LIVE_SSH_HOST` (рекомендуется) или отдельный ключ; текущий `LIREATE_SSH_*` — **другой** аккаунт (everest на server324).
 
-## HTTP vs диск (цена)
+## Архив: everest (server324)
 
-Файл на диске: **15 000 ₽** (MD5 `26ecdc5f…`).  
-`curl` по URL `services.php`: **30 000 ₽** (MD5 `397a96cc…`) — см. **`PR0-opcache-http-audit.md`** и **`PR1-price-audit.md`**.
+`hosting-snapshots/lireate-com/everest/` — снимок с **неиспользуемого** docroot `public_html/everest` (PHP 5.6, битый SSL). **Не** отдаёт публичный lireate.com. Оставлен для истории сравнения.
 
 ## Превью
 
-`preview/router.php`, `preview/capture.mjs` — локальный `php -S`, стили через `readfile` + fallback `https://lireate.com` для `/template/`.
+`preview/router.php` → `lireate-com-live`, недостающие `/template/` и portfolio-картинки — proxy с `https://lireate.com`.
 
-## Выкладка / откат
+## Секреты в git
 
-```bash
-AUTOPUB=~/lireate-autopub
-source "$AUTOPUB/.env"
-DOCROOT="$LIREATE_DOCROOT/everest"
-BK="$AUTOPUB/backups/lireate-com-$(date -u +%Y%m%dT%H%M%SZ)"
-mkdir -p "$BK"
-cp -a "$DOCROOT/pages/main/services.php" "$BK/"
-# rsync/scp из PR → "$DOCROOT/..."
-# сброс OPcache, curl md5 = php md5
-# откат: cp -a "$BK/services.php" "$DOCROOT/pages/main/" + OPcache
-```
+БД/пароли в `function/sql.php` — заглушки через env. `controllers/amo/` не входит в снимок.
+
+## Пункт 1 (цена)
+
+Live на диске: `от 30000р.` в `pages/main/services.php` (MD5 совпадает с `curl` по URL). PR1 меняет отображение на **15 000 ₽**; после выкладки на server176 — `PR1-live-deploy.ru.md`.

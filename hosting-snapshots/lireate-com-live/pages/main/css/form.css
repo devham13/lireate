@@ -1,0 +1,150 @@
+/*
+		1. Убираем классическую стилизацию для различных видов полей
+		2. Стилизация обычного input
+			2.1 Обычное состояние и состояние при наведении
+			2.2 Состояние при неправильном заполнении и состояние  при наведении
+		3. Стилизация обычного select
+		5. Стилизация кнопки
+*/
+
+
+input:-webkit-autofill{
+  box-shadow:inset 0 0 0 1000px #eef2f7;
+}
+
+
+/* Стилизация формы */
+
+/* Удаляем классические стили для различных input */
+.formStyleClassic input:focus { outline: none;}
+/* Убираем классические стили для селектев */
+.formStyleClassic select::-ms-expand { display: none; } 
+.formStyleClassic select:hover { border-color: #888; } 
+.formStyleClassic select:focus {  
+  box-shadow: none;
+  color: #222;
+  outline: none;} 
+/*  Стилизация placeholder делаем его невидимым */
+input::-webkit-input-placeholder {color:transparent; transition:.4s;}
+input:focus::-webkit-input-placeholder {color:#c1cad4;}
+
+/*  Стилизация блоков для поля и различный сообщения */
+.input-box{
+    position: relative;
+    margin-right: 20px;
+    width: 220px;
+    position:relative;}
+
+/* 2. Стилизация обычного input */
+.input-box input{
+	display: block; width:100%;
+	border: none;
+    border-bottom: 1px solid #dcdde9;
+    padding: 20px 5px 5px 0px;
+    font-weight: 700;
+    font-size: 13px;
+	color:#444;
+  appearance: none;}
+/* Стилизация полей, когда она прошла проверку и не прошла */
+.input-box input.inputError {border-bottom: 1px solid red;}
+.input-box input.inputError:focus{
+}
+.input-box input.inputOk {border-bottom: 1px solid green;}
+.input-box input.inputOk:focus{border: 1px solid #c5f7c5;}
+
+.input-box label {
+  position: absolute; 
+  top: 20px; 
+  margin:0;
+  pointer-events: none;
+  transition:.2s;
+  transition-timing-function:linear;
+    font-weight: 600;
+    font-size:13px;
+    color: #4d58a6;}
+.input-box .label_not_active{
+    font-size: 11px;
+    top: 8px;
+    opacity: .7;
+  }
+
+/*  Стилизация Promt  */ 
+.input-box .prompt {
+    padding-top: 4px;
+    color: #dd5656;
+    margin: 0px;
+    font-size: 10px;
+    font-weight: 600;}
+
+/* 3. Стилизация обычного select */
+.formStyleClassic select{
+  border-radius:4px;
+  width:100%;
+  border: none;
+  background:#eef2f7;
+  padding: 30px 20px 5px;
+  font-size: 14px;
+	margin-bottom:12px;
+  appearance: none;}
+.formStyleClassic select option { font-size:14px; border:1px solid red;} 
+
+
+/*  5. Стилизация кнопки*/    
+.formStyleClassic .submitBox input{
+    -webkit-appearance: none;
+    -moz-appearance:none;
+	border-radius: 4px;
+    font-size: 14px;
+    padding: 15px;
+    cursor: pointer;
+    border: none;
+    font-weight: 500;
+    color: white;
+    background-color: #f04647;
+    -webkit-box-shadow: 0px 8px 25px -9px rgb(34 60 80 / 68%);
+    -moz-box-shadow: 0px 8px 25px -9px rgb(34 60 80 / 68%);
+    box-shadow: 0px 8px 25px -9px rgb(34 60 80 / 68%);
+}
+.formStyleClassic .submitBox:hover input {background-color:#df3334;}
+	
+ 
+
+
+/*  Стилизация блока с ответом*/ 
+.answerAjaxForm{
+  position: absolute;
+  width: 0px;
+  height: 0px;
+  background: #232035;
+  border-radius: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.4s;
+  display: none;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;}
+
+.answerAjaxForm:hover{
+  width: 100%;
+  height: 100%;
+  border-radius: 0;}
+        
+.answerAjaxForm p{
+  color: white;
+  text-align:center;
+  width: 100%;}
+
+.value{
+  position:absolute;
+  z-index:0;
+  top:25px;
+  left:-1px;
+  padding: 30px 20px 5px;
+  font-size: 16px;
+  color: #999;
+  pointer-events: none;
+  font-family: sans-serif;
+}
+
