@@ -1,0 +1,133 @@
+<style>
+    
+    #appearBox{
+        padding:20px;
+        display:none; align-items: center; justify-content: center;
+        position:fixed; z-index:6;
+        width:100%; height:100%;
+        top:0; left:0;}
+        
+        /* Фон для всплывающей формы */
+        #appearBox_shadow{
+            cursor:pointer;
+            position:absolute;
+            width:100%; height:100%;
+            top:0; left:0;
+            background-color:#00000073;}
+        
+        /* Блок с формой */    
+        #appearBox-container{
+            position:relative;
+            width: 100%;
+            padding:40px 30px;
+            border-radius:8px;
+            position:relative;
+            max-width:350px; min-height:350px;
+            background-color:white;} 
+            #appear_close_button{
+                position:absolute; top:10px; right:10px;
+                width:25px; height:25px;
+                border-radius:4px;
+                background-color: #ecf3ff;
+                background-image:url(inc/img/icon/close.svg);
+                background-repeat:no-repeat;
+                background-position:center;
+                background-size: 40%;
+                cursor:pointer;
+            }
+            #appearBox-container .face-form-box{
+                margin-top:0;
+                height:auto;}
+            #appearBox-container .formStyleClassic{}
+            #appearBox-container .input-box{width:100%;}
+            #appearBox-container .submitBox{margin-top:20px; }
+            #appearBox-container .p2 {
+                margin-bottom: 30px;
+                display:block;
+                margin-top:0;
+                text-align: center;
+                font-size: 17px;
+                font-weight: 500;
+                color: #484952;}
+            #appearBox-container .input-box input {font-size: 15px;}
+            #appearBox-container .input-box label {font-size: 15px;}
+            #appearBox-container input[type='submit']{
+                width:100%;}
+            #appearBox-container .face-form-box {display: block;}
+            #appearBox-container .input-box .label_not_active {font-size: 11px;}
+            @media (max-width: 850px){
+                #appearBox-container .face-form-box {display: block;}
+                #appearBox-container .face-form-box {margin-top: 0px!important}}
+            @media (max-width: 450px){
+                #appearBox-container {padding: 30px 20px;}}
+                
+            
+            .appear_online_box {
+                margin-top:30px;
+            }
+            .appear_online_box p{
+                text-align:center;
+            }
+               
+            
+</style>
+
+<div id="appearBox">
+    <div id='appearBox_shadow'></div>
+    <div id='appearBox-container'>
+        <div id="appear_close_button"></div>
+        <div class="face-form-box">
+            <form id='sendMail' class="formStyleClassic js-form" novalidate>
+               <p class="p2" id='formTitle'>Получите подробную бесплатную консультацию и проверку вашего товарного знака</p>
+                <!--div class="input-box"> 
+                    <label class="label">Имя*</label> 
+                    <input type="text" prompt='name' placeholder="Александр" name="name" pattern="^[А-Яа-яЁё\sA-z]{2,}$" required>  
+                    <p class="prompt"> </p> 
+                </div-->
+                <input type="text" name="service" id='services_input' value='Бесплатная консультация' hidden>
+                <div class="input-box"> 
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX" class="mask_true" pattern="\+\d \(\d+\)\s\d+-\d+-\d{2}" required>
+                    <label class="label">Телефон*</label>
+                    <p class="prompt"></p> 
+                </div>
+                <!--div class="input-box">
+                    <input type="email" name="email" placeholder="email@yandex.ru" pattern="([A-z0-9_.-]{1,})@([A-z0-9_.-]{1,}).([A-z]{2,8})">
+                    <label class="label">email</label> 
+                    <p class="prompt"> </p>  
+                </div-->
+                <div class="submitBox">
+                    <input id='sendFormButton' type="submit" name="button" value="Бесплатная консультация">
+                </div> 
+                 <div class="appear_online_box">
+                    <p class="p">Проконсультируем по регистрации товарного знака в мессенджере, без заполнения форм и ожидания операторов</p>
+                <div class="write-us">
+                    <a class="topBar-icon whatsapp-icon" href="<?= $WHATSAPP ?>" target="_blank"></a>
+                    <a class="topBar-icon teleg-icon" href="<?= $TELEGRAM ?>" target="_blank"></a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    let open_appearForm = document.querySelectorAll('.js-open-appearForm');
+    for(i = 0; i < open_appearForm.length; i++){
+        sendFormButton.value;
+        open_appearForm[i].addEventListener('click', function(e){
+            console.log(e.target.getAttribute('data-service'));
+            services_input.setAttribute('value', e.target.getAttribute('data-service'))
+            formTitle.innerHTML = e.target.getAttribute('data-service');
+            sendFormButton.value = e.target.innerHTML
+            appearBox.style.display = 'flex'
+        })
+    }
+    
+    appearBox_shadow.addEventListener('click', function(){
+        appearBox.style.display = 'none'
+    })
+    appear_close_button.addEventListener('click', function(){
+        appearBox.style.display = 'none'
+    })
+</script>
+

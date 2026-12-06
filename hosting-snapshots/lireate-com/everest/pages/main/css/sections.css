@@ -1,0 +1,27 @@
+.section{
+    width:calc(100% - 80px);
+    margin:0 auto;}
+    
+.content{
+    height:100%;
+    width:100%; max-width:1100px;
+    margin:0 auto;
+    /*border:1px dashed #e3e5f2;*/}
+    
+.content-padding{
+    padding:min(80px, calc(20px + 6vw)) 0px;
+}
+
+@media(max-width:1300px){
+    .section{
+        padding:0 40px;
+        width: 100%}
+    
+}
+@media(max-width:640px){
+    .section{
+        width:100%;
+        padding:0 20px;}
+    /*.content-padding{
+        padding:30px 0px;}*/
+}
