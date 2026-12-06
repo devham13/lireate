@@ -1,12 +1,13 @@
 <?php 
             
-    $result = connectDB()->query("SELECT * FROM trademarks");
+    $lcom_db_pf = function_exists('connectDBOptional') ? connectDBOptional() : null;
+    $result = ($lcom_db_pf && ($result = $lcom_db_pf->query('SELECT * FROM trademarks'))) ? $result : null;
     
     //echo $result->num_rows;
     
     $array = array();
     
-    while($row = $result->fetch_assoc()){ 
+    while ($result && ($row = $result->fetch_assoc())) { 
         
         //Если нет региона в массиве
         if(!array_key_exists($row['region'], $array)){
