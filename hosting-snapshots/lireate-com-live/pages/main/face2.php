@@ -161,7 +161,8 @@
     #face{
         background-size: 140%;
         background-position: 27% 100%;
-        min-height: 700px;
+        min-height: 0;
+        padding-bottom: 32px;
         }
     
     }    
