@@ -293,7 +293,8 @@
   <label for="face-consent-request">Я даю <a href="/processing-consent.html" target="_blank" rel="noopener" class="agreement-link">согласие на обработку данных для ответа на обращение</a>.</label>
   <p><a href="/privacy_policy" target="_blank" rel="noopener" class="agreement-link">Политика обработки персональных данных</a></p>
 </div>
-                </form> 
+                </form>
+                <?php include 'pages/main/partials/lcom-hero-messengers.php'; ?>
             </div>
             <div id='formButton' class="js-open-appearForm" data-service="Получите подробную бесплатную консультацию и проверку вашего товарного знака">Бесплатная консультация</div>
             <p class='refund-offer'>Зарегистрируем или вернем деньги!</p>

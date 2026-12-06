@@ -50,10 +50,7 @@
         <div class="online-box">
             <h2 class="section-title">Консультация <span>онлайн</span></h2>
             <p class="p">Получите консультацию по регистрации товарного знака без заполнения форм и ожидания операторов. Мы проконсультируем вас в мессенджере и ответим на все ваши вопросы. Мы понимаем, что многим удобнее общаться данным способом связи.</p>
-        <div class="write-us">
-            <a class="topBar-icon max-icon" href="<?= $MAX ?>" target="_blank"></a>
-            <a class="topBar-icon teleg-icon" href="<?= $TELEGRAM ?>" target="_blank"></a>
-        </div>
+        <?php include 'pages/main/partials/lcom-hero-messengers.php'; ?>
         </div>
     </div>
 </section>
