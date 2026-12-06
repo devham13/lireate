@@ -1,9 +1,45 @@
 <?php
 putenv('LIREATE_COM_PREVIEW=1');
+$docRoot = realpath(__DIR__ . '/../everest');
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$file = __DIR__ . '/../everest' . $uri;
-if ($uri !== '/' && is_file($file)) {
-    return false;
+if ($uri === false || $uri === '') {
+    $uri = '/';
 }
-chdir(__DIR__ . '/../everest');
-require __DIR__ . '/../everest/index.php';
+$local = $docRoot . $uri;
+$mimes = array(
+    'css' => 'text/css; charset=UTF-8',
+    'js' => 'application/javascript; charset=UTF-8',
+    'svg' => 'image/svg+xml',
+    'png' => 'image/png',
+    'jpg' => 'image/jpeg',
+    'jpeg' => 'image/jpeg',
+    'gif' => 'image/gif',
+    'webp' => 'image/webp',
+    'ico' => 'image/x-icon',
+    'woff' => 'font/woff',
+    'woff2' => 'font/woff2',
+    'ttf' => 'font/ttf',
+);
+if ($uri !== '/' && is_file($local) && is_readable($local)) {
+    $ext = strtolower(pathinfo($local, PATHINFO_EXTENSION));
+    if (isset($mimes[$ext])) {
+        header('Content-Type: ' . $mimes[$ext]);
+    }
+    readfile($local);
+    return true;
+}
+if ($uri !== '/' && (preg_match('/\.(css|js|svg|jpe?g|png|gif|webp|ico|woff2?|ttf)$/i', $uri) || strpos($uri, '/template/') === 0)) {
+    $remote = 'https://lireate.com' . $uri;
+    $ctx = stream_context_create(array('http' => array('timeout' => 15, 'user_agent' => 'LIREATE-com-preview/1.0')));
+    $body = @file_get_contents($remote, false, $ctx);
+    if ($body !== false && $body !== '') {
+        $ext = strtolower(pathinfo($uri, PATHINFO_EXTENSION));
+        if (isset($mimes[$ext])) {
+            header('Content-Type: ' . $mimes[$ext]);
+        }
+        echo $body;
+        return true;
+    }
+}
+chdir($docRoot);
+require $docRoot . '/index.php';
