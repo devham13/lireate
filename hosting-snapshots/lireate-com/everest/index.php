@@ -3,8 +3,10 @@
     // Подключаем функции
     include "function/sql.php";
          
-    // 1. Поиск страницы
-    include 'function/page_search.php';
+    // 1. Поиск страницы (в локальном preview без БД пропускаем)
+    if (!getenv('LIREATE_COM_PREVIEW')) {
+        include 'function/page_search.php';
+    }
     
     // Подключаем константы для сайта
     include_once 'utils/links_store.php';

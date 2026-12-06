@@ -1,10 +1,11 @@
 <?php 
             
-    $result = connectDB()->query("SELECT * FROM portfoliocase");
+    $array = array();
+    $lcom_db_pf = connectDB();
+    if ($lcom_db_pf) {
+    $result = $lcom_db_pf->query("SELECT * FROM portfoliocase");
     
     //echo $result->num_rows;
-    
-    $array = array();
     
     while($row = $result->fetch_assoc()){ 
         
@@ -58,7 +59,8 @@
         }
        
        $n++;
-    } 
+    }
+    }
 
 ?>
 

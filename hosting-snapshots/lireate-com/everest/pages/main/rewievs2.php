@@ -64,9 +64,28 @@
         <h2 class="section-title">Реальные <span>видео отзывы</span></h2>
         <div class="title-bb"></div>
             <div class="rewievs-flex">
-                 <?php 
-                    $result = connectDB()->query('SELECT * FROM reviews');
-                    while($row = $result->fetch_assoc()){?>
+                 <?php
+                    $lcom_review_rows = array();
+                    $lcom_db = connectDB();
+                    if ($lcom_db) {
+                        $lcom_res = $lcom_db->query('SELECT * FROM reviews');
+                        if ($lcom_res) {
+                            while ($lcom_r = $lcom_res->fetch_assoc()) {
+                                $lcom_review_rows[] = $lcom_r;
+                            }
+                        }
+                    } else {
+                        $lcom_json = dirname(dirname(dirname(dirname(__DIR__)))) . '/data/reviews-export.json';
+                        if (is_file($lcom_json)) {
+                            $lcom_raw = file_get_contents($lcom_json);
+                            $lcom_dec = json_decode($lcom_raw, true);
+                            if (is_array($lcom_dec)) {
+                                $lcom_review_rows = $lcom_dec;
+                            }
+                        }
+                    }
+                    foreach ($lcom_review_rows as $row) {
+                ?>
                         <div class="rewiev-padding">
                             
                             <div class="review" data-link="<?= $row['videoUrl']?>">
