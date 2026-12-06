@@ -294,8 +294,8 @@
   <p><a href="/privacy_policy" target="_blank" rel="noopener" class="agreement-link">Политика обработки персональных данных</a></p>
 </div>
                 </form>
-                <?php include 'pages/main/partials/lcom-hero-messengers.php'; ?>
             </div>
+            <?php include 'pages/main/partials/lcom-hero-messengers.php'; ?>
             <div id='formButton' class="js-open-appearForm" data-service="Получите подробную бесплатную консультацию и проверку вашего товарного знака">Бесплатная консультация</div>
             <p class='refund-offer'>Зарегистрируем или вернем деньги!</p>
         </div>
