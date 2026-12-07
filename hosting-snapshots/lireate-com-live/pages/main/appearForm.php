@@ -26,14 +26,21 @@
             background-color:white;} 
             #appear_close_button{
                 position:absolute; top:10px; right:10px;
-                width:25px; height:25px;
+                width:28px; height:28px;
                 border-radius:4px;
                 background-color: #ecf3ff;
-                background-image:url(inc/img/icon/close.svg);
-                background-repeat:no-repeat;
-                background-position:center;
-                background-size: 40%;
                 cursor:pointer;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                border:0;
+                padding:0;
+            }
+            #appear_close_button img{
+                width:14px;
+                height:14px;
+                display:block;
+                pointer-events:none;
             }
             #appearBox-container .face-form-box{
                 margin-top:0;
@@ -68,6 +75,45 @@
             .appear_online_box p{
                 text-align:center;
             }
+            #appearBox-container .write-us{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                gap:12px;
+                width:auto;
+                margin:16px auto 0;
+            }
+            #appearBox-container .write-us .topBar-icon{
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                width:50px;
+                height:50px;
+                margin:0;
+                border-radius:8px;
+                flex-shrink:0;
+                text-decoration:none;
+            }
+            #appearBox-container .write-us .topBar-icon img{
+                display:block;
+                width:28px;
+                height:28px;
+                object-fit:contain;
+                pointer-events:none;
+            }
+            #appearBox-container .write-us .whatsapp-icon{
+                background-color:#43d854;
+            }
+            #appearBox-container .write-us .teleg-icon{
+                background-color:#0088cc;
+            }
+            #appearBox-container .write-us .max-icon{
+                background-color:#fff;
+            }
+            #appearBox-container .write-us .max-icon img{
+                width:34px;
+                height:34px;
+            }
                
         .agreement-link {
             text-wrap: auto;}
@@ -76,7 +122,7 @@
 <div id="appearBox">
     <div id='appearBox_shadow'></div>
     <div id='appearBox-container'>
-        <div id="appear_close_button"></div>
+        <div id="appear_close_button" role="button" tabindex="0" aria-label="Закрыть окно"><img src="/inc/img/icon/close.svg" alt="" width="14" height="14" decoding="async"></div>
         <div class="face-form-box">
             <form id='sendMail' class="formStyleClassic js-form" data-consent-form="popup" novalidate>
                <p class="p2" id='formTitle'>Получите подробную бесплатную консультацию и проверку вашего товарного знака</p>
@@ -107,9 +153,10 @@
                 </div> 
                  <div class="appear_online_box">
                     <p class="p">Проконсультируем по регистрации товарного знака в мессенджере, без заполнения форм и ожидания операторов</p>
-                <div class="write-us">
-                    <a class="topBar-icon whatsapp-icon" href="<?= $WHATSAPP ?>" target="_blank"></a>
-                    <a class="topBar-icon teleg-icon" href="<?= $TELEGRAM ?>" target="_blank"></a>
+                <div class="write-us" aria-label="Мессенджеры во всплывающей форме">
+                    <a class="topBar-icon whatsapp-icon" href="<?= $WHATSAPP ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="/inc/img/icon/whatsapp.svg" alt="" width="28" height="28" decoding="async"></a>
+                    <a class="topBar-icon teleg-icon" href="<?= $TELEGRAM ?>" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="/inc/img/icon/telegram.svg" alt="" width="28" height="28" decoding="async"></a>
+                    <a class="topBar-icon max-icon" href="<?= $MAX ?>" target="_blank" rel="noopener noreferrer" aria-label="MAX"><img src="/inc/img/icon/max_square.png" alt="" width="34" height="34" decoding="async"></a>
                 </div>
             </form>
         </div>
