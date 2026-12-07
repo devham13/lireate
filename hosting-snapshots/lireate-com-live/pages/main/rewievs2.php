@@ -79,6 +79,8 @@
             <div class="rewievs-flex">
                  <?php
                     $lcom_review_rows = array();
+                    $lcom_data_dir = dirname(dirname(dirname(__DIR__))) . '/lireate-com/data/';
+                    $lcom_is_preview = getenv('LIREATE_COM_PREVIEW') === '1';
                     $lcom_db = connectDBOptional();
                     if ($lcom_db) {
                         $lcom_res = $lcom_db->query('SELECT * FROM rewievs');
@@ -87,18 +89,26 @@
                                 $lcom_review_rows[] = $lcom_r;
                             }
                         }
-                    } else {
-                        $lcom_json = dirname(dirname(dirname(__DIR__))) . '/lireate-com/data/reviews-export.json';
-                        if (is_file($lcom_json)) {
+                    }
+                    if (empty($lcom_review_rows)) {
+                        $lcom_json_candidates = array(
+                            $lcom_data_dir . 'reviews-live-export.json',
+                            $lcom_data_dir . 'reviews-export.json',
+                        );
+                        foreach ($lcom_json_candidates as $lcom_json) {
+                            if (!is_file($lcom_json)) {
+                                continue;
+                            }
                             $lcom_raw = file_get_contents($lcom_json);
                             $lcom_dec = json_decode($lcom_raw, true);
-                            if (is_array($lcom_dec)) {
+                            if (is_array($lcom_dec) && !empty($lcom_dec)) {
                                 $lcom_review_rows = $lcom_dec;
+                                break;
                             }
                         }
                     }
                     $lcom_plat_map = array();
-                    $lcom_map_file = dirname(dirname(dirname(__DIR__))) . '/lireate-com/data/review-platform-map.json';
+                    $lcom_map_file = $lcom_data_dir . 'review-platform-map.json';
                     if (is_file($lcom_map_file)) {
                         $lcom_map_raw = file_get_contents($lcom_map_file);
                         $lcom_map_dec = json_decode($lcom_map_raw, true);
@@ -106,6 +116,7 @@
                             $lcom_plat_map = $lcom_map_dec['by_youtube_id'];
                         }
                     }
+                    $lcom_img_prefix = $lcom_is_preview ? 'https://lireate.com/pages/main/img/reviews/' : '../pages/main/img/reviews/';
                     foreach ($lcom_review_rows as $row) {
                         $lcom_video_url = $row['videoUrl'];
                         $lcom_platform = 'youtube';
@@ -128,7 +139,7 @@
                             <div class="review" data-link="<?php echo htmlspecialchars($lcom_video_url, ENT_QUOTES, 'UTF-8'); ?>">
                                 <div class="review-img-box">
                                     <div class="<?php echo htmlspecialchars($lcom_badge_class, ENT_QUOTES, 'UTF-8'); ?>"></div>
-                                    <img class="img_box"  src="../pages/main/img/reviews/<?= $row['img_link']?>">
+                                    <img class="img_box" loading="lazy" decoding="async" src="<?php echo htmlspecialchars($lcom_img_prefix . $row['img_link'], ENT_QUOTES, 'UTF-8'); ?>">
                                 </div>
                                 <div class="review-desc">
                                     <p class="p1"><?= $row['company']?></p>
