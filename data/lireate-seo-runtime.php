@@ -57,6 +57,7 @@ if (!function_exists('lireate_seo_service_with_slash')) {
             'registracija_naimenovanija_mesta_proishozhdenija_tovarov',
             'zashhita_firmennogo_naimenovanija',
             'tovarnyi_znak_info',
+            'contacts',
         );
     }
 }
@@ -179,6 +180,9 @@ if (!function_exists('lireate_seo_init_globals')) {
 
         $qs = isset($_SERVER['QUERY_STRING']) ? (string) $_SERVER['QUERY_STRING'] : '';
         if (preg_match('/(^|&)test($|=)/i', $qs) || preg_match('/(^|&)mode($|=)/i', $qs)) {
+            $GLOBALS['lireate_robots_noindex'] = true;
+        }
+        if (preg_match('/(^|&)view($|=)/i', $qs)) {
             $GLOBALS['lireate_robots_noindex'] = true;
         }
 
