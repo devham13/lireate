@@ -29,11 +29,18 @@
                 width:28px; height:28px;
                 border-radius:4px;
                 background-color: #ecf3ff;
-                background-repeat:no-repeat;
-                background-position:center;
-                background-size: 14px 14px;
-                background-image:url(/inc/img/icon/close.svg);
                 cursor:pointer;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                border:0;
+                padding:0;
+            }
+            #appear_close_button img{
+                width:14px;
+                height:14px;
+                display:block;
+                pointer-events:none;
             }
             #appearBox-container .face-form-box{
                 margin-top:0;
@@ -115,7 +122,7 @@
 <div id="appearBox">
     <div id='appearBox_shadow'></div>
     <div id='appearBox-container'>
-        <div id="appear_close_button" role="button" tabindex="0" aria-label="Закрыть окно"></div>
+        <div id="appear_close_button" role="button" tabindex="0" aria-label="Закрыть окно"><img src="/inc/img/icon/close.svg" alt="" width="14" height="14" decoding="async"></div>
         <div class="face-form-box">
             <form id='sendMail' class="formStyleClassic js-form" data-consent-form="popup" novalidate>
                <p class="p2" id='formTitle'>Получите подробную бесплатную консультацию и проверку вашего товарного знака</p>
