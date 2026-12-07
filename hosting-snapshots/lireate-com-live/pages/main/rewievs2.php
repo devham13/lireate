@@ -28,16 +28,29 @@
             .review-desc .p1{font-size: 14px; margin-top:0;} 
             .review-desc .p2{font-size: 14px; margin-top:5px;}         
                    
-        .youtube-button{
+        .youtube-button,
+        .video-platform-badge{
             position: absolute;
             z-index: 2;
             width: 100%;
             height: 100%;
-            background-image: url(../pages/main/img/reviews/youtube.svg);
             background-repeat: no-repeat;
             background-position: center;
             background-size: 20%;
         }
+        .youtube-button,
+        .video-platform-badge--youtube{
+            background-image: url(/template/img/page/video_rewiev/youtube.svg);
+        }
+        .video-platform-badge--vk:after,
+        .video-platform-badge--rutube:after{
+            position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+            font-size:13px; font-weight:800; letter-spacing:.06em;
+            padding:8px 12px; border-radius:999px; color:#fff;
+            box-shadow:0 6px 18px rgba(0,0,0,.18);
+        }
+        .video-platform-badge--vk:after{ content:'VK'; background:#0077ff; }
+        .video-platform-badge--rutube:after{ content:'Rutube'; background:#0b1d3a; font-size:11px; }
        
         
     @media(max-width:1010px){
@@ -66,31 +79,56 @@
             <div class="rewievs-flex">
                  <?php
                     $lcom_review_rows = array();
-                    $db = function_exists('connectDBOptional') ? connectDBOptional() : null;
-                    if ($db) {
-                        $result = $db->query('SELECT * FROM rewievs');
-                        if ($result) {
-                            while ($row = $result->fetch_assoc()) {
-                                $lcom_review_rows[] = $row;
+                    $lcom_db = connectDBOptional();
+                    if ($lcom_db) {
+                        $lcom_res = $lcom_db->query('SELECT * FROM rewievs');
+                        if ($lcom_res) {
+                            while ($lcom_r = $lcom_res->fetch_assoc()) {
+                                $lcom_review_rows[] = $lcom_r;
                             }
                         }
-                        $db->close();
                     } else {
                         $lcom_json = dirname(dirname(dirname(__DIR__))) . '/lireate-com/data/reviews-export.json';
                         if (is_file($lcom_json)) {
-                            $lcom_dec = json_decode(file_get_contents($lcom_json), true);
+                            $lcom_raw = file_get_contents($lcom_json);
+                            $lcom_dec = json_decode($lcom_raw, true);
                             if (is_array($lcom_dec)) {
                                 $lcom_review_rows = $lcom_dec;
                             }
                         }
                     }
-                    foreach ($lcom_review_rows as $row) { ?>
+                    $lcom_plat_map = array();
+                    $lcom_map_file = dirname(dirname(dirname(__DIR__))) . '/lireate-com/data/review-platform-map.json';
+                    if (is_file($lcom_map_file)) {
+                        $lcom_map_raw = file_get_contents($lcom_map_file);
+                        $lcom_map_dec = json_decode($lcom_map_raw, true);
+                        if (is_array($lcom_map_dec) && isset($lcom_map_dec['by_youtube_id']) && is_array($lcom_map_dec['by_youtube_id'])) {
+                            $lcom_plat_map = $lcom_map_dec['by_youtube_id'];
+                        }
+                    }
+                    foreach ($lcom_review_rows as $row) {
+                        $lcom_video_url = $row['videoUrl'];
+                        $lcom_platform = 'youtube';
+                        if (preg_match('/\\/embed\\/([A-Za-z0-9_-]+)/', $lcom_video_url, $lcom_yt_m)) {
+                            $lcom_yt_id = $lcom_yt_m[1];
+                            if (isset($lcom_plat_map[$lcom_yt_id]) && is_array($lcom_plat_map[$lcom_yt_id])) {
+                                $lcom_plat_row = $lcom_plat_map[$lcom_yt_id];
+                                if (!empty($lcom_plat_row['embed_url'])) {
+                                    $lcom_video_url = $lcom_plat_row['embed_url'];
+                                }
+                                if (!empty($lcom_plat_row['platform'])) {
+                                    $lcom_platform = $lcom_plat_row['platform'];
+                                }
+                            }
+                        }
+                        $lcom_badge_class = 'video-platform-badge video-platform-badge--' . preg_replace('/[^a-z0-9_-]/', '', $lcom_platform);
+                ?>
                         <div class="rewiev-padding">
                             
-                            <div class="review" data-link="<?= $row['videoUrl']?>">
+                            <div class="review" data-link="<?php echo htmlspecialchars($lcom_video_url, ENT_QUOTES, 'UTF-8'); ?>">
                                 <div class="review-img-box">
-                                    <div class="youtube-button"></div>
-                                    <img class="img_box" loading="lazy" decoding="async" src="../pages/main/img/reviews/<?= $row['img_link']?>">
+                                    <div class="<?php echo htmlspecialchars($lcom_badge_class, ENT_QUOTES, 'UTF-8'); ?>"></div>
+                                    <img class="img_box"  src="../pages/main/img/reviews/<?= $row['img_link']?>">
                                 </div>
                                 <div class="review-desc">
                                     <p class="p1"><?= $row['company']?></p>
@@ -153,6 +191,7 @@
     <div id="video_box_content_box"></div>
 </section>
 
+<script src="//www.youtube.com/player_api"></script>
 <script>
 
     let review_box = document.querySelectorAll('.review');
