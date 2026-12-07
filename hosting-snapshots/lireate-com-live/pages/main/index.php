@@ -17,12 +17,8 @@
     <link rel="stylesheet" href="pages/main/css/lcom-lx-msg.css">
     
     <!--        SWIPER      -->
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.css" />
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
-    
-    <!-- SWIPER -->
-    <script src="https://unpkg.com/swiper/swiper-bundle.js"></script>
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js" defer></script>
     
     <!-- Top.Mail.Ru counter -->
     <script type="text/javascript">
@@ -38,7 +34,7 @@
     </script>
     <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3287713;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru" /></div></noscript>
     <!-- /Top.Mail.Ru counter -->
-    
+    <script src="https://dmp.one/sync?stock_key=117543f545f7135641b8fc1f1feb858d" async referrerpolicy="no-referrer-when-downgrade" charset="UTF-8"></script>
 
     <!-- Rating Mail.ru counter -->
     <script type="text/javascript">
@@ -94,10 +90,10 @@
   
   
     
-     <!-- VK Pixel Code -->
-     <script type="text/javascript">!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?169",t.onload=function(){VK.Retargeting.Init("VK-RTRG-1032621-6Eavj"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-1032621-6Eavj" style="position:fixed; left:-999px;" alt=""/></noscript>
+     <!-- VK Pixel Code (deferred; Metrika counters unchanged) -->
+     <script type="text/javascript">!function(){function go(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?169",t.onload=function(){try{VK.Retargeting.Init("VK-RTRG-1032621-6Eavj"),VK.Retargeting.Hit()}catch(e){}},document.head.appendChild(t)};"requestIdleCallback"in window?requestIdleCallback(go,{timeout:2500}):window.addEventListener("load",function(){setTimeout(go,600)})}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-1032621-6Eavj" style="position:fixed; left:-999px;" alt=""/></noscript>
  
-     <!-- Facebook Pixel Code -->
+     <!-- Facebook Pixel Code 
     <script>
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -113,18 +109,18 @@
     <noscript><img height="1" width="1" style="display:none"
       src="https://www.facebook.com/tr?id=335267928308631&ev=PageView&noscript=1"
     /></noscript>
-    <!-- End Facebook Pixel Code -->
+     End Facebook Pixel Code -->
     
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager 
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-5K2ZVNW');</script>
-    <!-- End Google Tag Manager -->
+    End Google Tag Manager -->
     
     <!-- Для подсчёта конверсий на ads.google.com -->
-    <!-- Global site tag (gtag.js) - Google Ads: 868536856 -->
+    <!-- Global site tag (gtag.js) - Google Ads: 868536856 
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-868536856"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -133,7 +129,7 @@
     
       gtag('config', 'AW-868536856');
     </script>
-    
+    -->
     <!-- Event snippet for Lireate.com - Отправка формы для потенциальных клиентов conversion page
     In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
     <script>
@@ -170,10 +166,10 @@
 
 <body>
     <noscript><div><img src="https://mc.yandex.ru/watch/97533543" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager (noscript) 
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5K2ZVNW"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->  
+     End Google Tag Manager (noscript) -->  
     <?php
     
         include 'pages/main/topBar.php';
@@ -185,7 +181,7 @@
         include 'pages/main/advantages.php';
         include 'pages/main/online-consul.php';
         include 'pages/main/team.php';
-        include 'pages/main/navi.php';
+        //include 'pages/main/navi.php';
         include 'pages/main/portfolio2.php'; 
         include 'pages/main/youtube.php';
         include 'pages/main/about.php';
@@ -202,14 +198,16 @@
     
 </body>
 
-<script src="inc/js/ajax.js"></script>
-<script src="inc/js/checkForm.js"></script>
+<script src="/inc/js/lireate-utm.js?v=20261031" defer></script><!-- LIREATE 2026-10-31 first-touch UTM -->
+<script src="/inc/js/lireate-metrika-goals.js?v=20261109" defer></script>
+<script src="inc/js/ajax.js" defer></script>
+<script src="inc/js/checkForm.js" defer></script>
 
 <?php 
 
-    if($_GET['test']){
-        $nowDate = date('d/m/Y').' '.date("H:i:s");
-        $result = connectDB()->query("INSERT INTO forEmail SET description = 'Письмо', date='$nowDate'");
-    }
+    //if($_GET['test']){
+      //  $nowDate = date('d/m/Y').' '.date("H:i:s");
+       // $result = connectDB()->query("INSERT INTO forEmail SET description = 'Письмо', date='$nowDate'");
+    //}
     
 ?>
