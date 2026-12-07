@@ -8,7 +8,10 @@
         background-position: 130%;
         background-size: contain;
         border-bottom: 1px solid #e7eefb;
-        height: min(35vw, 600px);
+        min-height: min(35vw, 600px);
+        height: auto;
+        padding-bottom: 28px;
+        overflow: visible;
         background-position-x: 30vw;
             text-wrap-style: pretty;
     }
@@ -24,9 +27,10 @@
             z-index: 2;}
             .face-title{
                 max-width: 500px;
-                height:100%;
+                min-height: 0;
+                height: auto;
                 display:flex; 
-                align-content: center;
+                align-content: flex-start;
                 flex-wrap:wrap;}
                 h1{
                     text-transform:uppercase;
@@ -118,7 +122,8 @@
     #face{
         background-size:cover;
         background-position-x: 19vw;
-        height: min(45vw, 600px);}} 
+        min-height: min(45vw, 600px);
+        height: auto;}} 
      
      
 @media(max-width:1000px){
@@ -139,7 +144,8 @@
 @media(max-width:950px){
     #bg-shadow {display: none;}
     #face {
-        height: 60vw;
+        min-height: 60vw;
+        height: auto;
         background-position-x: 15vw;
         background-image: url(pages/main/img/banner/face-mob.jpg);}
     h1 span{
@@ -155,7 +161,8 @@
     #face{
         background-size: 140%;
         background-position: 27% 100%;
-        min-height: 700px;
+        min-height: 0;
+        padding-bottom: 32px;
         }
     
     }    
@@ -225,9 +232,9 @@
     .face-form-box{
         display:none;}
     #face {
-       
         min-height:auto;
-        height: 650px;}
+        height: auto;
+        padding-bottom: 24px;}
     .face-title .p2 {display:none;}   
     }
 .form-agreement {
@@ -293,9 +300,10 @@
   <label for="face-consent-request">Я даю <a href="/processing-consent.html" target="_blank" rel="noopener" class="agreement-link">согласие на обработку данных для ответа на обращение</a>.</label>
   <p><a href="/privacy_policy" target="_blank" rel="noopener" class="agreement-link">Политика обработки персональных данных</a></p>
 </div>
-                </form> 
+                </form>
             </div>
             <div id='formButton' class="js-open-appearForm" data-service="Получите подробную бесплатную консультацию и проверку вашего товарного знака">Бесплатная консультация</div>
+            <?php include 'pages/main/partials/lcom-hero-messengers.php'; ?>
             <p class='refund-offer'>Зарегистрируем или вернем деньги!</p>
         </div>
     </div>

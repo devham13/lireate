@@ -1,0 +1,135 @@
+/* lcom messenger buttons — scoped lx-msg styles for lireate.com landing */
+.lcom-msg-wrap .lx-msg-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin-top:16px;
+  max-width:420px;
+}
+.lcom-msg-wrap .lx-msg-btn{
+  box-sizing:border-box;min-width:0;min-height:50px;
+  display:flex!important;justify-content:center;align-items:center;gap:8px;
+  padding:12px 10px;border:1px solid #bad3f0;border-radius:14px;
+  background:#eef6ff;color:#0a3d91!important;text-decoration:none!important;font-weight:750!important;
+  font-size:15px;
+  box-shadow:0 5px 14px rgba(31,68,125,.08);
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.lcom-msg-wrap .lx-msg-btn[data-lx-icon="whatsapp"]{
+  background:#eaf9f0;border-color:#aadfc1;color:#145d39!important;
+}
+.lcom-msg-wrap .lx-msg-btn[data-lx-icon="max"]{
+  background:linear-gradient(135deg,#fff0f8,#f2e8ff);border-color:#e3b8eb;color:#6827a0!important;
+}
+.lcom-msg-wrap .lx-msg-btn:hover,
+.lcom-msg-wrap .lx-msg-btn:focus-visible{
+  transform:translateY(-2px);border-color:#db333a;
+  box-shadow:0 9px 20px rgba(31,68,125,.12);
+  text-decoration:none!important;
+}
+@media(min-width:560px){
+  .lcom-msg-wrap .lx-msg-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:650px){
+  .lcom-msg-wrap .lx-msg-grid{max-width:100%;}
+}
+.lcom-msg-lead{
+  margin:14px 0 0;
+  font-size:14px;
+  color:#384963;
+  text-align:center;
+}
+#online .lcom-msg-wrap .lcom-msg-lead{color:#383d62;}
+
+/* Hero (#face): поток документа, без наложений на CTA и плашку */
+#face .lcom-msg-wrap{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:520px;
+  margin:20px 0 22px;
+  clear:both;
+  flex:0 0 100%;
+  box-sizing:border-box;
+}
+#face .lcom-msg-wrap .lcom-msg-lead{
+  margin:0 0 10px;
+  text-align:left;
+  font-size:13px;
+  line-height:1.35;
+}
+#face .lcom-msg-wrap .lx-msg-grid{
+  margin-top:0;
+  max-width:520px;
+}
+#face .refund-offer{
+  margin-top:16px!important;
+  margin-bottom:4px;
+  flex:0 0 100%;
+  position:relative;
+  z-index:2;
+}
+@media(min-width:1001px){
+  #face .lcom-msg-wrap .lx-msg-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+  }
+}
+@media(max-width:1000px){
+  #face .face-title{
+    max-width:100%;
+    padding:0 14px 20px;
+    box-sizing:border-box;
+    background:linear-gradient(180deg,rgba(245,245,255,.98) 0%,rgba(245,245,255,.94) 72%,rgba(245,245,255,.55) 100%);
+    border-radius:0 0 16px 16px;
+  }
+  #face #formButton{
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    margin-top:28px;
+  }
+  #face .lcom-msg-wrap{
+    max-width:100%;
+    margin:18px 0 20px;
+    padding:14px 12px;
+    background:#fff;
+    border:1px solid #e7eefb;
+    border-radius:14px;
+    box-shadow:0 6px 24px rgba(60,68,161,.1);
+  }
+  #face .lcom-msg-wrap .lx-msg-grid{
+    max-width:100%;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+  #face .lcom-msg-wrap .lx-msg-btn{
+    font-size:11px;
+    font-weight:700!important;
+    padding:10px 4px;
+    min-height:42px;
+    border-radius:12px;
+  }
+  #face .lcom-msg-wrap .lx-msg-btn span{
+    white-space:nowrap;
+  }
+  #face .refund-offer{
+    margin-top:18px!important;
+    display:inline-block;
+    background:#ffffffe6;
+    padding:8px 12px;
+    border-radius:12px;
+  }
+}
+@media(max-width:340px){
+  #face .lcom-msg-wrap .lx-msg-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  #face .lcom-msg-wrap .lx-msg-btn{
+    font-size:14px;
+    padding:12px 10px;
+  }
+}
