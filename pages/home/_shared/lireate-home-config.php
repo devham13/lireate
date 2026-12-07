@@ -28,6 +28,13 @@ if (!defined('LIREATE_HOME_MAX_CHAT_URL')) {
         defined('LIREATE_MAX_CHAT_URL') ? LIREATE_MAX_CHAT_URL : 'https://max.ru/u/f9LHodD0cOI8jsPagjibEve2cn5_xPW0X1sf3PhbS5TMijA78DnUeDEpUAI'
     );
 }
+if (!defined('LIREATE_HOME_MAX_CHANNEL_URL')) {
+    define('LIREATE_HOME_MAX_CHANNEL_URL', 'https://max.ru/channel_lireate');
+}
+/** Госпошлины за базовый цикл (1 класс МКТУ) — как на /registraciya_tovarnogo_znaka/#pricing-brief */
+if (!defined('LIREATE_HOME_TM_DUES_FROM_DISPLAY')) {
+    define('LIREATE_HOME_TM_DUES_FROM_DISPLAY', '35 000 ₽');
+}
 
 if (!defined('LIREATE_HOME_PHONE_DISPLAY')) {
     define('LIREATE_HOME_PHONE_DISPLAY', '+7 (960) 048-49-57');
@@ -53,5 +60,5 @@ if (!defined('LIREATE_HOME_TEMPLATE_VERSION')) {
     define('LIREATE_HOME_TEMPLATE_VERSION', '20261127r21');
 }
 if (!defined('LIREATE_HOME_CSS_VERSION')) {
-    define('LIREATE_HOME_CSS_VERSION', '20261202-homefooter1');
+    define('LIREATE_HOME_CSS_VERSION', '20261207-hero-tm1');
 }

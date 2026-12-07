@@ -8,4 +8,4 @@ MAIN_JS_QUERY_VERSION = "20261126r20"
 # cache-bust is a one-line change in template/main.php (head snippet marker
 # lireate-home-light-v4-install-head:v1).
 HOME_TEMPLATE_VERSION = "20261127r21"
-HOME_CSS_VERSION = "20261202-homefooter1"
+HOME_CSS_VERSION = "20261207-hero-tm1"

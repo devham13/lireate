@@ -67,6 +67,9 @@ $footer = $repo_root . '/pages/services/_shared/lireate-service-footer.inc.php';
 if (is_file($footer)) {
     include $footer;
 }
+if (defined('LIREATE_HOME_PREVIEW') && LIREATE_HOME_PREVIEW) {
+    require __DIR__ . '/modal-form-qa.inc.php';
+}
 ?>
 </body>
 </html>
