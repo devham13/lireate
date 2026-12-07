@@ -29,7 +29,7 @@
                 width:25px; height:25px;
                 border-radius:4px;
                 background-color: #ecf3ff;
-                background-image:url(inc/img/icon/close.svg);
+                background-image:url(/inc/img/icon/close.svg);
                 background-repeat:no-repeat;
                 background-position:center;
                 background-size: 40%;
@@ -67,6 +67,39 @@
             }
             .appear_online_box p{
                 text-align:center;
+            }
+            #appearBox-container .write-us{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                gap:12px;
+                width:auto;
+                margin:16px auto 0;
+            }
+            #appearBox-container .write-us .topBar-icon{
+                display:block;
+                width:50px;
+                height:50px;
+                margin:0;
+                border-radius:8px;
+                background-repeat:no-repeat;
+                background-position:center;
+                flex-shrink:0;
+            }
+            #appearBox-container .write-us .whatsapp-icon{
+                background-image:url(/inc/img/icon/whatsapp.svg);
+                background-color:#43d854;
+                background-size:52%;
+            }
+            #appearBox-container .write-us .teleg-icon{
+                background-image:url(/inc/img/icon/telegram.svg);
+                background-color:#0088cc;
+                background-size:52%;
+            }
+            #appearBox-container .write-us .max-icon{
+                background-image:url(/inc/img/icon/max_square.png);
+                background-color:#fff;
+                background-size:contain;
             }
                
         .agreement-link {
@@ -107,9 +140,10 @@
                 </div> 
                  <div class="appear_online_box">
                     <p class="p">Проконсультируем по регистрации товарного знака в мессенджере, без заполнения форм и ожидания операторов</p>
-                <div class="write-us">
-                    <a class="topBar-icon whatsapp-icon" href="<?= $WHATSAPP ?>" target="_blank"></a>
-                    <a class="topBar-icon teleg-icon" href="<?= $TELEGRAM ?>" target="_blank"></a>
+                <div class="write-us" aria-label="Мессенджеры во всплывающей форме">
+                    <a class="topBar-icon whatsapp-icon" href="<?= $WHATSAPP ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+                    <a class="topBar-icon teleg-icon" href="<?= $TELEGRAM ?>" target="_blank" rel="noopener noreferrer" aria-label="Telegram"></a>
+                    <a class="topBar-icon max-icon" href="<?= $MAX ?>" target="_blank" rel="noopener noreferrer" aria-label="MAX"></a>
                 </div>
             </form>
         </div>
