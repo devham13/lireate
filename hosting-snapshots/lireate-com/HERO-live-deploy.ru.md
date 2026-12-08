@@ -13,20 +13,24 @@
 | `pages/main/appearForm.php` |
 | `pages/main/partials/lcom-hero-messengers.php` |
 
-## MD5 перед выкладкой (disk live = снимок в PR)
+## MD5 перед выкладкой
+
+**База `topBar.php` на live** (не санитизированный снимок в `main`): `aa8e80cb9105e52ae6e08f5989590fd9`.  
+В `main` снимок `topBar` может отличаться (`2aff9a95…`) из‑за `example.invalid` в закомментированных ссылках сайдбара; gate выкладки — сверка с **live**, diff к PR `3af59f18`.
+
+| Файл | live до (2026-12-08 МСК) | после выкладки PR |
+|------|--------------------------|-------------------|
+| `topBar.php` | `aa8e80cb9105e52ae6e08f5989590fd9` | `6f7c5b9dbe38098560bcdf50757d46cd` |
+| `face2.php` | `c8e9d654eeea78a4cd04da16638e618c` | `e69bdb8d228f86c04a85aa0ffd9c0c48` |
+| `appearForm.php` | `7563829ce26c119c0418155f5dc21a0f` | `4146acdafaa1b636bc9cc47a6aa37895` |
+
+Проверка на сервере:
 
 ```bash
-md5sum \
-  ~/www/lireate.com/pages/main/topBar.php \
-  ~/www/lireate.com/pages/main/css/lcom-lx-msg.css \
+md5sum ~/www/lireate.com/pages/main/topBar.php \
   ~/www/lireate.com/pages/main/face2.php \
-  ~/www/lireate.com/pages/main/appearForm.php \
-  ~/www/lireate.com/pages/main/partials/lcom-hero-messengers.php
+  ~/www/lireate.com/pages/main/appearForm.php
 ```
-
-Ожидаемые на момент PR (live до деплоя):  
-`appearForm.php` → `7563829ce26c119c0418155f5dc21a0f`  
-После выкладки PR (новый md5): `4146acdafaa1b636bc9cc47a6aa37895`
 
 ## Бэкап
 
