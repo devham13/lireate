@@ -24,8 +24,9 @@ md5sum \
   ~/www/lireate.com/pages/main/partials/lcom-hero-messengers.php
 ```
 
-Ожидаемые на момент PR (после merge, до деплоя):  
-`appearForm.php` → `7563829ce26c119c0418155f5dc21a0f` (меняется после деплоя этого PR).
+Ожидаемые на момент PR (live до деплоя):  
+`appearForm.php` → `7563829ce26c119c0418155f5dc21a0f`  
+После выкладки PR (новый md5): `4146acdafaa1b636bc9cc47a6aa37895`
 
 ## Бэкап
 
