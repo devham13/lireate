@@ -50,11 +50,23 @@ async function main() {
     await page.waitForTimeout(400);
     const footer = page.locator('footer.lx-site-footer').first();
     await footer.scrollIntoViewIfNeeded();
-    const file = path.join(outDir, `fix-home-footer-${tag}.png`);
+    const base = process.env.LIREATE_CAPTURE_PREFIX || 'fix2-home-footer';
+    const file = path.join(outDir, `${base}-${tag}.png`);
     await footer.screenshot({ path: file });
     console.log('saved', file);
     await ctx.close();
   }
+  const refPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await refPage.goto(`${HOST}/prodlenie_tovarnogo_znaka/`, {
+    waitUntil: 'networkidle',
+    timeout: 120000,
+  });
+  const refFooter = refPage.locator('footer.lx-site-footer').first();
+  await refFooter.scrollIntoViewIfNeeded();
+  const refFile = path.join(outDir, 'prodlenie-ref-390.png');
+  await refFooter.screenshot({ path: refFile });
+  console.log('saved', refFile);
+  await refPage.close();
   await browser.close();
 }
 

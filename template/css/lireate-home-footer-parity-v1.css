@@ -77,15 +77,18 @@ body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-copy {
   margin: 16px 0 0 !important;
 }
 
-body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-contact a,
-body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav > a,
-body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-documents-link,
-body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-requisites summary,
-body.lireate-home-light-v4 footer.lx-site-footer a:not(.lx-site-footer-social-btn) {
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-contact a {
   color: #f8fafc !important;
   font-weight: 400 !important;
   text-decoration: none !important;
-  display: inline !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav > a,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-documents-link,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-requisites summary {
+  color: #f8fafc !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
 }
 
 body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social {
@@ -108,23 +111,43 @@ body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn {
   color: #fff !important;
   text-decoration: none !important;
   flex-shrink: 0 !important;
-  background-image: none !important;
   padding: 0 !important;
   border: 0 !important;
   box-shadow: none !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+  background-size: auto !important;
+}
+
+/* Сброс home .max-icon / topBar PNG на кнопках подвала */
+body.lireate-home-light-v4 footer.lx-site-footer a.lx-site-footer-social-btn,
+body.lireate-home-light-v4 footer.lx-site-footer a.lx-site-footer-social-btn.max-icon,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn.max-icon {
+  background-image: none !important;
 }
 
 body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--tg {
   background-color: #2aabee !important;
+  background-image: none !important;
 }
 body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--wa {
   background-color: #25d366 !important;
+  background-image: none !important;
 }
-body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--max {
-  background: linear-gradient(135deg, #4f46e5 0%, #a855f7 55%, #ec4899 100%) !important;
+body.lireate-home-light-v4 footer.lx-site-footer a.lx-site-footer-social-btn--max,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--max,
+body.lireate-home-light-v4 footer.lx-site-footer a.max-icon.lx-site-footer-social-btn--max {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    135deg,
+    #4f46e5 0%,
+    #a855f7 55%,
+    #ec4899 100%
+  ) !important;
 }
 body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--vk {
   background-color: #0077ff !important;
+  background-image: none !important;
 }
 
 body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-svg,
@@ -166,9 +189,25 @@ body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav > a {
 }
 
 @media (max-width: 520px) {
+  body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-contact .lx-site-footer-dot {
+    display: none !important;
+  }
+
+  body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-contact a {
+    display: block !important;
+    margin-bottom: 4px !important;
+    white-space: nowrap !important;
+  }
+
   body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 10px !important;
+  }
+}
+
+@media (min-width: 521px) {
+  body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-contact a {
+    display: inline !important;
   }
 }

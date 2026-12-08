@@ -36,9 +36,24 @@ function sample(page) {
         height: c.height,
       };
     };
+    const max = document.querySelector('.lx-site-footer-social-btn--max');
+    const contactA = document.querySelector('.lx-site-footer-contact a');
+    const pickBg = (el) => {
+      if (!el) return null;
+      const c = getComputedStyle(el);
+      return {
+        backgroundImage: c.backgroundImage?.slice(0, 80),
+        backgroundColor: c.backgroundColor,
+        display: c.display,
+        whiteSpace: c.whiteSpace,
+        marginBottom: c.marginBottom,
+      };
+    };
     return {
       meta: pick(document.querySelector('p.lx-site-footer-meta')),
       btn: pick(document.querySelector('.lx-site-footer-social-btn--tg')),
+      max: pickBg(max),
+      contactLink: pickBg(contactA),
       foot: pick(document.querySelector('footer.lx-site-footer')),
       nav: pick(document.querySelector('.lx-site-footer-nav')),
     };
