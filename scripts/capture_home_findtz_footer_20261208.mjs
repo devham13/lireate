@@ -72,6 +72,10 @@ async function captureLive(browser, slug, urlPath, opts = {}) {
 }
 
 async function main() {
+  if (!HOST) {
+    console.error('Set LIREATE_PUBLIC_SITE_URL for live captures');
+    process.exit(2);
+  }
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
   try {
