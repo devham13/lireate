@@ -93,6 +93,8 @@
                 border-radius:8px;
                 flex-shrink:0;
                 text-decoration:none;
+                background-image:none;
+                background-size:auto;
             }
             #appearBox-container .write-us .topBar-icon img{
                 display:block;

@@ -257,6 +257,49 @@
 .agreement-link:hover {
   text-decoration: underline;
 }
+
+/* hero-fix: отступ от шапки, форма в потоке — без наложения мессенджеров */
+@media (min-width: 601px) {
+    #face .content {
+        padding-top: clamp(32px, 3.5vw, 52px);
+        box-sizing: border-box;
+    }
+}
+@media (min-width: 1001px) {
+    #face .face-form-box {
+        height: auto;
+        min-height: 0;
+        margin-top: clamp(36px, 4vw, 56px);
+        margin-bottom: 6px;
+    }
+    #face form.formStyleClassic {
+        position: relative;
+        display: block;
+        width: max-content;
+        max-width: 520px;
+        overflow: visible;
+    }
+    #face .form-agreement {
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+    #face .lcom-msg-wrap {
+        margin-top: 32px;
+    }
+    #face .lcom-msg-wrap .lcom-msg-lead {
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+}
+@media (max-width: 390px) {
+    #face.section {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    #face .face-title {
+        padding-top: 48px;
+    }
+}
 </style>
 
 

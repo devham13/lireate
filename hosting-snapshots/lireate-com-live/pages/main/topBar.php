@@ -208,6 +208,54 @@
     #topBar #menuOpen { width: 40px; }
 }
 
+/* hero-fix: desktop ~1440 — одна строка, общая вертикальная ось */
+@media (min-width: 1201px) {
+    #topBar.section {
+        box-sizing: border-box;
+        min-height: 88px;
+        padding: 14px 32px;
+    }
+    #topBar > .content {
+        grid-template-columns: 200px minmax(0, 1fr) auto 150px;
+        grid-template-rows: auto;
+        gap: 16px 20px;
+        align-items: center;
+    }
+    #topBar .topBar-logo {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+    }
+    #topBar .topBar-navi {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(10px, 1.1vw, 20px);
+        padding-top: 0;
+        border-top: none;
+    }
+    #topBar .topBar-contact {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        align-items: center;
+    }
+    #topBar .yandexRating {
+        grid-column: 4;
+        grid-row: 1;
+        display: block !important;
+        align-self: center;
+    }
+    #topBar .topBar-navi-point,
+    #topBar .topBar-contact .link {
+        line-height: 1.25;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
 </style>
 <div id="topBar" class="section">
     <div class="content">
@@ -328,10 +376,10 @@
     </div>
     <p class="topBar-title" style='margin-top:50px'>Много интересного</p>
     <div class="footer-network">
-        <!--a href="https://www.facebook.com/lireate/" target="_blank" style="background-image:url(https://example.invalid/template/images/icon/face.png)"></a>
-        <a href="https://www.instagram.com/_lireate_/" target="_blank" style="background-image:url(https://example.invalid/template/images/icon/ins.png)"></a-->
-        <a href="https://vk.com/lireate" target="_blank" style="background-image:url(https://example.invalid/template/images/icon/vk.png)"></a>
-        <a href="https://www.youtube.com/channel/UCpg1LWotCQWwzviPDb_9Rew" target="_blank" style="background-image:url(https://example.invalid/template/images/icon/youtube.svg); background-size: 75%;"></a>
+        <!--a href="https://www.facebook.com/lireate/" target="_blank" style="background-image:url(/template/images/icon/face.png)"></a>
+        <a href="https://www.instagram.com/_lireate_/" target="_blank" style="background-image:url(/template/images/icon/ins.png)"></a-->
+        <a href="https://vk.com/lireate" target="_blank" style="background-image:url(/template/images/icon/vk.png)"></a>
+        <a href="https://www.youtube.com/channel/UCpg1LWotCQWwzviPDb_9Rew" target="_blank" style="background-image:url(/template/images/icon/youtube.svg); background-size: 75%;"></a>
     </div>
 </div>
 <div id="leftSideBarShadow"></div>
