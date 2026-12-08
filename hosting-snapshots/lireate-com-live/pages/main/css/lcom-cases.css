@@ -1,0 +1,169 @@
+/* Блок «Наши кейсы» — стиль главной lireate.com (Everest) */
+#lcom-cases.lcom-vk-cases {
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+.lcom-vk-cases-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #46aaf7;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.lcom-vk-cases-lead {
+  max-width: 48em;
+  margin-bottom: 28px;
+}
+.lcom-vk-cases-featured-head {
+  font-size: 15px;
+  font-weight: 700;
+  color: #383d62;
+  margin: 0 0 16px;
+}
+.lcom-vk-cases-featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.lcom-vk-case-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 32px -8px rgba(60, 68, 161, 0.2);
+  overflow: hidden;
+}
+.lcom-vk-case-featured-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+@media (min-width: 768px) {
+  .lcom-vk-case-featured-inner {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .lcom-vk-case-card--featured .lcom-vk-case-body {
+    flex: 1;
+  }
+  .lcom-vk-case-thumb {
+    flex: 0 0 200px;
+    max-width: 200px;
+  }
+}
+.lcom-vk-case-thumb,
+.lcom-vk-case-media {
+  border-radius: 6px;
+  overflow: hidden;
+  background: #edf0ff;
+}
+.lcom-vk-case-media {
+  aspect-ratio: 16 / 9;
+}
+.lcom-vk-case-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lcom-vk-case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lcom-vk-case-date {
+  font-size: 12px;
+  color: #555661;
+}
+.lcom-vk-case-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #383d62;
+  line-height: 1.35;
+}
+.lcom-vk-case-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #545773;
+}
+.lcom-vk-case-facts {
+  margin: 8px 0 0;
+}
+.lcom-vk-case-fact-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lcom-vk-case-fact-row dt {
+  font-weight: 700;
+  color: #383d62;
+  margin: 0;
+}
+.lcom-vk-case-fact-row dd {
+  margin: 0;
+  color: #545773;
+}
+@media (max-width: 480px) {
+  .lcom-vk-case-fact-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+.lcom-vk-case-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #46aaf7;
+  text-decoration: none;
+  margin-top: 4px;
+}
+.lcom-vk-case-link:hover {
+  text-decoration: underline;
+}
+.lcom-vk-cases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 100%;
+}
+@media (min-width: 640px) {
+  .lcom-vk-cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1010px) {
+  .lcom-vk-cases-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.lcom-vk-cases-grid .lcom-vk-case-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lcom-vk-cases-grid .lcom-vk-case-body {
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+.lcom-vk-cases-footer {
+  margin-top: 28px;
+}
+.lcom-vk-cases-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 4px;
+  border: 1px solid #46aaf7;
+  color: #46aaf7 !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.lcom-vk-cases-all:hover {
+  background: #edf0ff;
+}
