@@ -39,4 +39,4 @@ md5sum pages/_shared/lireate-cms-sitewide-footer-lib.php \
 
 - `https://<host>/` — внизу страницы ссылка `lireate-home-footer-parity-v1.css?v=20261208-homefooter2` **после** `</footer>`.
 - Playwright: `LIREATE_PUBLIC_SITE_URL=… node scripts/verify_home_footer_live_parity.mjs` (без `--patch-parity` после деплоя).
-- Скриншоты: `fix-home-footer-1440.png`, `fix-home-footer-390.png` в `/opt/cursor/artifacts/`.
+- Скриншоты QA: `fix2-home-footer-1440.png`, `fix2-home-footer-390.png`, `prodlenie-ref-390.png` в `/opt/cursor/artifacts/`.
