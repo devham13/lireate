@@ -1,0 +1,174 @@
+/**
+ * Главная (/): подвал lx-site-footer как на страницах услуг.
+ * Подключается ПОСЛЕ разметки footer (см. lireate-cms-sitewide-footer-lib.php).
+ * Legacy main.php оставляет после </footer> глобальные p/a { Georgia, margin-top: 20px } —
+ * без !important и позднего листа они перебивают blog-footer, если тот не доехал на хостинг.
+ */
+
+body.lireate-home-light-v4 footer.lx-site-footer,
+body.cms-default.lireate-home-light-v4 footer.lx-site-footer {
+  box-sizing: border-box !important;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  padding: 28px clamp(16px, 4vw, 48px) 32px !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-inner,
+body.cms-default.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-inner {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  text-align: left !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer,
+body.lireate-home-light-v4 footer.lx-site-footer * {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer p,
+body.cms-default.lireate-home-light-v4 footer.lx-site-footer p {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  letter-spacing: normal !important;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #64748b !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer p.lx-site-footer-title {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin: 0 0 10px !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer p.lx-site-footer-lead {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #94a3b8 !important;
+  margin: 0 0 12px !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer p.lx-site-footer-meta,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-meta {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: #94a3b8 !important;
+  margin: 0 0 4px !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer p.lx-site-footer-contact {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: #f1f5f9 !important;
+  margin: 14px 0 0 !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer p.lx-site-footer-copy,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-copy {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #94a3b8 !important;
+  margin: 16px 0 0 !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-contact a,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav > a,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-documents-link,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-requisites summary,
+body.lireate-home-light-v4 footer.lx-site-footer a:not(.lx-site-footer-social-btn) {
+  color: #f8fafc !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  display: inline !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer a.lx-site-footer-social-btn,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+  background-image: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--tg {
+  background-color: #2aabee !important;
+}
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--wa {
+  background-color: #25d366 !important;
+}
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--max {
+  background: linear-gradient(135deg, #4f46e5 0%, #a855f7 55%, #ec4899 100%) !important;
+}
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn--vk {
+  background-color: #0077ff !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-svg,
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  display: block !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-social-svg--max {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 16px !important;
+  margin-top: 18px !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+
+body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav > a {
+  display: block !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 1150px) {
+  body.lireate-home-light-v4 footer.lx-site-footer,
+  body.cms-default.lireate-home-light-v4 footer.lx-site-footer {
+    padding-left: clamp(16px, 4vw, 24px) !important;
+    padding-right: clamp(16px, 4vw, 24px) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  body.lireate-home-light-v4 footer.lx-site-footer .lx-site-footer-nav {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+}
