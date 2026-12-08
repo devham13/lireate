@@ -178,6 +178,7 @@
         include 'shortServices.php';
         include 'pages/main/services.php';
         include 'pages/main/rewievs2.php';
+        include 'pages/main/lcom-vk-cases.php';
         include 'pages/main/advantages.php';
         include 'pages/main/online-consul.php';
         include 'pages/main/team.php';
