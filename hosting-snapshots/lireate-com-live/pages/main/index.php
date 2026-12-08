@@ -181,6 +181,7 @@
         include 'pages/main/lcom-vk-cases.php';
         include 'pages/main/advantages.php';
         include 'pages/main/lcom-expertise-remarks.php';
+        include 'pages/main/lcom-pricing-brief.php';
         include 'pages/main/online-consul.php';
         include 'pages/main/team.php';
         //include 'pages/main/navi.php';
