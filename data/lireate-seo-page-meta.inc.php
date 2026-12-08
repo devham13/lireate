@@ -60,8 +60,9 @@ if (!function_exists('lireate_seo_static_page_meta')) {
             // LIREATE 2026-11-17: /contacts/ fell back to config.php default title
             'contacts' => array(
                 'title' => 'Контакты патентного бюро Лирейт — телефоны и адрес',
-                'description' => 'Каноническая страница contacts: телефоны патентного бюро Лирейт, e-mail, адрес в Зеленодольске и онлайн-заявка на консультацию по России.',
+                'description' => 'Каноническая страница contacts: телефоны +7 (960) 048-49-57 и +7 (499) 938-45-95, официальный e-mail бюро, реквизиты ООО «ЛИРЕЙТ» и форма связи.',
                 'cluster' => 'контакты латинский URL',
+                'og_sync' => true,
             ),
             // audit08 S2 (2026-11-18): generic CMS descriptions -> facts visible on the page
             'team' => array(
