@@ -62,7 +62,7 @@ $schema_graph = [
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/findtz-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv1">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/findtz-topnav-center.css', $lx_service_asset_dir); ?>?v=20261208-findtz-footer1">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/findtz-sidebar-no-collapse-v1.css', $lx_service_asset_dir); ?>?v=20261202-findtz1">
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2"><!-- lireate_findtz_photo_v4_hero -->
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/findtz-inter-family-v1.css', $lx_service_asset_dir); ?>?v=20261128-fint1">

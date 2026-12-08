@@ -16,6 +16,15 @@ class FooterUnifyTests(unittest.TestCase):
         self.assertIn("lireate_cms_sitewide_footer_render", text)
         self.assertIn("lireate_blog_render_service_footer", text)
         self.assertIn("lireate-footer-unify-v1", text)
+        self.assertIn("lireate_cms_sitewide_footer_enqueue(array());", text)
+
+    def test_findtz_footer_not_white_override(self):
+        css = (
+            REPO
+            / "pages/services/proverka-tovarnogo-znaka/assets/findtz-topnav-center.css"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn("footer.lx-site-footer {\n  background:#fff", css)
+        self.assertIn("lireate-service-dark.css", css)
 
     def test_cms_pages_hook_css(self):
         text = CSS.read_text(encoding="utf-8")

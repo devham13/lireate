@@ -32,7 +32,15 @@ $metrika_id = '52622734'; // pragma: allowlist secret
   <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261129s1">
   <link rel="stylesheet" href="/template/css/lireate-home-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
-  <link rel="stylesheet" href="/pages/services/_shared/lireate-service-dark.css?v=20261125c">
+<?php
+$footer_lib = $repo_root . '/pages/_shared/lireate-cms-sitewide-footer-lib.php';
+if (is_file($footer_lib)) {
+    require_once $footer_lib;
+    if (function_exists('lireate_cms_sitewide_footer_enqueue')) {
+        lireate_cms_sitewide_footer_enqueue(array());
+    }
+}
+?>
   <?php require $repo_root . '/template/page/home/lireate-home-schema-live.inc.php'; ?>
   <script type="text/javascript">
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -63,9 +71,13 @@ require $repo_root . '/template/page/home/lireate-home-cms.inc.php';
 </div>
 <?php
 lireate_public_cms_content_close();
-$footer = $repo_root . '/pages/services/_shared/lireate-service-footer.inc.php';
-if (is_file($footer)) {
-    include $footer;
+if (function_exists('lireate_cms_sitewide_footer_render')) {
+    lireate_cms_sitewide_footer_render();
+} else {
+    $footer = $repo_root . '/pages/services/_shared/lireate-service-footer.inc.php';
+    if (is_file($footer)) {
+        include $footer;
+    }
 }
 ?>
 </body>
