@@ -96,7 +96,9 @@ jobs:
             php -l "$f"
           done < <(find pages template -name '*.php' -print0)
       - name: Install mysql client
-        run: sudo apt-get update && sudo apt-get install -y mysql-client
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mariadb-client
       - name: blog --apply on fixture docroot (PHP 5.6 CGI)
         working-directory: scripts
         env:
