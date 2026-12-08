@@ -1,6 +1,6 @@
 """Single cache-bust token for Light V4 CMS + main.js (installers bump hosting URLs)."""
 
-LIGHT_V4_ASSET_VERSION = "20261203-cmsfooter8"
+LIGHT_V4_ASSET_VERSION = "20261208-homefindtz1"
 # Blog article/list width v3 — отдельный bump (PR #231), не смешивать с cmsfooter*.
 BLOG_TEMPLATE_VERSION = "20261203-blogmsgall2"
 MAIN_JS_QUERY_VERSION = "20261126r20"

@@ -177,11 +177,13 @@ def _head_snippet():
         "imagesizes=\"(min-width:861px) 42vw, 92vw\" fetchpriority=\"high\">\n"
         "<link rel=\"stylesheet\" href=\"/template/css/lireate-home-light-v4.css?v=%s\"><!-- %s -->\n"
         "<link rel=\"stylesheet\" href=\"/template/css/lireate-light-v4.css?v=%s\">\n"
+        "<link rel=\"stylesheet\" href=\"/template/page/news/lireate-blog-footer.css?v=%s\">\n"
         "<link rel=\"stylesheet\" href=\"/template/page/news/lireate-blog-footer-light-v4.css?v=%s\">\n"
+        "<link rel=\"stylesheet\" href=\"/template/css/lireate-site-footer-fullbleed-v1.css?v=%s\">\n"
         "<script src=\"/template/js/lireate-home-light-v4.js?v=%s\" defer></script>\n"
         "<script src=\"/template/js/lireate-light-v4.js?v=%s\" defer></script>\n"
         "<?php } ?>\n"
-    ) % (HOME_CSS_VERSION, HEAD_MARKER, version, version, version, version)
+    ) % (HOME_CSS_VERSION, HEAD_MARKER, version, version, version, version, version, version)
 
 
 def patch_head_assets(text):

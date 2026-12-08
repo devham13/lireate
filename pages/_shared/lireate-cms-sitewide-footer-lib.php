@@ -14,7 +14,7 @@ if (!function_exists('lireate_cms_sitewide_footer_version')) {
         if (is_file($head)) {
             require_once $head;
         }
-        return '20261203-cmsfooter8';
+        return '20261208-homefindtz1';
     }
 }
 
@@ -58,6 +58,9 @@ if (!function_exists('lireate_cms_sitewide_footer_enqueue')) {
 if (!function_exists('lireate_cms_sitewide_footer_render')) {
     function lireate_cms_sitewide_footer_render()
     {
+        if (function_exists('lireate_cms_sitewide_footer_enqueue')) {
+            lireate_cms_sitewide_footer_enqueue(array());
+        }
         $doc = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/') : '';
         $candidates = array(
             dirname(__FILE__) . '/../blog/_shared/lireate-blog-load.php',
