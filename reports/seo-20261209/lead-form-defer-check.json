@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T16:00:14.705Z",
+  "checked_at": "2026-12-09T17:07:49.327Z",
   "mail_post_intercepted": true,
   "jquery_present": true,
   "note": "PR добавляет defer только на lead-mail.js; отправка главной на проде идёт через jQuery .ajax_form в main.js, не через window.lireateLeadMail."

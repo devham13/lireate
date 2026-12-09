@@ -37,6 +37,8 @@ APID=$!
 trap 'kill "$HPID" "$APID" 2>/dev/null || true' EXIT
 sleep 1
 
+export LIREATE_SCREENSHOT_PREFIX="${LIREATE_SCREENSHOT_PREFIX:-}"
+export LIREATE_PIXEL_COMPARE_JSON="${LIREATE_PIXEL_COMPARE_JSON:-pixel-compare.json}"
 node scripts/capture_seo_audit_20261209_screenshots.mjs
 node scripts/compare_seo_audit_screenshots.mjs || true
 node scripts/test_lireate_home_lead_defer.mjs || true

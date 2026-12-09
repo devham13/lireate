@@ -18,6 +18,14 @@ REGTZ_MAIN_ABS_RE = re.compile(
     r'href=(["\'])https?://([^/"\'\s]+)/reg-tz-main/?\1',
     re.IGNORECASE,
 )
+POLITIKA_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/politika_konfidencialnosti\1',
+    re.IGNORECASE,
+)
+PRIVATE_DATA_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/private_data\1',
+    re.IGNORECASE,
+)
 
 HREF_PAIRS = (
     ('href="/findtz"', 'href="/findtz/"'),
@@ -49,6 +57,10 @@ HREF_PAIRS = (
         'href="/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat"',
         'href="/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat/"',
     ),
+    ('href="/politika_konfidencialnosti"', 'href="/politika_konfidencialnosti/"'),
+    ("href='/politika_konfidencialnosti'", "href='/politika_konfidencialnosti/'"),
+    ('href="/private_data"', 'href="/private_data/"'),
+    ("href='/private_data'", "href='/private_data/'"),
 )
 
 
@@ -62,4 +74,6 @@ def apply_output_fixes(html):
     html = FINDTZ_ABS_RE.sub(r'href=\1https://\2/findtz/\1', html)
     html = REGTZ_ABS_RE.sub(r'href=\1https://\2/registraciya_tovarnogo_znaka/\1', html)
     html = REGTZ_MAIN_ABS_RE.sub(r'href=\1https://\2/registraciya_tovarnogo_znaka/\1', html)
+    html = POLITIKA_ABS_RE.sub(r'href=\1https://\2/politika_konfidencialnosti/\1', html)
+    html = PRIVATE_DATA_ABS_RE.sub(r'href=\1https://\2/private_data/\1', html)
     return html

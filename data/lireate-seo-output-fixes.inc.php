@@ -35,6 +35,16 @@ if (!function_exists('lireate_seo_output_fix_absolute_site_hrefs')) {
             'href=$1https://$2/registraciya_tovarnogo_znaka/$1',
             $html
         );
+        $html = preg_replace(
+            '#href=(["\'])https?://([^/"\'\s]+)/politika_konfidencialnosti\1#i',
+            'href=$1https://$2/politika_konfidencialnosti/$1',
+            $html
+        );
+        $html = preg_replace(
+            '#href=(["\'])https?://([^/"\'\s]+)/private_data\1#i',
+            'href=$1https://$2/private_data/$1',
+            $html
+        );
         return $html;
     }
 }
@@ -57,6 +67,10 @@ if (!function_exists('lireate_seo_output_fix_internal_hrefs')) {
             'href="/kompensatsiya_za_narushenie_prav_chto_proverit_po_deystvuyushchey_redaktsii_zakona"' => 'href="/kompensatsiya_za_narushenie_prav_chto_proverit_po_deystvuyushchey_redaktsii_zakona/"',
             'href="/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy"' => 'href="/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy/"',
             'href="/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat"' => 'href="/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat/"',
+            'href="/politika_konfidencialnosti"' => 'href="/politika_konfidencialnosti/"',
+            "href='/politika_konfidencialnosti'" => "href='/politika_konfidencialnosti/'",
+            'href="/private_data"' => 'href="/private_data/"',
+            "href='/private_data'" => "href='/private_data/'",
         );
         $html = str_replace(array_keys($pairs), array_values($pairs), $html);
         $html = lireate_seo_output_fix_absolute_site_hrefs($html);

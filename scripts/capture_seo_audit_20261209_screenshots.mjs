@@ -6,6 +6,7 @@ import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 const OUT = path.resolve('reports/seo-20261209/screenshots');
+const PREFIX = process.env.LIREATE_SCREENSHOT_PREFIX || '';
 const homePreview = (process.env.LIREATE_PREVIEW_BASE_HOME || 'http://127.0.0.1:19080/home-preview').replace(
   /\/$/,
   '',
@@ -113,7 +114,7 @@ async function main() {
     if (shot.networkTemplate) {
       checks.push({ shot: shot.name, bad404 });
     }
-    const file = path.join(OUT, `${shot.name}.png`);
+    const file = path.join(OUT, `${PREFIX}${shot.name}.png`);
     await page.screenshot({ path: file, fullPage: true });
     const dims = await page.evaluate(() => ({
       scrollHeight: document.documentElement.scrollHeight,

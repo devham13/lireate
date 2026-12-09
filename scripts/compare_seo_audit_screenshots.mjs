@@ -7,6 +7,8 @@ import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
 const OUT_DIR = path.resolve('reports/seo-20261209/screenshots');
+const PREFIX = process.env.LIREATE_SCREENSHOT_PREFIX || '';
+const REPORT_BASENAME = process.env.LIREATE_PIXEL_COMPARE_JSON || 'pixel-compare.json';
 const pairs = [
   ['preview-home-desktop-1440.png', 'live-home-desktop-1440.png', 'home-desktop-1440'],
   ['preview-home-mobile-390.png', 'live-home-mobile-390.png', 'home-mobile-390'],
@@ -15,7 +17,7 @@ const pairs = [
     'live-article-compensation-desktop-1440.png',
     'article-desktop-1440',
   ],
-];
+].map(([a, b, id]) => [`${PREFIX}${a}`, `${PREFIX}${b}`, id]);
 
 function readPng(file) {
   return PNG.sync.read(fs.readFileSync(file));
@@ -44,17 +46,18 @@ async function main() {
       includeAA: true,
     });
     const total = w * h;
-    const diffPath = path.join(OUT_DIR, `diff-${id}.png`);
+    const diffName = `${PREFIX}diff-${id}.png`;
+    const diffPath = path.join(OUT_DIR, diffName);
     fs.writeFileSync(diffPath, PNG.sync.write(diff));
     results.push({
-      id,
+      id: `${PREFIX}${id}`.replace(/\/$/, '') || id,
       width: w,
       height: h,
       previewHeight: imgA.height,
       liveHeight: imgB.height,
       diffPixels: diffPx,
       diffPercent: Number(((diffPx / total) * 100).toFixed(4)),
-      diffImage: `reports/seo-20261209/screenshots/diff-${id}.png`,
+      diffImage: `reports/seo-20261209/screenshots/${diffName}`,
       pass: diffPx / total < 0.002,
     });
   }
@@ -63,10 +66,8 @@ async function main() {
     thresholdNote: 'pass if diff < 0.2% (invisible SEO-only drift)',
     pairs: results,
   };
-  fs.writeFileSync(
-    path.resolve('reports/seo-20261209/screenshots/pixel-compare.json'),
-    JSON.stringify(report, null, 2),
-  );
+  const reportPath = path.resolve('reports/seo-20261209/screenshots', REPORT_BASENAME);
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
   const failed = results.filter((r) => !r.pass && !r.error);
   if (failed.length) process.exit(2);
