@@ -8,6 +8,17 @@ $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if ($uri === false || $uri === '') {
     $uri = '/';
 }
+if (preg_match('#^/en/(pages|inc|template)(/.*)?$#', $uri, $enAsset)) {
+    $uri = '/' . $enAsset[1] . (isset($enAsset[2]) ? $enAsset[2] : '');
+} elseif (preg_match('#^/en/favicon\.(ico|svg)$#', $uri, $enFav)) {
+    $uri = '/favicon.' . $enFav[1];
+}
+if ($uri === '/en' || $uri === '/en/') {
+    $lcomLiveHome = $docRoot; // pragma: allowlist secret
+    chdir($lcomLiveHome);
+    require $lcomLiveHome . '/en/index.php';
+    return true;
+}
 $local = $docRoot . $uri;
 $mimes = array(
     'css' => 'text/css; charset=UTF-8',
