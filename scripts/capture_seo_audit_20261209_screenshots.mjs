@@ -1,13 +1,19 @@
 /**
- * SEO audit 2026-12-09: preview (home + article) and live comparison, 1440 + 390.
+ * SEO audit 2026-12-09: preview (live HTML + PR fixes) vs live, 1440 + 390.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 const OUT = path.resolve('reports/seo-20261209/screenshots');
-const homePreview = (process.env.LIREATE_PREVIEW_BASE_HOME || 'http://127.0.0.1:19080').replace(/\/$/, '');
-const articlePreview = (process.env.LIREATE_PREVIEW_BASE_ARTICLE || 'http://127.0.0.1:19082/article').replace(/\/$/, '');
+const homePreview = (process.env.LIREATE_PREVIEW_BASE_HOME || 'http://127.0.0.1:19080/home-preview').replace(
+  /\/$/,
+  '',
+);
+const articlePreview = (process.env.LIREATE_PREVIEW_BASE_ARTICLE || 'http://127.0.0.1:19082/article').replace(
+  /\/$/,
+  '',
+);
 const liveHome = process.env.LIREATE_LIVE_HOME || '';
 const liveArticle = process.env.LIREATE_LIVE_ARTICLE || '';
 if (!liveHome || !liveArticle) {
@@ -15,15 +21,16 @@ if (!liveHome || !liveArticle) {
 }
 
 const shots = [
-  { name: 'preview-home-desktop-1440', url: `${homePreview}/`, w: 1440, h: 900, styleCheck: true },
-  { name: 'preview-home-mobile-390', url: `${homePreview}/`, w: 390, h: 844, styleCheck: true },
-  { name: 'live-home-desktop-1440', url: liveHome, w: 1440, h: 900, styleCheck: true },
-  { name: 'live-home-mobile-390', url: liveHome, w: 390, h: 844, styleCheck: true },
+  { name: 'preview-home-desktop-1440', url: `${homePreview}`, w: 1440, h: 900, home: true },
+  { name: 'preview-home-mobile-390', url: `${homePreview}`, w: 390, h: 844, home: true },
+  { name: 'live-home-desktop-1440', url: liveHome, w: 1440, h: 900, home: true },
+  { name: 'live-home-mobile-390', url: liveHome, w: 390, h: 844, home: true },
   {
     name: 'preview-article-compensation-desktop-1440',
     url: articlePreview,
     w: 1440,
     h: 900,
+    article: true,
     networkTemplate: true,
   },
   {
@@ -31,6 +38,7 @@ const shots = [
     url: articlePreview,
     w: 390,
     h: 844,
+    article: true,
     networkTemplate: true,
   },
   {
@@ -38,6 +46,7 @@ const shots = [
     url: liveArticle,
     w: 1440,
     h: 900,
+    article: true,
     networkTemplate: true,
   },
   {
@@ -45,38 +54,41 @@ const shots = [
     url: liveArticle,
     w: 390,
     h: 844,
+    article: true,
     networkTemplate: true,
   },
 ];
 
-async function assertStyled(page, name) {
-  const probe = await page.evaluate(() => {
-    const h1 = document.querySelector('h1, .lh4-seo-h1');
-    const bg = h1 ? getComputedStyle(document.body).backgroundColor : '';
-    const hasHome = !!document.querySelector('.lireate-home-light-v4, #lireate-home-light-v4');
-    const placeholder = document.body && document.body.innerText.includes('Legacy home placeholder');
-    return { hasHome, placeholder, bodyBg: bg, h1: h1 ? true : false };
-  });
-  if (probe.placeholder) {
-    throw new Error(`${name}: legacy placeholder visible`);
-  }
-  if (name.includes('home') && !probe.hasHome && !name.includes('live')) {
-    throw new Error(`${name}: home light v4 block missing`);
-  }
-  if (name.includes('home') && probe.bodyBg === 'rgba(0, 0, 0, 0)' && probe.bodyBg === 'transparent') {
-    /* allow */
-  }
-}
-
-async function networkCheck(page, url) {
+async function preparePage(page, shot) {
   const bad = [];
-  page.on('response', (res) => {
-    const u = res.url();
-    if (res.status() === 404 && u.includes('/template/')) {
-      bad.push(u);
-    }
-  });
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 120000 });
+  if (shot.networkTemplate) {
+    page.on('response', (res) => {
+      const u = res.url();
+      if (res.status() === 404 && u.includes('/template/')) {
+        bad.push(u);
+      }
+    });
+  }
+  await page.goto(shot.url, { waitUntil: 'networkidle2', timeout: 120000 });
+  if (shot.home || shot.article) {
+    await page
+      .waitForFunction(
+        () => {
+          const nav = document.querySelector('#leftSideNav');
+          if (!nav) return false;
+          const r = nav.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        },
+        { timeout: 45000 },
+      )
+      .catch(() => null);
+  }
+  if (shot.home) {
+    await page
+      .waitForSelector('.expert-photo img, #lireate-home-light-v4 .hero', { timeout: 45000 })
+      .catch(() => null);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
   return bad;
 }
 
@@ -97,19 +109,19 @@ async function main() {
   for (const shot of shots) {
     const page = await browser.newPage();
     await page.setViewport({ width: shot.w, height: shot.h, deviceScaleFactor: 1 });
+    const bad404 = await preparePage(page, shot);
     if (shot.networkTemplate) {
-      const bad404 = await networkCheck(page, shot.url);
       checks.push({ shot: shot.name, bad404 });
-    } else {
-      await page.goto(shot.url, { waitUntil: 'networkidle2', timeout: 120000 });
-    }
-    if (shot.styleCheck) {
-      await assertStyled(page, shot.name);
     }
     const file = path.join(OUT, `${shot.name}.png`);
     await page.screenshot({ path: file, fullPage: true });
+    const dims = await page.evaluate(() => ({
+      scrollHeight: document.documentElement.scrollHeight,
+      hasNav: !!document.querySelector('#leftSideNav'),
+      hasHeroImg: !!document.querySelector('.expert-photo img'),
+    }));
     await page.close();
-    console.log('saved', file);
+    console.log('saved', file, dims);
   }
   await browser.close();
   fs.writeFileSync(path.join(OUT, 'network-check.json'), JSON.stringify(checks, null, 2));

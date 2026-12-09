@@ -7,13 +7,14 @@ SHOT_DIR="$REPO_TOP/reports/seo-20261209/screenshots"
 mkdir -p "$SHOT_DIR"
 
 export LIREATE_SEO_AUDIT_LIVE_ASSETS=1
-export LIREATE_PUBLIC_SITE_HOST="${LIREATE_PUBLIC_SITE_HOST:-${PUBLIC_SITE_HOST:-}}"
+# Prod host для live URL и fetch главной (cloud preview-host даёт укороченный sitemap и другой рендер).
+export LIREATE_PUBLIC_SITE_HOST="${PUBLIC_SITE_HOST:-${LIREATE_PUBLIC_SITE_HOST:-}}"
 if [[ -z "${LIREATE_PUBLIC_SITE_URL:-}" && -n "${LIREATE_PUBLIC_SITE_HOST}" ]]; then
   _h="${LIREATE_PUBLIC_SITE_HOST#https://}"
   _h="${_h#http://}"
   export LIREATE_PUBLIC_SITE_URL="https://${_h}"
 fi
-export LIREATE_PREVIEW_BASE_HOME="http://127.0.0.1:19080"
+export LIREATE_PREVIEW_BASE_HOME="http://127.0.0.1:19080/home-preview"
 export LIREATE_PREVIEW_BASE_ARTICLE="http://127.0.0.1:19082/article"
 if [[ -n "${LIREATE_PUBLIC_SITE_URL:-}" ]]; then
   export LIREATE_LIVE_HOME="${LIREATE_PUBLIC_SITE_URL%/}/"
@@ -29,7 +30,7 @@ if ! command -v php >/dev/null 2>&1; then
   exit 1
 fi
 
-php -S 127.0.0.1:19080 -t "$REPO_TOP" "$REPO_TOP/pages/home/_preview/router.php" &
+php -S 127.0.0.1:19080 -t "$REPO_TOP" "$REPO_TOP/scripts/seo_audit_20261209_home_router.php" &
 HPID=$!
 php -S 127.0.0.1:19082 -t "$REPO_TOP" "$REPO_TOP/scripts/seo_audit_20261209_article_router.php" &
 APID=$!
@@ -37,6 +38,7 @@ trap 'kill "$HPID" "$APID" 2>/dev/null || true' EXIT
 sleep 1
 
 node scripts/capture_seo_audit_20261209_screenshots.mjs
+node scripts/compare_seo_audit_screenshots.mjs || true
 node scripts/test_lireate_home_lead_defer.mjs || true
 
 echo "screenshots in $SHOT_DIR"

@@ -1,14 +1,20 @@
 --- template/parts/leftSideNav.php (живой файл на хостинге)
 +++ после lireate_seo_audit_20261209_install.py (in-place)
-@@ меню (href без слэша)
--            <a href="/findtz" class="leftSideNaviInSection">Проверка товарного знака</a>
--            <a href="/registraciya_tovarnogo_znaka" class="leftSideNaviInSection">Регистрация товарного знака</a>
-+            <a href="/findtz/" class="leftSideNaviInSection">Проверка товарного знака</a>
-+            <a href="/registraciya_tovarnogo_znaka/" class="leftSideNaviInSection">Регистрация товарного знака</a>
-@@ закомментированные иконки в sidebar (404 url(template/…))
+@@ относительные href
+-            <a href="/findtz" class="leftSideNaviInSection">
++            <a href="/findtz/" class="leftSideNaviInSection">
+-            <a href="/registraciya_tovarnogo_znaka" class="leftSideNaviInSection">
++            <a href="/registraciya_tovarnogo_znaka/" class="leftSideNaviInSection">
+@@ абсолютные href (как на prod сейчас)
+-            <a href="https://<PUBLIC_SITE_HOST>/findtz" class="leftSideNaviInSection">
++            <a href="https://<PUBLIC_SITE_HOST>/findtz/" class="leftSideNaviInSection">
+-            <a href="https://<PUBLIC_SITE_HOST>/registraciya_tovarnogo_znaka" class="leftSideNaviInSection">
++            <a href="https://<PUBLIC_SITE_HOST>/registraciya_tovarnogo_znaka/" class="leftSideNaviInSection">
+@@ закомментированные иконки (404 url(template/…))
 -            style="background-image:url(template/images/icon/face.png)"
 +            style="background-image:url(/template/images/icon/face.png)"
--            style="background-image:url(template/images/icon/ins.png)"
-+            style="background-image:url(/template/images/icon/ins.png)"
 
-Соцсети, tel:, «Оплата услуг» (https://x.tochka.com/…) и прочая вёрстка **не меняются**.
+Runtime: те же замены для любого хоста — `data/lireate-seo-output-fixes.inc.php`
+(`lireate_seo_output_fix_absolute_site_hrefs`). Проверка: на HTML главной после
+`lireate_seo_apply_output_fixes` не должно остаться `/findtz"` без завершающего слэша
+(ни относительных, ни `https://…/findtz"`).

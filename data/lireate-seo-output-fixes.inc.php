@@ -17,6 +17,28 @@ if (!function_exists('lireate_seo_output_fix_relative_template_urls')) {
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_absolute_site_hrefs')) {
+    function lireate_seo_output_fix_absolute_site_hrefs($html)
+    {
+        $html = preg_replace(
+            '#href=(["\'])https?://([^/"\'\s]+)/findtz\1#i',
+            'href=$1https://$2/findtz/$1',
+            $html
+        );
+        $html = preg_replace(
+            '#href=(["\'])https?://([^/"\'\s]+)/registraciya_tovarnogo_znaka\1#i',
+            'href=$1https://$2/registraciya_tovarnogo_znaka/$1',
+            $html
+        );
+        $html = preg_replace(
+            '#href=(["\'])https?://([^/"\'\s]+)/reg-tz-main/?\1#i',
+            'href=$1https://$2/registraciya_tovarnogo_znaka/$1',
+            $html
+        );
+        return $html;
+    }
+}
+
 if (!function_exists('lireate_seo_output_fix_internal_hrefs')) {
     function lireate_seo_output_fix_internal_hrefs($html)
     {
@@ -36,7 +58,9 @@ if (!function_exists('lireate_seo_output_fix_internal_hrefs')) {
             'href="/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy"' => 'href="/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy/"',
             'href="/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat"' => 'href="/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat/"',
         );
-        return str_replace(array_keys($pairs), array_values($pairs), $html);
+        $html = str_replace(array_keys($pairs), array_values($pairs), $html);
+        $html = lireate_seo_output_fix_absolute_site_hrefs($html);
+        return $html;
     }
 }
 

@@ -2,9 +2,11 @@
 
 **Статус PR #251:** доработка ревью, **без merge и без выкладки на прод** до «да» Юрия.  
 **Скриншоты (1440 / 390):** `reports/seo-20261209/screenshots/` — пары `preview-*` (ветка) и `live-*` (prod) для главной и статьи компенсации.  
-**Превью:** `bash scripts/run_seo_audit_20261209_preview.sh` (нужны `LIREATE_PUBLIC_SITE_HOST` / `LIREATE_PUBLIC_SITE_URL`; главная — `pages/home/_preview` + ассеты с live; статья — live HTML + `<base href>` + output fixes).  
-**Краул sitemap:** `reports/seo-20261209/siteone-url-lists.ru.md` (463 URL, пути); полный JSON локально после `LIREATE_SITEMAP_URL=… python3 scripts/lireate_seo_audit_20261209_siteone_scan.py`.  
-**leftSideNav:** файл **не** в репозитории; на хостинге только точечный патч href/CSS — diff к live: `reports/seo-20261209/reference/leftSideNav-href-only.diff`.  
+**Попиксельное сравнение:** `reports/seo-20261209/screenshots/pixel-compare.json` — home desktop **0,0637%**, mobile **0,0127%**, article desktop **0%** (порог pass &lt; 0,2%); diff-картинки `diff-home-desktop-1440.png`, `diff-home-mobile-390.png`, `diff-article-desktop-1440.png`. Высоты главной **7988 / 13744 px** (desktop/mobile), статьи **7525 px** — совпадают с live.  
+**Превью главной:** live HTML с prod + `lireate_seo_apply_output_fixes` + невидимые правки PR (`data/lireate-seo-home-pr-preview.inc.php`) через `scripts/seo_audit_20261209_home_router.php` — **не** `pages/home/_preview/cms-shell`. Запуск: `PUBLIC_SITE_HOST=… bash scripts/run_seo_audit_20261209_preview.sh` (для live URL предпочитает `PUBLIC_SITE_HOST`).  
+**Статья:** live HTML + output fixes; capture ждёт `#leftSideNav` на preview и live.  
+**Краул sitemap:** `reports/seo-20261209/siteone-url-lists.ru.md` (463 URL); transfer с ресурсами — `node scripts/lireate_seo_audit_20261209_siteone_transfer.mjs` → сводка путей `siteone-transfer-summary-paths.json` (полный JSON локально, не в git).  
+**leftSideNav:** файл **не** в репозитории; на хостинге in-place href (относительные **и** `https://HOST/findtz` без слэша) — `reports/seo-20261209/reference/leftSideNav-href-only.diff`; runtime — `lireate_seo_output_fix_absolute_site_hrefs()` в `data/lireate-seo-output-fixes.inc.php`; проверка: `python3 scripts/verify_seo_output_fixes_live_home.py` → **OK**.  
 **Форма + defer:** `reports/seo-20261209/lead-form-defer-check.json` (intercept `mail.php`, без реальной заявки).
 
 ---
@@ -20,10 +22,10 @@
 | 41 форма без label | SiteOne | Label на полях формы **главной** Light V4 | Большинство URL — legacy `main.php`, модалки, старые формы (`data-lx-form`); в git не трогали | SiteOne CSV по формам или поэтапный a11y-PR |
 | Безымянные кнопки/ссылки | SiteOne | aria на главной (blog + arrows) | Иконки соцсетей/стрелки без текста на **сотнях** CMS-страниц; правка без aria ломает дизайн иконок | aria-label точечно по списку SiteOne |
 | Дубли id / ARIA | SiteOne | — | Stdlib-парсер на 463 URL **не воспроизвёл** дубли (верстка через JS/шаблоны); нужен отчёт SiteOne или Playwright | Экспорт SiteOne |
-| Некликабельный телефон (1 стр.) | SiteOne | `tel:` на главной и в sidebar-шаблонах репо | Конкретный URL в выгрузке SiteOne на сервере, не в git | Передать URL или SQL-страницу |
-| 3 стр. без H1 | SiteOne | — | Краул **0** без H1 (возможны H1 вне парсера / в виджетах); уточнить 3 URL в SiteOne | Точечная правка шаблона/БД |
-| 2 title + 2 description вне длины | SiteOne | Meta в `data/lireate-seo-page-meta` для ряда slug (портфолио) | На live часть страниц всё ещё с коротким title из БД до выкладки data; legacy `/19/`, `/28/` — ID-статьи CMS | `lireate_seo_data_hosting_install.py` |
-| 2 стр. >2,5 МБ | SiteOne | — | HTML-краул: макс. **~462 КБ** (`/portfolio`); SiteOne считает с ресурсами | Сжатие изображений на URL из SiteOne |
+| Некликабельный телефон (1 стр.) | SiteOne | `tel:` на главной и в sidebar-шаблонах репо | Transfer 463 URL (Playwright): **0** стр. с текстом `+7 (…)` и без `a[href^="tel:"]` на странице — на всех типовых шаблонах tel в шапке/сайдбаре. Единичный URL из SiteOne, вероятно, вне sitemap или блок без общего tel | Экспорт 1 URL из SiteOne или повтор audit на сервере |
+| 3 стр. без H1 | SiteOne | — | HTML-краул и transfer: **0** без `<h1>` на 463 URL. Расхождение с SiteOne (псевдо-H1 в CSS, URL не в sitemap, старый снимок) | 3 path из выгрузки SiteOne → точечная правка шаблона/БД |
+| 2 title + 2 description вне длины | SiteOne | Meta в `data/lireate-seo-page-meta` для портфолио (после install) | Transfer: **13** title вне 30–60; **41** description вне 120–160. Пара, ближе к отчёту SiteOne «2+2»: title `/portfolio/bentax/` (73), `/portfolio/elisa-hotels/` (67); description `/partners` (95), `/portfolio/elisa-hotels/` (170). Короткие CMS `/28/`, `/offshoryi_i_nouxau/` (17) — legacy БД | `lireate_seo_data_hosting_install.py` + правки full_story |
+| 2 стр. >2,5 МБ (с ресурсами) | SiteOne | — | Transfer: **440** URL &gt;2,5 МБ (общий вес шаблона + картинки). Топ-2 по байтам: `/34/` (~5,30 МБ), `/5/` (~5,19 МБ); также `/28/`, `/35/`, `/partners` | Оптимизация медиа на тяжёлых статьях; не в scope PR #251 |
 | CSP / HSTS / Brotli / заголовки | SiteOne | Описано | Не в scope PHP-PR | REG.RU / nginx |
 
 ## Файлы для выкладки (после «да»)

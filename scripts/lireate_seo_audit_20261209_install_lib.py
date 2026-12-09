@@ -22,6 +22,15 @@ LEFT_SIDE_NAV_HREF_PAIRS = (
     ("href='/registraciya_tovarnogo_znaka'", "href='/registraciya_tovarnogo_znaka/'"),
 )
 
+FINDTZ_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/findtz\1',
+    re.IGNORECASE,
+)
+REGTZ_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/registraciya_tovarnogo_znaka\1',
+    re.IGNORECASE,
+)
+
 
 def fix_template_url_css(text):
     return TEMPLATE_URL_FIX_RE.sub(r"url(\1/template/", text)
@@ -38,6 +47,10 @@ def patch_left_side_nav_in_place(text):
     original = text
     for old, new in LEFT_SIDE_NAV_HREF_PAIRS:
         text = text.replace(old, new)
+    text = FINDTZ_ABS_RE.sub(r'href=\1https://\2/findtz/\1', text)
+    text = REGTZ_ABS_RE.sub(
+        r'href=\1https://\2/registraciya_tovarnogo_znaka/\1', text
+    )
     text = fix_template_url_css(text)
     return text, text != original
 

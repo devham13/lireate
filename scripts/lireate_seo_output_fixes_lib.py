@@ -6,6 +6,19 @@ import re
 
 TEMPLATE_URL_FIX_RE = re.compile(r"url\(\s*([\"']?)template/", re.IGNORECASE)
 
+FINDTZ_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/findtz\1',
+    re.IGNORECASE,
+)
+REGTZ_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/registraciya_tovarnogo_znaka\1',
+    re.IGNORECASE,
+)
+REGTZ_MAIN_ABS_RE = re.compile(
+    r'href=(["\'])https?://([^/"\'\s]+)/reg-tz-main/?\1',
+    re.IGNORECASE,
+)
+
 HREF_PAIRS = (
     ('href="/findtz"', 'href="/findtz/"'),
     ("href='/findtz'", "href='/findtz/'"),
@@ -46,4 +59,7 @@ def apply_output_fixes(html):
         html = TEMPLATE_URL_FIX_RE.sub(r"url(\1/template/", html)
     for old, new in HREF_PAIRS:
         html = html.replace(old, new)
+    html = FINDTZ_ABS_RE.sub(r'href=\1https://\2/findtz/\1', html)
+    html = REGTZ_ABS_RE.sub(r'href=\1https://\2/registraciya_tovarnogo_znaka/\1', html)
+    html = REGTZ_MAIN_ABS_RE.sub(r'href=\1https://\2/registraciya_tovarnogo_znaka/\1', html)
     return html

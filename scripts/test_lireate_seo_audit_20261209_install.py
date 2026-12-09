@@ -20,6 +20,12 @@ class AuditInstallLibTest(unittest.TestCase):
         self.assertTrue(changed)
         self.assertIn("url(/template/img/li.svg)", out)
 
+    def test_patch_left_side_nav_absolute_findtz(self):
+        sample = '<a href="https://example.test/findtz">X</a>'
+        out, changed = patch_left_side_nav_in_place(sample)
+        self.assertTrue(changed)
+        self.assertIn("https://example.test/findtz/", out)
+
     def test_patch_left_side_nav_preserves_telegram(self):
         sample = (
             '<a href="/findtz" class="leftSideNaviInSection">X</a>'

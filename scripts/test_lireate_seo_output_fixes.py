@@ -26,6 +26,10 @@ class SeoOutputFixesTest(unittest.TestCase):
         out = apply_output_fixes('<a href="/reg-tz-main">reg</a>')
         self.assertIn('href="/registraciya_tovarnogo_znaka/"', out)
 
+    def test_fixes_absolute_findtz(self):
+        out = apply_output_fixes('<a href="https://example.test/findtz">x</a>')
+        self.assertIn('href="https://example.test/findtz/"', out)
+
 
 if __name__ == "__main__":
     unittest.main()
