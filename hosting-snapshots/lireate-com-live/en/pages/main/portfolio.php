@@ -166,7 +166,7 @@
 <script>
     (function lireatePortfolioSwiper() {
     if (typeof Swiper === 'undefined') { setTimeout(lireatePortfolioSwiper, 40); return; }
-    swiper = new Swiper('.portfolio-slider', {
+    var portfolioLogosSwiper = new Swiper('#portfolio .portfolio-slider', {
         // Optional parameters
         loop: true,
         slidesPerView: 3,

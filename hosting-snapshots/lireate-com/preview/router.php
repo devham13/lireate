@@ -1,5 +1,6 @@
 <?php
 putenv('LIREATE_COM_PREVIEW=1');
+/* Optional: set LIREATE_EN_PREVIEW_PORTFOLIO_FIXTURE=1 when screenshotting /en/ portfolio with JSON. */
 $docRoot = realpath(__DIR__ . '/../../lireate-com-live');
 if (!$docRoot) {
     $docRoot = realpath(__DIR__ . '/../everest');

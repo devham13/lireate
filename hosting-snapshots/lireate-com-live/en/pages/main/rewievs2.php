@@ -33,7 +33,7 @@
             z-index: 2;
             width: 100%;
             height: 100%;
-            background-image: url(/pages/main/img/reviews/youtube.svg);
+            background-image: url(pages/main/img/reviews/youtube.svg);
             background-repeat: no-repeat;
             background-position: center;
             background-size: 20%;
@@ -65,14 +65,14 @@
         <div class="title-bb"></div>
             <div class="rewievs-flex">
                  <?php
-                    $lcom_review_rows = lcom_load_review_rows();
+                    $lcom_review_rows = lcom_en_load_review_rows();
                     foreach ($lcom_review_rows as $row) { ?>
                         <div class="rewiev-padding">
                             
                             <div class="review" data-link="<?= $row['videoUrl']?>">
                                 <div class="review-img-box">
                                     <div class="youtube-button"></div>
-                                    <img class="img_box" loading="lazy" decoding="async" src="/pages/main/img/reviews/<?= $row['img_link']?>">
+                                    <img class="img_box" loading="lazy" decoding="async" src="pages/main/img/reviews/<?= $row['img_link']?>">
                                 </div>
                                 <div class="review-desc">
                                     <p class="p1"><?= $row['company']?></p>

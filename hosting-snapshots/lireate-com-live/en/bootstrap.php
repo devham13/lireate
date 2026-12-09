@@ -15,3 +15,4 @@ if (!defined('LIREATE_EN_PARTIALS')) {
 chdir(LIREATE_COM_HOME);
 include_once LIREATE_COM_HOME . '/function/sql.php';
 include_once LIREATE_COM_HOME . '/utils/links_store.php';
+include_once LIREATE_EN_DIR . '/inc/lcom-en-data.php';

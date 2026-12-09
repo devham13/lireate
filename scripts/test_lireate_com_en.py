@@ -53,7 +53,6 @@ class LireateComEnTests(unittest.TestCase):
 
     @unittest.skipUnless(PHP_BIN, "php CLI not available")
     def test_en_renders_review_cards_from_fixture(self) -> None:
-        """EN path must use lcom_load_review_rows (same as /) when MySQL is absent."""
         proc = subprocess.run(
             [
                 PHP_BIN,
@@ -61,9 +60,10 @@ class LireateComEnTests(unittest.TestCase):
                 (
                     "putenv('LIREATE_COM_DB_USER=');"
                     "putenv('LIREATE_COM_DB_NAME=');"
+                    "putenv('LIREATE_COM_PREVIEW=1');"
                     "chdir('hosting-snapshots/lireate-com-live');"
                     "include 'en/bootstrap.php';"
-                    "$r=lcom_load_review_rows();"
+                    "$r=lcom_en_load_review_rows();"
                     "echo count($r);"
                 ),
             ],
@@ -75,6 +75,21 @@ class LireateComEnTests(unittest.TestCase):
         self.assertEqual(0, proc.returncode, msg=proc.stderr)
         count = int((proc.stdout or "0").strip() or "0")
         self.assertGreaterEqual(count, 20)
+
+    def test_main_rewievs2_unchanged_vs_main(self) -> None:
+        path = REPO / "hosting-snapshots/lireate-com-live/pages/main/rewievs2.php"
+        text = path.read_text(encoding="utf-8")
+        self.assertNotIn("lcom_en_load", text)
+        self.assertNotIn("lcom_load_review_rows", text)
+
+    def test_en_data_loader_isolated(self) -> None:
+        self.assertTrue(
+            (REPO / "hosting-snapshots/lireate-com-live/en/inc/lcom-en-data.php").is_file()
+        )
+        preview_fixture = (
+            REPO / "hosting-snapshots/lireate-com/preview/data/trademarks-export.json"
+        )
+        self.assertTrue(preview_fixture.is_file())
 
 
 if __name__ == "__main__":

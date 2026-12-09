@@ -40,7 +40,10 @@ en/pages/main/formHandler.php
 en/pages/main/politics.php
 en/pages/main/partials/lcom-hero-messengers.php
 en/pages/main/data/vk-cases-data-en.php
+en/inc/lcom-en-data.php
 ```
+
+**Не заливать на прод:** `hosting-snapshots/lireate-com/preview/data/*` (только локальное превью).
 
 **Не трогать:** `index.php`, `.htaccess` (корень), `mail.php`, обработчики amo/lead.
 

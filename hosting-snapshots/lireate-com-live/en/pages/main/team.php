@@ -271,7 +271,7 @@
 <script>
     (function lireateTeamSwiper() {
     if (typeof Swiper === 'undefined') { setTimeout(lireateTeamSwiper, 40); return; }
-    let swiper2 = new Swiper('.thumbs-slider', {
+    var teamThumbsSwiper = new Swiper('#team .thumbs-slider', {
         slidesPerView: 4,
         slidesPerColumn: 4,
         breakpoints: {
@@ -279,10 +279,8 @@
                 slidesPerView: 5,
                 slidesPerColumn: 3,},},
     });
-        
 
-   
-    swiper = new Swiper('.team-slider', {
+    var teamMainSwiper = new Swiper('#team .team-slider', {
         // Optional parameters
         slidesPerView: "auto",
         loop: true,
@@ -295,7 +293,7 @@
             },},
                 
         thumbs: {
-          swiper: swiper2,
+          swiper: teamThumbsSwiper,
         },
         
         // Navigation arrows

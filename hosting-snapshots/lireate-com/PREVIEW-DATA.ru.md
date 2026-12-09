@@ -14,12 +14,16 @@
 
 Если `LIREATE_COM_DB_*` не заданы:
 
-| Блок | Превью |
-|------|--------|
-| Отзывы | `hosting-snapshots/lireate-com/data/reviews-export.json` (`lcom_load_review_rows()`) |
-| Портфолио | `hosting-snapshots/lireate-com/data/trademarks-export.json` (`lcom_load_trademark_rows()`, срез с live HTML) |
+| Блок | Превью `/` | Превью `/en/` |
+|------|------------|----------------|
+| Отзывы | `hosting-snapshots/lireate-com/data/reviews-export.json` (как в `rewievs2.php`) | `en/inc/lcom-en-data.php` → `preview/data/reviews-export.json` |
+| Портфолио | только при MySQL в превью или пусто | `preview/data/trademarks-export.json` через `en/pages/main/portfolio2.php` |
 | RUTUBE | HTML с iframe есть; в headless-скриншотах плеер может выглядеть пустым без сети/до загрузки embed |
 
-## Баг PR #253 (исправлен)
+## Live `connectDBOptional`
 
-В `en/pages/main/rewievs2.php` путь `dirname(__DIR__, 3)` указывал на `lireate-com-live/lireate-com/...` вместо `hosting-snapshots/lireate-com/data/`, поэтому на `/en/` карточки не появлялись, а на `/` — появлялись.
+Снимок `hosting-snapshots/lireate-com-live/function/sql.php` (как на main) содержит `connectDBOptional()` / `connectDB()`. Read-only SSH с облака на server176 в этом прогоне **недоступен** (нет `LIREATE_COM_LIVE_SSH_*` в env); перед выкладкой `/en/` владелец может проверить: `grep connectDBOptional ~/www/lireate.com/function/sql.php`.
+
+## `/en/` изолирован от правок `/`
+
+Загрузчики данных только в `en/inc/lcom-en-data.php`; корневые `pages/main/*.php` и `function/sql.php` не меняются.
