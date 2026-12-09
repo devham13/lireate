@@ -29,7 +29,7 @@ $lcom_pricing_guarantee_url = 'https://' . $lcom_ru_host . '/registraciya_tovarn
             </div>
         </div>
 
-        <p class="p lcom-pricing-factors"><strong>От чего растёт сумма:</strong> число классов МКТУ, позиции свыше 10 в классе, вариант обозначения (словесное, изобразительное, комбинированное) и объём сопровождения. Сверка с официальным источником — <a href="https://new.fips.ru/podacha-zayavki/kalkulyator-poshlin/" target="_blank" rel="noopener noreferrer">калькулятор ФИПС</a>.</p>
+        <p class="p lcom-pricing-factors"><strong>От чего растёт сумма:</strong> число классов МКТУ, позиции свыше 10 в классе, вариант обозначения (словесное, изобразительное, комбинированное) и объём сопровождения.</p>
 
         <h3 class="lcom-pricing-table-title">Таблица-ориентир</h3>
         <div class="lcom-pricing-table-wrap">
