@@ -25,15 +25,14 @@ async function measure(path) {
   }));
   const out = { path, sections: {}, popup };
   for (const s of sections) {
-    out.sections[s.name] = await page.evaluate((sid, fn) => {
+    out.sections[s.name] = await page.evaluate(({ sid, fnBody }) => {
       const sectionEl = document.getElementById(sid);
       if (!sectionEl) {
         return { missing: true };
       }
-      const fnBody = fn.toString();
       const m = new Function('r', `return (${fnBody})(r)`);
       return m(sectionEl);
-    }, s.id, s.metrics);
+    }, { sid: s.id, fnBody: s.metrics.toString() });
   }
   await browser.close();
   return out;
