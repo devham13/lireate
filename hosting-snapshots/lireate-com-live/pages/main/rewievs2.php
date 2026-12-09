@@ -65,25 +65,10 @@
         <div class="title-bb"></div>
             <div class="rewievs-flex">
                  <?php
-                    $lcom_review_rows = array();
-                    $db = function_exists('connectDBOptional') ? connectDBOptional() : null;
-                    if ($db) {
-                        $result = $db->query('SELECT * FROM rewievs');
-                        if ($result) {
-                            while ($row = $result->fetch_assoc()) {
-                                $lcom_review_rows[] = $row;
-                            }
-                        }
-                        $db->close();
-                    } else {
-                        $lcom_json = dirname(dirname(dirname(__DIR__))) . '/lireate-com/data/reviews-export.json';
-                        if (is_file($lcom_json)) {
-                            $lcom_dec = json_decode(file_get_contents($lcom_json), true);
-                            if (is_array($lcom_dec)) {
-                                $lcom_review_rows = $lcom_dec;
-                            }
-                        }
+                    if (!function_exists('lcom_load_review_rows')) {
+                        include_once dirname(dirname(__DIR__)) . '/function/sql.php';
                     }
+                    $lcom_review_rows = lcom_load_review_rows();
                     foreach ($lcom_review_rows as $row) { ?>
                         <div class="rewiev-padding">
                             

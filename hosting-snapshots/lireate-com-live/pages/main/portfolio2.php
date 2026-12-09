@@ -1,13 +1,15 @@
 <?php 
-            
-    $lcom_db_pf = function_exists('connectDBOptional') ? connectDBOptional() : null;
-    $result = ($lcom_db_pf && ($result = $lcom_db_pf->query('SELECT * FROM trademarks'))) ? $result : null;
-    
-    //echo $result->num_rows;
-    
+
+    if (!function_exists('lcom_load_trademark_rows')) {
+        include_once dirname(dirname(__DIR__)) . '/function/sql.php';
+    }
+
     $array = array();
-    
-    while ($result && ($row = $result->fetch_assoc())) { 
+
+    foreach (lcom_load_trademark_rows() as $row) {
+        if (!is_array($row)) {
+            continue;
+        } 
         
         //Если нет региона в массиве
         if(!array_key_exists($row['region'], $array)){
@@ -57,9 +59,7 @@
                 'fips_link' => $row['fips_link'],
                 );
         }
-       
-       //$n++;
-    } 
+    }
 
 ?>
 

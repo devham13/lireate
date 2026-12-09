@@ -47,6 +47,35 @@ class LireateComEnTests(unittest.TestCase):
         self.assertNotIn("/en/", text)
         self.assertNotIn("hreflang", text)
 
+    def test_reviews_json_fixture_exists(self) -> None:
+        fixture = REPO / "hosting-snapshots/lireate-com/data/reviews-export.json"
+        self.assertTrue(fixture.is_file())
+
+    @unittest.skipUnless(PHP_BIN, "php CLI not available")
+    def test_en_renders_review_cards_from_fixture(self) -> None:
+        """EN path must use lcom_load_review_rows (same as /) when MySQL is absent."""
+        proc = subprocess.run(
+            [
+                PHP_BIN,
+                "-r",
+                (
+                    "putenv('LIREATE_COM_DB_USER=');"
+                    "putenv('LIREATE_COM_DB_NAME=');"
+                    "chdir('hosting-snapshots/lireate-com-live');"
+                    "include 'en/bootstrap.php';"
+                    "$r=lcom_load_review_rows();"
+                    "echo count($r);"
+                ),
+            ],
+            cwd=str(REPO),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(0, proc.returncode, msg=proc.stderr)
+        count = int((proc.stdout or "0").strip() or "0")
+        self.assertGreaterEqual(count, 20)
+
 
 if __name__ == "__main__":
     unittest.main()

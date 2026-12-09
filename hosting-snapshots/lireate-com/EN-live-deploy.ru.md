@@ -9,6 +9,8 @@
 
 Формы POST на `/function/ajax.php` (как на `/`); URL страницы уходит в `url` и `pageName` с пометкой `/en/`.
 
+Данные блоков на проде и в превью: `PREVIEW-DATA.ru.md` (MySQL на server176; JSON-фикстуры в репозитории — только для превью без БД).
+
 ## Файлы для загрузки (точный список)
 
 Из репозитория `hosting-snapshots/lireate-com-live/` → зеркально под `~/www/lireate.com/`:

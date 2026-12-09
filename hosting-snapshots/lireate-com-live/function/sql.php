@@ -49,3 +49,59 @@ function selectRow($table, $name)
     }
     return $result->fetch_assoc();
 }
+
+/**
+ * hosting-snapshots/lireate-com/data (reviews/trademarks JSON for preview without MySQL).
+ */
+function lcom_snapshot_data_dir()
+{
+    return dirname(dirname(dirname(__FILE__))) . '/lireate-com/data';
+}
+
+function lcom_load_review_rows()
+{
+    $rows = array();
+    $db = connectDBOptional();
+    if ($db) {
+        $result = $db->query('SELECT * FROM rewievs');
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+        }
+        $db->close();
+        return $rows;
+    }
+    $json = lcom_snapshot_data_dir() . '/reviews-export.json';
+    if (is_file($json)) {
+        $decoded = json_decode(file_get_contents($json), true);
+        if (is_array($decoded)) {
+            $rows = $decoded;
+        }
+    }
+    return $rows;
+}
+
+function lcom_load_trademark_rows()
+{
+    $rows = array();
+    $db = connectDBOptional();
+    if ($db) {
+        $result = $db->query('SELECT * FROM trademarks');
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+        }
+        $db->close();
+        return $rows;
+    }
+    $json = lcom_snapshot_data_dir() . '/trademarks-export.json';
+    if (is_file($json)) {
+        $decoded = json_decode(file_get_contents($json), true);
+        if (is_array($decoded)) {
+            $rows = $decoded;
+        }
+    }
+    return $rows;
+}
