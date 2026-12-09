@@ -90,37 +90,91 @@ if (!function_exists('lireate_seo_output_fix_internal_hrefs')) {
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_home_aria_article_chunk')) {
+    /**
+     * aria-label без тяжёлого regex по всей странице (PREG/backtrack на ~180 KB HTML).
+     */
+    function lireate_seo_output_fix_home_aria_article_chunk($html, $class_needle, $link_class)
+    {
+        $marker = '<article class="';
+        $pos = 0;
+        $len = strlen($html);
+        while ($pos < $len) {
+            $start = stripos($html, $marker, $pos);
+            if ($start === false) {
+                break;
+            }
+            $end = stripos($html, '</article>', $start);
+            if ($end === false) {
+                break;
+            }
+            $end += 10;
+            $chunk = substr($html, $start, $end - $start);
+            $title_raw = '';
+            if (stripos($chunk, $class_needle) !== false
+                && preg_match(
+                    '#<h3 class="lireate-home-blog-card-title"[^>]*>[\s\S]*?>([^<]+)</a>#i',
+                    $chunk,
+                    $h3b
+                )
+            ) {
+                $title_raw = $h3b[1];
+            } elseif (stripos($chunk, $class_needle) !== false
+                && preg_match('#<h3[^>]*>([^<]+)</h3>#i', $chunk, $h3)
+            ) {
+                $title_raw = $h3[1];
+            }
+            if ($title_raw !== ''
+                && preg_match(
+                    '#<a class="' . preg_quote($link_class, '#') . '"((?![^>]*\saria-label=)[^>]*)>#i',
+                    $chunk,
+                    $la
+                )
+            ) {
+                $title = trim(html_entity_decode(strip_tags($title_raw), ENT_QUOTES, 'UTF-8'));
+                $label = htmlspecialchars('Читать: ' . $title, ENT_QUOTES, 'UTF-8');
+                $new_la = '<a class="' . $link_class . '" aria-label="' . $label . '"' . $la[1] . '>';
+                $new_chunk = preg_replace(
+                    '#<a class="' . preg_quote($link_class, '#') . '"((?![^>]*\saria-label=)[^>]*)>#i',
+                    $new_la,
+                    $chunk,
+                    1
+                );
+                if ($new_chunk !== null && $new_chunk !== $chunk) {
+                    $html = substr($html, 0, $start) . $new_chunk . substr($html, $end);
+                    $end = $start + strlen($new_chunk);
+                }
+            }
+            $pos = $end;
+        }
+        return $html;
+    }
+}
+
 if (!function_exists('lireate_seo_output_fix_home_link_aria')) {
     function lireate_seo_output_fix_home_link_aria($html)
     {
         if (strpos($html, 'lh4-team-track') === false && strpos($html, 'lireate-home-light-v4') === false) {
             return $html;
         }
-        $html = preg_replace_callback(
-            '#(<article class="(?:service-card|case-card|blog-card)[^"]*"[^>]*>[\s\S]*?<h3>([^<]+)</h3>[\s\S]*?<a class="link-arrow")((?![^>]*\saria-label=)[^>]*>)#i',
-            function ($m) {
-                $title = trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'));
-                $label = 'Читать: ' . $title;
-                return $m[1] . ' aria-label="' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '"' . $m[3];
-            },
-            $html
-        );
-        $html = preg_replace_callback(
-            '#(<article class="lireate-home-blog-card"[^>]*>[\s\S]*?<h3 class="lireate-home-blog-card-title"[^>]*>[\s\S]*?>([^<]+)</a>[\s\S]*?<a class="lireate-home-blog-card-more")((?![^>]*\saria-label=)[^>]*>)#i',
-            function ($m) {
-                $title = trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'));
-                $label = 'Читать: ' . $title;
-                return $m[1] . ' aria-label="' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '"' . $m[3];
-            },
-            $html
+        foreach (array('service-card', 'case-card', 'blog-card') as $cls) {
+            $html = lireate_seo_output_fix_home_aria_article_chunk($html, $cls, 'link-arrow');
+        }
+        $html = lireate_seo_output_fix_home_aria_article_chunk(
+            $html,
+            'lireate-home-blog-card',
+            'lireate-home-blog-card-more'
         );
         if (strpos($html, 'id="nextProcess"') !== false) {
-            $html = preg_replace(
+            $repl = preg_replace(
                 '#<button([^>]*id="nextProcess"(?![^>]*\saria-label=)[^>]*)>#i',
                 '<button$1 aria-label="Следующий этап">',
                 $html,
                 1
             );
+            if ($repl !== null) {
+                $html = $repl;
+            }
         }
         return $html;
     }
@@ -250,10 +304,23 @@ if (!function_exists('lireate_seo_output_fix_home_page_enhancements')) {
         if (strpos($html, 'lireate-home-light-v4') === false && strpos($html, 'lh4-team-track') === false) {
             return $html;
         }
+        $orig = $html;
         $html = lireate_seo_output_fix_home_defer_lead_mail($html);
+        if ($html === null || $html === '') {
+            return $orig;
+        }
         $html = lireate_seo_output_fix_home_team_lazy($html);
+        if ($html === null || $html === '') {
+            return $orig;
+        }
         $html = lireate_seo_output_fix_home_link_aria($html);
+        if ($html === null || $html === '') {
+            return $orig;
+        }
         $html = lireate_seo_output_fix_home_schema_from_dom($html);
+        if ($html === null || $html === '') {
+            return $orig;
+        }
         return $html;
     }
 }
