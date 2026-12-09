@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-09T17:51:24Z",
+  "before": {
+    "bytes": 174460,
+    "team_card": 15,
+    "expert_card": true,
+    "expert_photo": true,
+    "loading_lazy_team": 1,
+    "aria_blog_more": 0,
+    "link_arrow_no_aria": 12,
+    "faq_page_ld": false,
+    "howto_ld": false,
+    "lead_mail_defer": false,
+    "href_301_remaining": [
+      "href=\"https?://[^\"/]+/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy\"",
+      "href=\"https?://[^\"/]+/kompensatsiya_za_narushenie_prav_chto_proverit_po_deystvuyushchey_redaktsii_zakona\"",
+      "href=\"https?://[^\"/]+/pretenziya_zhaloba_platforme_ili_isk_kakoy_put_vybrat\"",
+      "href=\"https?://[^\"/]+/news/\""
+    ]
+  },
+  "after": {
+    "bytes": 178854,
+    "team_card": 15,
+    "expert_card": true,
+    "expert_photo": true,
+    "loading_lazy_team": 15,
+    "aria_blog_more": 3,
+    "link_arrow_no_aria": 2,
+    "faq_page_ld": true,
+    "howto_ld": true,
+    "lead_mail_defer": true,
+    "href_301_remaining": []
+  },
+  "curl_note": "Slugs without slash -> 301; with slash -> 200; /news 200, /news/ -> 301"
+}
