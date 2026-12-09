@@ -4,9 +4,23 @@
  * php -S 127.0.0.1:19080 pages/home/_preview/router.php
  */
 $repo_root = dirname(dirname(dirname(__DIR__)));
-unset($_ENV['LIREATE_PUBLIC_SITE_URL'], $_ENV['LIREATE_PUBLIC_SITE_HOST']);
-putenv('LIREATE_PUBLIC_SITE_URL');
-putenv('LIREATE_PUBLIC_SITE_HOST');
+$seo_audit_live_assets = getenv('LIREATE_SEO_AUDIT_LIVE_ASSETS') === '1';
+if (!$seo_audit_live_assets) {
+    unset($_ENV['LIREATE_PUBLIC_SITE_URL'], $_ENV['LIREATE_PUBLIC_SITE_HOST']);
+    putenv('LIREATE_PUBLIC_SITE_URL');
+    putenv('LIREATE_PUBLIC_SITE_HOST');
+} else {
+    $pub = getenv('LIREATE_PUBLIC_SITE_URL');
+    if ($pub === false || $pub === '') {
+        $host = getenv('LIREATE_PUBLIC_SITE_HOST');
+        if ($host !== false && $host !== '') {
+            $host = preg_replace('#^https?://#', '', (string) $host);
+            $pub = 'https://' . $host;
+            putenv('LIREATE_PUBLIC_SITE_URL=' . $pub);
+            $_ENV['LIREATE_PUBLIC_SITE_URL'] = $pub;
+        }
+    }
+}
 require_once $repo_root . '/pages/_shared/lireate-preview-bootstrap.php';
 require_once $repo_root . '/pages/home/_shared/lireate-home-config.php';
 $lh_preview_v = defined('LIREATE_HOME_CSS_VERSION') ? LIREATE_HOME_CSS_VERSION : '20261126r27';

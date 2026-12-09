@@ -1,18 +1,18 @@
 [
   {
     "shot": "preview-article-compensation-desktop-1440",
-    "bad404": [
-      "http://127.0.0.1:19081/template/css/lireate-cms-pages-light-v4.css?v=ci",
-      "http://127.0.0.1:19081/template/css/lireate-performance.css?v=seo-perf-20261127-v2",
-      "http://127.0.0.1:19081/template/js/lireate-performance.js?v=seo-perf-20261127-v2"
-    ]
+    "bad404": []
   },
   {
     "shot": "preview-article-compensation-mobile-390",
-    "bad404": [
-      "http://127.0.0.1:19081/template/css/lireate-cms-pages-light-v4.css?v=ci",
-      "http://127.0.0.1:19081/template/css/lireate-performance.css?v=seo-perf-20261127-v2",
-      "http://127.0.0.1:19081/template/js/lireate-performance.js?v=seo-perf-20261127-v2"
-    ]
+    "bad404": []
+  },
+  {
+    "shot": "live-article-compensation-desktop-1440",
+    "bad404": []
+  },
+  {
+    "shot": "live-article-compensation-mobile-390",
+    "bad404": []
   }
 ]
