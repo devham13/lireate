@@ -2,7 +2,7 @@
 /**
  * Данные главной: команда (reuse contacts), этапы процесса.
  */
-$lh_contacts_data = dirname(dirname(dirname(__DIR__))) . '/template/page/kontaktyi/lireate-contacts-data.php';
+$lh_contacts_data = __DIR__ . '/../kontaktyi/lireate-contacts-data.php';
 if (is_file($lh_contacts_data)) {
     require_once $lh_contacts_data;
 }
@@ -45,13 +45,13 @@ function lireate_home_team_members()
     }
     $rows = lireate_contacts_team_members();
     $out = array();
+    $lx_web_base = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/') : ''; // pragma: allowlist secret
     foreach ($rows as $member) {
         $group = lireate_home_team_group(isset($member['role']) ? $member['role'] : '');
         $photo = isset($member['photo']) ? (string) $member['photo'] : '';
         if ($photo !== '' && preg_match('/\.jpg$/i', $photo) && !defined('LIREATE_PREVIEW_LIVE_ORIGIN')) {
-            $doc = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/') : '';
             $webp = preg_replace('/\.jpg$/i', '.webp', $photo);
-            $candidate = $doc !== '' ? $doc . $webp : '';
+            $candidate = $lx_web_base !== '' ? $lx_web_base . $webp : '';
             if ($candidate !== '' && is_file($candidate)) {
                 $photo = $webp;
             }
@@ -59,10 +59,22 @@ function lireate_home_team_members()
         if ($photo !== '' && function_exists('lireate_preview_live_url')) {
             $photo = lireate_preview_live_url($photo);
         }
+        $photo_w = 350;
+        $photo_h = 525;
+        if ($photo !== '' && $lx_web_base !== '' && is_file($lx_web_base . preg_replace('#\\?.*$#', '', $photo))) {
+            $local = $lx_web_base . preg_replace('#\\?.*$#', '', $photo);
+            $size = @getimagesize($local);
+            if ($size && !empty($size[0]) && !empty($size[1])) {
+                $photo_w = (int) $size[0];
+                $photo_h = (int) $size[1];
+            }
+        }
         $out[] = array(
             'name' => isset($member['name']) ? $member['name'] : '',
             'role' => isset($member['role']) ? $member['role'] : '',
             'photo' => $photo,
+            'photo_width' => $photo_w,
+            'photo_height' => $photo_h,
             'group' => $group,
             'tag' => lireate_home_team_tag($group),
         );

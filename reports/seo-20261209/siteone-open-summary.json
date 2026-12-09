@@ -1,0 +1,229 @@
+{
+  "no_h1": [],
+  "title_length": [
+    {
+      "path": "/portfolio/bentax/",
+      "len": 73
+    },
+    {
+      "path": "/portfolio/elisa-hotels/",
+      "len": 67
+    },
+    {
+      "path": "/19/",
+      "len": 63
+    },
+    {
+      "path": "/28/",
+      "len": 29
+    },
+    {
+      "path": "/29/",
+      "len": 29
+    },
+    {
+      "path": "/30/",
+      "len": 29
+    },
+    {
+      "path": "/4/",
+      "len": 29
+    },
+    {
+      "path": "/42/",
+      "len": 27
+    },
+    {
+      "path": "/kak_zaschitit_svoy_tovar/",
+      "len": 23
+    },
+    {
+      "path": "/offshoryi_i_nouxau/",
+      "len": 17
+    },
+    {
+      "path": "/chto_takoe_patentnyie_voynyi/",
+      "len": 25
+    },
+    {
+      "path": "/zachem_registrirovat_brend/",
+      "len": 26
+    },
+    {
+      "path": "/kak_zablokirovat_saytklon_/",
+      "len": 27
+    }
+  ],
+  "description_length": [
+    {
+      "path": "/patent",
+      "len": 90
+    },
+    {
+      "path": "/patent_prom_obr",
+      "len": 109
+    },
+    {
+      "path": "/mktu",
+      "len": 105
+    },
+    {
+      "path": "/team",
+      "len": 117
+    },
+    {
+      "path": "/ekspertiza_tovarnogo_znaka/",
+      "len": 118
+    },
+    {
+      "path": "/registracija_torgovyh_marok_i_logotipov/",
+      "len": 118
+    },
+    {
+      "path": "/news",
+      "len": 114
+    },
+    {
+      "path": "/portfolio/elisa-hotels/",
+      "len": 170
+    },
+    {
+      "path": "/reviews",
+      "len": 165
+    },
+    {
+      "path": "/1/",
+      "len": 112
+    },
+    {
+      "path": "/10/",
+      "len": 113
+    },
+    {
+      "path": "/11/",
+      "len": 118
+    },
+    {
+      "path": "/12/",
+      "len": 103
+    },
+    {
+      "path": "/13/",
+      "len": 114
+    },
+    {
+      "path": "/14/",
+      "len": 118
+    },
+    {
+      "path": "/15/",
+      "len": 117
+    },
+    {
+      "path": "/18/",
+      "len": 106
+    },
+    {
+      "path": "/2/",
+      "len": 106
+    },
+    {
+      "path": "/20/",
+      "len": 100
+    },
+    {
+      "path": "/23/",
+      "len": 99
+    },
+    {
+      "path": "/24/",
+      "len": 110
+    },
+    {
+      "path": "/26/",
+      "len": 104
+    },
+    {
+      "path": "/27/",
+      "len": 110
+    },
+    {
+      "path": "/34/",
+      "len": 116
+    },
+    {
+      "path": "/37/",
+      "len": 116
+    },
+    {
+      "path": "/38/",
+      "len": 110
+    },
+    {
+      "path": "/4/",
+      "len": 116
+    },
+    {
+      "path": "/40/",
+      "len": 114
+    },
+    {
+      "path": "/42/",
+      "len": 119
+    },
+    {
+      "path": "/5/",
+      "len": 105
+    },
+    {
+      "path": "/6/",
+      "len": 118
+    },
+    {
+      "path": "/7/",
+      "len": 108
+    },
+    {
+      "path": "/8/",
+      "len": 111
+    },
+    {
+      "path": "/9/",
+      "len": 109
+    },
+    {
+      "path": "/o_kompanii",
+      "len": 104
+    },
+    {
+      "path": "/partners",
+      "len": 95
+    },
+    {
+      "path": "/prekrashhenie_pravovoj_ohrany/",
+      "len": 114
+    },
+    {
+      "path": "/priznanie_tovarnogo_znaka_obshheizvestnym/",
+      "len": 107
+    },
+    {
+      "path": "/registracija_naimenovanija_mesta_proishozhdenija_tovarov/",
+      "len": 100
+    },
+    {
+      "path": "/tovarnyi_znak_info/",
+      "len": 115
+    },
+    {
+      "path": "/zashhita_firmennogo_naimenovanija/",
+      "len": 96
+    }
+  ],
+  "heavy_html_bytes": [
+    {
+      "path": "/portfolio",
+      "bytes": 461894
+    }
+  ]
+}

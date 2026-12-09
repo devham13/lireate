@@ -4853,12 +4853,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div id="myCarousel" class="carousel slide" data-interval="3000" data-ride="carousel" style="margin-top: 20px;">
                         <!-- Carousel items -->
                         <div class="carousel-inner">
-                            <div class="active item" style="background: url(template/img/slider/1.jpg); text-align: center; ">
+                            <div class="active item" style="background: url(/template/img/slider/1.jpg); text-align: center; ">
                                 <div class="block_for_text_slider">
                                     <a href="https://lireate.ru/registraciya_tovarnogo_znaka/"><p>Регистрация товарного знака</p></a>
                                 </div>
                             </div>
-                            <div class="item" style="background: url(template/img/slider/2.jpg); text-align: center; ">
+                            <div class="item" style="background: url(/template/img/slider/2.jpg); text-align: center; ">
                                 <div class="block_for_text_slider">
                                     <a href="http://lireate.ru/findtz"><p>Проверка товарного знака</p></a>
                                 </div>
@@ -4981,12 +4981,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <div id="myCarousel" class="carousel slide" data-interval="3000" data-ride="carousel" style="margin-top: 20px;">
                             <!-- слайды -->
                             <div class="carousel-inner">
-                                <div class="active item" style="background: url(template/img/slider/1.jpg); text-align: center; ">
+                                <div class="active item" style="background: url(/template/img/slider/1.jpg); text-align: center; ">
                                     <div class="block_for_text_slider">
                                         <a href="https://lireate.ru/registraciya_tovarnogo_znaka/"><p>Регистрация товарного знака</p></a>
                                     </div>
                                 </div>
-                                <div class="item" style="background: url(template/img/slider/2.jpg); text-align: center; ">
+                                <div class="item" style="background: url(/template/img/slider/2.jpg); text-align: center; ">
                                     <div class="block_for_text_slider">
                                         <a href="http://lireate.ru/findtz"><p>Проверка товарного знака</p></a>
                                     </div>
@@ -5662,7 +5662,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             left:5px;
             width: 15px;
             height: 11px;
-            background-image: url(template/img/li.svg);
+            background-image: url(/template/img/li.svg);
             background-repeat: no-repeat;
         }
     

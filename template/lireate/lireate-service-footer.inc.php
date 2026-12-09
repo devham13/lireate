@@ -95,7 +95,7 @@ $lx_org_jsonld = [
     <div class="lx-site-footer-nav">
       <a href="/politika_konfidencialnosti">Политика конфиденциальности</a>
       <a href="/private_data">Согласие на обработку персональных данных</a>
-      <a href="/news/">Блог</a>
+      <a href="/news">Блог</a>
       <a class="lx-site-footer-documents-link" href="/docs">Реквизиты</a>
     </div>
     <p class="lx-site-footer-copy">© <?php echo date('Y'); ?> LIREATE</p>

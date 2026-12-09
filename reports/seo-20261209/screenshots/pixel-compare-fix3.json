@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-09T17:07:39.548Z",
+  "thresholdNote": "pass if diff < 0.2% (invisible SEO-only drift)",
+  "pairs": [
+    {
+      "id": "fix3-home-desktop-1440",
+      "width": 1440,
+      "height": 7988,
+      "previewHeight": 7988,
+      "liveHeight": 7988,
+      "diffPixels": 6183,
+      "diffPercent": 0.0538,
+      "diffImage": "reports/seo-20261209/screenshots/fix3-diff-home-desktop-1440.png",
+      "pass": true
+    },
+    {
+      "id": "fix3-home-mobile-390",
+      "width": 390,
+      "height": 13744,
+      "previewHeight": 13744,
+      "liveHeight": 13744,
+      "diffPixels": 1113,
+      "diffPercent": 0.0208,
+      "diffImage": "reports/seo-20261209/screenshots/fix3-diff-home-mobile-390.png",
+      "pass": true
+    },
+    {
+      "id": "fix3-article-desktop-1440",
+      "width": 1440,
+      "height": 7525,
+      "previewHeight": 7525,
+      "liveHeight": 7525,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "diffImage": "reports/seo-20261209/screenshots/fix3-diff-article-desktop-1440.png",
+      "pass": true
+    }
+  ]
+}
