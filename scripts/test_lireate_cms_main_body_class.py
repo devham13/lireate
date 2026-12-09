@@ -92,7 +92,7 @@ class CmsMainBodyClassTests(unittest.TestCase):
         # legacy DB credentials (lines ~4822-4825) replaced by FIXTURE.
         import hashlib
         raw = LIVE_MAIN_FIXTURE.read_bytes()
-        self.assertEqual("17b6c1336d2b400237a42930cb5da3ef", hashlib.md5(raw).hexdigest())
+        self.assertEqual("2708f22c3e4f70dd643a766fb349e35c", hashlib.md5(raw).hexdigest())
         text = raw.decode("utf-8")
         self.assertEqual(6120, text.count("\n") + (0 if text.endswith("\n") else 1))
         for var in ("host", "database", "user", "password"):
