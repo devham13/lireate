@@ -43,12 +43,8 @@ if ($html === false) {
 }
 
 require_once $repo_base . '/data/lireate-seo-output-fixes.inc.php';
-require_once $repo_base . '/data/lireate-seo-home-pr-preview.inc.php';
 if (function_exists('lireate_seo_apply_output_fixes')) {
     $html = lireate_seo_apply_output_fixes($html);
-}
-if (function_exists('lireate_seo_home_pr_preview_apply')) {
-    $html = lireate_seo_home_pr_preview_apply($html);
 }
 
 $base_tag = '<base href="' . htmlspecialchars($origin . '/', ENT_QUOTES, 'UTF-8') . '">';

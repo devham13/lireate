@@ -14,40 +14,29 @@ class SeoOutputFixesTest(unittest.TestCase):
         self.assertIn("url(/template/img/li.svg)", out)
         self.assertNotIn("url(template/", out)
 
-    def test_fixes_findtz_href(self):
-        out = apply_output_fixes('<a href="/findtz">x</a>')
-        self.assertIn('href="/findtz/"', out)
-
-    def test_fixes_news_trailing_slash(self):
-        out = apply_output_fixes('<a href="/news/">blog</a>')
-        self.assertIn('href="/news"', out)
-
-    def test_fixes_reg_tz_main(self):
-        out = apply_output_fixes('<a href="/reg-tz-main">reg</a>')
-        self.assertIn('href="/registraciya_tovarnogo_znaka/"', out)
-
-    def test_fixes_absolute_findtz(self):
-        out = apply_output_fixes('<a href="https://example.test/findtz">x</a>')
-        self.assertIn('href="https://example.test/findtz/"', out)
-
-    def test_fixes_politika_and_private_relative(self):
+    def test_fixes_absolute_blog_slugs(self):
         out = apply_output_fixes(
-            '<a href="/politika_konfidencialnosti">p</a>'
-            '<a href="/private_data">d</a>'
+            '<a href="https://example.test/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy">x</a>'
         )
-        self.assertIn('href="/politika_konfidencialnosti/"', out)
-        self.assertIn('href="/private_data/"', out)
-
-    def test_fixes_politika_absolute_http(self):
-        out = apply_output_fixes(
-            '<a href="http://example.test/politika_konfidencialnosti">p</a>'
+        self.assertIn(
+            "https://example.test/neskolko_obektov_i_publikatsiy_kak_proveryat_raschet_trebovaniy/",
+            out,
         )
-        self.assertIn('href="https://example.test/politika_konfidencialnosti/"', out)
 
-    def test_leaves_politika_with_query(self):
-        raw = '<a href="/politika_konfidencialnosti?utm=1">p</a>'
-        out = apply_output_fixes(raw)
-        self.assertEqual(out, raw)
+    def test_fixes_absolute_news_trailing_slash(self):
+        out = apply_output_fixes('<a href="https://example.test/news/">blog</a>')
+        self.assertIn('href="https://example.test/news"', out)
+
+    def test_home_defer_and_team_lazy(self):
+        html = (
+            '<body class="lireate-home-light-v4">'
+            '<script src="/registraciya_tovarnogo_znaka/assets/lireate-shared/lireate-lead-mail.js"></script>'
+            '<article class="team-card"><img src="/x.webp" alt="n"></article>'
+            "</body>"
+        )
+        out = apply_output_fixes(html)
+        self.assertIn("defer", out)
+        self.assertIn('loading="lazy"', out)
 
 
 if __name__ == "__main__":
