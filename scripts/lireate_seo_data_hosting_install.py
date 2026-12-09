@@ -21,6 +21,7 @@ SEO_FILES = (
     "lireate-seo-page-meta.inc.php",
     "lireate-seo-pre-template.inc.php",
     "lireate-seo-runtime.php",
+    "lireate-seo-output-fixes.inc.php",
     "lireate-seo-schema.inc.php",
     "lireate-seo-audit-meta.json",
     "lireate-seo-cms-overrides.json",

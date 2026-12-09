@@ -295,6 +295,14 @@ if (!function_exists('lireate_seo_ob_filter_html')) {
             }
         }
 
+        $_fixes = dirname(__FILE__) . '/lireate-seo-output-fixes.inc.php';
+        if (is_file($_fixes)) {
+            require_once $_fixes;
+            if (function_exists('lireate_seo_apply_output_fixes')) {
+                $html = lireate_seo_apply_output_fixes($html);
+            }
+        }
+
         return $html;
     }
 }

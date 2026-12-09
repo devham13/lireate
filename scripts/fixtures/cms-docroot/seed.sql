@@ -13,5 +13,5 @@ INSERT INTO reviews (videoUrl, img_link, city, company) VALUES
 
 INSERT INTO news (name, seo_url, full_story, date, category) VALUES
 ('Тестовая статья блога для CI', 'ci_blog_article_fixture',
-'<p>Нейтральный текст для проверки контраста Light V4.</p><h2>Раздел</h2><p>Абзац с <a href=\"/news/\">ссылкой</a>.</p><ul><li>Пункт списка</li></ul>',
+'<style>.offer_block_text li::before{background-image:url(template/img/li.svg);}</style><p>Фикстура SEO audit 09.12: <a href=\"/reg-tz-main\">регистрация</a>, <a href=\"/findtz\">проверка</a>.</p><h2>Раздел</h2><p>Абзац с <a href=\"/news/\">ссылкой в блог</a>.</p><ul class=\"offer_block_text\"><li>Пункт списка</li></ul>',
 '19.10.2026', 9);

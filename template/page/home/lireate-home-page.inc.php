@@ -37,7 +37,7 @@ $lh_preview = defined('LIREATE_HOME_PREVIEW') && LIREATE_HOME_PREVIEW;
       </nav>
       <div class="lh4-subnav-right">
         <a class="lh4-subnav-phone" href="<?php echo lireate_home_h(LIREATE_HOME_PHONE_TEL); ?>" data-lx-ym-goal="klik_po_nomeru_telefona"><?php echo lireate_home_h(LIREATE_HOME_PHONE_DISPLAY); ?></a>
-        <a class="lh4-subnav-cta btn primary" href="#lh4-contact">Оставить заявку</a>
+        <a class="lh4-subnav-cta btn primary" href="#lh4-contact" aria-label="Оставить заявку на консультацию">Оставить заявку</a>
       </div>
     </div>
   </div>
@@ -123,10 +123,10 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
         <p>«Удовлетворить предъявляемые Роспатентом требования — непросто. Подача заявки без помощи специалиста по интеллектуальной собственности может привести к отказу в регистрации»</p>
       </div>
       <div class="service-grid">
-        <article class="service-card reveal"><div class="service-num">01 · Товарный знак</div><h3>Регистрация товарного знака</h3><p>Зарегистрируем Ваш товарный знак не только на территории России, но и во всём мире.</p><a class="link-arrow" href="/registraciya_tovarnogo_znaka/">Подробнее ↗</a></article>
-        <article class="service-card reveal"><div class="service-num">02 · Патенты</div><h3>Патентование решений</h3><p>Поможем Вам получить патент на изобретение, промышленный образец или полезную модель.</p><a class="link-arrow" href="/patent">Подробнее ↗</a></article>
-        <article class="service-card reveal"><div class="service-num">03 · Договоры</div><h3>Договоры и передача прав</h3><p>Подготовим индивидуальный договор для охраны Ваших прав на результат интеллектуальной деятельности.</p><a class="link-arrow" href="/dogovory/">Подробнее ↗</a></article>
-        <article class="service-card reveal"><div class="service-num">04 · Программы ЭВМ</div><h3>Защита программ и интерфейсов</h3><p>Защитим Ваше приложение: программный код, дизайн, интерфейс.</p><a class="link-arrow" href="/registraciya_programm_evm/">Подробнее ↗</a></article>
+        <article class="service-card reveal"><div class="service-num">01 · Товарный знак</div><h3>Регистрация товарного знака</h3><p>Зарегистрируем Ваш товарный знак не только на территории России, но и во всём мире.</p><a class="link-arrow" href="/registraciya_tovarnogo_znaka/" aria-label="Подробнее о регистрации товарного знака">Подробнее ↗</a></article>
+        <article class="service-card reveal"><div class="service-num">02 · Патенты</div><h3>Патентование решений</h3><p>Поможем Вам получить патент на изобретение, промышленный образец или полезную модель.</p><a class="link-arrow" href="/patent" aria-label="Подробнее о патентовании">Подробнее ↗</a></article>
+        <article class="service-card reveal"><div class="service-num">03 · Договоры</div><h3>Договоры и передача прав</h3><p>Подготовим индивидуальный договор для охраны Ваших прав на результат интеллектуальной деятельности.</p><a class="link-arrow" href="/dogovory/" aria-label="Подробнее о договорах и передаче прав">Подробнее ↗</a></article>
+        <article class="service-card reveal"><div class="service-num">04 · Программы ЭВМ</div><h3>Защита программ и интерфейсов</h3><p>Защитим Ваше приложение: программный код, дизайн, интерфейс.</p><a class="link-arrow" href="/registraciya_programm_evm/" aria-label="Подробнее о регистрации программ для ЭВМ">Подробнее ↗</a></article>
       </div>
     </div>
   </section>
@@ -169,7 +169,7 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
         <div class="team-track" id="lh4-team-track" tabindex="0" aria-label="Сотрудники Лирейт — прокрутка стрелками">
           <?php foreach ($lh_team as $member) : ?>
           <article class="team-card" data-group="<?php echo lireate_home_h($member['group']); ?>">
-            <div class="avatar"><img src="<?php echo lireate_home_h($member['photo']); ?>" alt="<?php echo lireate_home_h($member['name']); ?>"></div>
+            <div class="avatar"><img src="<?php echo lireate_home_h($member['photo']); ?>" alt="<?php echo lireate_home_h($member['name']); ?>" width="<?php echo (int) (isset($member['photo_width']) ? $member['photo_width'] : 350); ?>" height="<?php echo (int) (isset($member['photo_height']) ? $member['photo_height'] : 525); ?>" loading="lazy" decoding="async"></div>
             <h3><?php echo lireate_home_h($member['name']); ?></h3>
             <p><?php echo lireate_home_h($member['role']); ?></p>
             <span class="team-tag"><?php echo lireate_home_h($member['tag']); ?></span>
@@ -187,9 +187,9 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
         <p>Мы ежедневно регистрируем товарные знаки, защищаем авторские права, получаем патенты и консультируем.</p>
       </div>
       <div class="case-grid">
-        <article class="case-card reveal"><span class="pill">Товарные знаки</span><h3>Работы бюро</h3><p>Примеры работ Лирейт по регистрации и защите интеллектуальной собственности.</p><a class="link-arrow" href="/portfolio">Портфолио ↗</a></article>
-        <article class="case-card reveal"><span class="pill">Патенты</span><h3>Отзывы клиентов</h3><p>Что говорят клиенты о работе с бюро.</p><a class="link-arrow" href="/reviews">Отзывы ↗</a></article>
-        <article class="case-card reveal"><span class="pill">Экспертный блог</span><h3>Разборы и инструкции</h3><p>Бесплатные решения: как зарегистрировать товарный знак, получить патент, провести проверку торговой марки.</p><a class="link-arrow" href="/news/">Перейти в блог ↗</a></article>
+        <article class="case-card reveal"><span class="pill">Товарные знаки</span><h3>Работы бюро</h3><p>Примеры работ Лирейт по регистрации и защите интеллектуальной собственности.</p><a class="link-arrow" href="/portfolio" aria-label="Открыть портфолио работ бюро">Портфолио ↗</a></article>
+        <article class="case-card reveal"><span class="pill">Патенты</span><h3>Отзывы клиентов</h3><p>Что говорят клиенты о работе с бюро.</p><a class="link-arrow" href="/reviews" aria-label="Открыть видеоотзывы клиентов">Отзывы ↗</a></article>
+        <article class="case-card reveal"><span class="pill">Экспертный блог</span><h3>Разборы и инструкции</h3><p>Бесплатные решения: как зарегистрировать товарный знак, получить патент, провести проверку торговой марки.</p><a class="link-arrow" href="/news" aria-label="Перейти в блог Лирейт">Перейти в блог ↗</a></article>
       </div>
     </div>
   </section>
@@ -272,7 +272,7 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
     <div class="wrap">
       <div class="section-head reveal"><h2>Частые <span class="brand-highlight">вопросы</span></h2></div>
       <div class="faq-list">
-        <details class="faq-item reveal"><summary>С чего начать регистрацию товарного знака? <span aria-hidden="true">+</span></summary><div class="faq-answer">Начните с <a href="/findtz">проверки товарного знака</a> или консультации специалиста.</div></details>
+        <details class="faq-item reveal"><summary>С чего начать регистрацию товарного знака? <span aria-hidden="true">+</span></summary><div class="faq-answer">Начните с <a href="/findtz/">проверки товарного знака</a> или консультации специалиста.</div></details>
         <details class="faq-item reveal"><summary>Можно ли запатентовать изобретение или полезную модель? <span aria-hidden="true">+</span></summary><div class="faq-answer">Да, Лирейт занимается патентованием технических решений. <a href="/patent">Подробнее о патентах ↗</a></div></details>
         <details class="faq-item reveal"><summary>Помогаете ли вы с программами ЭВМ? <span aria-hidden="true">+</span></summary><div class="faq-answer">Лирейт оказывает услуги по правовой защите программного кода и интерфейсов. <a href="/registraciya_programm_evm/">Посмотреть услугу ↗</a></div></details>
         <details class="faq-item reveal"><summary>Как получить консультацию? <span aria-hidden="true">+</span></summary><div class="faq-answer">Свяжитесь с командой по телефону <?php echo lireate_home_h(LIREATE_HOME_PHONE_DISPLAY); ?> или <a href="<?php echo lireate_home_h(LIREATE_HOME_TELEGRAM_URL); ?>" target="_blank" rel="noopener noreferrer">в Telegram</a>.</div></details>
@@ -287,9 +287,9 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
         <p>В блоге мы публикуем полезные материалы, делимся решениями — это ценно. Нам не импонируют агрессивные продажи, безумные триггеры и надоедливые звонки.</p>
       </div>
       <div class="blog-grid">
-        <article class="blog-card reveal"><div class="num">Материал 01</div><h3>Иск о нарушении товарного знака: требования и доказательства</h3><p>Практические вопросы по защите товарного знака.</p><a class="link-arrow" href="/isk_o_narushenii_tovarnogo_znaka_trebovaniya_i_dokazatelstva">Открыть ↗</a></article>
-        <article class="blog-card reveal"><div class="num">Материал 02</div><h3>Компенсация за товарный знак: расчет и доказательства</h3><p>Разбор вопросов, связанных с компенсацией.</p><a class="link-arrow" href="/kompensatsiya_za_narushenie_tovarnogo_znaka_raschet_i_dokazatelstva/">Открыть ↗</a></article>
-        <article class="blog-card reveal"><div class="num">Материал 03</div><h3>Как обжаловать решение Роспатента в СИП</h3><p>Материал для тех, кто столкнулся с отказом.</p><a class="link-arrow" href="/kak_obzhalovat_reshenie_rospatenta_v_sude_po_intellektualnym_pravam">Открыть ↗</a></article>
+        <article class="blog-card reveal"><div class="num">Материал 01</div><h3>Иск о нарушении товарного знака: требования и доказательства</h3><p>Практические вопросы по защите товарного знака.</p><a class="link-arrow" href="/isk_o_narushenii_tovarnogo_znaka_trebovaniya_i_dokazatelstva/" aria-label="Читать: иск о нарушении товарного знака">Открыть ↗</a></article>
+        <article class="blog-card reveal"><div class="num">Материал 02</div><h3>Компенсация за товарный знак: расчет и доказательства</h3><p>Разбор вопросов, связанных с компенсацией.</p><a class="link-arrow" href="/kompensatsiya_za_narushenie_tovarnogo_znaka_raschet_i_dokazatelstva/" aria-label="Читать: компенсация за товарный знак">Открыть ↗</a></article>
+        <article class="blog-card reveal"><div class="num">Материал 03</div><h3>Как обжаловать решение Роспатента в СИП</h3><p>Материал для тех, кто столкнулся с отказом.</p><a class="link-arrow" href="/kak_obzhalovat_reshenie_rospatenta_v_sude_po_intellektualnym_pravam/" aria-label="Читать: обжалование решения Роспатента в СИП">Открыть ↗</a></article>
       </div>
     </div>
   </section>
@@ -342,6 +342,12 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
   </section>
 </main>
 </div>
+<?php
+$lh_schema_faq = __DIR__ . '/lireate-home-faq-howto-schema.inc.php';
+if (is_file($lh_schema_faq)) {
+    require $lh_schema_faq;
+}
+?>
 
 <script>window.lireateHomeProcessStages=<?php echo json_encode($lh_stages, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;</script>
 <script>
@@ -349,5 +355,5 @@ lireate_lh4_render_mobile_anchors($lh4_home_anchors);
 </script>
 <?php if (!$lh_preview) : ?>
 <script>window.lireateMailSpamGuard=<?php echo json_encode($lh_spam_guard); ?>;</script>
-<script src="/registraciya_tovarnogo_znaka/assets/lireate-shared/lireate-lead-mail.js"></script>
+<script defer src="/registraciya_tovarnogo_znaka/assets/lireate-shared/lireate-lead-mail.js"></script>
 <?php endif; ?>

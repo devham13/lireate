@@ -10,7 +10,7 @@
     <div class="leftSideTitle">Услуги</div>
     <div class="leftSideNaviButton js-question">Товарный знак <div class="leftSideArrow"></div></div>
     <div class="js-answer">
-      <a href="/findtz" class="leftSideNaviInSection">Проверка товарного знака</a>
+      <a href="/findtz/" class="leftSideNaviInSection">Проверка товарного знака</a>
       <a href="/registraciya_tovarnogo_znaka/" class="leftSideNaviInSection">Регистрация товарного знака</a>
       <a href="/prodlenie_tovarnogo_znaka/" class="leftSideNaviInSection">Продление товарного знака</a>
     </div>
