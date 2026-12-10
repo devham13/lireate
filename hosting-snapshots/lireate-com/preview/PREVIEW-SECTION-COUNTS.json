@@ -1,0 +1,35 @@
+{
+  "note": "Default preview (no MySQL). portfolio_marks: 0 on / and /en/ (main-site portfolio2 unchanged); on prod both use MySQL trademarks. Optional LIREATE_EN_PREVIEW_PORTFOLIO_FIXTURE=1 fills /en/ only for demo screenshots.",
+  "default_preview_parity": {
+    "ru": {
+      "hero_h1": 1,
+      "pricing": 5,
+      "review_cards": 26,
+      "review_imgs": 26,
+      "cases": 6,
+      "team_slides": 13,
+      "team_img": 13,
+      "portfolio_marks": 0,
+      "rutube": 6,
+      "about_docs": 5,
+      "footer_legal": 2,
+      "popup_msgs": 3,
+      "portfolio_logos": 23
+    },
+    "en": {
+      "hero_h1": 1,
+      "pricing": 5,
+      "review_cards": 26,
+      "review_imgs": 26,
+      "cases": 6,
+      "team_slides": 13,
+      "team_img": 13,
+      "portfolio_marks": 0,
+      "rutube": 6,
+      "about_docs": 5,
+      "footer_legal": 2,
+      "popup_msgs": 3,
+      "portfolio_logos": 23
+    }
+  }
+}

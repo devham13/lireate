@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /en/
+
+    # Static assets under /en/pages, /en/inc, … map to the main install (no duplicate files).
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(pages|inc|template|favicon\.ico|favicon\.svg)(/.*)?$ /$1$2 [L]
+</IfModule>
