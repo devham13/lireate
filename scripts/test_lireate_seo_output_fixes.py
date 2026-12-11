@@ -50,6 +50,16 @@ class SeoOutputFixesTest(unittest.TestCase):
         self.assertEqual(out.count("</footer>"), 1)
         self.assertIn("lx-site-footer", out)
 
+    def test_blog_article_injects_footer_tail_style(self):
+        html = (
+            '<body class="lireate-legacy-article-lu">'
+            '<section id="articleBox"><footer class="lx-site-footer"></footer></section>'
+            "</body>"
+        )
+        out = apply_output_fixes(html)
+        self.assertIn('id="lireate-blog-article-footer-tail"', out)
+        self.assertIn("padding-bottom:0!important", out)
+
     def test_news_list_not_stripped_without_article_marker(self):
         legacy = (
             '<footer class=""><div class="topLine"></div>'
