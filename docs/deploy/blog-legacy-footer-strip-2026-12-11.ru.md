@@ -13,8 +13,9 @@
 ## Файлы на хостинг
 
 - `data/lireate-seo-output-fixes.inc.php` → тот же путь в каталоге `data/` на хостинге
+- `template/css/lireate-cms-pages-light-v4.css` → тот же путь (подстраховка: `lireate-legacy-article-lu` не попадал под hide для `lireate-blog-body`)
 
-Зависимость: на проде уже должен подключаться `data/lireate-seo-runtime.php` (как для SEO-фильтра главной).
+Зависимость: на проде уже должен подключаться `data/lireate-seo-runtime.php` (как для SEO-фильтра главной). Основное исправление — вырезание legacy footer в output filter; CSS скрывает полосу, если filter ещё не задеплоен.
 
 ## Gate MD5
 

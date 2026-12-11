@@ -323,7 +323,9 @@ body.lireate-theme-light-v4 .lireate-team-wrap::after {
 }
 body.lireate-about-body.lireate-theme-light-v4:has(.lireate-about-page) footer:not(.lx-site-footer),
 body.lireate-team-body.lireate-theme-light-v4 footer:not(.lx-site-footer),
-body.lireate-blog-body.lireate-theme-light-v4 footer:not(.lx-site-footer) {
+body.lireate-blog-body.lireate-theme-light-v4 footer:not(.lx-site-footer),
+body.lireate-legacy-article-lu.lireate-theme-light-v4 footer:not(.lx-site-footer),
+body.lireate-legacy-article-lu.lireate-cms-page-dark footer:not(.lx-site-footer) {
   display: none !important;
 }
 body.lireate-theme-light-v4 label.lx-consent {
