@@ -202,6 +202,47 @@ def _fix_home_enhancements(html):
     return html
 
 
+def _strip_blog_legacy_policy_footer(html):
+    if not html or "lx-site-footer" not in html:
+        return html
+    is_article = (
+        "lireate-legacy-article-lu" in html
+        or "lireate-blog-body" in html
+        or 'id="articleBox"' in html
+    )
+    if not is_article:
+        return html
+    pos = 0
+    length = len(html)
+    while pos < length:
+        start = html.lower().find("<footer", pos)
+        if start < 0:
+            break
+        gt = html.find(">", start)
+        if gt < 0:
+            break
+        open_tag = html[start : gt + 1]
+        if "lx-site-footer" in open_tag.lower():
+            pos = gt + 1
+            continue
+        end = html.lower().find("</footer>", gt)
+        if end < 0:
+            break
+        end += 9
+        block = html[start:end]
+        legacy = (
+            "topLine" in block
+            and "paddingSection" in block
+            and ("private_data" in block or "politika_konfidencialnosti" in block)
+        )
+        if legacy:
+            html = html[:start] + html[end:]
+            length = len(html)
+            continue
+        pos = end
+    return html
+
+
 def apply_output_fixes(html):
     if not html:
         return html
@@ -212,4 +253,5 @@ def apply_output_fixes(html):
     for pattern, repl in ABS_SLUG_RES:
         html = pattern.sub(repl, html)
     html = _fix_home_enhancements(html)
+    html = _strip_blog_legacy_policy_footer(html)
     return html
