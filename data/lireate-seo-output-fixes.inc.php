@@ -325,6 +325,62 @@ if (!function_exists('lireate_seo_output_fix_home_page_enhancements')) {
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_blog_article_strip_legacy_footer')) {
+    /**
+     * Статьи блога: после lx-site-footer остаётся template/parts/footer.php (topLine + 2 ссылки).
+     * Удаляем только этот блок; политика/согласие уже в тёмном подвале. Без regex по всей странице.
+     */
+    function lireate_seo_output_fix_blog_article_strip_legacy_footer($html)
+    {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+        if (strpos($html, 'lx-site-footer') === false) {
+            return $html;
+        }
+        $is_article = (strpos($html, 'lireate-legacy-article-lu') !== false)
+            || (strpos($html, 'lireate-blog-body') !== false)
+            || (strpos($html, 'id="articleBox"') !== false);
+        if (!$is_article) {
+            return $html;
+        }
+        $pos = 0;
+        $len = strlen($html);
+        while ($pos < $len) {
+            $start = stripos($html, '<footer', $pos);
+            if ($start === false) {
+                break;
+            }
+            $gt = strpos($html, '>', $start);
+            if ($gt === false) {
+                break;
+            }
+            $open_tag = substr($html, $start, $gt - $start + 1);
+            if (stripos($open_tag, 'lx-site-footer') !== false) {
+                $pos = $gt + 1;
+                continue;
+            }
+            $end = stripos($html, '</footer>', $gt);
+            if ($end === false) {
+                break;
+            }
+            $end += 9;
+            $block = substr($html, $start, $end - $start);
+            $is_legacy_policy = (strpos($block, 'topLine') !== false)
+                && (strpos($block, 'paddingSection') !== false)
+                && (strpos($block, 'private_data') !== false
+                    || strpos($block, 'politika_konfidencialnosti') !== false);
+            if ($is_legacy_policy) {
+                $html = substr($html, 0, $start) . substr($html, $end);
+                $len = strlen($html);
+                continue;
+            }
+            $pos = $end;
+        }
+        return $html;
+    }
+}
+
 if (!function_exists('lireate_seo_apply_output_fixes')) {
     function lireate_seo_apply_output_fixes($html)
     {
@@ -334,6 +390,7 @@ if (!function_exists('lireate_seo_apply_output_fixes')) {
         $html = lireate_seo_output_fix_relative_template_urls($html);
         $html = lireate_seo_output_fix_internal_hrefs($html);
         $html = lireate_seo_output_fix_home_page_enhancements($html);
+        $html = lireate_seo_output_fix_blog_article_strip_legacy_footer($html);
         return $html;
     }
 }

@@ -27,6 +27,39 @@ class SeoOutputFixesTest(unittest.TestCase):
         out = apply_output_fixes('<a href="https://example.test/news/">blog</a>')
         self.assertIn('href="https://example.test/news"', out)
 
+    def test_blog_article_strips_legacy_policy_footer(self):
+        legacy = (
+            '<footer class="">'
+            '<div class="topLine"></div>'
+            '<div class="flex paddingSection">'
+            '<a href="/private_data/">Согласие</a>'
+            '<a href="/politika_konfidencialnosti/">Политика</a>'
+            "</div></footer>"
+        )
+        html = (
+            '<body class="lireate-legacy-article-lu">'
+            '<footer class="lx-site-footer" role="contentinfo">'
+            '<div class="lx-site-footer-nav">'
+            '<a href="/private_data">Согласие</a>'
+            "</div></footer>"
+            + legacy
+            + "</body>"
+        )
+        out = apply_output_fixes(html)
+        self.assertNotIn("topLine", out)
+        self.assertEqual(out.count("</footer>"), 1)
+        self.assertIn("lx-site-footer", out)
+
+    def test_news_list_not_stripped_without_article_marker(self):
+        legacy = (
+            '<footer class=""><div class="topLine"></div>'
+            '<div class="flex paddingSection">'
+            '<a href="/private_data/">Согласие</a></div></footer>'
+        )
+        html = '<body class="cms-default">' + '<footer class="lx-site-footer"></footer>' + legacy
+        out = apply_output_fixes(html)
+        self.assertIn("topLine", out)
+
     def test_home_defer_and_team_lazy(self):
         html = (
             '<body class="lireate-home-light-v4">'
