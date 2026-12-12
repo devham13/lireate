@@ -61,7 +61,6 @@ body.registraciya-landing-body .lx-reviews-rail {
     padding-right: 16px;
   }
 }
-.registraciya-tovarnogo-znaka-page .lx-hero--landing .lx-hero-mini,
 .registraciya-tovarnogo-znaka-page .lx-hero--landing .lx-tags {
   display: none;
 }
@@ -426,4 +425,147 @@ body.registraciya-landing-body .lx-reviews-rail-viewport {
 }
 body.registraciya-landing-body .lx-review-frame {
   scroll-snap-align: start;
+}
+
+/* --- Hero conversion: цена, срок, форма, телефон в шапке (mobile) --- */
+body.registraciya-landing-body .lx-hero-offer-kicker {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(58, 134, 255, 0.28);
+  background: #f3f8ff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #1f212c;
+  max-width: 40rem;
+}
+body.registraciya-landing-body .lx-hero-offer-kicker strong {
+  color: #e32020;
+  font-weight: 800;
+}
+body.registraciya-landing-body .lx-hero-offer-term {
+  font-weight: 600;
+  color: #2d4764;
+}
+body.registraciya-landing-body .lx-hero-lead-wrap {
+  margin: 0 0 14px;
+  max-width: 40rem;
+}
+body.registraciya-landing-body .lx-lead-form--hero {
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 33, 44, 0.12);
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(16, 22, 48, 0.06);
+}
+body.registraciya-landing-body .lx-hero-lead-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f212c;
+}
+body.registraciya-landing-body .lx-hero-lead-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+body.registraciya-landing-body .lx-hero-lead-row input[type="tel"] {
+  flex: 1 1 160px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #c9d6ea;
+  font-size: 16px;
+}
+body.registraciya-landing-body .lx-hero-lead-submit {
+  flex: 1 1 auto;
+  min-height: 44px;
+  white-space: nowrap;
+}
+body.registraciya-landing-body .lx-lead-form--hero .lx-consent {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+body.registraciya-landing-body .lx-hero-cta-row--secondary {
+  margin-bottom: 10px;
+}
+body.registraciya-landing-body .lx-hero-cta-row--secondary .lx-btn-ghost {
+  font-size: 13px;
+  padding: 8px 12px;
+  min-height: 40px;
+}
+body.registraciya-landing-body .lx-nav-tel--mob-only {
+  display: none;
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #1f212c;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #c9d6ea;
+  background: #fff;
+}
+body.registraciya-landing-body .lx-nav-tel--mob-only:hover {
+  border-color: #3a86ff;
+  color: #0a3d91;
+}
+body.registraciya-landing-body .lx-hero-secondary--mob {
+  display: none;
+}
+@media (max-width: 960px) {
+  body.registraciya-landing-body.registraciya-pilot-v2 .lx-hero--landing-v2 .lx-hero-mini {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+  }
+  body.registraciya-landing-body .lx-hero-secondary--mob {
+    display: flex;
+    width: 100%;
+    margin: 4px 0 10px;
+  }
+  body.registraciya-landing-body .lx-pilot-contact-chip--phone-lg {
+    width: 100%;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  body.registraciya-landing-body .lx-nav-tel--mob-only {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  body.registraciya-landing-body .lx-nav-pill .lx-logo {
+    font-size: 15px;
+  }
+  body.registraciya-landing-body .lx-nav-pill .lx-nav-cta {
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 11px;
+  }
+  body.registraciya-landing-body .lx-hero--landing-v2 {
+    padding-bottom: 96px;
+  }
+  body.registraciya-landing-body .lx-hero-lead-row {
+    flex-direction: column;
+  }
+  body.registraciya-landing-body .lx-hero-lead-submit {
+    width: 100%;
+  }
+}
+@media (min-width: 961px) {
+  body.registraciya-landing-body .lx-hero-offer-kicker {
+    font-size: 16px;
+  }
 }

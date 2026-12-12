@@ -117,7 +117,8 @@ $schema_graph = [
       <a href="#faq">FAQ</a>
       <a href="#contact">Заявка</a>
     </nav>
-    <a class="lx-btn lx-btn-primary" href="#contact">Консультация</a>
+    <a class="lx-nav-tel lx-nav-tel--mob-only" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>" data-lx-ym-goal="klik_po_nomeru_telefona"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
+    <a class="lx-btn lx-btn-primary lx-nav-cta" href="#contact">Консультация</a>
   </header>
 </div>
 
@@ -130,13 +131,21 @@ $schema_graph = [
     <h1>Регистрация товарного знака <em>под ключ</em> в Роспатенте</h1>
     <p class="lx-hero-lead">Проверим название или логотип, подберём классы МКТУ и доведём заявку до решения Роспатента — с прозрачной сметой пошлин и сопровождения.</p>
     <p class="lx-hero-trust-line">Проверка по реестру до подачи · Смета: пошлины и сопровождение отдельно · Решение принимает Роспатент</p>
-    <div class="lx-hero-cta-row">
-      <a class="lx-btn lx-btn-primary" href="#contact" data-lx-tz-form-open="hero_primary">Получить расчёт стоимости</a>
+    <p class="lx-hero-offer-kicker" aria-label="Ориентир по стоимости и сроку">
+      <span class="lx-hero-offer-price"><strong>под ключ</strong> · госпошлины от <strong>35 000 ₽</strong> (1 класс)</span>
+      <span class="lx-hero-offer-term">Срок — <strong>от 1 месяца</strong></span>
+    </p>
+    <?php include __DIR__ . '/blocks/lireate-hero-lead-form.inc.php'; ?>
+    <div class="lx-hero-cta-row lx-hero-cta-row--secondary">
+      <a class="lx-btn lx-btn-ghost" href="#contact" data-lx-tz-form-open="hero_primary">Подробная заявка внизу страницы</a>
+    </div>
+    <div class="lx-hero-secondary lx-hero-secondary--mob" aria-label="Позвонить LIREATE">
+      <a class="lx-pilot-contact-chip lx-pilot-contact-chip--phone lx-pilot-contact-chip--phone-lg" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>" data-lx-ym-goal="klik_po_nomeru_telefona"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
     </div>
     <div class="lx-hero-secondary lx-hero-secondary--desk" aria-label="Связаться с LIREATE">
       <a class="lx-pilot-contact-chip" id="hero-telegram" href="<?php echo htmlspecialchars($lx_hero_tg_href, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram" data-lx-tz-messenger="telegram" data-lx-tz-placement="hero" data-lx-ym-goal="perehod_v_telegramm"><span>Telegram</span></a>
       <a class="lx-pilot-contact-chip" id="hero-whatsapp" href="<?php echo htmlspecialchars($lx_hero_wa_href, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="whatsapp" data-lx-tz-messenger="whatsapp" data-lx-tz-placement="hero" data-lx-ym-goal="perehod_v_messendzher"><span>WhatsApp</span></a>
-      <a class="lx-pilot-contact-chip lx-pilot-contact-chip--phone" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
+      <a class="lx-pilot-contact-chip lx-pilot-contact-chip--phone" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>" data-lx-ym-goal="klik_po_nomeru_telefona"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
       <a class="lx-pilot-contact-chip" id="hero-max" href="<?php echo htmlspecialchars(defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max" data-lx-tz-messenger="max" data-lx-tz-placement="hero" data-lx-ym-goal="perehod_v_messendzher"><span>MAX</span></a>
     </div>
     <p class="lx-hero-caption">Пришлите название бренда и кратко опишите товары или услуги — в смете отдельно покажем пошлины и сопровождение.</p>

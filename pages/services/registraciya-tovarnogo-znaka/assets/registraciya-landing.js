@@ -185,17 +185,58 @@
     });
   }
 
-  function initLandingLeadForm() {
-    var form = document.getElementById('lireate-lead-form');
-    if (!form || form.getAttribute('data-lx-lead-handler') !== 'landing') {
+  function bindPhoneMask(input) {
+    if (!input || input.getAttribute('data-lx-phone-mask') === '1') {
       return;
     }
-    var phoneEl = document.getElementById('lf-phone');
-    var nameEl = document.getElementById('lf-name');
-    var consent = document.getElementById('lf-consent');
-    var okEl = document.getElementById('lf-success');
-    var errEl = document.getElementById('lf-error');
-    var submitBtn = form.querySelector('.lx-form-submit');
+    input.setAttribute('data-lx-phone-mask', '1');
+    input.addEventListener('input', function () {
+      var digits = (input.value || '').replace(/\D/g, '');
+      if (digits.charAt(0) === '8') {
+        digits = '7' + digits.slice(1);
+      }
+      if (digits && digits.charAt(0) !== '7') {
+        digits = '7' + digits;
+      }
+      digits = digits.slice(0, 11);
+      var out = '';
+      if (digits.length > 0) {
+        out = '+7';
+      }
+      if (digits.length > 1) {
+        out += ' (' + digits.slice(1, 4);
+      }
+      if (digits.length >= 4) {
+        out += ') ' + digits.slice(4, 7);
+      }
+      if (digits.length >= 7) {
+        out += '-' + digits.slice(7, 9);
+      }
+      if (digits.length >= 9) {
+        out += '-' + digits.slice(9, 11);
+      }
+      input.value = out;
+    });
+  }
+
+  function initLandingLeadForm() {
+    var forms = document.querySelectorAll('form[data-lx-lead-handler="landing"]');
+    for (var f = 0; f < forms.length; f++) {
+      attachLandingLeadForm(forms[f]);
+    }
+  }
+
+  function attachLandingLeadForm(form) {
+    if (!form) {
+      return;
+    }
+    var phoneEl = form.querySelector('input[name="tel"]');
+    var nameEl = form.querySelector('input[name="name"]');
+    var consent = form.querySelector('input[name="consent_request"]');
+    var okEl = form.querySelector('.lx-form-success');
+    var errEl = form.querySelector('.lx-form-error');
+    var submitBtn = form.querySelector('.lx-form-submit, .lx-hero-lead-submit');
+    bindPhoneMask(phoneEl);
     var successText =
       form.getAttribute('data-lx-success-text') ||
       'Заявка принята. Специалист свяжется с вами, чтобы уточнить детали для расчёта';
