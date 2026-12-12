@@ -295,6 +295,53 @@ if (!function_exists('lireate_seo_output_fix_home_schema_from_dom')) {
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_home_business_profile_is_request')) {
+    function lireate_seo_output_fix_home_business_profile_is_request($html)
+    {
+        $path = '/';
+        if (function_exists('lireate_seo_request_path')) {
+            $path = lireate_seo_request_path();
+        } elseif (isset($_SERVER['REQUEST_URI'])) {
+            $parsed = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+            if ($parsed !== false && $parsed !== null && $parsed !== '') {
+                $path = $parsed;
+            }
+        }
+        if ($path === '/') {
+            return true;
+        }
+        if (strcasecmp($path, '/index.php') === 0) {
+            return (strpos($html, 'lireate-home-light-v4') !== false)
+                || (strpos($html, 'lh4-team-track') !== false);
+        }
+        return false;
+    }
+}
+
+if (!function_exists('lireate_seo_output_fix_home_business_profile_verification')) {
+    /**
+     * Главная (/ и /index.php с разметкой home): meta business-profile-verification сразу после <head>.
+     */
+    function lireate_seo_output_fix_home_business_profile_verification($html)
+    {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+        if (stripos($html, 'name="business-profile-verification"') !== false) {
+            return $html;
+        }
+        if (!lireate_seo_output_fix_home_business_profile_is_request($html)) {
+            return $html;
+        }
+        $tag = '<meta name="business-profile-verification" content="oZqxMHDfoR-Sht6vXI_hBCicBfcISCc8Xk5Lxu97i24">';
+        if (!preg_match('/<head\\b[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE)) {
+            return $html;
+        }
+        $insert_at = $m[0][1] + strlen($m[0][0]);
+        return substr($html, 0, $insert_at) . "\n" . $tag . substr($html, $insert_at);
+    }
+}
+
 if (!function_exists('lireate_seo_output_fix_home_page_enhancements')) {
     function lireate_seo_output_fix_home_page_enhancements($html)
     {
@@ -422,6 +469,7 @@ if (!function_exists('lireate_seo_apply_output_fixes')) {
         }
         $html = lireate_seo_output_fix_relative_template_urls($html);
         $html = lireate_seo_output_fix_internal_hrefs($html);
+        $html = lireate_seo_output_fix_home_business_profile_verification($html);
         $html = lireate_seo_output_fix_home_page_enhancements($html);
         $html = lireate_seo_output_fix_blog_article_strip_legacy_footer($html);
         $html = lireate_seo_output_fix_blog_article_trim_footer_tail($html);

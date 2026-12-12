@@ -3,6 +3,7 @@
 from __future__ import print_function
 
 import json
+import os
 import re
 
 TEMPLATE_URL_FIX_RE = re.compile(r"url\(\s*([\"']?)template/", re.IGNORECASE)
@@ -243,6 +244,33 @@ def _strip_blog_legacy_policy_footer(html):
     return html
 
 
+HOME_BIZ_META_TAG = (
+    '<meta name="business-profile-verification" content="oZqxMHDfoR-Sht6vXI_hBCicBfcISCc8Xk5Lxu97i24">'
+)
+
+
+def _home_business_profile_is_request(html):
+    uri = os.environ.get("REQUEST_URI", "/")
+    path = uri.split("?", 1)[0] or "/"
+    if path == "/":
+        return True
+    if path.lower() == "/index.php":
+        return "lireate-home-light-v4" in html or "lh4-team-track" in html
+    return False
+
+
+def _home_business_profile_verification(html):
+    if not html or 'name="business-profile-verification"' in html.lower():
+        return html
+    if not _home_business_profile_is_request(html):
+        return html
+    match = re.search(r"<head\b[^>]*>", html, re.I)
+    if not match:
+        return html
+    pos = match.end()
+    return html[:pos] + "\n" + HOME_BIZ_META_TAG + html[pos:]
+
+
 def _trim_blog_article_footer_tail(html):
     if not html or "lireate-legacy-article-lu" not in html or "lx-site-footer" not in html:
         return html
@@ -268,6 +296,7 @@ def apply_output_fixes(html):
         html = html.replace(old, new)
     for pattern, repl in ABS_SLUG_RES:
         html = pattern.sub(repl, html)
+    html = _home_business_profile_verification(html)
     html = _fix_home_enhancements(html)
     html = _strip_blog_legacy_policy_footer(html)
     html = _trim_blog_article_footer_tail(html)
