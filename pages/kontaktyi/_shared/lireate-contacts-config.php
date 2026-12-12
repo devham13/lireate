@@ -40,7 +40,7 @@ if (!defined('LIREATE_CONTACTS_ASSETS_BASE')) {
 }
 
 if (!defined('LIREATE_CONTACTS_TEMPLATE_VERSION')) {
-    define('LIREATE_CONTACTS_TEMPLATE_VERSION', '20261208-homefindtz1');
+    define('LIREATE_CONTACTS_TEMPLATE_VERSION', '20261208-homefooter2');
 }
 
 if (!defined('LIREATE_CONTACTS_METRIKA_ID')) {
