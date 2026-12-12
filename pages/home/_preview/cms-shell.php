@@ -93,6 +93,9 @@ if (function_exists('lireate_cms_sitewide_footer_render')) {
         include $footer;
     }
 }
+if (defined('LIREATE_HOME_PREVIEW') && LIREATE_HOME_PREVIEW) {
+    require __DIR__ . '/modal-form-qa.inc.php';
+}
 ?>
 </body>
 </html>

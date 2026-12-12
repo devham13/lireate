@@ -55,24 +55,33 @@ $lh4_home_anchors = array(
 lireate_lh4_render_mobile_anchors($lh4_home_anchors);
 ?>
 
-  <section class="hero">
+  <section class="hero lh4-hero-tm" id="lh4-hero-tm">
     <div class="wrap hero-grid">
       <div class="reveal">
-        <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Интеллектуальная собственность · товарные знаки · патенты · авторское право</div>
-        <h1 class="lh4-seo-h1">Патентное бюро «<span class="lh4-brand-red">Лирейт</span>»</h1>
-        <p class="lh4-hero-subtitle">Регистрация и защита интеллектуальной собственности</p>
-        <p class="lead lh4-answer-intro" id="answer-intro">LIREATE — патентное бюро в Казани: регистрируем и защищаем товарные знаки, патенты и программы для ЭВМ, сопровождаем договоры по интеллектуальной собственности. Бесплатно подскажем, какой способ защиты подходит под ваш бренд, реальные сроки Роспатента и возможные риски до подачи заявки.</p>
+        <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> LIREATE · товарные знаки · под ключ</div>
+        <h1 class="lh4-seo-h1">Регистрация товарного знака <span class="lh4-brand-red">под ключ</span> в Роспатенте</h1>
+        <p class="lh4-hero-subtitle">Патентное бюро «Лирейт» · сопровождаем заявку до решения Роспатента</p>
+        <p class="lead lh4-answer-intro" id="answer-intro">Проверим название или логотип, подберём классы МКТУ и доведём заявку до решения Роспатента — с прозрачной сметой: госпошлины и сопровождение LIREATE отдельными строками, как на <a href="/registraciya_tovarnogo_znaka/">странице услуги</a>.</p>
+        <div class="lh4-hero-price" aria-label="Ориентир по госпошлинам Роспатента">
+          <p class="lh4-hero-price-label">Госпошлины за базовый цикл (1 класс МКТУ, до 10 позиций)</p>
+          <p class="lh4-hero-price-value">от <?php echo lireate_home_h(LIREATE_HOME_TM_DUES_FROM_DISPLAY); ?></p>
+          <p class="lh4-hero-price-note">Сумма с&nbsp;таблицы Роспатента на <a href="/registraciya_tovarnogo_znaka/#pricing-brief">странице регистрации</a>. Вознаграждение LIREATE за сопровождение «под ключ» — в смете после проверки знака.</p>
+        </div>
         <ul class="hero-bullets">
-          <li><i>✓</i><span>бесплатная консультация</span></li>
-          <li><i>✓</i><span>говорим только о реальных возможностях и сроках — никаких ложных обещаний</span></li>
-          <li><i>✓</i><span>работаем с финансовой гарантией</span></li>
+          <li><i>✓</i><span>проверка по реестру до подачи</span></li>
+          <li><i>✓</i><span>пошлины и сопровождение — отдельно в договоре</span></li>
+          <li><i>✓</i><span>решение принимает Роспатент, без обещаний «100% регистрации»</span></li>
         </ul>
+        <div class="lh4-hero-primary-actions" aria-label="Заявка и телефон">
+          <div class="btn primary js-modal-form lh4-hero-lead-cta" role="button" tabindex="0" data-toggle="modal" data-frm="name,tel" data-mtitle="Оставьте заявку и мы свяжемся с вами в ближайшее время" data-tomail="Регистрация товарного знака под ключ (главная)" data-success="Мы перезвоним Вам в ближайшее время." data-btn="Отправить заявку">Оставить заявку</div>
+          <a class="btn soft lh4-hero-phone" href="<?php echo lireate_home_h(LIREATE_HOME_PHONE_TEL); ?>" data-lx-ym-goal="klik_po_nomeru_telefona"><?php echo lireate_home_h(LIREATE_HOME_PHONE_DISPLAY); ?></a>
+        </div>
         <div class="hero-actions lh4-hero-messengers" aria-label="Написать нам в мессенджере">
           <a class="btn lh4-messenger-btn lh4-messenger-whatsapp" href="<?php echo lireate_home_h(LIREATE_HOME_WHATSAPP_URL); ?>" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" data-lx-ym-goal="perehod_v_messendzher">
             <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.5 2 2 6.2 2 11.4c0 1.9.5 3.7 1.5 5.3L2 22l5.6-1.5c1.5.8 3.2 1.3 4.9 1.3 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm5.8 13.5c-.2.6-1.2 1.1-1.7 1.1-.4 0-1.1.2-3.6-.9-3-1.3-5-4.4-5.1-4.6-.2-.3-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4.2 0 .4 0 .6.1.2 0 .4.2.5.5.2.5.6 1.7.7 1.8.1.1.1.3 0 .4 0 .1-.1.2-.2.3l-.3.3c-.1.1-.2.2-.1.4.1.2.5 1 1.1 1.6.8.7 1.5 1 1.7 1.1.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.5-.1.8.3 2.8 1.3 3.2 1.5.3.2.5.3.6.4.1.2.1.7-.1 1.3z"/></svg>
             <span>WhatsApp</span>
           </a>
-          <a class="btn lh4-messenger-btn lh4-messenger-max" href="<?php echo lireate_home_h(LIREATE_HOME_MAX_CHAT_URL); ?>" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" data-lx-ym-goal="perehod_v_messendzher">
+          <a class="btn lh4-messenger-btn lh4-messenger-max" href="<?php echo lireate_home_h(LIREATE_HOME_MAX_CHANNEL_URL); ?>" target="_blank" rel="noopener noreferrer" aria-label="Канал LIREATE в MAX" data-lx-ym-goal="perehod_v_messendzher">
             <svg viewBox="0 0 100 100" width="21" height="21" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50.76 0.26c27.54 0 49.13 22.34 49.13 49.89S77.61 99.49 51.02 99.49c-9.44 0-14.01-1.33-21.37-6.54-.51-.36-1.2-.27-1.63.19-5.66 6.04-20.17 10.28-20.83 2.03 0-14.39-7.19-23.73-7.19-45.3C0 21.55 23.22 0.26 50.76 0.26zm.77 24.55c-13.06-.69-23.26 8.39-25.51 22.57-1.86 11.75 1.44 26.07 4.27 26.79 1.2.31 4.08-1.88 6.18-3.86.39-.37 1-.44 1.46-.15 3.27 2 6.97 3.5 11.05 3.71 13.41.7 25.3-9.8 26.01-23.21.7-13.41-10.02-25.14-23.43-25.84z"/></svg>
             <span>MAX</span>
           </a>
