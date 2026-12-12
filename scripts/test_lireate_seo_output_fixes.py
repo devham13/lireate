@@ -3,6 +3,7 @@
 
 from __future__ import print_function
 
+import os
 import unittest
 
 from lireate_seo_output_fixes_lib import apply_output_fixes  # noqa: E402
@@ -69,6 +70,37 @@ class SeoOutputFixesTest(unittest.TestCase):
         html = '<body class="cms-default">' + '<footer class="lx-site-footer"></footer>' + legacy
         out = apply_output_fixes(html)
         self.assertIn("topLine", out)
+
+    def test_home_inserts_business_profile_verification_meta(self):
+        os.environ["REQUEST_URI"] = "/"
+        html = "<html><head><meta charset=\"utf-8\"></head><body class=\"lireate-home-light-v4\"></body></html>"
+        out = apply_output_fixes(html)
+        self.assertEqual(out.lower().count('name="business-profile-verification"'), 1)
+        self.assertIn(
+            'content="oZqxMHDfoR-Sht6vXI_hBCicBfcISCc8Xk5Lxu97i24"',
+            out,
+        )
+        head_end = out.lower().find("</head>")
+        meta_pos = out.lower().find('name="business-profile-verification"')
+        self.assertGreater(head_end, meta_pos)
+
+    def test_home_business_meta_idempotent(self):
+        os.environ["REQUEST_URI"] = "/"
+        existing = (
+            '<meta name="business-profile-verification" content="oZqxMHDfoR-Sht6vXI_hBCicBfcISCc8Xk5Lxu97i24">'
+        )
+        html = "<html><head>" + existing + "</head><body></body></html>"
+        out = apply_output_fixes(html)
+        self.assertEqual(out.lower().count('name="business-profile-verification"'), 1)
+
+    def test_article_has_no_business_meta(self):
+        os.environ["REQUEST_URI"] = "/some_article_slug/"
+        html = (
+            '<html><head></head><body class="lireate-legacy-article-lu">'
+            '<footer class="lx-site-footer"></footer></body></html>'
+        )
+        out = apply_output_fixes(html)
+        self.assertNotIn("business-profile-verification", out)
 
     def test_home_defer_and_team_lazy(self):
         html = (
