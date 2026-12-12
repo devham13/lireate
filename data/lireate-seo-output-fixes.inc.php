@@ -381,6 +381,39 @@ if (!function_exists('lireate_seo_output_fix_blog_article_strip_legacy_footer'))
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_blog_article_trim_footer_tail')) {
+    /**
+     * Статьи legacy: под lx-site-footer белая полоса (#articleBox padding-bottom) и тёмный хвост (body padding-bottom из ux-fixes).
+     * Поздний <style> перед </body> перебивает lireate-ux-fixes.css на проде.
+     */
+    function lireate_seo_output_fix_blog_article_trim_footer_tail($html)
+    {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+        if (strpos($html, 'lireate-legacy-article-lu') === false) {
+            return $html;
+        }
+        if (strpos($html, 'lx-site-footer') === false) {
+            return $html;
+        }
+        if (strpos($html, 'lireate-blog-article-footer-tail') !== false) {
+            return $html;
+        }
+        $style = '<style id="lireate-blog-article-footer-tail">'
+            . 'body.cms-default.lireate-legacy-article-lu{padding-bottom:0!important;}'
+            . 'body.cms-default.lireate-legacy-article-lu:has(#articleBox .lireate-blog-page) #articleBox,'
+            . 'body.cms-default.lireate-legacy-article-lu #articleBox:has(footer.lx-site-footer){'
+            . 'padding-bottom:0!important;padding-top:28px!important;}'
+            . '</style>';
+        $pos = stripos($html, '</body>');
+        if ($pos === false) {
+            return $html;
+        }
+        return substr($html, 0, $pos) . $style . substr($html, $pos);
+    }
+}
+
 if (!function_exists('lireate_seo_apply_output_fixes')) {
     function lireate_seo_apply_output_fixes($html)
     {
@@ -391,6 +424,7 @@ if (!function_exists('lireate_seo_apply_output_fixes')) {
         $html = lireate_seo_output_fix_internal_hrefs($html);
         $html = lireate_seo_output_fix_home_page_enhancements($html);
         $html = lireate_seo_output_fix_blog_article_strip_legacy_footer($html);
+        $html = lireate_seo_output_fix_blog_article_trim_footer_tail($html);
         return $html;
     }
 }

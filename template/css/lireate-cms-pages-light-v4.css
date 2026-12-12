@@ -328,6 +328,22 @@ body.lireate-legacy-article-lu.lireate-theme-light-v4 footer:not(.lx-site-footer
 body.lireate-legacy-article-lu.lireate-cms-page-dark footer:not(.lx-site-footer) {
   display: none !important;
 }
+/* Статьи (legacy article): страница заканчивается на lx-site-footer — без белого pb #articleBox и тёмного pb body (ux-fixes). */
+body.cms-default.lireate-legacy-article-lu.lireate-cms-page-dark,
+body.cms-default.lireate-legacy-article-lu {
+  padding-bottom: 0 !important;
+}
+body.cms-default.lireate-legacy-article-lu:has(#articleBox .lireate-blog-page) #articleBox,
+body.cms-default.lireate-legacy-article-lu:has(#articleBox footer.lx-site-footer) section#articleBox,
+body.cms-default.lireate-legacy-article-lu #articleBox:has(footer.lx-site-footer) {
+  padding-bottom: 0 !important;
+  padding-top: 28px !important;
+}
+@media (max-width: 700px) {
+  body.cms-default.lireate-legacy-article-lu:has(#articleBox .lireate-blog-page) #articleBox {
+    padding-bottom: 0 !important;
+  }
+}
 body.lireate-theme-light-v4 label.lx-consent {
   display: flex !important;
   align-items: flex-start;

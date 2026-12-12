@@ -243,6 +243,22 @@ def _strip_blog_legacy_policy_footer(html):
     return html
 
 
+def _trim_blog_article_footer_tail(html):
+    if not html or "lireate-legacy-article-lu" not in html or "lx-site-footer" not in html:
+        return html
+    if "lireate-blog-article-footer-tail" in html:
+        return html
+    style = (
+        '<style id="lireate-blog-article-footer-tail">'
+        "body.cms-default.lireate-legacy-article-lu{padding-bottom:0!important;}"
+        "body.cms-default.lireate-legacy-article-lu:has(#articleBox .lireate-blog-page) #articleBox,"
+        "body.cms-default.lireate-legacy-article-lu #articleBox:has(footer.lx-site-footer){"
+        "padding-bottom:0!important;padding-top:28px!important;}"
+        "</style>"
+    )
+    return re.sub(r"</body>", style + "</body>", html, count=1, flags=re.I)
+
+
 def apply_output_fixes(html):
     if not html:
         return html
@@ -254,4 +270,5 @@ def apply_output_fixes(html):
         html = pattern.sub(repl, html)
     html = _fix_home_enhancements(html)
     html = _strip_blog_legacy_policy_footer(html)
+    html = _trim_blog_article_footer_tail(html)
     return html
