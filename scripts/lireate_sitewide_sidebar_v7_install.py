@@ -106,14 +106,20 @@ ORPHAN_LEGACY_S1_SCRIPT_RE = re.compile(
     r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=[^"]+"></script>\s*',
     re.IGNORECASE,
 )
+ORPHAN_LEGACY_S1_COMMENT_RE = re.compile(
+    r"\n<!--\s*lireate-sitewide-sidebar-v7-20261129s1\s*-->\s*",
+    re.IGNORECASE,
+)
 
 def scrub_orphan_sidebar_head_fragments(text):
     """Remove stale partial s1 injections left after manual bumps (main.php duplicates)."""
-    while True:
-        new, count = ORPHAN_LEGACY_S1_SCRIPT_RE.subn("\n", text, count=1)
-        if count == 0:
-            return text
-        text = new
+    for orphan_re in (ORPHAN_LEGACY_S1_SCRIPT_RE, ORPHAN_LEGACY_S1_COMMENT_RE):
+        while True:
+            new, count = orphan_re.subn("\n", text, count=1)
+            if count == 0:
+                break
+            text = new
+    return text
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
