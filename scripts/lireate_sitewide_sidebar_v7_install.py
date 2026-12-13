@@ -21,7 +21,7 @@ import tempfile
 
 REPO_HOME = Path(__file__).resolve().parent.parent
 VERSION = "lireate-sitewide-sidebar-v7-20261213menu01"
-ASSET_QS = "20261213m02"
+ASSET_QS = "20261213m03"
 MAIN = Path("template/main.php")
 ASSETS = (
     Path("template/css/lireate-sitewide-sidebar-v7.css"),
