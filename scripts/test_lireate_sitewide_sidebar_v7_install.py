@@ -222,7 +222,7 @@ class SidebarV7InstallTests(unittest.TestCase):
         with_orphans = (
             b"<!DOCTYPE html><html><head><title>x</title>"
             b"\n<!-- lireate-sitewide-sidebar-v7-20261129s1 -->\n"
-            b'<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261213m04"></script>\n'
+            b"<!--lireate-performance-css-v1:abc-->\n"
             b"\n<!-- lireate-sitewide-sidebar-v7-20261129s1 -->\n"
             b'<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261213m04"></script>\n'
             b"\n<!-- " + m.VERSION.encode() + b" -->\n"
