@@ -217,6 +217,26 @@ class SidebarV7InstallTests(unittest.TestCase):
         self.assertEqual(first, again)
         self.assertEqual(again.count(b"lireate-sitewide-sidebar-v7.js"), 1)
 
+    def test_patch_head_strips_orphan_s1_script_tags(self):
+        stale_qs = m.ASSET_QS
+        with_orphans = (
+            b"<!DOCTYPE html><html><head><title>x</title>"
+            b"\n<!-- lireate-sitewide-sidebar-v7-20261129s1 -->\n"
+            b'<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261213m04"></script>\n'
+            b"\n<!-- lireate-sitewide-sidebar-v7-20261129s1 -->\n"
+            b'<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261213m04"></script>\n'
+            b"\n<!-- " + m.VERSION.encode() + b" -->\n"
+            b'<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=' + stale_qs.encode() + b'">\n'
+            b'<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=' + stale_qs.encode() + b'">\n'
+            b'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' + stale_qs.encode() + b'">\n'
+            b'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' + stale_qs.encode() + b'">\n'
+            b'<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' + stale_qs.encode() + b'"></script>\n'
+            b"</head><body></body></html>"
+        )
+        cleaned = m.patch_head(with_orphans, m.MAIN)
+        self.assertEqual(cleaned.count(b"lireate-sitewide-sidebar-v7-20261129s1"), 0)
+        self.assertEqual(cleaned.count(b"lireate-sitewide-sidebar-v7.js"), 1)
+
     def test_patch_head_bumps_stale_asset_qs(self):
         stale_qs = "20261213m03"
         stale = (

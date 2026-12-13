@@ -101,6 +101,19 @@ LEGACY_V7_HEAD_BLOCK_RE = re.compile(
     r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=20261126"></script>\s*\n',
     re.IGNORECASE | re.DOTALL,
 )
+ORPHAN_LEGACY_S1_SCRIPT_RE = re.compile(
+    r"\n<!--\s*lireate-sitewide-sidebar-v7-20261129s1\s*-->\s*"
+    r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=[^"]+"></script>\s*',
+    re.IGNORECASE,
+)
+
+def scrub_orphan_sidebar_head_fragments(text):
+    """Remove stale partial s1 injections left after manual bumps (main.php duplicates)."""
+    while True:
+        new, count = ORPHAN_LEGACY_S1_SCRIPT_RE.subn("\n", text, count=1)
+        if count == 0:
+            return text
+        text = new
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -198,6 +211,7 @@ def patch_head(old, rel):
         original = old.decode(encoding)
     except UnicodeDecodeError:
         raise ValueError("BLOCKER non-UTF-8 entrypoint " + str(rel))
+    original = scrub_orphan_sidebar_head_fragments(original)
     expected_qs = "?v=" + ASSET_QS
     has_menu01_head = (
         VERSION in original
@@ -205,7 +219,8 @@ def patch_head(old, rel):
         and "lireate-sidebar-menu-01.css" in original
     )
     if has_menu01_head and expected_qs in original:
-        return old
+        cleaned = original.encode(encoding)
+        return cleaned if cleaned != old else old
     if has_menu01_head and expected_qs not in original:
         upgraded, n = V7_HEAD_BLOCK_RE.subn(HEAD, original, count=1)
         if n == 1:
