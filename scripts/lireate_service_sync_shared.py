@@ -7,9 +7,9 @@ import shutil
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SHARED = REPO_ROOT / "pages" / "services" / "_shared"
-SERVICES = REPO_ROOT / "pages" / "services"
+REPO_HOME = Path(__file__).resolve().parents[1]
+SHARED = REPO_HOME / "pages" / "services" / "_shared"
+SERVICES = REPO_HOME / "pages" / "services"
 SKIP_DIRS = {"_shared", "_template"}
 DEST_REL = Path("assets") / "lireate-shared"
 FOOTER_NAME = "lireate-service-footer.inc.php"
@@ -27,7 +27,8 @@ MESSENGER_BUNDLE_NAMES = (
 )
 BLOCKS_DIR = SHARED / "blocks"
 VK_CASES_NAME = "vk-cases.json"
-SIDEBAR_V7_CONTENT = REPO_ROOT / "template" / "lireate" / "lireate-sidebar-v7-content.inc.php"
+SIDEBAR_V7_CONTENT = REPO_HOME / "template" / "lireate" / "lireate-sidebar-v7-content.inc.php"
+MENU_01_BODY = REPO_HOME / "template" / "lireate" / "lireate-sidebar-menu-01-body.inc.php"
 
 
 def _sha256(path):
@@ -90,6 +91,13 @@ def sync_service(service_dir, dry_run=False):
             if not dry_run:
                 dest.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(str(SIDEBAR_V7_CONTENT), str(dst))
+    if MENU_01_BODY.is_file():
+        dst = dest / "lireate-sidebar-menu-01-body.inc.php"
+        if not dst.is_file() or _sha256(MENU_01_BODY) != _sha256(dst):
+            changed.append(dst.relative_to(service_dir))
+            if not dry_run:
+                dest.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(str(MENU_01_BODY), str(dst))
     if BLOCKS_DIR.is_dir():
         for src in sorted(BLOCKS_DIR.glob("*.inc.php")):
             dst = service_dir / "blocks" / src.name

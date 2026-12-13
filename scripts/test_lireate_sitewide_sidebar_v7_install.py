@@ -15,10 +15,10 @@ import lireate_sitewide_sidebar_v7_install as m
 class SidebarV7InstallTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.docroot = pathlib.Path(self.tmp.name) / "public_html"
-        self.docroot.mkdir()
+        self.doc_dir = pathlib.Path(self.tmp.name) / "public_html"
+        self.doc_dir.mkdir()
         self.backup = pathlib.Path(self.tmp.name) / "backup"
-        self.main = self.docroot / m.MAIN
+        self.main = self.doc_dir / m.MAIN
         self.main.parent.mkdir(parents=True)
         self.original_main = (
             b'<?php /* main */ ?><!doctype html><html><head>'
@@ -26,7 +26,7 @@ class SidebarV7InstallTests(unittest.TestCase):
             b'<form action="/mail.php"></form></body></html>'
         )
         self.main.write_bytes(self.original_main)
-        self.sample = self.docroot / "findtz/index.php"
+        self.sample = self.doc_dir / "findtz/index.php"
         self.sample.parent.mkdir(parents=True)
         self.sample_content = (
             b'<!DOCTYPE html><html><head><title>Find trademark</title>'
@@ -34,7 +34,7 @@ class SidebarV7InstallTests(unittest.TestCase):
             b'<form id="original"><input name="email"></form></body></html>'
         )
         self.sample.write_bytes(self.sample_content)
-        self.secret = self.docroot / "admin/index.php"
+        self.secret = self.doc_dir / "admin/index.php"
         self.secret.parent.mkdir(parents=True)
         self.secret.write_bytes(self.sample_content)
         self._seed_forbidden_landings()
@@ -46,10 +46,10 @@ class SidebarV7InstallTests(unittest.TestCase):
             "reg-tov-znak1(test)/pages/x/index.php",
             "lireate-analytics/dashboard/index.php",
         ):
-            path = self.docroot / landing
+            path = self.doc_dir / landing
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(self.sample_content)
-        stub = self.docroot / "uslugi/index.php"
+        stub = self.doc_dir / "uslugi/index.php"
         stub.parent.mkdir(parents=True, exist_ok=True)
         stub.write_bytes(b"<?php /* stub */ ?><html><head></head><body>x</body></html>")
 
@@ -68,7 +68,7 @@ class SidebarV7InstallTests(unittest.TestCase):
         self.assertGreaterEqual(len(routes), 20)
 
     def test_dry_run_no_data_changes_and_no_admin(self):
-        changes, before, notes = m.plan(self.docroot)
+        changes, before, notes = m.plan(self.doc_dir)
         self.assertIn(m.MAIN, changes)
         self.assertIn(pathlib.Path("findtz/index.php"), changes)
         self.assertTrue(all(asset in changes for asset in m.ASSETS))
@@ -98,7 +98,7 @@ class SidebarV7InstallTests(unittest.TestCase):
             b"</head><body><form action=\"/mail.php\"></form></body></html>"
         )
         self.main.write_bytes(main_with_inserts)
-        service = self.docroot / "registraciya_tovarnogo_znaka/index.php"
+        service = self.doc_dir / "registraciya_tovarnogo_znaka/index.php"
         service.parent.mkdir(parents=True, exist_ok=True)
         service_bytes = (
             b"<!DOCTYPE html><html><head><title>Reg TZ</title>"
@@ -107,7 +107,7 @@ class SidebarV7InstallTests(unittest.TestCase):
             b"</head><body><form id=\"svc-form\"></form></body></html>"
         )
         service.write_bytes(service_bytes)
-        patent = self.docroot / "patentnye-zadachi/poshliny-prodlenie/index.php"
+        patent = self.doc_dir / "patentnye-zadachi/poshliny-prodlenie/index.php"
         patent.parent.mkdir(parents=True, exist_ok=True)
         patent_bytes = (
             b"<!DOCTYPE html><html><head><title>Patent tool</title>"
@@ -125,10 +125,10 @@ class SidebarV7InstallTests(unittest.TestCase):
             pathlib.Path("findtz/index.php"): self.sample_content,
         }
         php_bin = self._php_stub_bin()
-        backup_root = pathlib.Path(self.tmp.name) / "v7-backups"
+        backup_base = pathlib.Path(self.tmp.name) / "v7-backups"
         base_args = [
-            "--docroot", str(self.docroot),
-            "--backup-root", str(backup_root),
+            "--doc_dir", str(self.doc_dir),
+            "--backup-base", str(backup_base),
             "--php-bin", php_bin,
         ]
 
@@ -144,7 +144,7 @@ class SidebarV7InstallTests(unittest.TestCase):
         self.assertIn(b"lireate-qa-v6-20261126", self.main.read_bytes())
         self.assertIn(b"lireate-perf-cron-20261126", self.main.read_bytes())
         for rel in m.ASSETS:
-            self.assertTrue((self.docroot / rel).is_file(), msg=str(rel))
+            self.assertTrue((self.doc_dir / rel).is_file(), msg=str(rel))
 
         buf = io.StringIO()
         with redirect_stdout(buf):
@@ -154,19 +154,19 @@ class SidebarV7InstallTests(unittest.TestCase):
 
         buf = io.StringIO()
         with redirect_stdout(buf):
-            code = m.run(["--docroot", str(self.docroot), "--rollback", str(backup_dir)])
+            code = m.run(["--doc_dir", str(self.doc_dir), "--rollback", str(backup_dir)])
         self.assertEqual(code, 0)
         for rel, original in originals.items():
-            self.assertEqual((self.docroot / rel).read_bytes(), original, msg=str(rel))
+            self.assertEqual((self.doc_dir / rel).read_bytes(), original, msg=str(rel))
         for rel in m.ASSETS:
-            self.assertFalse((self.docroot / rel).exists(), msg=str(rel))
+            self.assertFalse((self.doc_dir / rel).exists(), msg=str(rel))
 
     def test_apply_idempotent_and_rollback_strips_block(self):
-        changes, before, _ = m.plan(self.docroot)
+        changes, before, _ = m.plan(self.doc_dir)
         self.backup.mkdir()
         entries = []
         for rel, data in changes.items():
-            dest = self.docroot / rel
+            dest = self.doc_dir / rel
             present = dest.is_file()
             entries.append({
                 "path": str(rel),
@@ -182,15 +182,15 @@ class SidebarV7InstallTests(unittest.TestCase):
         (self.backup / "manifest.json").write_text(
             __import__("json").dumps({"version": m.VERSION, "files": entries}), encoding="utf-8"
         )
-        new_changes, _, _ = m.plan(self.docroot)
+        new_changes, _, _ = m.plan(self.doc_dir)
         self.assertEqual(new_changes, {})
-        m.rollback(self.docroot, self.backup)
+        m.rollback(self.doc_dir, self.backup)
         rolled = self.main.read_bytes()
         self.assertIn(b"lireate-qa-v6-20261126", rolled)
         self.assertNotIn(m.VERSION.encode(), rolled)
         self.assertEqual(self.sample.read_bytes(), self.sample_content)
         for rel in m.ASSETS:
-            self.assertFalse((self.docroot / rel).exists())
+            self.assertFalse((self.doc_dir / rel).exists())
 
     def test_exclusions_and_never_patch_paths(self):
         for item in (
@@ -241,14 +241,17 @@ class SidebarV7InstallTests(unittest.TestCase):
         self.assertNotIn(m.VERSION.encode(), stripped)
 
     def test_sidebar_fragment_has_socials_and_full_navigation(self):
-        html = (m.ROOT / "template/lireate/lireate-sidebar-v7-content.inc.php").read_text(encoding="utf-8")
+        html = (m.REPO_HOME / "template/lireate/lireate-sidebar-v7-content.inc.php").read_text(encoding="utf-8")
+        html += (m.REPO_HOME / "template/lireate/lireate-sidebar-menu-01-body.inc.php").read_text(encoding="utf-8")
         self.assertIn('id="leftSideBar"', html)
+        self.assertIn('lr-menu01', html)
+        self.assertNotIn("Все услуги", html)
         self.assertIn('href="/patentnye-zadachi/"', html)
         self.assertIn('href="/news"', html)
         self.assertIn('href="https://vk.com/lireate"', html)
         for name in ("Telegram", "WhatsApp", "Max", "ВКонтакте", "YouTube"):
             self.assertIn('aria-label="' + name + '"', html)
-        js = (m.ROOT / "template/js/lireate-sitewide-sidebar-v7.js").read_text(encoding="utf-8")
+        js = (m.REPO_HOME / "template/js/lireate-sitewide-sidebar-v7.js").read_text(encoding="utf-8")
         self.assertIn("document.getElementById", js)
         self.assertIn("FRAGMENT", js)
         self.assertIn("lsv7-injected", js)
