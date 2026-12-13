@@ -96,8 +96,11 @@ function bind(sidebar){
    });
  });
  var matchedCurrent=false;
- var links=sidebar.querySelectorAll('a[href]');
+ var links=sidebar.querySelectorAll(
+   "a.leftSideNaviInSection,a.lr-menu01-link,a.leftSideNaviButton.lr-menu01-link"
+ );
  Array.prototype.forEach.call(links,function(link){
+   if(link.classList.contains("leftSideLogo"))return;
    if(link.protocol!=="http:"&&link.protocol!=="https:")return;
    if(link.hostname!==location.hostname)return;
    var dest=link.pathname.replace(/\/+$/,"")||"/";

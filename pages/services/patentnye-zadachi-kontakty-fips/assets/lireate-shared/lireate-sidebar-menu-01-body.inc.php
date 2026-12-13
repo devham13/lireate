@@ -7,7 +7,7 @@
 
         <div class="leftSideNaviButton js-question lr-menu01-row" data-lr-menu-group="tz">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico lr-menu01-ico--tz" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle class="lr-ico-ring" cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><text class="lr-ico-mark" x="10" y="13.4" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter, Arial, sans-serif" fill="currentColor">&#174;</text></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--tz" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle class="lr-ico-ring" cx="12" cy="12" r="9"/><path class="lr-ico-mark" d="M9 8.25h3.4c1.75 0 2.9 1.1 2.9 2.45c0 1.15-.8 2.05-2 2.3l2.45 4.25H13.6l-2.15-3.85H10.5V8.25H9z"/></svg></span>
             <span class="lr-menu01-label">Товарные знаки</span>
           </span>
           <div class="leftSideArrow" aria-hidden="true"></div>
@@ -20,7 +20,7 @@
 
         <div class="leftSideNaviButton js-question lr-menu01-row" data-lr-menu-group="patent">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 3.2c-2.1 0-3.8 1.7-3.8 3.9 0 1.5.8 2.8 2 3.5v2.1h3.6v-2.1c1.2-.7 2-2 2-3.5 0-2.2-1.7-3.9-3.8-3.9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.2 15.2h3.6M8.8 17h2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7.4 4.8h5.2M9 2.8v1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span class="lr-menu01-ico" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6.8 6.8 0 0 0-4 12.2V17h8v-2.8A6.8 6.8 0 0 0 12 2z"/></svg></span>
             <span class="lr-menu01-label">Патенты</span>
           </span>
           <div class="leftSideArrow" aria-hidden="true"></div>
@@ -32,19 +32,19 @@
 
         <a href="/zashchita_avtorskih_prav/" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><text x="10" y="13.2" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Inter, Arial, sans-serif" fill="currentColor">&#169;</text></svg></span>
+            <span class="lr-menu01-ico" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M14.65 9.5a3.35 3.35 0 1 0 0 5"/></svg></span>
             <span class="lr-menu01-label">Авторское право</span>
           </span>
         </a>
         <a href="/registraciya_programm_evm/" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 4.5 3 6.8v6.4l2.5 2.3M14.5 4.5 17 6.8v6.4l-2.5 2.3M7.5 13 12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lr-menu01-ico" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <span class="lr-menu01-label">Программы для ЭВМ</span>
           </span>
         </a>
         <a href="/dogovory/" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 3h6.8l3.7 3.7V16a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5"/><path d="M12.3 3v3.9h3.7M7.2 10.5h5.6M7.2 13.3h3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.6 14.2 16.8 11l.9.9-3.2 3.2-.9-.9z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span class="lr-menu01-ico" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m11.8 13.2 1.7 1.7 3.6-3.6"/><path d="m15.6 12.4 2.9-2.9"/></svg></span>
             <span class="lr-menu01-label">Договоры</span>
           </span>
         </a>
@@ -54,20 +54,20 @@
 
         <a href="/portfolio" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="5" width="15" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
             <span class="lr-menu01-label">Портфолио</span>
           </span>
         </a>
         <a href="/reviews" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="4.5" width="13" height="9.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 7.8v4.4l3.6-2.2L9 7.8z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="12" rx="3"/><path class="lr-ico-fill" d="M11 10.2v4.1l3.4-2.05L11 10.2z"/></svg></span>
             <span class="lr-menu01-label">Видеоотзывы</span>
           </span>
         </a>
 
         <div class="leftSideNaviButton js-question lr-menu01-row" data-lr-menu-group="about">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="6.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="13.5" cy="6.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 15.5c.5-2.5 2.2-4 4-4s3.5 1.5 4 4M11.5 15.5c.4-2 1.8-3.2 3.2-3.2 1.2 0 2.4.8 3.3 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
             <span class="lr-menu01-label">О компании</span>
           </span>
           <div class="leftSideArrow" aria-hidden="true"></div>
@@ -82,7 +82,7 @@
 
         <a href="/contacts/" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 16s5.5-4.2 5.5-8.3A5.5 5.5 0 0 0 4.5 7.7C4.5 11.8 10 16 10 16z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="7.7" r="2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <span class="lr-menu01-label">Контакты</span>
           </span>
         </a>
@@ -92,20 +92,20 @@
 
         <a href="/news" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 5c0-1.1.9-2 2-2h2.1c.5 0 1 .2 1.4.6l.5.5c.4.4.9.6 1.4.6H14c1.1 0 2 .9 2 2v7.5c0 1.1-.9 2-2 2H6.5c-1.1 0-2-.9-2-2V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 5.5v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5v18"/><path d="M21 18a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-5v18"/></svg></span>
             <span class="lr-menu01-label">Блог</span>
           </span>
         </a>
         <a href="/mktu" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
             <span class="lr-menu01-label">Классы МКТУ</span>
           </span>
         </a>
 <!-- lireate-menu:patentnye-zadachi -->
         <a href="/patentnye-zadachi/" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="3.5" width="10" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3.5V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.3 9.2l1.8 1.8 3.6-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
             <span class="lr-menu01-label">Патентные задачи</span>
           </span>
         </a>
