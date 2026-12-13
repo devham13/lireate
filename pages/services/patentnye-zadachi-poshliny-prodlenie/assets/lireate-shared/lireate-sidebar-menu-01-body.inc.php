@@ -7,7 +7,7 @@
 
         <div class="leftSideNaviButton js-question lr-menu01-row" data-lr-menu-group="tz">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico lr-menu01-ico--tz" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle class="lr-ico-ring" cx="12" cy="12" r="9"/><path class="lr-ico-mark" d="M9 8.25h3.4c1.75 0 2.9 1.1 2.9 2.45c0 1.15-.8 2.05-2 2.3l2.45 4.25H13.6l-2.15-3.85H10.5V8.25H9z"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--tz" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle class="lr-ico-ring" cx="12" cy="12" r="9" fill="none"/><path class="lr-ico-mark" d="M10.5 8h2.75c1.45 0 2.45.95 2.45 2.15c0 1-.65 1.75-1.65 1.95l1.95 3.4H13.2l-1.65-2.95h-1.05V8z"/></svg></span>
             <span class="lr-menu01-label">Товарные знаки</span>
           </span>
           <div class="leftSideArrow" aria-hidden="true"></div>
@@ -60,7 +60,7 @@
         </a>
         <a href="/reviews" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="12" rx="3"/><path class="lr-ico-fill" d="M11 10.2v4.1l3.4-2.05L11 10.2z"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="12" rx="3" fill="none"/><polygon class="lr-ico-play" points="10.5 8.5 15.5 12 10.5 15.5" fill="none"/></svg></span>
             <span class="lr-menu01-label">Видеоотзывы</span>
           </span>
         </a>
@@ -92,7 +92,7 @@
 
         <a href="/news" class="leftSideNaviButton lr-menu01-row lr-menu01-link">
           <span class="lr-menu01-row-main">
-            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5v18"/><path d="M21 18a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-5v18"/></svg></span>
+            <span class="lr-menu01-ico lr-menu01-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
             <span class="lr-menu01-label">Блог</span>
           </span>
         </a>
