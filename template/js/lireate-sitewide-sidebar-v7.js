@@ -1,12 +1,8 @@
-/* LIREATE Sitewide Sidebar V7 (public pages only).
- * Existing CMS menus are never duplicated. A missing sidebar is requested from
- * the same-origin PHP fragment. Works for CMS + standalone services and tools.
- * No analytics, forms, SEO tags or existing top-menu elements are changed.
- */
+/* LIREATE Sitewide Sidebar V7 + menu-01 (public pages only). */
 (function(){
 "use strict";
-var FRAGMENT="/template/lireate/lireate-sidebar-v7.html";
 var FRAGMENT_PHP="/template/lireate/lireate-sidebar-v7-fragment.php";
+var FRAGMENT="/template/lireate/lireate-sidebar-v7.html";
 var SKIP=/^\/(?:admin|bitrix|wp-admin|wp-json|api|auth|login|personal|ajax|cron|vendor|upload|assets|template)\b/i;
 if(SKIP.test(location.pathname))return;
 var body=document.body;
@@ -19,6 +15,9 @@ function init(){
    body.classList.add("lsv7-sidebar-present");
    var style=window.getComputedStyle(existing);
    existing.classList.add("lsv7-sidebar");
+   if(!existing.classList.contains("lr-menu01")){
+     existing.classList.add("lr-menu01");
+   }
    if(!existing.getAttribute("data-lireate-sidebar-origin")){
      existing.setAttribute("data-lireate-sidebar-origin","server-inline");
    }
@@ -42,17 +41,16 @@ function init(){
      xhr.onerror=function(){reject(new Error("Network error "+url));};xhr.send();
    });
  }
- var request=loadFragment(FRAGMENT).catch(function(){
-    return loadFragment(FRAGMENT_PHP);
+ var request=loadFragment(FRAGMENT_PHP).catch(function(){
+   return loadFragment(FRAGMENT);
  });
  request.then(function(html){
    if(document.getElementById("leftSideBar"))return;
    var wrap=document.createElement("div");wrap.innerHTML=html;
    var sidebar=wrap.querySelector("#leftSideBar");
    if(!sidebar)throw new Error("Missing #leftSideBar in sidebar fragment");
-   sidebar.classList.add("lsv7-sidebar");
+   sidebar.classList.add("lsv7-sidebar","lr-menu01");
    sidebar.setAttribute("data-lireate-sidebar-origin","sitewide-v7");
-   // Mark first; layout CSS applies as soon as inserted.
    body.classList.add("lsv7-managed","lsv7-injected");
    body.insertBefore(sidebar,body.firstChild);
    bind(sidebar);
@@ -66,21 +64,27 @@ function bind(sidebar){
  var page=(location.pathname||"/").replace(/\/+$/,"")||"/";
  var questions=Array.prototype.slice.call(sidebar.querySelectorAll(".js-question"));
  var answers=Array.prototype.slice.call(sidebar.querySelectorAll(".js-answer"));
+ var homeExpanded=false;
  questions.forEach(function(q,i){
    var answer=answers[i];if(!answer)return;
    var id="lsv7-nav-"+i;
-   answer.id=id;
-   answer.hidden=true;
-   answer.style.height="";
+   if(!answer.id)answer.id=id;
+   if(answer.hasAttribute("data-lr-persist-open")){/* keep */}
+   else if(answer.hidden===false){/* server */}
+   else{answer.hidden=true;}
    q.setAttribute("role","button");
    q.setAttribute("tabindex","0");
-   q.setAttribute("aria-controls",id);
-   q.setAttribute("aria-expanded","false");
+   q.setAttribute("aria-controls",answer.id);
+   if(q.getAttribute("aria-expanded")!=="true"&&answer.hidden){
+     q.setAttribute("aria-expanded","false");
+   }
+   answer.style.height="";
    function toggle(){
      var open=q.getAttribute("aria-expanded")!=="true";
      questions.forEach(function(other,j){
-        other.setAttribute("aria-expanded","false");
-        if(answers[j])answers[j].hidden=true;
+       if(other===q)return;
+       other.setAttribute("aria-expanded","false");
+       if(answers[j])answers[j].hidden=true;
      });
      q.setAttribute("aria-expanded",open?"true":"false");
      answer.hidden=!open;
@@ -90,6 +94,7 @@ function bind(sidebar){
      if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();toggle();}
    });
  });
+ var matchedCurrent=false;
  var links=sidebar.querySelectorAll('a[href]');
  Array.prototype.forEach.call(links,function(link){
    if(link.protocol!=="http:"&&link.protocol!=="https:")return;
@@ -97,20 +102,36 @@ function bind(sidebar){
    var dest=link.pathname.replace(/\/+$/,"")||"/";
    var current=(dest===page) || (dest==="/patentnye-zadachi" && page.indexOf(dest+"/")===0);
    if(!current)return;
+   matchedCurrent=true;
    link.classList.add("lsv7-current","lsn-current");
    link.setAttribute("aria-current","page");
    var group=link.closest(".js-answer");
    if(group&&group.previousElementSibling){
       group.hidden=false;
       group.previousElementSibling.setAttribute("aria-expanded","true");
+      group.previousElementSibling.classList.add("lr-menu01-has-current");
    }
  });
+ if(page==="/" && !matchedCurrent && questions[0]&&answers[0]){
+   answers[0].hidden=false;
+   questions[0].setAttribute("aria-expanded","true");
+   homeExpanded=true;
+ }
  var collapse=sidebar.querySelector("#collapseSide");
  if(collapse){
    collapse.addEventListener("click",function(){
       var isCollapsed=body.classList.toggle("lsv7-collapsed");
       collapse.setAttribute("aria-pressed",isCollapsed?"true":"false");
       collapse.setAttribute("aria-label",isCollapsed?"Развернуть левое меню":"Свернуть левое меню");
+   });
+ }
+ var phoneToggle=sidebar.querySelector(".js-lr-phone-toggle");
+ var phonePanel=sidebar.querySelector("#lr-menu01-phone-panel");
+ if(phoneToggle&&phonePanel){
+   phoneToggle.addEventListener("click",function(){
+     var open=phoneToggle.getAttribute("aria-expanded")!=="true";
+     phoneToggle.setAttribute("aria-expanded",open?"true":"false");
+     phonePanel.hidden=!open;
    });
  }
  var burger=document.createElement("button");
@@ -127,18 +148,32 @@ function bind(sidebar){
  veil.setAttribute("aria-hidden","true");
  body.appendChild(veil);
  body.appendChild(burger);
- function open(value){
+ function openMenu(value){
    body.classList.toggle("lsv7-open",value);
    burger.setAttribute("aria-expanded",value?"true":"false");
    burger.setAttribute("aria-label",value?"Закрыть меню сайта":"Открыть меню сайта");
    burger.textContent=value?"✕ Закрыть":"☰ Меню";
    veil.hidden=!value;
+   if(value&&collapse){collapse.setAttribute("tabindex","-1");}
+   else if(collapse){collapse.removeAttribute("tabindex");}
  }
- burger.addEventListener("click",function(){open(!body.classList.contains("lsv7-open"));});
- veil.addEventListener("click",function(){open(false);});
- document.addEventListener("keydown",function(ev){if(ev.key==="Escape")open(false);});
- sidebar.addEventListener("click",function(ev){var t=ev.target.closest("a");if(t)open(false);});
- window.addEventListener("resize",function(){if(window.innerWidth>1150)open(false);},{passive:true});
+ burger.addEventListener("click",function(){openMenu(!body.classList.contains("lsv7-open"));});
+ veil.addEventListener("click",function(){openMenu(false);});
+ document.addEventListener("keydown",function(ev){
+   if(ev.key==="Escape"){
+     openMenu(false);
+     if(phoneToggle&&phonePanel&&!phonePanel.hidden){
+       phoneToggle.setAttribute("aria-expanded","false");
+       phonePanel.hidden=true;
+     }
+   }
+ });
+ sidebar.addEventListener("click",function(ev){
+   var t=ev.target.closest("a");
+   if(t)openMenu(false);
+ });
+ window.addEventListener("resize",function(){if(window.innerWidth>1150)openMenu(false);},{passive:true});
+ if(homeExpanded&&window.console&&console.debug)console.debug("[LIREATE sidebar] home group expanded");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

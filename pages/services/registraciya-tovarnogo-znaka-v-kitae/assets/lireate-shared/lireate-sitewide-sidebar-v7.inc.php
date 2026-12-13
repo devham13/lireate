@@ -11,11 +11,12 @@ if (!function_exists('lireate_sitewide_sidebar_v7_head')) {
             return;
         }
         $done = true;
-        echo "<!-- lireate-sitewide-sidebar-v7-20261129s1 -->\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261129s1">' . "\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=20261129s1">' . "\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=20261129s1">' . "\n";
-        echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261129s1"></script>' . "\n";
+        echo "<!-- lireate-sitewide-sidebar-v7-20261213menu01 -->\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261213m01">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=20261213m01">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=20261213m01">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=20261213m01">' . "\n";
+        echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261213m01"></script>' . "\n";
     }
 }
 

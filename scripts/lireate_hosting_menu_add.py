@@ -105,13 +105,26 @@ def _already_has_menu(text: str, slug: str, href: str) -> bool:
 
 def _find_anchor_insert_pos(text: str, anchor_text: str) -> int | None:
     """Return index after the closing </a> of the anchor whose visible text matches."""
+    needles = [anchor_text.strip()] if anchor_text.strip() else []
+    low = anchor_text.strip().lower()
+    if "регистрация" in low or "registraciya" in low:
+        needles.extend(["Регистрация товарного знака", "Регистрация"])
+    seen = set()
+    for needle in needles:
+        if not needle or needle in seen:
+            continue
+        seen.add(needle)
+        for m in ANCHOR_RE.finditer(text):
+            block = m.group(1)
+            if needle not in block:
+                continue
+            if "leftSideNaviInSection" not in block:
+                continue
+            return m.end()
     for m in ANCHOR_RE.finditer(text):
         block = m.group(1)
-        if anchor_text not in block:
-            continue
-        if "leftSideNaviInSection" not in block:
-            continue
-        return m.end()
+        if "registraciya_tovarnogo_znaka" in block and "leftSideNaviInSection" in block:
+            return m.end()
     return None
 
 
