@@ -55,7 +55,7 @@ def main(argv=None):
     changes = {}
     manifest_files = []
     for rel in EXTRA_TARGETS:
-        src = REPO / rel
+        src = REPO_HOME / rel
         if not src.is_file():
             raise ValueError("BLOCKER missing repo file " + str(src))
         dest = doc_dir / rel
