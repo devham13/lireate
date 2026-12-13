@@ -10,7 +10,7 @@ if (empty($WHATSAPP)) {
     $WHATSAPP = 'https://wa.me/79600484957';
 }
 if (empty($MAX)) {
-    $MAX = 'https://max.ru/channel_lireate';
+    $MAX = 'https://max.ru/u/f9LHodD0cOI8jsPagjibEve2cn5_xPW0X1sf3PhbS5TMijA78DnUeDEpUAI';
 }
 ?>
 <div class="lcom-msg-wrap" aria-label="LIREATE messengers">
