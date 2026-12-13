@@ -70,17 +70,22 @@
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-section-title,
-#leftSideBar.lr-menu01 .leftSideTitle.lr-menu01-section-title {
+#leftSideBar.lr-menu01 .leftSideTitle.lr-menu01-section-title,
+body.lsv7-managed #leftSideBar.lr-menu01 .leftSideTitle {
   margin: 10px 12px 6px !important;
   padding: 0 !important;
   color: #7a8ca3 !important;
-  font: 650 11.5px/1.35 Inter, system-ui, sans-serif !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.35 !important;
   letter-spacing: 1.15px !important;
   text-transform: uppercase !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-row,
-#leftSideBar.lr-menu01 .leftSideNaviButton.lr-menu01-row {
+#leftSideBar.lr-menu01 .leftSideNaviButton.lr-menu01-row,
+body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton {
   justify-content: space-between !important;
   gap: 8px !important;
   min-height: 42px !important;
@@ -90,7 +95,10 @@
   border-radius: 10px !important;
   background: transparent !important;
   color: var(--lr01-ink) !important;
-  font: 600 16px/1.35 Inter, system-ui, sans-serif !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
   box-shadow: none !important;
 }
 
@@ -151,7 +159,8 @@
   border-left: 1px solid #d7e0ec !important;
 }
 
-#leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection {
+#leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection,
+body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
   position: relative !important;
   display: flex !important;
   align-items: center !important;
@@ -162,7 +171,10 @@
   border-radius: 8px !important;
   background: transparent !important;
   color: var(--lr01-ink) !important;
-  font: 500 15px/1.4 Inter, system-ui, sans-serif !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
   text-decoration: none !important;
 }
 
