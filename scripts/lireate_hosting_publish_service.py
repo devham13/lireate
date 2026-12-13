@@ -51,6 +51,7 @@ DOCROOT_SHARED_PHP_NAMES = (
     "lireate-service-social-meta.inc.php",
     "lireate-patent-breadcrumbs.php",
     "lireate-sitewide-sidebar-v7.inc.php",
+    "lireate-sidebar-v7-asset-lib.php",
 )
 DOCROOT_SHARED_STATIC_NAMES = (
     "lireate-vk-cases.css",
