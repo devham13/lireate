@@ -217,6 +217,24 @@ class SidebarV7InstallTests(unittest.TestCase):
         self.assertEqual(first, again)
         self.assertEqual(again.count(b"lireate-sitewide-sidebar-v7.js"), 1)
 
+    def test_patch_head_bumps_stale_asset_qs(self):
+        stale_qs = "20261213m03"
+        stale = (
+            b"<!DOCTYPE html><html><head><title>x</title>"
+            b"\n<!-- " + m.VERSION.encode() + b" -->\n"
+            b'<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=' + stale_qs.encode() + b'">\n'
+            b'<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=' + stale_qs.encode() + b'">\n'
+            b'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' + stale_qs.encode() + b'">\n'
+            b'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' + stale_qs.encode() + b'">\n'
+            b'<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' + stale_qs.encode() + b'"></script>\n'
+            b"</head><body></body></html>"
+        )
+        bumped = m.patch_head(stale, m.MAIN)
+        self.assertIn(("?v=" + m.ASSET_QS).encode(), bumped)
+        self.assertNotIn(stale_qs.encode(), bumped)
+        stable = m.patch_head(bumped, m.MAIN)
+        self.assertEqual(bumped, stable)
+
     def test_patch_head_after_qa_v6_block(self):
         with_qa = (
             b"<!DOCTYPE html><html><head><title>x</title>"

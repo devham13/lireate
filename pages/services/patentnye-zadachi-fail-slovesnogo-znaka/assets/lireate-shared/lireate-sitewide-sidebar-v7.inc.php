@@ -11,12 +11,15 @@ if (!function_exists('lireate_sitewide_sidebar_v7_head')) {
             return;
         }
         $done = true;
-        echo "<!-- lireate-sitewide-sidebar-v7-20261213menu01 -->\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261213m01">' . "\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=20261213m01">' . "\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=20261213m01">' . "\n";
-        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=20261213m01">' . "\n";
-        echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261213m01"></script>' . "\n";
+        require_once dirname(__FILE__) . '/lireate-sidebar-v7-asset-lib.php';
+        $v = LIREATE_SIDEBAR_V7_VERSION;
+        $qs = LIREATE_SIDEBAR_V7_ASSET_QS;
+        echo '<!-- ' . $v . " -->\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=' . $qs . '">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=' . $qs . '">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' . $qs . '">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' . $qs . '">' . "\n";
+        echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' . $qs . '"></script>' . "\n";
     }
 }
 

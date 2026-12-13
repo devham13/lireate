@@ -186,16 +186,27 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton {
   max-height: 18px !important;
 }
 
-#leftSideBar.lr-menu01 .lr-menu01-ico svg .lr-ico-fill {
+#leftSideBar.lr-menu01 .lr-menu01-ico--tz svg .lr-ico-ring {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+#leftSideBar.lr-menu01 .lr-menu01-ico--tz svg .lr-ico-mark {
   fill: currentColor !important;
   stroke: none !important;
 }
 
 body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg,
-body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg path,
-body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg circle,
-body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg rect {
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg path:not(.lr-ico-mark),
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg circle.lr-ico-ring,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg rect,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg polygon {
   fill: none !important;
+}
+
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico--tz svg .lr-ico-mark {
+  fill: currentColor !important;
+  stroke: none !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-label {
@@ -227,9 +238,11 @@ body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg rect {
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-mark,
-#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark {
-  fill: none !important;
-  stroke: #fff !important;
+#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-mark,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark {
+  fill: #fff !important;
+  stroke: none !important;
 }
 
 body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNaviButton.lr-menu01-row,

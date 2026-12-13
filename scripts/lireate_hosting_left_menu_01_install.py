@@ -22,6 +22,8 @@ import lireate_sitewide_sidebar_v7_install as v7  # noqa: E402
 
 EXTRA_TARGETS = (
     Path("template/parts/leftSideNav.php"),
+    Path("pages/services/_shared/lireate-sidebar-v7-asset-lib.php"),
+    Path("pages/services/_shared/lireate-sitewide-sidebar-v7.inc.php"),
 )
 
 
@@ -120,7 +122,15 @@ def main(argv=None):
         json.dumps(manifest, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    for rel in (Path("template/parts/leftSideNav.php"), Path("template/main.php")):
+    opcache_touch = (
+        Path("template/parts/leftSideNav.php"),
+        Path("template/main.php"),
+        Path("pages/services/_shared/lireate-sitewide-sidebar-v7.inc.php"),
+        Path("pages/services/_shared/lireate-sidebar-v7-asset-lib.php"),
+        Path("template/lireate/lireate-sidebar-menu-01-body.inc.php"),
+        Path("template/lireate/lireate-sidebar-v7-content.inc.php"),
+    )
+    for rel in opcache_touch:
         target = doc_dir / rel
         if target.is_file():
             os.utime(str(target), None)

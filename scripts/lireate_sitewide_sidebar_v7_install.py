@@ -21,7 +21,7 @@ import tempfile
 
 REPO_HOME = Path(__file__).resolve().parent.parent
 VERSION = "lireate-sitewide-sidebar-v7-20261213menu01"
-ASSET_QS = "20261213m04"
+ASSET_QS = "20261213m05"
 MAIN = Path("template/main.php")
 ASSETS = (
     Path("template/css/lireate-sitewide-sidebar-v7.css"),
@@ -193,19 +193,31 @@ def strip_v7_head_block(data):
     return stripped.encode("utf-8")
 
 def patch_head(old, rel):
-    # Idempotent when current marker + font + menu-size sheets are already injected.
-    if VERSION.encode() in old and b"lireate-sidebar-menu-size-v1.css" in old and b"lireate-sidebar-menu-01.css" in old:
-        return old
     encoding = "utf-8"
     try:
         original = old.decode(encoding)
     except UnicodeDecodeError:
         raise ValueError("BLOCKER non-UTF-8 entrypoint " + str(rel))
+    expected_qs = "?v=" + ASSET_QS
+    has_menu01_head = (
+        VERSION in original
+        and "lireate-sidebar-menu-size-v1.css" in original
+        and "lireate-sidebar-menu-01.css" in original
+    )
+    if has_menu01_head and expected_qs in original:
+        return old
+    if has_menu01_head and expected_qs not in original:
+        upgraded, n = V7_HEAD_BLOCK_RE.subn(HEAD, original, count=1)
+        if n == 1:
+            return upgraded.encode(encoding)
     matches = list(re.finditer(r"</head\s*>", original, flags=re.I))
     if len(matches) != 1:
         raise ValueError("BLOCKER expected exactly one </head> in " + str(rel))
     if "<body" not in original.lower():
         raise ValueError("BLOCKER no body tag in standalone " + str(rel))
+    upgraded, n = V7_HEAD_BLOCK_RE.subn(HEAD, original, count=1)
+    if n == 1:
+        return upgraded.encode(encoding)
     for legacy_re in (LEGACY_V7_S1_HEAD_BLOCK_RE, LEGACY_V7_M1_HEAD_BLOCK_RE, LEGACY_V7_HEAD_BLOCK_RE):
         upgraded, n = legacy_re.subn(HEAD, original, count=1)
         if n == 1:
