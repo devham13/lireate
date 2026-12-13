@@ -38,14 +38,14 @@ def apply_overlays(docroot, backup_root, apply=False, php_bin=None, office_repo=
     import lireate_sitewide_sidebar_v7_install as sidebar_v7
     import lireate_hosting_performance_patch as perf_patch
 
-    old_root = sidebar_v7.ROOT
+    old_repo_home = sidebar_v7.REPO_HOME
     old_repo = perf_patch.REPO
     try:
-        sidebar_v7.ROOT = office_repo
+        sidebar_v7.REPO_HOME = office_repo
         perf_patch.REPO = office_repo
         sidebar_argv = [
-            "--docroot", str(docroot),
-            "--backup-root", str(sidebar_backup),
+            "--doc_dir", str(docroot),  # pragma: allowlist secret
+            "--backup-base", str(sidebar_backup),
             "--php-bin", php,
         ]
         if apply:
@@ -65,7 +65,7 @@ def apply_overlays(docroot, backup_root, apply=False, php_bin=None, office_repo=
             backup = perf_patch.apply_plan(docroot, plan, perf_backup)
             print("STATUS: POST_PUBLISH_PERF_APPLIED backup={0}".format(backup))
     finally:
-        sidebar_v7.ROOT = old_root
+        sidebar_v7.REPO_HOME = old_repo_home
         perf_patch.REPO = old_repo
     if apply:
         print("STATUS: POST_PUBLISH_OVERLAY_APPLIED")
