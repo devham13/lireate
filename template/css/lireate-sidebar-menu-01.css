@@ -13,6 +13,36 @@
   overflow: hidden !important;
 }
 
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 {
+  overflow: hidden !important;
+  padding: 0 !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 #leftSideNav.lr-menu01-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+#leftSideBar.lr-menu01 .js-answer[hidden],
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .js-answer[hidden] {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+}
+
+#leftSideBar.lr-menu01 .js-answer:not([hidden]) {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
 #leftSideBar.lr-menu01 .lpc-sidebar-head {
   flex: 0 0 auto !important;
   min-height: 88px !important;
@@ -147,9 +177,40 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton {
   color: var(--lr01-red) !important;
 }
 
-#leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg circle,
-#leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg path {
+#leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-ring,
+#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-ring {
+  fill: var(--lr01-red) !important;
   stroke: var(--lr01-red) !important;
+}
+
+#leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-mark,
+#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark {
+  fill: #fff !important;
+  stroke: #fff !important;
+}
+
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNaviButton.lr-menu01-row,
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNaviInSection,
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav a.leftSideNaviButton,
+html body.lireate-home-light-v4.lireate-theme-light-v4 #leftSideBar.lr-menu01 .leftSideNaviInSection,
+html body.lireate-home-light-v4.lireate-theme-light-v4 #leftSideBar.lr-menu01 .leftSideNaviButton.lr-menu01-link,
+html body:is(.lireate-theme-light-v4, .lireate-home-light-v4) #leftSideBar.lr-menu01 .leftSideNaviInSection {
+  color: var(--lr01-ink) !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .leftSideNaviInSection,
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .leftSideNaviInSection:hover,
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .leftSideNaviInSection.lsv7-current {
+  color: var(--lr01-ink) !important;
+  background: transparent !important;
+  border-left-color: transparent !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .leftSideNaviButton[aria-expanded="true"],
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .leftSideNaviButton.lr-menu01-has-current[aria-expanded="true"] {
+  background: var(--lr01-open-bg) !important;
+  border-color: transparent !important;
+  color: var(--lr01-ink) !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-sub {

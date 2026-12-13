@@ -69,13 +69,14 @@ function bind(sidebar){
    var answer=answers[i];if(!answer)return;
    var id="lsv7-nav-"+i;
    if(!answer.id)answer.id=id;
-   if(answer.hasAttribute("data-lr-persist-open")){/* keep */}
-   else if(answer.hidden===false){/* server */}
-   else{answer.hidden=true;}
+   if(!answer.hasAttribute("data-lr-persist-open")){
+     answer.hidden=true;
+     q.setAttribute("aria-expanded","false");
+   }
    q.setAttribute("role","button");
    q.setAttribute("tabindex","0");
    q.setAttribute("aria-controls",answer.id);
-   if(q.getAttribute("aria-expanded")!=="true"&&answer.hidden){
+   if(q.getAttribute("aria-expanded")!=="true"){
      q.setAttribute("aria-expanded","false");
    }
    answer.style.height="";
@@ -115,6 +116,7 @@ function bind(sidebar){
  if(page==="/" && !matchedCurrent && questions[0]&&answers[0]){
    answers[0].hidden=false;
    questions[0].setAttribute("aria-expanded","true");
+   questions[0].classList.add("lr-menu01-has-current");
    homeExpanded=true;
  }
  var collapse=sidebar.querySelector("#collapseSide");
