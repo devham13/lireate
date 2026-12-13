@@ -72,7 +72,7 @@ def main(argv=None):
             }
         )
 
-    v7_argv = ["--doc_dir", str(doc_dir), "--backup-dir", str(backup_dir)]
+    v7_argv = ["--doc_dir", str(doc_dir), "--backup-base", str(backup_dir)]
     if args.apply:
         v7_argv.extend(["--apply", "--replace-assets"])
     print("V7_INSTALLER", " ".join(v7_argv))
