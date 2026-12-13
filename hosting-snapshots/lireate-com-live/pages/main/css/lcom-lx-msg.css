@@ -42,6 +42,11 @@
   text-align:center;
 }
 #online .lcom-msg-wrap .lcom-msg-lead{color:#383d62;}
+/* Консультация онлайн: заголовок/текст по центру — сетка кнопок тоже */
+#online .lcom-msg-wrap .lx-msg-grid{
+  margin-left:auto;
+  margin-right:auto;
+}
 
 /* Hero (#face): поток документа, без наложений на CTA и плашку */
 #face .lcom-msg-wrap{
