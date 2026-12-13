@@ -14,15 +14,30 @@
 }
 
 body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 {
-  overflow: hidden !important;
-  padding: 0 !important;
-  max-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
   max-height: 100dvh !important;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+  padding: 0 !important;
+  padding-bottom: 0 !important;
 }
 
-body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 #leftSideNav.lr-menu01-nav {
-  flex: 1 1 auto !important;
+#leftSideBar.lr-menu01 > .lpc-sidebar-head {
+  flex: 0 0 88px !important;
+  min-height: 88px !important;
+  max-height: 88px !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 > #leftSideNav.lr-menu01-nav,
+#leftSideBar.lr-menu01 > #leftSideNav.lr-menu01-nav {
+  flex: 1 1 0 !important;
   min-height: 0 !important;
+  max-height: none !important;
   overflow: hidden !important;
 }
 
@@ -94,7 +109,9 @@ body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .js-answer[hi
 
 #leftSideBar.lr-menu01 .lr-menu01-footer {
   flex: 0 0 auto !important;
-  padding: 6px 8px 4px !important;
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+  padding: 6px 8px 8px !important;
   border-top: 1px solid var(--lr01-line) !important;
   background: #fff !important;
 }
@@ -151,8 +168,34 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton {
 #leftSideBar.lr-menu01 .lr-menu01-ico svg {
   display: block !important;
   width: 20px !important;
-  height: auto !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.75 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transform: none !important;
+}
+
+#leftSideBar.lr-menu01 .lr-menu01-ico--sm svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
   max-height: 18px !important;
+}
+
+#leftSideBar.lr-menu01 .lr-menu01-ico svg .lr-ico-fill {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg path,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg circle,
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico svg rect {
+  fill: none !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-label {
@@ -185,7 +228,7 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton {
 
 #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-mark,
 #leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark {
-  fill: #fff !important;
+  fill: none !important;
   stroke: #fff !important;
 }
 
