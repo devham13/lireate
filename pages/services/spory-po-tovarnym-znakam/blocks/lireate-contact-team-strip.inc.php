@@ -1,34 +1,10 @@
 <?php
 /**
- * Компактная полоска портретов у формы (до 3 человек).
+ * Компактная полоска портретов у формы (3 сотрудницы из hero-team-slides.json).
  */
-$lx_ct_manifest = dirname(__DIR__) . '/data/team-members.json';
-if (!is_file($lx_ct_manifest)) {
-    return;
-}
-$lx_ct_raw = file_get_contents($lx_ct_manifest);
-if ($lx_ct_raw === false) {
-    return;
-}
-$lx_ct_data = json_decode($lx_ct_raw, true);
-if (!is_array($lx_ct_data) || empty($lx_ct_data['enabled'])) {
-    return;
-}
-$lx_ct_faces = array();
-$lx_ct_members = isset($lx_ct_data['members']) && is_array($lx_ct_data['members']) ? $lx_ct_data['members'] : array();
-foreach ($lx_ct_members as $lx_ct_member) {
-    if (empty($lx_ct_member['name']) || empty($lx_ct_member['photo'])) {
-        continue;
-    }
-    $lx_ct_abs = realpath(dirname(__DIR__) . '/' . ltrim((string) $lx_ct_member['photo'], '/'));
-    if ($lx_ct_abs === false || !is_file($lx_ct_abs)) {
-        continue;
-    }
-    $lx_ct_faces[] = $lx_ct_member;
-    if (count($lx_ct_faces) >= 3) {
-        break;
-    }
-}
+$lx_service_dir = dirname(__DIR__);
+require_once __DIR__ . '/lireate-spory-team-resolve.inc.php';
+$lx_ct_faces = lireate_spory_load_contact_strip_faces($lx_service_dir);
 if (count($lx_ct_faces) === 0) {
     return;
 }

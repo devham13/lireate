@@ -1,0 +1,37 @@
+{
+  "hero_slides": [
+    {
+      "name": "Габдрахманова Эльвира Дамировна",
+      "photo": "assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg",
+      "img_width": 1280,
+      "img_height": 1920,
+      "media_modifier": "lx-spory-hero-team-media--portrait-tall"
+    },
+    {
+      "name": "Квасова Анна Андреевна",
+      "photo": "assets/team/hero-kvasova-registraciya.webp",
+      "img_width": 906,
+      "img_height": 756,
+      "media_modifier": "lx-spory-hero-team-media--waist-reg"
+    },
+    {
+      "name": "Ульданова Алёна Анатольевна",
+      "photo": "assets/team/hero-uldanova-prolongation.webp",
+      "img_width": 906,
+      "img_height": 756,
+      "media_modifier": "lx-spory-hero-team-media--waist-prod"
+    },
+    {
+      "name": "Сенатова Валерия Станиславовна",
+      "photo": "assets/team/person-7.jpg",
+      "img_width": 853,
+      "img_height": 1280,
+      "media_modifier": "lx-spory-hero-team-media--portrait-tall"
+    }
+  ],
+  "contact_strip_names": [
+    "Габдрахманова Эльвира Дамировна",
+    "Квасова Анна Андреевна",
+    "Ульданова Алёна Анатольевна"
+  ]
+}

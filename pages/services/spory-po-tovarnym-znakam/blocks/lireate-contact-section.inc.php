@@ -58,34 +58,12 @@ $lx_mail_action = 'https://' . '[REDACTED]/mail.php'; // pragma: allowlist secre
         <input type="hidden" name="form-type" value="order">
         <input type="hidden" name="tomail" id="lf-tomail" value="<?php echo htmlspecialchars($lx_lead_tomail, ENT_QUOTES, 'UTF-8'); ?>">
         <input type="hidden" name="consent_form" value="<?php echo htmlspecialchars($lx_lead_consent_form, ENT_QUOTES, 'UTF-8'); ?>">
-        <label for="lf-side">Сторона конфликта</label>
-        <select id="lf-side" name="lx_side" required data-lx-spory-field="side">
-          <option value="">Выберите…</option>
-          <option value="defendant">Мне предъявили требования (ответчик)</option>
-          <option value="holder">Защищаю свой товарный знак (правообладатель)</option>
-          <option value="marketplace">Спор на маркетплейсе</option>
-        </select>
-        <label for="lf-stage">Стадия спора</label>
-        <select id="lf-stage" name="lx_stage" required data-lx-spory-field="stage">
-          <option value="">Выберите…</option>
-          <option value="pretension">Претензия</option>
-          <option value="lawsuit">Иск в суде</option>
-          <option value="use">Незаконное использование знака</option>
-          <option value="other">Другое</option>
-        </select>
-        <label for="lf-desc">Кратко о ситуации <span class="lx-req" aria-hidden="true">*</span></label>
-        <textarea id="lf-desc" name="lx_desc" rows="4" required placeholder="Что произошло, какие документы есть, номер знака или ссылка на карточку товара"></textarea>
-        <label for="lf-channel">Предпочтительный способ связи</label>
-        <select id="lf-channel" name="lx_channel" required data-lx-spory-field="channel">
-          <option value="phone">Звонок на телефон</option>
-          <option value="telegram">Telegram</option>
-          <option value="whatsapp">WhatsApp</option>
-          <option value="max">MAX</option>
-        </select>
+        <input type="hidden" name="lx_side" id="lf-side" value="" data-lx-spory-field="side">
+        <input type="hidden" name="lx_stage" id="lf-stage" value="" data-lx-spory-field="stage">
+        <input type="hidden" name="lx_desc" id="lf-desc" value="">
+        <input type="hidden" name="lx_channel" id="lf-channel" value="phone" data-lx-spory-field="channel">
         <label for="lf-phone" id="lf-contact-label">Телефон <span class="lx-req" aria-hidden="true">*</span></label>
         <input id="lf-phone" name="tel" type="tel" required autocomplete="tel" placeholder="+7 …" inputmode="tel">
-        <label for="lf-name">Имя <span class="lx-opt">(необязательно)</span></label>
-        <input id="lf-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
         <?php
         $lx_consent_pd_id = 'lf-consent';
         $lx_consent_mkt_id = 'lf-consent-mkt';

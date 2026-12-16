@@ -107,6 +107,53 @@
     bind();
   }
 
+  function initHeroTeamSlider() {
+    var teamSlider = document.querySelector('[data-lx-spory-hero-team-slider]');
+    if (!teamSlider) {
+      return;
+    }
+    var track = teamSlider.querySelector('.lx-spory-hero-team-track');
+    if (!track) {
+      return;
+    }
+    var slides = track.querySelectorAll('.lx-spory-hero-team-slide');
+    if (slides.length < 2) {
+      return;
+    }
+
+    function scrollByDir(dir) {
+      var slide = slides[0];
+      var step = slide ? slide.getBoundingClientRect().width : track.clientWidth;
+      var left = track.scrollLeft + dir * step;
+      if (dir > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
+        left = 0;
+      }
+      if (dir < 0 && track.scrollLeft <= 4) {
+        left = track.scrollWidth;
+      }
+      if (typeof track.scrollTo === 'function') {
+        track.scrollTo({ left: left, behavior: prefersReduced ? 'auto' : 'smooth' });
+      } else {
+        track.scrollLeft = left;
+      }
+    }
+
+    var prev = teamSlider.querySelector('[data-lx-spory-hero-team-prev]');
+    var next = teamSlider.querySelector('[data-lx-spory-hero-team-next]');
+    if (prev) {
+      prev.addEventListener('click', function () {
+        scrollByDir(-1);
+      });
+    }
+    if (next) {
+      next.addEventListener('click', function () {
+        scrollByDir(1);
+      });
+    }
+    track.setAttribute('role', 'region');
+    track.setAttribute('aria-label', 'Слайдер команды LIREATE');
+  }
+
   function initTeamCarousel() {
     var grid = document.querySelector('#team .lx-team-grid');
     if (!grid || grid.classList.contains('lx-spory-team-track') || grid.children.length < 2) {
@@ -162,5 +209,6 @@
   initStepsWalkHighlight();
   initDuoPulse();
   initHeadingMenuClearance();
+  initHeroTeamSlider();
   initTeamCarousel();
 })();
