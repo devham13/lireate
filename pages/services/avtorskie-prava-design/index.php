@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
-$path = '/draft/avtorskie-prava-design-preview/';
+$path = '/avtorskie-prava-design/';
 $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_SERVER['HTTP_HOST']) : '';
 $site_base = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_base . $path;
@@ -14,7 +14,7 @@ $lireate_telegram = 'https://t.me/lireate_patent';
 $lireate_whatsapp = 'https://wa.me/79600484957';
 require_once dirname(__DIR__) . '/_shared/lireate-service-messenger-include.inc.php';
 require_once dirname(__DIR__) . '/_shared/lireate-service-nav-links.php';
-require_once dirname(__DIR__) . '/zashchita-avtorskih-prav/lireate-service-assets.php';
+require_once __DIR__ . '/lireate-service-assets.php';
 $lx_service_asset_dir = __DIR__;
 $lireate_max = LIREATE_MAX_CHAT_URL;
 $faq_entities = array(
@@ -380,7 +380,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
 
 </main>
 
-<?php include dirname(__DIR__) . '/zashchita-avtorskih-prav/lireate-service-footer.inc.php'; ?>
+<?php include __DIR__ . '/lireate-service-footer.inc.php'; ?>
 
 <aside class="lx-dock" aria-label="Быстрый контакт">
   <a href="#contact" class="lx-dock-lead" title="Получить консультацию" aria-label="Получить консультацию"></a>
@@ -392,7 +392,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-hero-panel.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-mascot.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/ap-design-page.js', $lx_service_asset_dir); ?>"></script>
-<?php include dirname(__DIR__) . '/zashchita-avtorskih-prav/lireate-lead-scripts.inc.php'; ?>
+<?php include __DIR__ . '/lireate-lead-scripts.inc.php'; ?>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-contact.js', $lx_service_asset_dir); ?>"></script>
 <?php include dirname(__DIR__) . '/_shared/lireate-metrika.inc.php'; ?>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-metrika-goals.js', $lx_service_asset_dir); ?>"></script>
