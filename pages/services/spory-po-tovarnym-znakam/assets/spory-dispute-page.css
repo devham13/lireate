@@ -115,6 +115,21 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-btn-ghost {
     flex: 1 1 auto;
     min-width: min(100%, 168px);
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower > .lx-hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-btn-ghost {
+    width: 100%;
+    min-width: 0;
   }
 }
 
