@@ -23,14 +23,19 @@
     return map[key] || key || '—';
   }
 
-  function scrollToEl(id) {
-    var el = document.getElementById(id);
-    if (el && el.scrollIntoView) {
+  function scrollToContact() {
+    var el = document.getElementById('contact');
+    if (!el || !el.scrollIntoView) {
+      return;
+    }
+    try {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (scrollErr) {
+      el.scrollIntoView(true);
     }
   }
 
-  function presetScenario(side, stage, anchorId) {
+  function presetScenario(side, stage) {
     var sideEl = document.getElementById('lf-side');
     var stageEl = document.getElementById('lf-stage');
     if (sideEl && side) {
@@ -39,16 +44,7 @@
     if (stageEl && stage) {
       stageEl.value = stage;
     }
-    if (anchorId) {
-      scrollToEl(anchorId);
-    }
-    setTimeout(function () {
-      scrollToEl('contact');
-      var phone = document.getElementById('lf-phone');
-      if (phone) {
-        phone.focus();
-      }
-    }, 400);
+    window.setTimeout(scrollToContact, 120);
   }
 
   function buildTomailExtra(base, side, stage, channel, desc) {
@@ -71,8 +67,7 @@
         }
         presetScenario(
           btn.getAttribute('data-lx-spory-side') || '',
-          btn.getAttribute('data-lx-spory-stage') || '',
-          href.replace('#', '') || ''
+          btn.getAttribute('data-lx-spory-stage') || ''
         );
       });
     });
@@ -290,8 +285,7 @@
         }
         presetScenario(
           btn.getAttribute('data-lx-spory-side') || '',
-          btn.getAttribute('data-lx-spory-stage') || '',
-          ''
+          btn.getAttribute('data-lx-spory-stage') || ''
         );
       });
     });

@@ -52,17 +52,26 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
 /* Мобильный: текст hero не под кнопкой «☰ Меню» (lsv7-mobile-toggle, bottom ~88px) */
 @media (max-width: 1150px) {
   body.spory-po-tovarnym-znakam-page .lx-hero {
-    padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-lower {
     padding-right: 8px;
-    padding-bottom: 8px;
+    padding-bottom: 12px;
+    max-width: 100%;
+    margin-top: 1.25rem;
+  }
+
+  /* Зона fixed-кнопки слева снизу ~118×56px — сдвигаем подпись и мессенджеры вправо */
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-note,
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower > .lx-hero-cta {
+    margin-left: 0;
+    padding-left: 118px;
+    box-sizing: border-box;
     max-width: 100%;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-note {
-    padding-left: 0;
     margin-bottom: 0.75rem;
   }
 
@@ -73,7 +82,7 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
 
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-btn-ghost {
     flex: 1 1 auto;
-    min-width: min(100%, 200px);
+    min-width: min(100%, 168px);
   }
 }
 
