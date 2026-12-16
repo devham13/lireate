@@ -503,6 +503,9 @@ def lint_slug(slug):
             errors.append('landing lead form must include hidden mail=mailorder for /mail.php')
         if "lireate-lead-mail.js" not in html:
             errors.append('landing page must include lireate-lead-mail.js (via lireate-lead-scripts)')
+    elif slug == "spory-po-tovarnym-znakam":
+        if "Обсудить мой спор" not in html:
+            errors.append('submit button must read "Обсудить мой спор"')
     elif "Получить консультацию" not in html:
         errors.append('submit button must read "Получить консультацию"')
     if "Отправить бриф" in html:

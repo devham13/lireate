@@ -1,0 +1,32 @@
+/* Локальные дополнения лендинга споров по ТЗ */
+.spory-po-tovarnym-znakam-page .lx-hero-note {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #4a5568;
+  max-width: 42rem;
+}
+.spory-po-tovarnym-znakam-page .lx-form-panel select,
+.spory-po-tovarnym-znakam-page .lx-form-panel textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(31, 33, 44, 0.12);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+.spory-po-tovarnym-znakam-page .lx-form-panel textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+.spory-po-tovarnym-znakam-page .lx-form-hint {
+  font-size: 0.88rem;
+  color: #4a5568;
+  margin-top: 0.75rem;
+}
+.spory-po-tovarnym-znakam-page .lx-related-card-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: #4a5568;
+  margin: 4px 0 0;
+}

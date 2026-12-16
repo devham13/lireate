@@ -50,6 +50,7 @@ if (!function_exists('lireate_seo_service_with_slash')) {
             'vozrazhenie_protiv_registracii_tovarnogo_znaka',
             'zashchita_avtorskih_prav',
             'spory_po_ispolzovaniju_tovarnogo_znaka',
+            'spory-po-tovarnym-znakam',
             'dogovory',
             'registraciya_programm_evm',
             'prekrashhenie_pravovoj_ohrany',
