@@ -73,17 +73,54 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-cta--messengers {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
     gap: 8px;
     margin-bottom: 0;
-    justify-content: flex-end;
-    margin-left: auto;
     max-width: 100%;
-    padding-bottom: 6px;
+    padding-left: 108px;
+    box-sizing: border-box;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-right,
+  body.spory-po-tovarnym-znakam-page #storony,
+  body.spory-po-tovarnym-znakam-page #contact .lx-contact,
+  body.spory-po-tovarnym-znakam-page #contact .lx-form-panel {
+    scroll-margin-bottom: 108px;
+  }
+
+  body.spory-po-tovarnym-znakam-page #contact .lx-form-panel {
+    padding-left: 108px;
+    box-sizing: border-box;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
+    margin-bottom: 108px;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-mini {
     margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 960px) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-mini {
+    display: none;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team {
+    display: none;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact {
+    display: block;
+    margin: 0.5rem 0 0.35rem;
+  }
+}
+
+@media (min-width: 961px) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact {
+    display: none;
   }
 }
 
@@ -169,24 +206,39 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero {
 
 @media (min-width: 961px) {
   body.spory-po-tovarnym-znakam-page .lx-spory-hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(200px, 0.52fr) minmax(248px, 0.62fr);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
   }
 }
 
-@media (min-width: 961px) and (max-width: 1320px) {
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.48fr);
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
-    grid-column: 1 / -1;
-  }
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
-@media (min-width: 1321px) {
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel .lx-panel-head > span:first-child {
-    white-space: nowrap;
-  }
+body.spory-po-tovarnym-znakam-page .lx-spory-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-panel-head > span:first-child {
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-panel-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-panel-feed {
+  margin-bottom: 8px;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
@@ -195,23 +247,19 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
   box-shadow: 0 18px 40px rgba(31, 33, 44, 0.08);
 }
 
-body.spory-po-tovarnym-znakam-page .lx-spory-duo-chart {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 8px;
-  align-items: stretch;
-  margin: 14px 0 10px;
+body.spory-po-tovarnym-znakam-page .lx-spory-duo-chart--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-duo-node {
   border-radius: 14px;
-  padding: 10px 10px 12px;
+  padding: 12px 12px 10px;
   background: #fff;
   border: 1px solid rgba(31, 33, 44, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 104px;
+  min-height: 0;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -223,42 +271,19 @@ body.spory-po-tovarnym-znakam-page .lx-spory-duo-node--defendant {
   border-top: 3px solid var(--lx-spory-red);
 }
 
-body.spory-po-tovarnym-znakam-page .lx-spory-duo-icon {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--lx-spory-ink);
-  line-height: 1;
-}
-
 body.spory-po-tovarnym-znakam-page .lx-spory-duo-label {
-  font-size: 0.78rem;
+  margin: 0 0 4px;
+  font-size: 0.84rem;
   font-weight: 800;
   color: var(--lx-spory-ink);
+  line-height: 1.25;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-duo-caption {
-  font-size: 0.7rem;
+  margin: 0;
+  font-size: 0.76rem;
   color: #4a5568;
   line-height: 1.35;
-}
-
-body.spory-po-tovarnym-znakam-page .lx-spory-duo-connector {
-  align-self: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, var(--lx-spory-soft));
-  border: 2px solid rgba(58, 134, 255, 0.45);
-}
-
-body.spory-po-tovarnym-znakam-page .lx-spory-route .lx-route-node {
-  font-size: 0.68rem;
-  padding: 6px 8px;
-  white-space: nowrap;
-}
-
-body.spory-po-tovarnym-znakam-page .lx-spory-route .lx-route-label {
-  font-size: 0.62rem;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-hero-mini .lx-mini-stat {
@@ -324,33 +349,46 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-role {
   color: #4a5568;
 }
 
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact {
+  display: none;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact-label {
+  margin: 0 0 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lx-spory-blue);
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact-faces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact-faces img {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(31, 33, 44, 0.1);
+}
+
 @media (max-width: 960px) {
   body.spory-po-tovarnym-znakam-page .lx-spory-hero {
     display: flex;
     flex-direction: column;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team {
-    order: 3;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
-    order: 4;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-stack {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-item {
-    grid-template-columns: 44px minmax(0, 1fr);
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-photo {
-    width: 44px;
-    height: 44px;
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-right {
+    order: 5;
+    width: 100%;
   }
 }
 
@@ -411,9 +449,46 @@ body.spory-po-tovarnym-znakam-page .lx-spory-section-lead {
   max-width: 46rem;
 }
 
-body.spory-po-tovarnym-znakam-page .lx-spory-compare-list {
-  margin: 0.5rem 0 0;
+body.spory-po-tovarnym-znakam-page .lx-spory-sides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-side-col {
+  background: #fff;
+  border: 1px solid rgba(31, 33, 44, 0.1);
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 10px 24px rgba(31, 33, 44, 0.06);
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-side-col--holder {
+  border-top: 3px solid var(--lx-spory-blue);
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-side-col--defendant {
+  border-top: 3px solid var(--lx-spory-red);
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-side-col h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--lx-spory-ink);
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-sides-list {
+  margin: 0;
   padding-left: 1.1rem;
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-sides-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Маркетплейс: поток */
@@ -469,62 +544,92 @@ body.spory-po-tovarnym-znakam-page .lx-spory-mp-desc {
   }
 }
 
-/* Карта документов */
-body.spory-po-tovarnym-znakam-page .lx-spory-doc-map {
+/* Схема документов */
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub {
   position: relative;
   margin: 1rem 0 1.25rem;
-  min-height: 220px;
-  border-radius: 18px;
-  background: radial-gradient(circle at 50% 45%, #fff 0%, var(--lx-spory-soft) 100%);
-  border: 1px dashed rgba(58, 134, 255, 0.35);
-  padding: 16px;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 520 / 200;
+  border-radius: 16px;
+  background: var(--lx-spory-soft);
+  border: 1px solid rgba(58, 134, 255, 0.22);
 }
 
-body.spory-po-tovarnym-znakam-page .lx-spory-doc-core {
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-core {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(160px, 42vw);
+  margin: 0;
+  width: 8.2rem;
   text-align: center;
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.76rem;
+  line-height: 1.25;
   color: var(--lx-spory-ink);
-  background: #fff;
-  border: 2px solid var(--lx-spory-red);
-  border-radius: 999px;
-  padding: 12px 14px;
-  box-shadow: 0 10px 24px rgba(227, 32, 32, 0.12);
+  pointer-events: none;
+  z-index: 2;
 }
 
-body.spory-po-tovarnym-znakam-page .lx-spory-doc-orbit {
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
-body.spory-po-tovarnym-znakam-page .lx-spory-doc-orbit li {
-  font-size: 0.78rem;
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li {
+  position: absolute;
+  width: 30%;
+  font-size: 0.68rem;
   font-weight: 700;
   text-align: center;
   background: #fff;
-  border-radius: 12px;
-  padding: 10px 8px;
+  border-radius: 10px;
+  padding: 6px 5px;
   border: 1px solid rgba(31, 33, 44, 0.08);
   color: #334155;
+  line-height: 1.22;
+  box-sizing: border-box;
 }
 
-@media (max-width: 640px) {
-  body.spory-po-tovarnym-znakam-page .lx-spory-doc-orbit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li:nth-child(1) {
+  top: 6%;
+  left: 2%;
+}
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-doc-map {
-    min-height: 300px;
-  }
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li:nth-child(2) {
+  top: 2%;
+  left: 35%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li:nth-child(3) {
+  top: 6%;
+  right: 2%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li:nth-child(4) {
+  bottom: 6%;
+  left: 2%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li:nth-child(5) {
+  bottom: 2%;
+  left: 35%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li:nth-child(6) {
+  bottom: 6%;
+  right: 2%;
 }
 
 /* Этапы */
