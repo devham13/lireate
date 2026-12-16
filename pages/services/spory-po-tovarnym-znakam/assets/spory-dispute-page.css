@@ -86,6 +86,35 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     gap: 10px;
   }
 
+  /* Примечание и мессенджеры выше полосы «☰ Меню» — порядок без сужения текста */
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-hero-lower {
+    order: 1;
+    transform: translateY(-32px);
+    margin-bottom: -32px;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-spory-hero-team-compact {
+    order: 2;
+    margin-top: 0.5rem;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-spory-hero-phone {
+    order: 3;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-spory-hero-mini {
+    order: 4;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-note {
+    margin-top: 0.35rem;
+  }
+
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-cta--messengers {
     flex-direction: column;
     align-items: stretch;
@@ -182,8 +211,8 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone a[href^='tel:'] {
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone {
-    margin-top: 0.5rem;
-    margin-bottom: 0.15rem;
+    margin-top: 0.35rem;
+    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
@@ -917,6 +946,11 @@ body.spory-po-tovarnym-znakam-page .lx-spory-contact-team-text {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-hero-lower {
+    transform: none;
+    margin-bottom: 0;
+  }
+
   body.spory-po-tovarnym-znakam-page .lx-spory-situation-card:hover,
   body.spory-po-tovarnym-znakam-page .lx-spory-steps-walk .lx-steps-walk-step:hover,
   body.spory-po-tovarnym-znakam-page #team .lx-team-card:hover,
