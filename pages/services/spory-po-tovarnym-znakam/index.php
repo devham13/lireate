@@ -301,13 +301,12 @@ $lx_lead_submit_label = 'Обсудить мой спор';
   <h2>Что проверим в документах по вашему спору</h2>
   <figure class="lx-spory-doc-hub lx-reveal" aria-label="Схема проверки документов по спору">
     <svg class="lx-spory-doc-hub-svg" viewBox="0 0 520 200" aria-hidden="true" focusable="false">
-      <line x1="260" y1="88" x2="90" y2="44" stroke="#bdd5f8" stroke-width="2"/>
-      <line x1="260" y1="88" x2="260" y2="28" stroke="#bdd5f8" stroke-width="2"/>
-      <line x1="260" y1="88" x2="430" y2="44" stroke="#bdd5f8" stroke-width="2"/>
-      <line x1="260" y1="112" x2="90" y2="156" stroke="#bdd5f8" stroke-width="2"/>
-      <line x1="260" y1="112" x2="260" y2="172" stroke="#bdd5f8" stroke-width="2"/>
-      <line x1="260" y1="112" x2="430" y2="156" stroke="#bdd5f8" stroke-width="2"/>
-      <circle cx="260" cy="100" r="54" fill="#fff" stroke="#e32020" stroke-width="2"/>
+      <line x1="95" y1="48" x2="218" y2="80" stroke="#9ec5f7" stroke-width="2"/>
+      <line x1="260" y1="32" x2="260" y2="74" stroke="#9ec5f7" stroke-width="2"/>
+      <line x1="425" y1="48" x2="302" y2="80" stroke="#9ec5f7" stroke-width="2"/>
+      <line x1="95" y1="152" x2="218" y2="120" stroke="#9ec5f7" stroke-width="2"/>
+      <line x1="260" y1="168" x2="260" y2="126" stroke="#9ec5f7" stroke-width="2"/>
+      <line x1="425" y1="152" x2="302" y2="120" stroke="#9ec5f7" stroke-width="2"/>
     </svg>
     <p class="lx-spory-doc-hub-core">Материалы спора</p>
     <ul class="lx-spory-doc-hub-items">

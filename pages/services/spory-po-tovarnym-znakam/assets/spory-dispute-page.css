@@ -152,10 +152,15 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   body.spory-po-tovarnym-znakam-page .lx-hero-lead {
     font-size: 0.9rem;
     line-height: 1.38;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-note {
+    padding-left: 108px;
+    box-sizing: border-box;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-note a[href^='tel:'] {
+    white-space: nowrap;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
@@ -569,9 +574,13 @@ body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub {
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-core {
@@ -580,14 +589,21 @@ body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-core {
   top: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
-  width: 8.2rem;
+  min-width: 7.5rem;
+  max-width: 9.5rem;
   text-align: center;
   font-weight: 800;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   line-height: 1.25;
   color: var(--lx-spory-ink);
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
+  background: #fff;
+  border: 2px solid var(--lx-spory-red);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 16px rgba(31, 33, 44, 0.08);
+  box-sizing: border-box;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items {
@@ -596,7 +612,7 @@ body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items {
   padding: 0;
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li {
