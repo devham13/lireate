@@ -15,10 +15,14 @@ $lx_team_data = json_decode($lx_team_raw, true);
 if (!is_array($lx_team_data) || empty($lx_team_data['enabled'])) {
     return;
 }
-$lx_team_members = [];
+$lx_team_members = array();
+$lx_team_hidden_on_page = array('Горбачев Юрий Александрович');
 $lx_team_member_list = isset($lx_team_data['members']) && is_array($lx_team_data['members']) ? $lx_team_data['members'] : array();
 foreach ($lx_team_member_list as $lx_member) {
     if (empty($lx_member['name']) || empty($lx_member['photo'])) {
+        continue;
+    }
+    if (in_array($lx_member['name'], $lx_team_hidden_on_page, true)) {
         continue;
     }
     $lx_photo_abs = realpath(__DIR__ . '/../' . ltrim((string) $lx_member['photo'], '/'));
