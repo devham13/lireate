@@ -1,10 +1,10 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
-$path = '/avtorskie-prava-design/';
+$path = '/avtorskie_prava/';
 $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_SERVER['HTTP_HOST']) : '';
 $site_base = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_base . $path;
-$seo_title = 'Авторские права — макет дизайна | LIREATE';
+$seo_title = 'Авторские права — Лирейт';
 $seo_description = 'Помощь при копировании фото, текстов, дизайна и программ в РФ. Проверим права и доказательства, подготовим претензию и позицию по спору. Лирейт.';
 $og_type = 'website';
 $og_image = $site_base . '/template/images/OG_image.jpg';
@@ -61,7 +61,7 @@ $schema_graph = array(
     ),
     array(
       '@type' => 'BreadcrumbList',
-      'itemListElement' => lireate_breadcrumb_schema_items($site_base, 'Авторские права (макет)', $canonical),
+      'itemListElement' => lireate_breadcrumb_schema_items($site_base, 'Авторские права', $canonical),
     ),
     array(
       '@type' => 'FAQPage',
