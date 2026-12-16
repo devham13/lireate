@@ -108,13 +108,13 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     display: none;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team {
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-right {
     display: none;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact {
-    display: block;
-    margin: 0.5rem 0 0.35rem;
+    display: block !important;
+    margin: 0.35rem 0 0.25rem;
   }
 }
 
@@ -147,14 +147,23 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-lead {
-    font-size: 0.92rem;
-    line-height: 1.42;
+    font-size: 0.9rem;
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem !important;
+    margin-top: 0.45rem;
+    margin-bottom: 0.35rem !important;
     gap: 8px;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact-faces img {
+    width: 42px;
+    height: 42px;
   }
 }
 
