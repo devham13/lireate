@@ -628,6 +628,18 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-photo {
   object-position: center top;
 }
 
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-media--portrait-tall .lx-spory-hero-team-photo {
+  object-position: center 12%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-media--waist-reg .lx-spory-hero-team-photo {
+  object-position: center 20%;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-media--waist-prod .lx-spory-hero-team-photo {
+  object-position: center 18%;
+}
+
 body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-meta {
   padding: 12px 14px 14px;
 }
