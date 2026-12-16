@@ -86,33 +86,13 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     gap: 10px;
   }
 
-  /* Примечание и мессенджеры выше полосы «☰ Меню» — порядок без сужения текста */
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy {
-    display: flex;
-    flex-direction: column;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-hero-lower {
-    order: 1;
-    transform: translateY(-32px);
-    margin-bottom: -32px;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-spory-hero-team-compact {
-    order: 2;
-    margin-top: 0.5rem;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-spory-hero-phone {
-    order: 3;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-spory-hero-mini {
-    order: 4;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-note {
-    margin-top: 0.35rem;
+  /*
+   * FAB «☰ Меню» (sitewide-sidebar-v7): фиксирована слева над mobile-bar.
+   * Без сдвига контента вверх/вправо — только page-local поднятие кнопки,
+   * чтобы в нижней зоне первого экрана оставалось место под текст и фото.
+   */
+  body.spory-po-tovarnym-znakam-page.lireate-svc-body.lsv7-managed .lsv7-mobile-toggle {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-cta--messengers {
@@ -200,6 +180,11 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone a[href^='tel:'] {
 }
 
 @media (max-width: 480px) {
+  /* Узкий телефон: поднять FAB (только на этой странице), без сдвига текста hero */
+  body.spory-po-tovarnym-znakam-page.lireate-svc-body.lsv7-managed .lsv7-mobile-toggle {
+    bottom: calc(320px + env(safe-area-inset-bottom, 0px));
+  }
+
   body.spory-po-tovarnym-znakam-page .lx-hero h1 {
     font-size: clamp(1.38rem, 5.8vw, 1.8rem);
     line-height: 1.17;
@@ -208,11 +193,6 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone a[href^='tel:'] {
   body.spory-po-tovarnym-znakam-page .lx-hero-lead {
     font-size: 0.9rem;
     line-height: 1.38;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone {
-    margin-top: 0.35rem;
-    margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
@@ -946,11 +926,6 @@ body.spory-po-tovarnym-znakam-page .lx-spory-contact-team-text {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-hero-copy > .lx-hero-lower {
-    transform: none;
-    margin-bottom: 0;
-  }
-
   body.spory-po-tovarnym-znakam-page .lx-spory-situation-card:hover,
   body.spory-po-tovarnym-znakam-page .lx-spory-steps-walk .lx-steps-walk-step:hover,
   body.spory-po-tovarnym-znakam-page #team .lx-team-card:hover,
