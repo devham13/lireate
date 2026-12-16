@@ -75,7 +75,7 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
 @media (max-width: 1150px) {
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lireate-svc-page > .lx-hero.lx-spory-hero:first-child,
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lireate-svc-page > section.lx-hero.lx-spory-hero:first-of-type {
-    padding-top: calc(12px + var(--lx-svc-nav-pill-h, 56px) + 12px) !important;
+    padding-top: calc(12px + var(--lx-svc-nav-pill-h, 56px) + 20px) !important;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero {
@@ -174,7 +174,7 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone a[href^='tel:'] {
   /* Компактный hero: примечание и мессенджеры выше зоны FAB, без сдвига FAB/текста вправо */
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lireate-svc-page > .lx-hero.lx-spory-hero:first-child,
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lireate-svc-page > section.lx-hero.lx-spory-hero:first-of-type {
-    padding-top: calc(6px + var(--lx-svc-nav-pill-h, 56px) + 8px) !important;
+    padding-top: calc(8px + var(--lx-svc-nav-pill-h, 56px) + 20px) !important;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-eyebrow {
@@ -253,7 +253,7 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone a[href^='tel:'] {
 @media (max-width: 360px) {
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lireate-svc-page > .lx-hero.lx-spory-hero:first-child,
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lireate-svc-page > section.lx-hero.lx-spory-hero:first-of-type {
-    padding-top: calc(4px + var(--lx-svc-nav-pill-h, 56px) + 4px) !important;
+    padding-top: calc(8px + var(--lx-svc-nav-pill-h, 56px) + 18px) !important;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero .lx-eyebrow {
@@ -388,26 +388,31 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero-rest {
     grid-template-rows: auto auto;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-intro {
-    grid-column: 1;
-    grid-row: 1;
+  /* Перебиваем .lx-hero > div { grid-area: 1 / 1 } из lireate-service-dark.css */
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-spory-hero.lx-hero > .lx-spory-hero-intro.lx-hero-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    padding-right: 12px;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-rest {
-    grid-column: 1;
-    grid-row: 2;
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-spory-hero.lx-hero > .lx-spory-hero-rest.lx-hero-copy {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    padding-right: 12px;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-team {
-    grid-column: 2;
-    grid-row: 1;
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-spory-hero.lx-hero > .lx-spory-hero-team {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
     align-self: start;
+    padding-right: 0;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel-wrap {
-    grid-column: 2;
-    grid-row: 2;
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-spory-hero.lx-hero > .lx-spory-hero-panel-wrap {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
     align-self: start;
+    padding-right: 0;
   }
 }
 
