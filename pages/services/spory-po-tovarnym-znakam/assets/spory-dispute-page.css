@@ -61,12 +61,29 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   }
 
   /* Сначала подпись и мессенджеры — видны на первом экране, не под ☰ Меню */
+  body.spory-po-tovarnym-znakam-page .lx-hero h1 {
+    font-size: clamp(1.35rem, 5.6vw, 1.75rem);
+    line-height: 1.15;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 0.35rem;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-eyebrow {
+    margin-bottom: 0.35rem;
+  }
+
   body.spory-po-tovarnym-znakam-page .lx-hero-lower {
     order: 8;
+    box-sizing: border-box;
+    padding-left: 118px;
     padding-right: 8px;
-    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     max-width: 100%;
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
@@ -77,9 +94,13 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-note,
   body.spory-po-tovarnym-znakam-page .lx-hero-lower > .lx-hero-cta {
     margin-left: 0;
-    padding-left: 0;
     box-sizing: border-box;
     max-width: 100%;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower > .lx-hero-cta {
+    justify-content: flex-end;
+    flex-wrap: wrap;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-note {
