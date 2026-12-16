@@ -1,10 +1,82 @@
 /* Локальные дополнения лендинга споров по ТЗ */
+
+/* Якоря: учёт fixed lx-nav-pill (в паре с lireate-svc-topnav-center) */
+body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center {
+  --lx-spory-scroll-margin: calc(var(--lx-svc-nav-top, 16px) + var(--lx-svc-nav-pill-h, 56px) + 20px);
+}
+
+@media (max-width: 1150px) {
+  body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center {
+    --lx-spory-scroll-margin: calc(12px + var(--lx-svc-nav-pill-h, 56px) + 24px);
+  }
+}
+
+body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-section[id],
+body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-hero[id],
+body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
+  scroll-margin-top: var(--lx-spory-scroll-margin, 112px);
+}
+
+/* Верхняя pill-nav: компактные подписи, одна строка рядом с sidebar */
+@media (min-width: 1151px) {
+  body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lx-nav-pill > .lx-nav-links {
+    gap: clamp(5px, 0.55vw, 12px);
+  }
+
+  body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lx-nav-links a {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lx-nav-pill > .lx-btn-primary {
+    font-size: 12px;
+    padding: 10px 16px;
+  }
+}
+
+/* Desktop: без маскота в hero — не перекрывает телефон в подписи */
+@media (min-width: 961px) {
+  body.spory-po-tovarnym-znakam-page .lx-hero-mascot-slot {
+    display: none !important;
+  }
+}
+
 .spory-po-tovarnym-znakam-page .lx-hero-note {
   margin-top: 1rem;
   font-size: 0.9rem;
   color: #4a5568;
   max-width: 42rem;
 }
+
+/* Мобильный: текст hero не под кнопкой «☰ Меню» (lsv7-mobile-toggle, bottom ~88px) */
+@media (max-width: 1150px) {
+  body.spory-po-tovarnym-znakam-page .lx-hero {
+    padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower {
+    padding-right: 8px;
+    padding-bottom: 8px;
+    max-width: 100%;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-note {
+    padding-left: 0;
+    margin-bottom: 0.75rem;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-cta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-btn-ghost {
+    flex: 1 1 auto;
+    min-width: min(100%, 200px);
+  }
+}
+
 .spory-po-tovarnym-znakam-page .lx-form-panel select,
 .spory-po-tovarnym-znakam-page .lx-form-panel textarea {
   width: 100%;
@@ -15,18 +87,25 @@
   font: inherit;
   background: #fff;
 }
+
 .spory-po-tovarnym-znakam-page .lx-form-panel textarea {
   resize: vertical;
   min-height: 96px;
 }
+
 .spory-po-tovarnym-znakam-page .lx-form-hint {
   font-size: 0.88rem;
   color: #4a5568;
   margin-top: 0.75rem;
 }
+
 .spory-po-tovarnym-znakam-page .lx-related-card-desc {
   display: block;
   font-size: 0.85rem;
   color: #4a5568;
   margin: 4px 0 0;
+}
+
+.spory-po-tovarnym-znakam-page .lx-form-error:not([hidden]) {
+  margin-top: 12px;
 }

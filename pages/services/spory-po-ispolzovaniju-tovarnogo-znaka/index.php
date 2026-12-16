@@ -260,7 +260,7 @@ include __DIR__ . '/blocks/lireate-contact-section.inc.php';
   <span class="lx-section-label">LIREATE</span>
   <h2>Смежные услуги</h2>
   <div class="lx-related-grid">
-    <a class="lx-related-card" href="/spory-po-tovarnym-znakam/"><span class="lx-related-card-type">Услуга</span><strong>Споры по товарным знакам: претензии и защита бренда</strong><p class="lx-related-card-desc">Лендинг с двумя сценариями обращения</p></a>
+    <a class="lx-related-card" href="/spory-po-tovarnym-znakam/"><span class="lx-related-card-type">Услуга</span><strong>Споры по товарным знакам: претензии и защита бренда</strong><p class="lx-related-card-desc">Претензии, иски и защита товарного знака: помощь обеим сторонам спора</p></a>
     <a class="lx-related-card" href="/vozrazhenie_protiv_registracii_tovarnogo_znaka/"><span class="lx-related-card-type">Услуга</span><strong>Возражение против регистрации ТЗ</strong></a>
     <a class="lx-related-card" href="/prekrashhenie_pravovoj_ohrany/"><span class="lx-related-card-type">Услуга</span><strong>Прекращение правовой охраны</strong></a>
     <a class="lx-related-card" href="/zashchita_avtorskih_prav/"><span class="lx-related-card-type">Услуга</span><strong>Защита авторских прав</strong></a>

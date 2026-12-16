@@ -112,6 +112,7 @@ $lx_lead_submit_label = 'Обсудить мой спор';
   <meta name="twitter:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/spory-dispute-page.css', $lx_service_asset_dir); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,22 +120,21 @@ $lx_lead_submit_label = 'Обсудить мой спор';
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 spory-po-tovarnym-znakam-page">
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center spory-po-tovarnym-znakam-page">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
 <div class="lx-nav-shell">
   <header class="lx-nav-pill" role="banner">
     <a class="lx-logo" href="/">LIREATE</a>
-    <nav class="lx-nav-links" aria-label="Разделы страницы">
+    <nav class="lx-nav-links lx-nav-links--spory-anchors" aria-label="Разделы страницы">
       <a href="#situacii">Ситуации</a>
-      <a href="#zashchita-ot">Защита от требований</a>
+      <a href="#zashchita-ot">От требований</a>
       <a href="#zashchita-znaka">Защита знака</a>
       <a href="#marketplace">Маркетплейсы</a>
       <a href="#dokumenty">Документы</a>
       <a href="#etapy">Этапы</a>
       <a href="#stoimost">Стоимость</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Заявка</a>
     </nav>
     <a class="lx-btn lx-btn-primary" href="#contact">Обсудить спор</a>
   </header>
@@ -145,8 +145,8 @@ $lx_lead_submit_label = 'Обсудить мой спор';
 <?php include __DIR__ . '/blocks/lireate-breadcrumbs.inc.php'; ?>
 
 <section class="lx-hero" id="top">
-  <div class="lx-hero-mascot-slot" data-lx-mascot="registration"></div>
-  <div>
+  <div class="lx-hero-mascot-slot" data-lx-mascot="registration" hidden aria-hidden="true"></div>
+  <div class="lx-hero-copy">
     <p class="lx-eyebrow">LIREATE · товарные знаки · споры</p>
     <h1>Юрист по спорам о товарных знаках</h1>
     <p class="lx-hero-lead">Получили претензию или иск? Ваш бренд использует конкурент? Разберём документы и требования сторон, подготовим правовую позицию и согласуем дальнейшие действия — от ответа на претензию до сопровождения дела в суде.</p>
@@ -154,10 +154,12 @@ $lx_lead_submit_label = 'Обсудить мой спор';
       <a class="lx-btn lx-btn-primary" href="#zashchita-ot" data-lx-spory-scenario data-lx-spory-side="defendant" data-lx-spory-stage="pretension">Мне предъявили требования</a>
       <a class="lx-btn lx-btn-ghost" href="#zashchita-znaka" data-lx-spory-scenario data-lx-spory-side="holder" data-lx-spory-stage="use">Хочу защитить свой товарный знак</a>
     </div>
-    <p class="lx-hero-note">Для первого обращения опишите ситуацию. Если есть претензия, иск или номер товарного знака, укажите это в сообщении. Телефон: <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></p>
-    <div class="lx-hero-cta" style="margin-top:1rem">
-      <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
-      <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars(defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
+    <div class="lx-hero-lower">
+      <p class="lx-hero-note">Для первого обращения опишите ситуацию. Если есть претензия, иск или номер товарного знака, укажите это в сообщении. Телефон: <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></p>
+      <div class="lx-hero-cta">
+        <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
+        <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars(defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
+      </div>
     </div>
   </div>
   <div class="lx-glass lx-glass-anim" aria-label="Два сценария спора по товарному знаку">
