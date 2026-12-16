@@ -55,18 +55,29 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-hero-lower {
-    padding-right: 8px;
-    padding-bottom: 12px;
-    max-width: 100%;
-    margin-top: 1.25rem;
+  body.spory-po-tovarnym-znakam-page .lx-hero-copy {
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Зона fixed-кнопки слева снизу ~118×56px — сдвигаем подпись и мессенджеры вправо */
+  /* Сначала подпись и мессенджеры — видны на первом экране, не под ☰ Меню */
+  body.spory-po-tovarnym-znakam-page .lx-hero-lower {
+    order: 8;
+    padding-right: 8px;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    max-width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
+    order: 12;
+    margin-top: 0.5rem;
+  }
+
   body.spory-po-tovarnym-znakam-page .lx-hero-lower .lx-hero-note,
   body.spory-po-tovarnym-znakam-page .lx-hero-lower > .lx-hero-cta {
     margin-left: 0;
-    padding-left: 118px;
+    padding-left: 0;
     box-sizing: border-box;
     max-width: 100%;
   }

@@ -150,7 +150,7 @@ $lx_lead_submit_label = 'Обсудить мой спор';
     <p class="lx-eyebrow">LIREATE · товарные знаки · споры</p>
     <h1>Юрист по спорам о товарных знаках</h1>
     <p class="lx-hero-lead">Получили претензию или иск? Ваш бренд использует конкурент? Разберём документы и требования сторон, подготовим правовую позицию и согласуем дальнейшие действия — от ответа на претензию до сопровождения дела в суде.</p>
-    <div class="lx-hero-cta">
+    <div class="lx-hero-cta lx-hero-cta--scenarios">
       <a class="lx-btn lx-btn-primary" href="#zashchita-ot" data-lx-spory-scenario data-lx-spory-side="defendant" data-lx-spory-stage="pretension">Мне предъявили требования</a>
       <a class="lx-btn lx-btn-ghost" href="#zashchita-znaka" data-lx-spory-scenario data-lx-spory-side="holder" data-lx-spory-stage="use">Хочу защитить свой товарный знак</a>
     </div>
