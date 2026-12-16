@@ -103,21 +103,21 @@ $schema_graph = [
 <div class="lx-nav-shell">
   <header class="lx-nav-pill" role="banner">
     <a class="lx-logo" href="/">LIREATE</a>
-    <nav class="lx-nav-links lx-nav-links--pilot" aria-label="Разделы страницы">
-      <a href="#journey">Путь</a>
-      <a href="#included">Что входит</a>
-      <a href="#brand-benefits">Зачем</a>
-      <a href="#check-prep">Проверка</a>
-      <a href="#program">Этапы</a>
-      <a href="#terms">Сроки</a>
-      <a href="#pricing">Стоимость</a>
-      <a href="#cases">Кейсы</a>
-      <a href="#refusal-1493">Отказ и возражения</a>
-      <a href="#team">Команда</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Заявка</a>
-    </nav>
-    <a class="lx-btn lx-btn-primary" href="#contact">Консультация</a>
+    <div class="lx-nav-pilot-cluster">
+      <nav class="lx-nav-links lx-nav-links--pilot" aria-label="Разделы страницы">
+        <a href="#journey">Путь</a>
+        <a href="#included">Что входит</a>
+        <a href="#check-prep">Проверка</a>
+        <a href="#program">Этапы</a>
+        <a href="#terms">Сроки</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#refusal-1493">Отказ</a>
+        <a href="#team">Команда</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="lx-btn lx-btn-primary" href="#contact">Консультация</a>
+    </div>
   </header>
 </div>
 
