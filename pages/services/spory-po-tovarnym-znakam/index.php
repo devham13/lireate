@@ -155,8 +155,9 @@ $lx_lead_submit_label = 'Обсудить мой спор';
       <a class="lx-btn lx-btn-ghost" href="#zashchita-znaka" data-lx-spory-scenario data-lx-spory-side="holder" data-lx-spory-stage="use">Хочу защитить свой товарный знак</a>
     </div>
 <?php include __DIR__ . '/blocks/lireate-hero-team-compact.inc.php'; ?>
+    <p class="lx-spory-hero-phone">Телефон: <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></p>
     <div class="lx-hero-lower">
-      <p class="lx-hero-note">Для первого обращения опишите ситуацию. Если есть претензия, иск или номер товарного знака, укажите это в сообщении. Телефон: <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></p>
+      <p class="lx-hero-note">Для первого обращения опишите ситуацию. Если есть претензия, иск или номер товарного знака, укажите это в сообщении.</p>
       <div class="lx-hero-cta lx-hero-cta--messengers">
         <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
         <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars(defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>

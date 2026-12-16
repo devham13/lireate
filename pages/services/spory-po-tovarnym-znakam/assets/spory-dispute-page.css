@@ -17,6 +17,20 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   scroll-margin-top: var(--lx-spory-scroll-margin, 112px);
 }
 
+@media (max-width: 1150px) {
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-section > h2,
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-section > .lx-section-label {
+    scroll-margin-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+    transition: padding-left 0.2s ease;
+  }
+
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-section > h2.lx-spory-heading-fab-clear,
+  body.spory-po-tovarnym-znakam-page .lireate-svc-page .lx-section > .lx-section-label.lx-spory-heading-fab-clear {
+    padding-left: 118px;
+    box-sizing: border-box;
+  }
+}
+
 /* Верхняя pill-nav: компактные подписи, одна строка рядом с sidebar */
 @media (min-width: 1151px) {
   body.spory-po-tovarnym-znakam-page.lireate-svc-topnav-center .lx-nav-pill > .lx-nav-links {
@@ -78,8 +92,6 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     gap: 8px;
     margin-bottom: 0;
     max-width: 100%;
-    padding-left: 108px;
-    box-sizing: border-box;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-right,
@@ -143,6 +155,21 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   }
 }
 
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #4a5568;
+  max-width: 42rem;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone a[href^='tel:'] {
+  color: var(--lx-spory-blue, #3a86ff);
+  font-weight: 800;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
 @media (max-width: 480px) {
   body.spory-po-tovarnym-znakam-page .lx-hero h1 {
     font-size: clamp(1.38rem, 5.8vw, 1.8rem);
@@ -154,13 +181,9 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     line-height: 1.38;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-hero-note {
-    padding-left: 108px;
-    box-sizing: border-box;
-  }
-
-  body.spory-po-tovarnym-znakam-page .lx-hero-note a[href^='tel:'] {
-    white-space: nowrap;
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-phone {
+    margin-top: 0.5rem;
+    margin-bottom: 0.15rem;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-hero-cta--scenarios {
@@ -698,6 +721,137 @@ body.spory-po-tovarnym-znakam-page .lx-spory-vk-cases .lireate-vk-case-card {
 body.spory-po-tovarnym-znakam-page .lx-spory-vk-cases .lireate-vk-case-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 28px rgba(31, 33, 44, 0.1);
+}
+
+/* Команда: карусель с крупными фото (как registraciya_tovarnogo_znaka) */
+body.spory-po-tovarnym-znakam-page #team {
+  overflow: hidden;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-team-shell {
+  margin-top: 1.15rem;
+  max-width: 100%;
+  border: 1px solid rgba(58, 134, 255, 0.22);
+  border-radius: 24px;
+  padding: 20px 18px 18px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(31, 33, 44, 0.06);
+  box-sizing: border-box;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-team-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-team-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(58, 134, 255, 0.28);
+  background: #fff;
+  color: var(--lx-spory-ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-team-arrow:hover {
+  background: var(--lx-spory-soft);
+  border-color: var(--lx-spory-blue);
+}
+
+body.spory-po-tovarnym-znakam-page #team .lx-team-grid.lx-spory-team-track {
+  display: flex !important;
+  grid-template-columns: none !important;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  margin-top: 0;
+  padding: 4px 2px 8px;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.spory-po-tovarnym-znakam-page #team .lx-team-grid.lx-spory-team-track::-webkit-scrollbar {
+  display: none;
+}
+
+body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-card {
+  flex: 0 0 min(236px, 74vw);
+  scroll-snap-align: start;
+  text-align: left;
+  padding: 14px 14px 18px;
+  margin: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 206px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  margin: 0 0 12px;
+  border: 0;
+}
+
+body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-card h3 {
+  font-size: 1rem;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+
+body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-card p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-card {
+    flex: 0 0 calc((100% - 36px) / 2);
+    max-width: 280px;
+  }
+
+  body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-photo {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-card {
+    flex: 0 0 calc((100% - 36px) / 3);
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-team-shell {
+    padding: 14px 12px 12px;
+    border-radius: 18px;
+  }
+
+  body.spory-po-tovarnym-znakam-page #team .lx-spory-team-track .lx-team-card {
+    flex-basis: 72%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.spory-po-tovarnym-znakam-page #team .lx-team-grid.lx-spory-team-track {
+    scroll-behavior: auto;
+  }
 }
 
 /* Команда + форма */

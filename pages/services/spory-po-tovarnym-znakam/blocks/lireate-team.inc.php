@@ -47,9 +47,9 @@ $lx_team_heading = isset($lx_team_data['heading']) ? (string) $lx_team_data['hea
         class="lx-team-photo"
         src="<?php echo htmlspecialchars($lx_member['photo'], ENT_QUOTES, 'UTF-8'); ?>"
         alt="<?php echo htmlspecialchars($lx_member['name'], ENT_QUOTES, 'UTF-8'); ?>"
-        width="96"
-        height="96"
-        loading="eager"
+        width="206"
+        height="206"
+        loading="lazy"
         decoding="async"
       >
       <h3><?php echo htmlspecialchars($lx_member['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
