@@ -173,6 +173,22 @@ body.spory-po-tovarnym-znakam-page .lx-spory-hero {
   }
 }
 
+@media (min-width: 961px) and (max-width: 1320px) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.48fr);
+  }
+
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1321px) {
+  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel .lx-panel-head > span:first-child {
+    white-space: nowrap;
+  }
+}
+
 body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
   background: linear-gradient(165deg, #ffffff 0%, var(--lx-spory-soft) 72%);
   border: 1px solid rgba(58, 134, 255, 0.18);
@@ -236,7 +252,13 @@ body.spory-po-tovarnym-znakam-page .lx-spory-duo-connector {
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-route .lx-route-node {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+body.spory-po-tovarnym-znakam-page .lx-spory-route .lx-route-label {
+  font-size: 0.62rem;
 }
 
 body.spory-po-tovarnym-znakam-page .lx-spory-hero-mini .lx-mini-stat {
