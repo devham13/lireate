@@ -107,13 +107,12 @@ $schema_graph = [
       <nav class="lx-nav-links lx-nav-links--pilot" aria-label="Разделы страницы">
         <a href="#journey">Путь</a>
         <a href="#included">Что входит</a>
-        <a href="#brand-benefits">Зачем</a>
         <a href="#check-prep">Проверка</a>
         <a href="#program">Этапы</a>
         <a href="#terms">Сроки</a>
         <a href="#pricing">Стоимость</a>
         <a href="#cases">Кейсы</a>
-        <a href="#refusal-1493">Отказ и возражения</a>
+        <a href="#refusal-1493">Отказ</a>
         <a href="#team">Команда</a>
         <a href="#faq">FAQ</a>
       </nav>

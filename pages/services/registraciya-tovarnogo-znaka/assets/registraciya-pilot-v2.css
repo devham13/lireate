@@ -90,28 +90,16 @@ body.registraciya-pilot-v2 .lx-nav-links--pilot {
     min-width: 0;
     justify-content: flex-end;
     flex-wrap: nowrap;
-    gap: clamp(4px, 0.55vw, 9px);
+    gap: clamp(8px, 0.9vw, 14px);
+  }
+
+  body.registraciya-pilot-v2 .lx-nav-pilot-cluster > .lx-nav-links--pilot a {
+    font-size: 13px;
   }
 
   body.registraciya-pilot-v2 .lx-nav-pilot-cluster > .lx-btn-primary {
     flex: 0 0 auto;
     margin-left: 0 !important;
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1600px) {
-  body.registraciya-pilot-v2 .lx-nav-links--pilot a {
-    font-size: clamp(10.5px, 0.7vw, 12.5px);
-  }
-}
-
-@media (min-width: 1151px) and (max-width: 1380px) {
-  body.registraciya-pilot-v2 .lx-nav-links--pilot {
-    gap: clamp(3px, 0.42vw, 7px);
-  }
-
-  body.registraciya-pilot-v2 .lx-nav-links--pilot a {
-    font-size: clamp(10px, 0.62vw, 11.5px);
   }
 }
 
