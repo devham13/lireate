@@ -126,7 +126,7 @@
     var descEl = document.getElementById('lf-desc');
     var channelEl = document.getElementById('lf-channel');
     var phoneEl = document.getElementById('lf-phone');
-    var nameEl = document.getElementById('lf-name');
+    var nameEl = document.getElementById('lf-name'); /* optional; field may be absent */
     var tomailEl = document.getElementById('lf-tomail');
     var consent = form.querySelector('input[name="consent_request"]');
     var okEl = document.getElementById('lf-success');
@@ -180,27 +180,6 @@
       var stage = stageEl ? stageEl.value : '';
       var desc = descEl ? descEl.value.trim() : '';
       var channel = channelEl ? channelEl.value : 'phone';
-      if (!side) {
-        showError('Выберите сторону конфликта.');
-        if (sideEl) {
-          sideEl.focus();
-        }
-        return;
-      }
-      if (!stage) {
-        showError('Укажите стадию спора.');
-        if (stageEl) {
-          stageEl.focus();
-        }
-        return;
-      }
-      if (!desc) {
-        showError('Кратко опишите ситуацию.');
-        if (descEl) {
-          descEl.focus();
-        }
-        return;
-      }
       var contactCheck = validateContact(mailApi, phoneEl ? phoneEl.value : '');
       if (!contactCheck.ok) {
         showError(contactCheck.message);

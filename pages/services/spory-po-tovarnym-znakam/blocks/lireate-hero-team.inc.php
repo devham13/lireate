@@ -1,6 +1,6 @@
 <?php
 /**
- * Портреты команды в hero (первые N с валидным фото из team-members.json).
+ * Слайдер команды в hero (4 специалиста, крупное фото).
  *
  * @var int $lx_hero_team_limit
  */
@@ -37,26 +37,41 @@ foreach ($lx_hero_team_members as $lx_ht_member) {
 if (count($lx_hero_team_list) === 0) {
     return;
 }
+$lx_hero_team_slide_count = count($lx_hero_team_list);
 ?>
-<aside class="lx-spory-hero-team lx-reveal" aria-label="Специалисты LIREATE">
-  <p class="lx-spory-hero-team-kicker">Команда по вашему делу</p>
-  <ul class="lx-spory-hero-team-stack">
+<div class="lx-spory-hero-team lx-reveal" data-lx-spory-hero-team-slider aria-label="Команда по вашему делу">
+  <div class="lx-spory-hero-team-head">
+    <p class="lx-spory-hero-team-kicker">Команда по вашему делу</p>
+<?php if ($lx_hero_team_slide_count > 1) : ?>
+    <div class="lx-spory-hero-team-tools" data-lx-spory-hero-team-tools>
+      <button type="button" class="lx-spory-hero-team-arrow" data-lx-spory-hero-team-prev aria-label="Предыдущий специалист">←</button>
+      <button type="button" class="lx-spory-hero-team-arrow" data-lx-spory-hero-team-next aria-label="Следующий специалист">→</button>
+    </div>
+<?php endif; ?>
+  </div>
+  <div class="lx-spory-hero-team-viewport">
+    <ul class="lx-spory-hero-team-track" role="list" tabindex="0">
 <?php foreach ($lx_hero_team_list as $lx_ht_i => $lx_ht_member) : ?>
-    <li class="lx-spory-hero-team-item" style="--lx-spory-team-i:<?php echo (int) $lx_ht_i; ?>">
-      <img
-        class="lx-spory-hero-team-photo"
-        src="<?php echo htmlspecialchars($lx_ht_member['photo'], ENT_QUOTES, 'UTF-8'); ?>"
-        alt="<?php echo htmlspecialchars($lx_ht_member['name'], ENT_QUOTES, 'UTF-8'); ?>"
-        width="112"
-        height="112"
-        loading="<?php echo $lx_ht_i === 0 ? 'eager' : 'lazy'; ?>"
-        decoding="async"
-      >
-      <div class="lx-spory-hero-team-meta">
-        <p class="lx-spory-hero-team-name"><?php echo htmlspecialchars($lx_ht_member['name'], ENT_QUOTES, 'UTF-8'); ?></p>
-        <p class="lx-spory-hero-team-role"><?php echo htmlspecialchars(isset($lx_ht_member['role']) ? (string) $lx_ht_member['role'] : '', ENT_QUOTES, 'UTF-8'); ?></p>
-      </div>
-    </li>
+      <li class="lx-spory-hero-team-slide">
+        <article class="lx-spory-hero-team-card">
+          <div class="lx-spory-hero-team-media">
+            <img
+              class="lx-spory-hero-team-photo"
+              src="<?php echo htmlspecialchars($lx_ht_member['photo'], ENT_QUOTES, 'UTF-8'); ?>"
+              alt=""
+              width="453"
+              height="378"
+              loading="<?php echo $lx_ht_i === 0 ? 'eager' : 'lazy'; ?>"
+              decoding="async"
+            >
+          </div>
+          <div class="lx-spory-hero-team-meta">
+            <p class="lx-spory-hero-team-name"><?php echo htmlspecialchars($lx_ht_member['name'], ENT_QUOTES, 'UTF-8'); ?></p>
+            <p class="lx-spory-hero-team-role"><?php echo htmlspecialchars(isset($lx_ht_member['role']) ? (string) $lx_ht_member['role'] : '', ENT_QUOTES, 'UTF-8'); ?></p>
+          </div>
+        </article>
+      </li>
 <?php endforeach; ?>
-  </ul>
-</aside>
+    </ul>
+  </div>
+</div>

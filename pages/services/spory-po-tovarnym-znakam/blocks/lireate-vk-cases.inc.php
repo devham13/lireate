@@ -98,9 +98,16 @@ if (isset($lx_service_asset_dir) && function_exists('lireate_service_asset_href'
     $lx_text = isset($lx_case['text']) ? $lx_case['text'] : '';
     $lx_url = isset($lx_case['url']) ? $lx_case['url'] : '';
     ?>
-    <article class="lireate-vk-case-card">
+    <?php
+    $lx_vk_has_url = ($lx_url !== '');
+    $lx_vk_aria = 'Открыть кейс в ВКонтакте: ' . $lx_title;
+    ?>
+    <article class="lireate-vk-case-card<?php echo $lx_vk_has_url ? ' lireate-vk-case-card--linked' : ''; ?>">
+<?php if ($lx_vk_has_url) : ?>
+      <a class="lireate-vk-case-hit" href="<?php echo htmlspecialchars($lx_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($lx_vk_aria, ENT_QUOTES, 'UTF-8'); ?>"><span class="lireate-vk-case-hit-label">Подробнее в ВК</span></a>
+<?php endif; ?>
       <div class="lireate-vk-case-media" data-lireate-case-media="img">
-        <img class="lireate-vk-case-img" src="<?php echo htmlspecialchars($lx_img, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($lx_title, ENT_QUOTES, 'UTF-8'); ?>" width="400" height="225" loading="lazy" decoding="async" onerror="lireateVkCaseImgError(this)">
+        <img class="lireate-vk-case-img" src="<?php echo htmlspecialchars($lx_img, ENT_QUOTES, 'UTF-8'); ?>" alt="" width="400" height="225" loading="lazy" decoding="async" onerror="lireateVkCaseImgError(this)">
       </div>
       <div class="lireate-vk-case-body">
 <?php if ($lx_dt !== '') : ?>
@@ -110,8 +117,8 @@ if (isset($lx_service_asset_dir) && function_exists('lireate_service_asset_href'
 <?php if ($lx_text !== '') : ?>
         <p class="lireate-vk-case-text"><?php echo htmlspecialchars($lx_text, ENT_QUOTES, 'UTF-8'); ?></p>
 <?php endif; ?>
-<?php if ($lx_url !== '') : ?>
-        <a class="lireate-vk-case-link" href="<?php echo htmlspecialchars($lx_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">Подробнее в ВК</a>
+<?php if ($lx_vk_has_url) : ?>
+        <span class="lireate-vk-case-link">Подробнее в ВК</span>
 <?php endif; ?>
       </div>
     </article>
