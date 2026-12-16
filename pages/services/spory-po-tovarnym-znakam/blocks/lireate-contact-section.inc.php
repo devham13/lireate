@@ -36,6 +36,7 @@ $lx_mail_action = 'https://' . '[REDACTED]/mail.php'; // pragma: allowlist secre
         <a class="lx-msg-btn lx-msg-btn--max" id="link-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max" data-lx-ym-goal="perehod_v_messendzher"><span>MAX</span></a>
       </div>
       <p class="lx-form-hint">Передачу претензий, исков и иных документов организуем после связи со специалистом по подтверждённому каналу.</p>
+<?php include __DIR__ . '/lireate-contact-team-strip.inc.php'; ?>
     </div>
     <div class="lx-form-panel">
       <form

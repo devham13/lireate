@@ -25,22 +25,69 @@ if ($lx_vk_json_path !== '') {
     }
 }
 
+if (!function_exists('lireate_vk_case_dispute_score')) {
+    function lireate_vk_case_dispute_score($lx_case_row)
+    {
+        if (!is_array($lx_case_row)) {
+            return 0;
+        }
+        $lx_blob = '';
+        if (!empty($lx_case_row['title'])) {
+            $lx_blob .= (string) $lx_case_row['title'] . ' ';
+        }
+        if (!empty($lx_case_row['text'])) {
+            $lx_blob .= (string) $lx_case_row['text'];
+        }
+        $lx_blob = function_exists('mb_strtolower') ? mb_strtolower($lx_blob, 'UTF-8') : strtolower($lx_blob);
+        $lx_keys = array('претенз', 'иск', 'спор', 'нарушен', 'маркетплейс', 'wildberries', 'ozon', 'компенсац', 'защит');
+        $lx_score = 0;
+        foreach ($lx_keys as $lx_key) {
+            if (strpos($lx_blob, $lx_key) !== false) {
+                $lx_score++;
+            }
+        }
+        return $lx_score;
+    }
+}
+
 $lx_vk_cases_renderable = array();
-foreach ($lx_vk_cases as $lx_case_row) {
+foreach ($lx_vk_cases as $lx_vk_idx => $lx_case_row) {
     if (is_array($lx_case_row) && !empty($lx_case_row['title'])) {
+        $lx_case_row['_lx_sort_idx'] = (int) $lx_vk_idx;
+        $lx_case_row['_lx_dispute_score'] = lireate_vk_case_dispute_score($lx_case_row);
         $lx_vk_cases_renderable[] = $lx_case_row;
     }
 }
 if (empty($lx_vk_cases_renderable)) {
     return;
 }
+usort($lx_vk_cases_renderable, function ($a, $b) {
+    $lx_sa = isset($a['_lx_dispute_score']) ? (int) $a['_lx_dispute_score'] : 0;
+    $lx_sb = isset($b['_lx_dispute_score']) ? (int) $b['_lx_dispute_score'] : 0;
+    if ($lx_sa !== $lx_sb) {
+        return $lx_sb - $lx_sa;
+    }
+    $lx_ia = isset($a['_lx_sort_idx']) ? (int) $a['_lx_sort_idx'] : 0;
+    $lx_ib = isset($b['_lx_sort_idx']) ? (int) $b['_lx_sort_idx'] : 0;
+    return $lx_ia - $lx_ib;
+});
+
+$lx_vk_section_label = isset($lx_vk_section_label) ? $lx_vk_section_label : 'Практика';
+$lx_vk_cases_title = isset($lx_vk_cases_title) ? $lx_vk_cases_title : 'Наши кейсы';
+$lx_vk_cases_lead = isset($lx_vk_cases_lead)
+    ? $lx_vk_cases_lead
+    : 'Реальные ситуации из группы LIREATE ВКонтакте — без выдуманных цифр и имён.';
+$lx_vk_css_href = '/_shared/lireate-vk-cases.css?v=2026-12-16-spory';
+if (isset($lx_service_asset_dir) && function_exists('lireate_service_asset_href')) {
+    $lx_vk_css_href = lireate_service_asset_href('assets/lireate-shared/lireate-vk-cases.css', $lx_service_asset_dir);
+}
 ?>
-<link rel="stylesheet" href="/_shared/lireate-vk-cases.css?v=2026-11-10-cases-v3">
-<section class="lx-section lx-reveal lireate-vk-cases" id="cases" aria-labelledby="lireate-vk-cases-title">
+<link rel="stylesheet" href="<?php echo htmlspecialchars($lx_vk_css_href, ENT_QUOTES, 'UTF-8'); ?>">
+<section class="lx-section lx-reveal lireate-vk-cases lx-spory-vk-cases" id="cases" aria-labelledby="lireate-vk-cases-title">
   <div class="lireate-vk-cases-head">
-    <span class="lx-section-label">Практика</span>
-    <h2 id="lireate-vk-cases-title">Наши кейсы</h2>
-    <p class="lireate-vk-cases-lead">Реальные ситуации из группы LIREATE ВКонтакте — без выдуманных цифр и имён.</p>
+    <span class="lx-section-label"><?php echo htmlspecialchars($lx_vk_section_label, ENT_QUOTES, 'UTF-8'); ?></span>
+    <h2 id="lireate-vk-cases-title"><?php echo htmlspecialchars($lx_vk_cases_title, ENT_QUOTES, 'UTF-8'); ?></h2>
+    <p class="lireate-vk-cases-lead"><?php echo htmlspecialchars($lx_vk_cases_lead, ENT_QUOTES, 'UTF-8'); ?></p>
   </div>
   <div class="lireate-vk-cases-grid">
 <?php foreach ($lx_vk_cases_renderable as $lx_case) :

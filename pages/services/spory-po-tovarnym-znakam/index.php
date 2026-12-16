@@ -144,7 +144,7 @@ $lx_lead_submit_label = 'Обсудить мой спор';
 
 <?php include __DIR__ . '/blocks/lireate-breadcrumbs.inc.php'; ?>
 
-<section class="lx-hero" id="top">
+<section class="lx-hero lx-spory-hero" id="top">
   <div class="lx-hero-mascot-slot" data-lx-mascot="registration" hidden aria-hidden="true"></div>
   <div class="lx-hero-copy">
     <p class="lx-eyebrow">LIREATE · товарные знаки · споры</p>
@@ -156,13 +156,19 @@ $lx_lead_submit_label = 'Обсудить мой спор';
     </div>
     <div class="lx-hero-lower">
       <p class="lx-hero-note">Для первого обращения опишите ситуацию. Если есть претензия, иск или номер товарного знака, укажите это в сообщении. Телефон: <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></p>
-      <div class="lx-hero-cta">
+      <div class="lx-hero-cta lx-hero-cta--messengers">
         <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
         <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars(defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
       </div>
     </div>
+    <div class="lx-hero-mini lx-spory-hero-mini">
+      <div class="lx-mini-stat"><strong class="lx-stat-value">ответчик</strong><span>ответ на претензию и иск</span></div>
+      <div class="lx-mini-stat"><strong class="lx-stat-value">правообладатель</strong><span>претензия и защита знака</span></div>
+      <div class="lx-mini-stat"><strong class="lx-stat-value">документы</strong><span>анализ до следующего шага</span></div>
+    </div>
   </div>
-  <div class="lx-glass lx-glass-anim" aria-label="Два сценария спора по товарному знаку">
+<?php include __DIR__ . '/blocks/lireate-hero-team.inc.php'; ?>
+  <div class="lx-glass lx-glass-anim lx-spory-hero-panel" aria-label="Два сценария спора по товарному знаку">
     <div class="lx-panel-head">
       <span>ТЗ · стороны спора</span>
       <span class="lx-live">ГК РФ ч. 4</span>
@@ -172,17 +178,62 @@ $lx_lead_submit_label = 'Обсудить мой спор';
       <li>Защита знака и претензия нарушителю</li>
       <li>Споры на маркетплейсах</li>
     </ul>
+    <div class="lx-spory-duo-chart" role="img" aria-label="Схема: правообладатель и ответчик в споре по товарному знаку">
+      <div class="lx-spory-duo-node lx-spory-duo-node--holder" aria-hidden="true">
+        <span class="lx-spory-duo-icon">®</span>
+        <span class="lx-spory-duo-label">Правообладатель</span>
+        <span class="lx-spory-duo-caption">Претензия · иск · защита</span>
+      </div>
+      <span class="lx-spory-duo-connector" aria-hidden="true"></span>
+      <div class="lx-spory-duo-node lx-spory-duo-node--defendant" aria-hidden="true">
+        <span class="lx-spory-duo-icon">§</span>
+        <span class="lx-spory-duo-label">Ответчик</span>
+        <span class="lx-spory-duo-caption">Ответ · позиция · суд</span>
+      </div>
+    </div>
+    <div class="lx-route lx-spory-route" role="img" aria-label="Этапы: аудит документов, претензия, суд">
+      <ol class="lx-route-steps">
+        <li><span class="lx-route-node">Аудит</span><span class="lx-route-label">документы</span></li>
+        <li><span class="lx-route-node">Претензия</span><span class="lx-route-label">переговоры</span></li>
+        <li><span class="lx-route-node lx-route-node--wide">Суд</span><span class="lx-route-label">по поручению</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="lx-section lx-reveal" id="situacii">
   <span class="lx-section-label">Ситуация</span>
   <h2>С какой ситуацией вы столкнулись?</h2>
-  <div class="lx-risk-grid">
-    <article class="lx-card"><h3>Претензия правообладателя</h3><p>Направили требование прекратить использование или выплатить компенсацию. Нужен разбор оснований и подготовка ответа.</p></article>
-    <article class="lx-card"><h3>Иск в суде</h3><p>Дело уже в суде или иск получен — оценим доводы, сроки и объём защиты.</p></article>
-    <article class="lx-card"><h3>Конкурент использует бренд</h3><p>Сходное название, логотип или упаковка — сопоставим права и фактическое использование.</p></article>
-    <article class="lx-card"><h3>Спор на маркетплейсе</h3><p>Жалоба на карточку, блокировка или требование по чужому знаку на Wildberries, Ozon и других площадках.</p></article>
+  <div class="lx-risk-grid lx-spory-situations">
+    <article class="lx-card lx-spory-situation-card" data-lx-spory-icon="pretension"><h3>Претензия правообладателя</h3><p>Направили требование прекратить использование или выплатить компенсацию. Нужен разбор оснований и подготовка ответа.</p></article>
+    <article class="lx-card lx-spory-situation-card" data-lx-spory-icon="lawsuit"><h3>Иск в суде</h3><p>Дело уже в суде или иск получен — оценим доводы, сроки и объём защиты.</p></article>
+    <article class="lx-card lx-spory-situation-card" data-lx-spory-icon="brand"><h3>Конкурент использует бренд</h3><p>Сходное название, логотип или упаковка — сопоставим права и фактическое использование.</p></article>
+    <article class="lx-card lx-spory-situation-card" data-lx-spory-icon="marketplace"><h3>Спор на маркетплейсе</h3><p>Жалоба на карточку, блокировка или требование по чужому знаку на Wildberries, Ozon и других площадках.</p></article>
+  </div>
+</section>
+
+<section class="lx-section lx-reveal" id="storony">
+  <span class="lx-section-label">Стороны</span>
+  <h2>Правообладатель и ответчик</h2>
+  <p class="lx-hero-lead lx-spory-section-lead">Сдвиньте бегунок, чтобы сравнить типичные задачи сторон в споре по товарному знаку — без обещаний исхода, только порядок работ по документам.</p>
+  <div class="lx-compare lx-spory-compare" data-lx-compare>
+    <div class="lx-compare-panel lx-compare-before">
+      <h3>Правообладатель</h3>
+      <ul class="lx-spory-compare-list">
+        <li>Фиксация использования обозначения</li>
+        <li>Претензия и переговоры</li>
+        <li>Иск о прекращении и компенсации — по документам дела</li>
+      </ul>
+    </div>
+    <div class="lx-compare-panel lx-compare-after" aria-hidden="true">
+      <h3>Ответчик</h3>
+      <ul class="lx-spory-compare-list">
+        <li>Разбор претензии и сроков ответа</li>
+        <li>Позиция по сходству и использованию</li>
+        <li>Отзыв и сопровождение в суде — по поручению</li>
+      </ul>
+    </div>
+    <input type="range" class="lx-compare-range" min="0" max="100" value="50" aria-label="Сравнение ролей правообладателя и ответчика">
   </div>
 </section>
 
@@ -232,6 +283,14 @@ $lx_lead_submit_label = 'Обсудить мой спор';
   <span class="lx-section-label">Маркетплейсы</span>
   <h2>Споры о товарных знаках на маркетплейсах</h2>
   <p>В карточке товара используют ваш бренд или вам предъявили требования за продажу товара? Разберём содержание претензии или жалобы, сведения о знаке, карточку и документы о поставке. Определим, какая помощь требуется в рамках правил площадки и возможного спора между сторонами.</p>
+  <div class="lx-spory-mp-flow" role="img" aria-label="Схема спора на маркетплейсе: карточка товара, уведомление площадки, документы продавца, правовая позиция">
+    <ol class="lx-spory-mp-steps">
+      <li><span class="lx-spory-mp-num">1</span><span class="lx-spory-mp-title">Карточка и обозначение</span><span class="lx-spory-mp-desc">Жалоба или блокировка</span></li>
+      <li><span class="lx-spory-mp-num">2</span><span class="lx-spory-mp-title">Уведомление площадки</span><span class="lx-spory-mp-desc">Текст требований</span></li>
+      <li><span class="lx-spory-mp-num">3</span><span class="lx-spory-mp-title">Документы продавца</span><span class="lx-spory-mp-desc">Поставка и переписка</span></li>
+      <li><span class="lx-spory-mp-num">4</span><span class="lx-spory-mp-title">Правовая позиция</span><span class="lx-spory-mp-desc">Ответ или претензия</span></li>
+    </ol>
+  </div>
   <div class="lx-compare" style="margin-top:1rem">
     <div class="lx-compare-panel">
       <h3>Претензия к продавцу Wildberries или Ozon</h3>
@@ -248,6 +307,17 @@ $lx_lead_submit_label = 'Обсудить мой спор';
 <section class="lx-section lx-reveal" id="dokumenty">
   <span class="lx-section-label">Анализ</span>
   <h2>Что проверим в документах по вашему спору</h2>
+  <div class="lx-spory-doc-map lx-reveal" role="img" aria-label="Схема проверки документов: центр — спор, вокруг — сведения о знаке, претензия, поставка, стадия">
+    <span class="lx-spory-doc-core">Материалы спора</span>
+    <ul class="lx-spory-doc-orbit">
+      <li>Знак и стороны</li>
+      <li>Претензия / иск</li>
+      <li>Обозначение на товаре</li>
+      <li>Поставка и переписка</li>
+      <li>Расчёт требований</li>
+      <li>Стадия и даты</li>
+    </ul>
+  </div>
   <div class="lx-price-grid">
     <div class="lx-price-card"><strong>Сведения о знаке и участниках</strong><span>Чтобы понять основание требований</span></div>
     <div class="lx-price-card"><strong>Спорное обозначение и товары</strong><span>Сопоставить предмет охраны и конфликт</span></div>
@@ -262,13 +332,15 @@ $lx_lead_submit_label = 'Обсудить мой спор';
 <section class="lx-section lx-reveal" id="etapy">
   <span class="lx-section-label">Маршрут</span>
   <h2>Как проходит работа по спору</h2>
-  <ol class="lx-steps-walk-list" style="list-style:none;padding:0">
-    <li class="lx-steps-walk-step"><span class="lx-card-num">01</span><h3>Описание и первый этап</h3><p>Получаем описание ситуации и согласуем первый этап работ.</p></li>
-    <li class="lx-steps-walk-step"><span class="lx-card-num">02</span><h3>Анализ документов</h3><p>Изучаем материалы и формируем правовую позицию.</p></li>
-    <li class="lx-steps-walk-step"><span class="lx-card-num">03</span><h3>Документы по поручению</h3><p>Готовим претензию, ответ, иск, отзыв и иные документы в согласованном объёме.</p></li>
-    <li class="lx-steps-walk-step"><span class="lx-card-num">04</span><h3>Переговоры и разбирательство</h3><p>Участвуем в согласованных переговорах или процессе, если это входит в поручение.</p></li>
-    <li class="lx-steps-walk-step"><span class="lx-card-num">05</span><h3>Итог этапа</h3><p>Обсуждаем результат и дальнейшие действия.</p></li>
-  </ol>
+  <div class="lx-steps-walk lx-spory-steps-walk" data-lx-steps-walk>
+    <ol class="lx-steps-walk-list">
+      <li class="lx-steps-walk-step"><span class="lx-card-num">01</span><h3>Описание и первый этап</h3><p>Получаем описание ситуации и согласуем первый этап работ.</p></li>
+      <li class="lx-steps-walk-step"><span class="lx-card-num">02</span><h3>Анализ документов</h3><p>Изучаем материалы и формируем правовую позицию.</p></li>
+      <li class="lx-steps-walk-step"><span class="lx-card-num">03</span><h3>Документы по поручению</h3><p>Готовим претензию, ответ, иск, отзыв и иные документы в согласованном объёме.</p></li>
+      <li class="lx-steps-walk-step"><span class="lx-card-num">04</span><h3>Переговоры и разбирательство</h3><p>Участвуем в согласованных переговорах или процессе, если это входит в поручение.</p></li>
+      <li class="lx-steps-walk-step"><span class="lx-card-num">05</span><h3>Итог этапа</h3><p>Обсуждаем результат и дальнейшие действия.</p></li>
+    </ol>
+  </div>
 </section>
 
 <section class="lx-section lx-reveal" id="stoimost">
@@ -282,7 +354,18 @@ $lx_lead_submit_label = 'Обсудить мой спор';
     <div class="lx-price-card"><strong>Сопровождение дела</strong><span>По согласованному объёму</span></div>
   </div>
   <p style="margin-top:1.25rem"><a class="lx-btn lx-btn-primary" href="#contact" data-lx-spory-form-preset>Получить расчёт по моей ситуации</a></p>
+  <aside class="lx-spory-cta-band lx-reveal" aria-label="Связаться с LIREATE">
+    <p>Нужен разбор претензии или защита знака — опишите ситуацию, согласуем первый этап.</p>
+    <a class="lx-btn lx-btn-primary" href="#contact">Обсудить спор</a>
+  </aside>
 </section>
+
+<?php
+$lx_vk_cases_title = 'Практика по похожим делам';
+$lx_vk_section_label = 'Практика';
+$lx_vk_cases_lead = 'Реальные публикации LIREATE ВКонтакте. Заголовки и тексты — как в источнике, без выдуманных исходов.';
+include __DIR__ . '/blocks/lireate-vk-cases.inc.php';
+?>
 
 <?php include __DIR__ . '/blocks/lireate-team.inc.php'; ?>
 
@@ -333,6 +416,7 @@ include __DIR__ . '/blocks/lireate-contact-section.inc.php';
 <?php include __DIR__ . '/lireate-lead-scripts.inc.php'; ?>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-contact.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/spory-dispute-form.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/spory-dispute-enhance.js', $lx_service_asset_dir); ?>"></script>
 <?php include dirname(__DIR__) . '/_shared/lireate-metrika.inc.php'; ?>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-metrika-goals.js', $lx_service_asset_dir); ?>"></script>
 </body>
