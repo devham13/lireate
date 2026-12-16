@@ -94,8 +94,8 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
     box-sizing: border-box;
   }
 
-  body.spory-po-tovarnym-znakam-page .lx-spory-hero-panel {
-    margin-bottom: 108px;
+  body.spory-po-tovarnym-znakam-page #storony {
+    padding-bottom: 108px;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-mini {
@@ -103,24 +103,27 @@ body.spory-po-tovarnym-znakam-page .lireate-svc-page #contact {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1150px) {
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-mini {
     display: none;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-right {
-    display: none;
+    display: none !important;
   }
 
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact {
     display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     margin: 0.35rem 0 0.25rem;
+    min-height: 56px;
   }
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1151px) {
   body.spory-po-tovarnym-znakam-page .lx-spory-hero-team-compact {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -599,7 +602,7 @@ body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items {
 body.spory-po-tovarnym-znakam-page .lx-spory-doc-hub-items li {
   position: absolute;
   width: 30%;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-align: center;
   background: #fff;
