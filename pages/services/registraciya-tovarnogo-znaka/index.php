@@ -115,7 +115,6 @@ $schema_graph = [
       <a href="#refusal-1493">Отказ и возражения</a>
       <a href="#team">Команда</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Заявка</a>
     </nav>
     <a class="lx-btn lx-btn-primary" href="#contact">Консультация</a>
   </header>
