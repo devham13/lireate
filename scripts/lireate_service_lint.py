@@ -251,6 +251,7 @@ def _merge_service_form_fragment(raw, service_dir):
     form_blocks = (
         "blocks/lireate-contact-form.inc.php",
         "blocks/lireate-contact-section.inc.php",
+        "blocks/sk-contact.inc.php",
     )
     for m in re.finditer(r"include __DIR__ \. '/([^']+\.php)';", raw):
         rel = m.group(1)

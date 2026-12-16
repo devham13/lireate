@@ -1,0 +1,8 @@
+{
+  "slug": "avtorskie-prava-design",
+  "url_path": "draft/avtorskie-prava-design-preview",
+  "title": "Авторские права — макет дизайна (черновик)",
+  "description": "Черновой макет страницы об авторских правах. Не публиковать на прод без отдельного решения.",
+  "menu_title": null,
+  "notes": "url_path черновой; не добавлять в меню и sitemap; не выкладывать на хостинг"
+}
