@@ -66,6 +66,61 @@ body.registraciya-pilot-v2 .lx-nav-links--pilot {
   gap: 10px;
 }
 
+/* Pilot: меню + «Консультация» в одной группе — стабильный зазор на 1024–1600 (сайдбар V7) */
+@media (min-width: 961px) {
+  body.registraciya-pilot-v2.lireate-svc-topnav-center .lx-nav-shell .lx-nav-pill {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: min(100%, calc(100vw - var(--lpc-side-width, 280px) - 24px)) !important;
+    gap: clamp(8px, 1vw, 14px) !important;
+  }
+
+  body.registraciya-pilot-v2 .lx-nav-pilot-cluster {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.25vw, 18px);
+    min-width: 0;
+    width: 100%;
+  }
+
+  body.registraciya-pilot-v2 .lx-nav-pilot-cluster > .lx-nav-links--pilot {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(4px, 0.55vw, 9px);
+  }
+
+  body.registraciya-pilot-v2 .lx-nav-pilot-cluster > .lx-btn-primary {
+    flex: 0 0 auto;
+    margin-left: 0 !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1600px) {
+  body.registraciya-pilot-v2 .lx-nav-links--pilot a {
+    font-size: clamp(10.5px, 0.7vw, 12.5px);
+  }
+}
+
+@media (min-width: 1151px) and (max-width: 1380px) {
+  body.registraciya-pilot-v2 .lx-nav-links--pilot {
+    gap: clamp(3px, 0.42vw, 7px);
+  }
+
+  body.registraciya-pilot-v2 .lx-nav-links--pilot a {
+    font-size: clamp(10px, 0.62vw, 11.5px);
+  }
+}
+
+@media (max-width: 1150px) {
+  body.registraciya-pilot-v2.lireate-svc-topnav-center .lx-nav-shell .lx-nav-pill {
+    max-width: 100% !important;
+  }
+}
+
 body.registraciya-pilot-v2 .lx-hero-cta-row {
   display: flex;
   flex-wrap: wrap;
