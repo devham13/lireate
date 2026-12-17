@@ -531,9 +531,9 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     max-height: 100%;
   }
   .sk-hero-card-accent {
-    left: auto;
-    right: 0.9rem;
-    bottom: 0.2rem;
+    left: 0.65rem;
+    right: auto;
+    bottom: 0.35rem;
     width: 2.35rem;
     height: 2.35rem;
   }
