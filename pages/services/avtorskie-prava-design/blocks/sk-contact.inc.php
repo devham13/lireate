@@ -20,8 +20,8 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
 <section class="sk-contact sk-reveal" id="contact">
   <div class="sk-wrap sk-contact-grid">
     <div class="sk-contact-copy">
-      <p class="sk-kicker">Контакт</p>
-      <h2>Обсудим <span class="sk-accent">ваше дело</span></h2>
+      <p class="sk-label">Контакт</p>
+      <h2>Обсудим <span class="sk-h2-accent">ваше дело</span></h2>
       <p class="sk-lead">Передайте материалы о нарушении или претензии — согласуем аудит прав, претензию и дальнейшие шаги по ГК РФ ч. 4.</p>
       <div class="sk-contact-links">
         <a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>" class="sk-contact-row" data-lx-ym-goal="klik_po_nomeru_telefona">
@@ -71,7 +71,7 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
             require $lx_consent_inc;
         }
         ?>
-        <button type="submit" class="sk-btn sk-btn-primary lx-form-submit sk-form-submit">Получить консультацию</button>
+        <button type="submit" class="sk-btn sk-btn-grad lx-form-submit sk-form-submit">Получить консультацию</button>
         <div class="lx-form-alt">
           <span class="lx-form-alt-label">или напишите нам</span>
           <div class="lx-form-alt-icons">

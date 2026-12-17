@@ -126,32 +126,40 @@ $sk_quote_photo = $sk_hero_photo;
 
 <main id="primary" class="lireate-svc-page sk-main" role="main" tabindex="-1">
 
-<section class="sk-hero sk-reveal" id="top">
-  <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
-  <div class="sk-hero-scrim" aria-hidden="true"></div>
+<section class="sk-hero sk-hero--slopek" id="top">
+  <div class="sk-hero-media" aria-hidden="true">
+    <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
+    <div class="sk-hero-scrim"></div>
+  </div>
   <div class="sk-wrap sk-hero-inner">
-    <div class="sk-hero-copy">
+    <div class="sk-hero-copy sk-hero-enter">
       <p class="sk-breadcrumb"><a href="/">Главная</a> › Авторские права</p>
-      <h1>Ваше бюро по <span class="sk-grad-text">авторским правам</span></h1>
+      <h1>
+        <span class="sk-hero-h1-line">Ваше бюро по</span>
+        <span class="sk-hero-h1-accent">авторским правам</span>
+      </h1>
       <p class="sk-hero-lead">Фото, тексты, дизайн и программы: проверим права и доказательства, подготовим претензию, ответ и позицию для суда по ГК РФ ч. 4.</p>
       <div class="sk-hero-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Обсудить ситуацию</a>
-        <a class="sk-btn sk-btn-ghost sk-btn-ghost--dark" href="#services">Наши услуги</a>
-        <a class="sk-btn sk-btn-ghost sk-btn-ghost--dark lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Обсудить ситуацию<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
+        <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero" href="#services">Наши услуги<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
+        <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
       </div>
     </div>
-    <aside class="sk-hero-card">
-      <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
-      <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
-    </aside>
+    <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
+      <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
+      <aside class="sk-hero-card">
+        <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
+        <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
+      </aside>
+    </div>
   </div>
 </section>
 
 <section class="sk-intro sk-reveal" id="intro">
   <div class="sk-wrap sk-intro-grid">
     <div>
-      <p class="sk-kicker">Авторское право</p>
-      <h2>Защищаем произведения, <span class="sk-accent">регулируем использование</span></h2>
+      <p class="sk-label">Авторское право</p>
+      <h2>Защищаем произведения, <span class="sk-h2-accent">регулируем использование</span></h2>
       <p>Авторское право по ГК РФ охраняет форму выражения результата творческого труда (ст. 1259), а не идею. Мы помогаем правообладателям и тем, кому направили претензию: сопоставляем объекты, договоры, факт копирования и выбираем маршрут — от переговоров до суда.</p>
       <p>Работаем с фотографиями, текстами, дизайном, вёрсткой и программами для ЭВМ. Исход суда и размер компенсации не обещаем: оцениваем документы и предлагаем согласованные шаги.</p>
     </div>
@@ -163,22 +171,22 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Оценим авторство, договоры и факт копирования</li>
         <li>Согласуем ответ, переговоры или подготовку к суду</li>
       </ol>
-      <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Разобрать претензию →</a>
+      <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Разобрать претензию<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
     </aside>
   </div>
 </section>
 
 <section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
-    <p class="sk-kicker">Услуги</p>
-    <h2>Чем помогаем <span class="sk-accent">по авторскому праву</span></h2>
+    <p class="sk-label">Услуги</p>
+    <h2>Чем помогаем <span class="sk-h2-accent">по авторскому праву</span></h2>
     <div class="sk-svc-grid">
-      <a class="sk-svc-card" href="#detail-01"><span class="sk-svc-num">01</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Договоры и лицензии на использование</h3></a>
-      <a class="sk-svc-card" href="#detail-02"><span class="sk-svc-num">02</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Претензия нарушителю и переговоры</h3></a>
-      <a class="sk-svc-card" href="#detail-03"><span class="sk-svc-num">03</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Ответ на претензию и досудебный порядок</h3></a>
-      <a class="sk-svc-card" href="#detail-04"><span class="sk-svc-num">04</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Судебная защита и компенсация</h3></a>
-      <a class="sk-svc-card" href="#detail-05"><span class="sk-svc-num">05</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Права на программы для ЭВМ</h3></a>
-      <a class="sk-svc-card sk-svc-card--accent" href="#contact"><span class="sk-svc-num">Другое</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Другой вопрос по авторским правам?</h3></a>
+      <a class="sk-svc-card" href="#detail-01"><span class="sk-svc-num">01</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Договоры и лицензии на использование</h3><p class="sk-svc-text">Согласуем передачу прав и вознаграждение — без двусмысленностей в договоре.</p></a>
+      <a class="sk-svc-card" href="#detail-02"><span class="sk-svc-num">02</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Претензия нарушителю и переговоры</h3><p class="sk-svc-text">Зафиксируем копирование, подготовим требования и прекратим использование.</p></a>
+      <a class="sk-svc-card" href="#detail-03"><span class="sk-svc-num">03</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Ответ на претензию и досудебный порядок</h3><p class="sk-svc-text">Разберём требование правообладателя и подготовим обоснованный ответ.</p></a>
+      <a class="sk-svc-card" href="#detail-04"><span class="sk-svc-num">04</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Судебная защита и компенсация</h3><p class="sk-svc-text">Позиция и доказательства для суда по ст. 1250, 1252, 1301 ГК РФ.</p></a>
+      <a class="sk-svc-card" href="#detail-05"><span class="sk-svc-num">05</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Права на программы для ЭВМ</h3><p class="sk-svc-text">Кому принадлежит код, договоры с разработчиками, регистрация по ст. 1262.</p></a>
+      <a class="sk-svc-card sk-svc-card--accent" href="#contact"><span class="sk-svc-num">Другое</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Другой вопрос по авторским правам?</h3><p class="sk-svc-text">Кратко опишите ситуацию — подскажем первый шаг после анализа.</p></a>
     </div>
   </div>
 </section>
@@ -190,8 +198,8 @@ $sk_quote_photo = $sk_hero_photo;
       <img class="sk-quote-photo" alt="Габдрахманова Эльвира Дамировна" width="480" height="640" src="<?php echo htmlspecialchars($sk_quote_photo, ENT_QUOTES, 'UTF-8'); ?>">
     </div>
     <div>
-      <p class="sk-kicker">Команда LIREATE</p>
-      <h2><span class="sk-accent">Скопировано</span> — не значит разрешено</h2>
+      <p class="sk-label">Команда LIREATE</p>
+      <h2><span class="sk-h2-accent">Скопировано</span> — не значит разрешено</h2>
       <p>Размещение чужого фото на сайте, заимствование текста или макета без договора часто образует спор об авторском праве. Мы сопоставляем исходники, договоры с авторами и фиксацию использования, чтобы вы понимали риски и варианты действий.</p>
       <p>Если вы правообладатель — готовим претензию и согласованные документы. Если получили требование — разбираем основания и готовим ответ.</p>
       <p><strong>Габдрахманова Эльвира Дамировна</strong></p>
@@ -216,7 +224,7 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Передача прав на сайт и рекламу</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
         <a class="sk-btn sk-btn-ghost" href="/registraciya_programm_evm/">Регистрация ПО →</a>
       </div>
     </div>
@@ -239,7 +247,7 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Подготовка иска при необходимости</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
       </div>
     </div>
   </div>
@@ -261,7 +269,7 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Подготовка к суду при несогласии</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
       </div>
     </div>
   </div>
@@ -283,7 +291,7 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Госпошлина по НК РФ отдельно</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
       </div>
     </div>
   </div>
@@ -305,7 +313,7 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Смежные вопросы товарного знака</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
         <a class="sk-btn sk-btn-ghost" href="/registraciya_programm_evm/">Услуга: регистрация ПО →</a>
       </div>
     </div>
@@ -328,7 +336,7 @@ $sk_quote_photo = $sk_hero_photo;
         <li>Суд по поручению</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Связаться →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Связаться →</a>
         <a class="sk-btn sk-btn-ghost" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
       </div>
     </div>
@@ -338,8 +346,8 @@ $sk_quote_photo = $sk_hero_photo;
 <section class="sk-faq sk-reveal" id="faq">
   <div class="sk-wrap sk-faq-grid">
     <div>
-      <p class="sk-kicker">FAQ</p>
-      <h2>Частые вопросы <span class="sk-accent">об авторском праве</span></h2>
+      <p class="sk-label">FAQ</p>
+      <h2>Частые вопросы <span class="sk-h2-accent">об авторском праве</span></h2>
       <p>Не нашли ответ — <a href="#contact" data-sk-scroll-contact>напишите нам</a>, ответим после уточнения ситуации.</p>
     </div>
     <div>
