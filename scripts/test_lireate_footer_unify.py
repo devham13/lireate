@@ -17,6 +17,16 @@ class FooterUnifyTests(unittest.TestCase):
         self.assertIn("lireate_blog_render_service_footer", text)
         self.assertIn("lireate-footer-unify-v1", text)
         self.assertIn("lireate_cms_sitewide_footer_enqueue(array());", text)
+        self.assertIn("lireate-home-footer-parity-v1.css", text)
+        self.assertIn("lireate_cms_sitewide_footer_post_render_link", text)
+
+    def test_home_footer_parity_css_scoped(self):
+        css = (REPO / "template/css/lireate-home-footer-parity-v1.css").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("body.lireate-home-light-v4 footer.lx-site-footer", css)
+        self.assertIn("lx-site-footer-social-btn--tg", css)
+        self.assertIn("!important", css)
 
     def test_findtz_footer_not_white_override(self):
         css = (

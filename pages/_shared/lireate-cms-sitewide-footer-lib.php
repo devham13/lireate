@@ -14,7 +14,22 @@ if (!function_exists('lireate_cms_sitewide_footer_version')) {
         if (is_file($head)) {
             require_once $head;
         }
-        return '20261208-homefindtz1';
+        return '20261208-homefooter2';
+    }
+}
+
+if (!function_exists('lireate_cms_sitewide_footer_post_render_link')) {
+    /** CSS после разметки footer: перебивает legacy p/a из хвоста main.php на главной. */
+    function lireate_cms_sitewide_footer_post_render_link()
+    {
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $done = true;
+        $v = lireate_cms_sitewide_footer_version();
+        echo '<link rel="stylesheet" href="/template/css/lireate-home-footer-parity-v1.css?v='
+            . lireate_cms_sitewide_footer_h($v) . '">' . "\n";
     }
 }
 
@@ -79,6 +94,9 @@ if (!function_exists('lireate_cms_sitewide_footer_render')) {
             }
             if (function_exists('lireate_blog_render_service_footer')) {
                 lireate_blog_render_service_footer();
+                if (function_exists('lireate_cms_sitewide_footer_post_render_link')) {
+                    lireate_cms_sitewide_footer_post_render_link();
+                }
                 return true;
             }
         }
@@ -88,6 +106,9 @@ if (!function_exists('lireate_cms_sitewide_footer_render')) {
         }
         if (is_file($footer)) {
             include $footer;
+            if (function_exists('lireate_cms_sitewide_footer_post_render_link')) {
+                lireate_cms_sitewide_footer_post_render_link();
+            }
             return true;
         }
         return false;
