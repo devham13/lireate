@@ -278,6 +278,24 @@ class SidebarV7InstallTests(unittest.TestCase):
         self.assertIn(b"lireate-qa-v6-20261126", stripped)
         self.assertNotIn(m.VERSION.encode(), stripped)
 
+    def test_opt_out_standalone_skips_sidebar_head_patch(self):
+        opt_path = self.doc_dir / "avtorskie_prava/index.php"
+        opt_path.parent.mkdir(parents=True, exist_ok=True)
+        original = (
+            b"<!DOCTYPE html><html><head><title>AP</title>\n"
+            + m.SIDEBAR_V7_OPT_OUT_BYTES
+            + b"\n</head><body data-lsv7-opt-out=\"1\" class=\"sk-page\"></body></html>"
+        )
+        opt_path.write_bytes(original)
+        changes, before, notes = m.plan(self.doc_dir)
+        note_blob = "\n".join(notes)
+        self.assertIn("SKIP_SIDEBAR_OPT_OUT avtorskie_prava/index.php", note_blob)
+        self.assertNotIn(pathlib.Path("avtorskie_prava/index.php"), changes)
+
+        patched = m.patch_head(original, pathlib.Path("avtorskie_prava/index.php"))
+        self.assertNotIn(m.VERSION.encode(), patched)
+        self.assertEqual(patched, original)
+
     def test_sidebar_fragment_has_socials_and_full_navigation(self):
         html = (m.REPO_HOME / "template/lireate/lireate-sidebar-v7-content.inc.php").read_text(encoding="utf-8")
         html += (m.REPO_HOME / "template/lireate/lireate-sidebar-menu-01-body.inc.php").read_text(encoding="utf-8")

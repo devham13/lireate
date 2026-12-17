@@ -1,12 +1,12 @@
 <?php
 if (empty($lx_lead_topic)) {
-    $lx_lead_topic = 'Заявка: авторские права (макет дизайна)';
+    $lx_lead_topic = 'Заявка: авторские права';
 }
 if (empty($lx_lead_tomail)) {
-    $lx_lead_tomail = 'Авторские права — заявка с макета дизайна';
+    $lx_lead_tomail = 'Авторские права — заявка';
 }
 if (empty($lx_lead_consent_form)) {
-    $lx_lead_consent_form = 'lx-ap-design-draft';
+    $lx_lead_consent_form = 'lx-avtorskie-prava';
 }
 if (empty($lx_lead_submit_label)) {
     $lx_lead_submit_label = 'Получить консультацию';
@@ -17,7 +17,7 @@ if (empty($lx_lead_success_text)) {
 $lx_spam_guard = md5(date('m.Y'));
 $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secret
 ?>
-<section class="sk-contact" id="contact">
+<section class="sk-contact sk-reveal" id="contact">
   <div class="sk-wrap sk-contact-grid">
     <div class="sk-contact-copy">
       <p class="sk-kicker">Контакт</p>

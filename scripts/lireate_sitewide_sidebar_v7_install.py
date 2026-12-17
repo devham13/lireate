@@ -22,6 +22,8 @@ import tempfile
 REPO_HOME = Path(__file__).resolve().parent.parent
 VERSION = "lireate-sitewide-sidebar-v7-20261213menu01"
 ASSET_QS = "20261213m05"
+SIDEBAR_V7_OPT_OUT_MARKER = "<!-- lireate-sitewide-sidebar-v7-opt-out -->"
+SIDEBAR_V7_OPT_OUT_BYTES = SIDEBAR_V7_OPT_OUT_MARKER.encode("utf-8")
 MAIN = Path("template/main.php")
 ASSETS = (
     Path("template/css/lireate-sitewide-sidebar-v7.css"),
@@ -110,6 +112,24 @@ ORPHAN_LEGACY_S1_COMMENT_RE = re.compile(
     r"\n<!--\s*lireate-sitewide-sidebar-v7-20261129s1\s*-->\s*",
     re.IGNORECASE,
 )
+
+def index_opts_out_of_sidebar_v7(data):
+    """Standalone pages that ship their own nav must not get v7 head injection."""
+    if SIDEBAR_V7_OPT_OUT_BYTES in data:
+        return True
+    if b'data-lsv7-opt-out="1"' in data or b"data-lsv7-opt-out='1'" in data:
+        return True
+    return False
+
+
+def maybe_strip_v7_head_block(data):
+    if VERSION.encode() not in data and b"lireate-sitewide-sidebar-v7.js" not in data:
+        return data
+    try:
+        return strip_v7_head_block(data)
+    except ValueError:
+        return data
+
 
 def scrub_orphan_sidebar_head_fragments(text):
     """Remove stale partial s1 injections left after manual bumps (main.php duplicates)."""
@@ -213,6 +233,9 @@ def strip_v7_head_block(data):
 
 def patch_head(old, rel):
     encoding = "utf-8"
+    if index_opts_out_of_sidebar_v7(old):
+        stripped = maybe_strip_v7_head_block(old)
+        return stripped
     try:
         original = old.decode(encoding)
     except UnicodeDecodeError:
@@ -288,6 +311,13 @@ def plan(doc_dir, scan=True, replace_assets=False):
         old = dest.read_bytes()
         if b"</head>" not in old.lower() or b"<body" not in old.lower():
             notes.append("SKIP_NON_STANDALONE " + str(rel))
+            continue
+        if index_opts_out_of_sidebar_v7(old):
+            stripped = maybe_strip_v7_head_block(old)
+            if stripped != old:
+                changes[rel] = stripped
+                before[rel] = sha(old)
+            notes.append("SKIP_SIDEBAR_OPT_OUT " + str(rel))
             continue
         updated = patch_head(old, rel)
         if updated != old:

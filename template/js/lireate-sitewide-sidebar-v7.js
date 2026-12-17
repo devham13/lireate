@@ -6,9 +6,18 @@ var FRAGMENT="/template/lireate/lireate-sidebar-v7.html";
 var SKIP=/^\/(?:admin|bitrix|wp-admin|wp-json|api|auth|login|personal|ajax|cron|vendor|upload|assets|template)\b/i;
 if(SKIP.test(location.pathname))return;
 var body=document.body;
+function sidebarOptOut(){
+ var b=document.body;
+ if(b && b.getAttribute("data-lsv7-opt-out")==="1")return true;
+ var html=document.documentElement;
+ if(html && html.getAttribute("data-lsv7-opt-out")==="1")return true;
+ return false;
+}
+if(sidebarOptOut())return;
 function init(){
  body=document.body;
  if(!body || body.getAttribute("data-lsv7-loaded"))return;
+ if(sidebarOptOut())return;
  body.setAttribute("data-lsv7-loaded","1");
  var existing=document.getElementById("leftSideBar");
  if(existing){

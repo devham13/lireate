@@ -75,30 +75,10 @@ $schema_graph = array(
     ),
   ),
 );
-$sk_hero_slides = array(
-  array(
-    'name' => 'Габдрахманова Эльвира Дамировна',
-    'role' => 'Руководитель отдела регистрации РИД',
-    'photo' => lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir),
-  ),
-  array(
-    'name' => 'Квасова Анна Андреевна',
-    'role' => 'Руководитель отдела регистрации товарных знаков',
-    'photo' => lireate_service_asset_href('assets/team/hero-kvasova-registraciya.webp', $lx_service_asset_dir),
-  ),
-  array(
-    'name' => 'Ульданова Алёна Анатольевна',
-    'role' => 'Специалист по сопровождению регистрации',
-    'photo' => lireate_service_asset_href('assets/team/hero-uldanova-prolongation.webp', $lx_service_asset_dir),
-  ),
-  array(
-    'name' => 'Сенатова Валерия Станиславовна',
-    'role' => 'Специалист отдела регистрации РИД',
-    'photo' => lireate_service_asset_href('assets/team/person-7.jpg', $lx_service_asset_dir),
-  ),
-);
-$sk_hero_json = json_encode($sk_hero_slides, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-$sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir);
+$sk_hero_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir);
+$sk_hero_name = 'Габдрахманова Эльвира Дамировна';
+$sk_hero_role = 'Руководитель отдела регистрации РИД';
+$sk_quote_photo = $sk_hero_photo;
 ?><!DOCTYPE html>
 <html lang="ru" class="sk-html" data-lireate-telegram="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" data-lireate-whatsapp="<?php echo htmlspecialchars($lireate_whatsapp, ENT_QUOTES, 'UTF-8'); ?>" data-lireate-max="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>">
 <head>
@@ -120,10 +100,11 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/ap-design-slopek.css', $lx_service_asset_dir); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+  <!-- lireate-sitewide-sidebar-v7-opt-out -->
 </head>
-<body class="sk-page lireate-svc-body">
+<body class="sk-page lireate-svc-body js-sk-page" data-lsv7-opt-out="1">
 
 <div class="sk-potter-shell">
   <header class="lx-nav-pill sk-potter-pill" role="banner">
@@ -145,33 +126,28 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
 
 <main id="primary" class="lireate-svc-page sk-main" role="main" tabindex="-1">
 
-<section class="sk-hero" id="top">
-  <div class="sk-wrap sk-hero-grid">
+<section class="sk-hero sk-reveal" id="top">
+  <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
+  <div class="sk-hero-scrim" aria-hidden="true"></div>
+  <div class="sk-wrap sk-hero-inner">
     <div class="sk-hero-copy">
       <p class="sk-breadcrumb"><a href="/">Главная</a> › Авторские права</p>
-      <h1>Ваше бюро по <span class="sk-accent">авторским правам</span></h1>
+      <h1>Ваше бюро по <span class="sk-grad-text">авторским правам</span></h1>
       <p class="sk-hero-lead">Фото, тексты, дизайн и программы: проверим права и доказательства, подготовим претензию, ответ и позицию для суда по ГК РФ ч. 4.</p>
       <div class="sk-hero-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Обсудить ситуацию →</a>
-        <a class="sk-btn sk-btn-ghost" href="#services">Наши услуги →</a>
-      </div>
-      <a class="sk-btn sk-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
-    </div>
-    <div class="sk-hero-visual" data-sk-hero-team data-sk-hero-slides="<?php echo htmlspecialchars($sk_hero_json, ENT_QUOTES, 'UTF-8'); ?>">
-      <img class="sk-hero-photo" data-sk-hero-img alt="<?php echo htmlspecialchars($sk_hero_slides[0]['name'], ENT_QUOTES, 'UTF-8'); ?>" width="640" height="960" src="<?php echo htmlspecialchars($sk_hero_slides[0]['photo'], ENT_QUOTES, 'UTF-8'); ?>">
-      <div class="sk-hero-card">
-        <strong data-sk-hero-name><?php echo htmlspecialchars($sk_hero_slides[0]['name'], ENT_QUOTES, 'UTF-8'); ?></strong>
-        <span data-sk-hero-role><?php echo htmlspecialchars($sk_hero_slides[0]['role'], ENT_QUOTES, 'UTF-8'); ?></span>
-      </div>
-      <div class="sk-hero-nav">
-        <button type="button" data-sk-hero-prev aria-label="Предыдущий сотрудник">‹</button>
-        <button type="button" data-sk-hero-next aria-label="Следующий сотрудник">›</button>
+        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Обсудить ситуацию</a>
+        <a class="sk-btn sk-btn-ghost sk-btn-ghost--dark" href="#services">Наши услуги</a>
+        <a class="sk-btn sk-btn-ghost sk-btn-ghost--dark lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
       </div>
     </div>
+    <aside class="sk-hero-card">
+      <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
+      <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
+    </aside>
   </div>
 </section>
 
-<section class="sk-intro" id="intro">
+<section class="sk-intro sk-reveal" id="intro">
   <div class="sk-wrap sk-intro-grid">
     <div>
       <p class="sk-kicker">Авторское право</p>
@@ -192,7 +168,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-services" id="services">
+<section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
     <p class="sk-kicker">Услуги</p>
     <h2>Чем помогаем <span class="sk-accent">по авторскому праву</span></h2>
@@ -207,7 +183,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-quote" id="komanda">
+<section class="sk-quote sk-reveal" id="komanda">
   <div class="sk-wrap sk-quote-grid">
     <div class="sk-quote-photo-wrap">
       <span class="sk-quote-photo-accent" aria-hidden="true"></span>
@@ -218,12 +194,13 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
       <h2><span class="sk-accent">Скопировано</span> — не значит разрешено</h2>
       <p>Размещение чужого фото на сайте, заимствование текста или макета без договора часто образует спор об авторском праве. Мы сопоставляем исходники, договоры с авторами и фиксацию использования, чтобы вы понимали риски и варианты действий.</p>
       <p>Если вы правообладатель — готовим претензию и согласованные документы. Если получили требование — разбираем основания и готовим ответ.</p>
-      <p><strong>Габдрахманова Эльвира Дамировна</strong><br><span class="sk-muted">Руководитель отдела регистрации РИД</span></p>
+      <p><strong>Габдрахманова Эльвира Дамировна</strong></p>
+      <p class="sk-muted">Руководитель отдела регистрации РИД</p>
     </div>
   </div>
 </section>
 
-<section class="sk-detail sk-detail--dark" id="detail-01">
+<section class="sk-detail sk-detail--dark sk-reveal" id="detail-01">
   <span class="sk-detail-bg-num" aria-hidden="true">01</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -246,7 +223,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-detail sk-detail--light" id="detail-02">
+<section class="sk-detail sk-detail--light sk-reveal" id="detail-02">
   <span class="sk-detail-bg-num" aria-hidden="true">02</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -268,7 +245,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-detail sk-detail--dark" id="detail-03">
+<section class="sk-detail sk-detail--dark sk-reveal" id="detail-03">
   <span class="sk-detail-bg-num" aria-hidden="true">03</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -290,7 +267,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-detail sk-detail--light" id="detail-04">
+<section class="sk-detail sk-detail--light sk-reveal" id="detail-04">
   <span class="sk-detail-bg-num" aria-hidden="true">04</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -312,7 +289,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-detail sk-detail--dark" id="detail-05">
+<section class="sk-detail sk-detail--dark sk-reveal" id="detail-05">
   <span class="sk-detail-bg-num" aria-hidden="true">05</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -335,7 +312,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-other">
+<section class="sk-other sk-reveal">
   <span class="sk-detail-bg-num" aria-hidden="true">+</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -358,7 +335,7 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   </div>
 </section>
 
-<section class="sk-faq" id="faq">
+<section class="sk-faq sk-reveal" id="faq">
   <div class="sk-wrap sk-faq-grid">
     <div>
       <p class="sk-kicker">FAQ</p>
