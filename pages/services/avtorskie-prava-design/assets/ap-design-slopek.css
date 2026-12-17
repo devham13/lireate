@@ -491,13 +491,13 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   }
   .sk-hero-card-wrap {
     position: absolute;
-    left: 69%;
+    left: calc(56% + 8vw);
     right: auto;
     top: auto;
-    bottom: clamp(13rem, 24vh, 15.5rem);
+    bottom: clamp(14rem, 26vh, 16.5rem);
     margin-top: 0;
-    max-width: min(16rem, calc(21vw - 0.25rem));
-    width: min(16rem, calc(21vw - 0.25rem));
+    max-width: 16rem;
+    width: min(16rem, calc(90vw - 56% - 8vw - 5.75rem));
     z-index: 2;
   }
   .sk-hero-card-accent {
@@ -511,8 +511,8 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     object-position: 74% 17%;
   }
   .sk-hero-card-wrap {
-    left: 66%;
-    bottom: clamp(11.5rem, 21vh, 14rem);
+    left: calc(54% + 9vw);
+    bottom: clamp(14.5rem, 25vh, 16rem);
   }
 }
 @media (min-width: 1600px) {
