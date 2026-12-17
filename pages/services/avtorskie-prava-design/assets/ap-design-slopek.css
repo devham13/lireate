@@ -531,8 +531,8 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     object-position: 80% 15%;
   }
   .sk-hero-card-wrap {
-    left: 65vw;
-    bottom: clamp(15.5rem, 24vh, 18rem);
+    left: 67vw;
+    bottom: clamp(16.5rem, 22vh, 19.5rem);
   }
 }
 @media (max-width: 900px) {
