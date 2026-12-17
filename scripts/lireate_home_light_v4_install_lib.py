@@ -141,6 +141,9 @@ def copy_plan(office_repo):
                 pairs.append((path, TEMPLATE_REL / path.name))
                 pairs.append((path, SHARED_DOCROOT_REL / path.name))
     for rel in (
+        Path("template/page/home/lireate-home-hero.inc.php"),
+        Path("template/page/home/lireate-home-url.inc.php"),
+        Path("template/css/lireate-home-hero.css"),
         Path("template/css/lireate-home-light-v4.css"),
         Path("template/js/lireate-home-light-v4.js"),
         Path("template/images/home/gabdrakhmanova-elvira-2026-11.jpg"),

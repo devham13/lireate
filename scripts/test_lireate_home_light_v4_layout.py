@@ -13,6 +13,10 @@ CMS_CSS = ROOT / "template" / "css" / "lireate-cms-pages-light-v4.css"
 class HomeLightV4LayoutTests(unittest.TestCase):
     def test_hero_messenger_buttons_replace_legacy_cta(self):
         text = HOME_INC.read_text(encoding="utf-8")
+        self.assertIn("Регистрация товарного знака", text)
+        self.assertIn("LIREATE_HOME_TM_DUES_FROM_DISPLAY", text)
+        self.assertIn("lh4-hero-lead-cta", text)
+        self.assertIn("js-modal-form", text)
         self.assertIn("lh4-hero-messengers", text)
         self.assertIn("lh4-messenger-whatsapp", text)
         self.assertIn("lh4-messenger-max", text)
@@ -27,7 +31,7 @@ class HomeLightV4LayoutTests(unittest.TestCase):
     def test_subnav_before_hero_in_markup(self):
         text = HOME_INC.read_text(encoding="utf-8")
         sub = text.find('class="lh4-subnav"')
-        hero = text.find('<section class="hero">')
+        hero = text.find('<section class="hero')
         self.assertGreater(sub, 0)
         self.assertGreater(hero, 0)
         self.assertLess(sub, hero, "lh4-subnav must precede hero section")

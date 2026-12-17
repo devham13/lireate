@@ -962,6 +962,70 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-messenger-teleg
   body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .hero-actions.lh4-hero-messengers {grid-template-columns:1fr;}
 }
 
+/* HOME_CSS hero-tm-bounce 20261207 */
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-tm .lh4-hero-subtitle {
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 700;
+  color: #364963;
+  margin: 0 0 14px;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-price {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #f3f8ff;
+  border: 1px solid rgba(58, 134, 255, 0.22);
+  max-width: 560px;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-price-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #52637b;
+  letter-spacing: 0.02em;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-price-value {
+  margin: 0 0 8px;
+  font: 800 clamp(28px, 4.5vw, 40px)/1.05 Inter Tight, Manrope, sans-serif;
+  color: #1f212c;
+  letter-spacing: -0.04em;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-price-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #52637b;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-price-note a {
+  color: #3a86ff;
+  font-weight: 700;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-lead-cta {
+  cursor: pointer;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-phone {
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-primary-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-hero-phone {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 /* Dark sitewide footer (как /mktu) on Light V4 home. */
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .footer {
   background:#0b0b1f !important;
