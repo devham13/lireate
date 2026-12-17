@@ -466,7 +466,7 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   .sk-hero-bg {
     width: 100%;
     left: 0;
-    object-position: 70% 18%;
+    object-position: 72% 18%;
   }
   .sk-hero-h1-line,
   .sk-hero-h1-accent {
@@ -491,13 +491,13 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   }
   .sk-hero-card-wrap {
     position: absolute;
-    left: 67%;
+    left: 69%;
     right: auto;
     top: auto;
-    bottom: clamp(11rem, 22vh, 13.5rem);
+    bottom: clamp(13rem, 24vh, 15.5rem);
     margin-top: 0;
-    max-width: min(16.5rem, calc(23vw - 0.5rem));
-    width: min(16.5rem, calc(23vw - 0.5rem));
+    max-width: min(16rem, calc(21vw - 0.25rem));
+    width: min(16rem, calc(21vw - 0.25rem));
     z-index: 2;
   }
   .sk-hero-card-accent {
