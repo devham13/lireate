@@ -763,8 +763,16 @@ body.sk-page.lireate-svc-body {
   color: #2d2d2d;
 }
 
+.sk-hero {
+  color: var(--sk-text);
+}
+.sk-hero h1,
+.sk-hero-lead,
+.sk-breadcrumb {
+  color: var(--sk-text);
+}
+
 .sk-detail--dark,
-.sk-hero,
 .sk-contact,
 .sk-other {
   color: #ffffff;
