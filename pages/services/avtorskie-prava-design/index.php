@@ -75,30 +75,10 @@ $schema_graph = array(
     ),
   ),
 );
-$sk_hero_slides = array(
-  array(
-    'name' => 'Габдрахманова Эльвира Дамировна',
-    'role' => 'Руководитель отдела регистрации РИД',
-    'photo' => lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir),
-  ),
-  array(
-    'name' => 'Квасова Анна Андреевна',
-    'role' => 'Руководитель отдела регистрации товарных знаков',
-    'photo' => lireate_service_asset_href('assets/team/hero-kvasova-registraciya.webp', $lx_service_asset_dir),
-  ),
-  array(
-    'name' => 'Ульданова Алёна Анатольевна',
-    'role' => 'Специалист по сопровождению регистрации',
-    'photo' => lireate_service_asset_href('assets/team/hero-uldanova-prolongation.webp', $lx_service_asset_dir),
-  ),
-  array(
-    'name' => 'Сенатова Валерия Станиславовна',
-    'role' => 'Специалист отдела регистрации РИД',
-    'photo' => lireate_service_asset_href('assets/team/person-7.jpg', $lx_service_asset_dir),
-  ),
-);
-$sk_hero_json = json_encode($sk_hero_slides, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-$sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir);
+$sk_hero_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir);
+$sk_hero_name = 'Габдрахманова Эльвира Дамировна';
+$sk_hero_role = 'Руководитель отдела регистрации РИД';
+$sk_quote_photo = $sk_hero_photo;
 ?><!DOCTYPE html>
 <html lang="ru" class="sk-html" data-lireate-telegram="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" data-lireate-whatsapp="<?php echo htmlspecialchars($lireate_whatsapp, ENT_QUOTES, 'UTF-8'); ?>" data-lireate-max="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>">
 <head>
@@ -120,62 +100,69 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/ap-design-slopek.css', $lx_service_asset_dir); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+  <!-- lireate-sitewide-sidebar-v7-opt-out -->
 </head>
-<body class="sk-page lireate-svc-body">
-
-<div class="sk-potter-shell">
-  <header class="lx-nav-pill sk-potter-pill" role="banner">
-    <a class="sk-potter-logo" href="/">LIREATE</a>
-    <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
-      <a href="#intro">Введение</a>
-      <a href="#services">Услуги</a>
-      <a href="#komanda">Команда</a>
-      <a href="#detail">Подробно</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Заявка</a>
-    </nav>
-    <a class="sk-potter-cta" href="#contact">Получить консультацию</a>
-    <button type="button" class="sk-potter-toggle" data-sk-nav-toggle aria-expanded="false" aria-controls="sk-nav-panel">
-      Меню <span class="sk-potter-toggle-bars" aria-hidden="true"></span>
-    </button>
-  </header>
-</div>
+<body class="sk-page lireate-svc-body js-sk-page" data-lsv7-opt-out="1">
 
 <main id="primary" class="lireate-svc-page sk-main" role="main" tabindex="-1">
 
-<section class="sk-hero" id="top">
-  <div class="sk-wrap sk-hero-grid">
-    <div class="sk-hero-copy">
+<section class="sk-hero sk-hero--slopek" id="top">
+  <div class="sk-hero-media" aria-hidden="true">
+    <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
+    <div class="sk-hero-scrim"></div>
+  </div>
+  <div class="sk-wrap sk-hero-nav-wrap">
+    <div class="sk-potter-shell">
+      <header class="lx-nav-pill sk-potter-pill" role="banner">
+        <a class="sk-potter-logo" href="/">LIREATE</a>
+        <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
+          <a href="#intro">Введение</a>
+          <a href="#services">Услуги</a>
+          <a href="#komanda">Команда</a>
+          <a href="#detail">Подробно</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Заявка</a>
+        </nav>
+        <a class="sk-potter-cta" href="#contact">Получить консультацию</a>
+        <button type="button" class="sk-potter-toggle" data-sk-nav-toggle aria-expanded="false" aria-controls="sk-nav-panel">
+          Меню <span class="sk-potter-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </header>
+    </div>
+  </div>
+  <div class="sk-wrap sk-hero-inner">
+    <div class="sk-hero-copy sk-hero-enter">
       <p class="sk-breadcrumb"><a href="/">Главная</a> › Авторские права</p>
-      <h1>Ваше бюро по <span class="sk-accent">авторским правам</span></h1>
+      <h1>
+        <span class="sk-hero-h1-line">Ваше бюро по</span>
+        <span class="sk-hero-h1-accent">авторским правам</span>
+      </h1>
       <p class="sk-hero-lead">Фото, тексты, дизайн и программы: проверим права и доказательства, подготовим претензию, ответ и позицию для суда по ГК РФ ч. 4.</p>
       <div class="sk-hero-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Обсудить ситуацию →</a>
-        <a class="sk-btn sk-btn-ghost" href="#services">Наши услуги →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Обсудить ситуацию<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
+        <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero" href="#services">Наши услуги<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
+        <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
       </div>
-      <a class="sk-btn sk-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
     </div>
-    <div class="sk-hero-visual" data-sk-hero-team data-sk-hero-slides="<?php echo htmlspecialchars($sk_hero_json, ENT_QUOTES, 'UTF-8'); ?>">
-      <img class="sk-hero-photo" data-sk-hero-img alt="<?php echo htmlspecialchars($sk_hero_slides[0]['name'], ENT_QUOTES, 'UTF-8'); ?>" width="640" height="960" src="<?php echo htmlspecialchars($sk_hero_slides[0]['photo'], ENT_QUOTES, 'UTF-8'); ?>">
-      <div class="sk-hero-card">
-        <strong data-sk-hero-name><?php echo htmlspecialchars($sk_hero_slides[0]['name'], ENT_QUOTES, 'UTF-8'); ?></strong>
-        <span data-sk-hero-role><?php echo htmlspecialchars($sk_hero_slides[0]['role'], ENT_QUOTES, 'UTF-8'); ?></span>
-      </div>
-      <div class="sk-hero-nav">
-        <button type="button" data-sk-hero-prev aria-label="Предыдущий сотрудник">‹</button>
-        <button type="button" data-sk-hero-next aria-label="Следующий сотрудник">›</button>
-      </div>
+  </div>
+  <div class="sk-hero-card-rail">
+    <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
+      <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
+      <aside class="sk-hero-card">
+        <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
+        <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="sk-intro" id="intro">
+<section class="sk-intro sk-reveal" id="intro">
   <div class="sk-wrap sk-intro-grid">
     <div>
-      <p class="sk-kicker">Авторское право</p>
-      <h2>Защищаем произведения, <span class="sk-accent">регулируем использование</span></h2>
+      <p class="sk-label">Авторское право</p>
+      <h2>Защищаем произведения, <span class="sk-h2-accent">регулируем использование</span></h2>
       <p>Авторское право по ГК РФ охраняет форму выражения результата творческого труда (ст. 1259), а не идею. Мы помогаем правообладателям и тем, кому направили претензию: сопоставляем объекты, договоры, факт копирования и выбираем маршрут — от переговоров до суда.</p>
       <p>Работаем с фотографиями, текстами, дизайном, вёрсткой и программами для ЭВМ. Исход суда и размер компенсации не обещаем: оцениваем документы и предлагаем согласованные шаги.</p>
     </div>
@@ -187,43 +174,44 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Оценим авторство, договоры и факт копирования</li>
         <li>Согласуем ответ, переговоры или подготовку к суду</li>
       </ol>
-      <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Разобрать претензию →</a>
+      <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Разобрать претензию<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
     </aside>
   </div>
 </section>
 
-<section class="sk-services" id="services">
+<section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
-    <p class="sk-kicker">Услуги</p>
-    <h2>Чем помогаем <span class="sk-accent">по авторскому праву</span></h2>
+    <p class="sk-label">Услуги</p>
+    <h2>Чем помогаем <span class="sk-h2-accent">по авторскому праву</span></h2>
     <div class="sk-svc-grid">
-      <a class="sk-svc-card" href="#detail-01"><span class="sk-svc-num">01</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Договоры и лицензии на использование</h3></a>
-      <a class="sk-svc-card" href="#detail-02"><span class="sk-svc-num">02</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Претензия нарушителю и переговоры</h3></a>
-      <a class="sk-svc-card" href="#detail-03"><span class="sk-svc-num">03</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Ответ на претензию и досудебный порядок</h3></a>
-      <a class="sk-svc-card" href="#detail-04"><span class="sk-svc-num">04</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Судебная защита и компенсация</h3></a>
-      <a class="sk-svc-card" href="#detail-05"><span class="sk-svc-num">05</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Права на программы для ЭВМ</h3></a>
-      <a class="sk-svc-card sk-svc-card--accent" href="#contact"><span class="sk-svc-num">Другое</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Другой вопрос по авторским правам?</h3></a>
+      <a class="sk-svc-card" href="#detail-01"><span class="sk-svc-num">01</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Договоры и лицензии на использование</h3><p class="sk-svc-text">Согласуем передачу прав и вознаграждение — без двусмысленностей в договоре.</p></a>
+      <a class="sk-svc-card" href="#detail-02"><span class="sk-svc-num">02</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Претензия нарушителю и переговоры</h3><p class="sk-svc-text">Зафиксируем копирование, подготовим требования и прекратим использование.</p></a>
+      <a class="sk-svc-card" href="#detail-03"><span class="sk-svc-num">03</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Ответ на претензию и досудебный порядок</h3><p class="sk-svc-text">Разберём требование правообладателя и подготовим обоснованный ответ.</p></a>
+      <a class="sk-svc-card" href="#detail-04"><span class="sk-svc-num">04</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Судебная защита и компенсация</h3><p class="sk-svc-text">Позиция и доказательства для суда по ст. 1250, 1252, 1301 ГК РФ.</p></a>
+      <a class="sk-svc-card" href="#detail-05"><span class="sk-svc-num">05</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Права на программы для ЭВМ</h3><p class="sk-svc-text">Кому принадлежит код, договоры с разработчиками, регистрация по ст. 1262.</p></a>
+      <a class="sk-svc-card sk-svc-card--accent" href="#contact"><span class="sk-svc-num">Другое</span><span class="sk-svc-arrow" aria-hidden="true">↓</span><h3>Другой вопрос по авторским правам?</h3><p class="sk-svc-text">Кратко опишите ситуацию — подскажем первый шаг после анализа.</p></a>
     </div>
   </div>
 </section>
 
-<section class="sk-quote" id="komanda">
+<section class="sk-quote sk-reveal" id="komanda">
   <div class="sk-wrap sk-quote-grid">
     <div class="sk-quote-photo-wrap">
       <span class="sk-quote-photo-accent" aria-hidden="true"></span>
       <img class="sk-quote-photo" alt="Габдрахманова Эльвира Дамировна" width="480" height="640" src="<?php echo htmlspecialchars($sk_quote_photo, ENT_QUOTES, 'UTF-8'); ?>">
     </div>
     <div>
-      <p class="sk-kicker">Команда LIREATE</p>
-      <h2><span class="sk-accent">Скопировано</span> — не значит разрешено</h2>
+      <p class="sk-label">Команда LIREATE</p>
+      <h2><span class="sk-h2-accent">Скопировано</span> — не значит разрешено</h2>
       <p>Размещение чужого фото на сайте, заимствование текста или макета без договора часто образует спор об авторском праве. Мы сопоставляем исходники, договоры с авторами и фиксацию использования, чтобы вы понимали риски и варианты действий.</p>
       <p>Если вы правообладатель — готовим претензию и согласованные документы. Если получили требование — разбираем основания и готовим ответ.</p>
-      <p><strong>Габдрахманова Эльвира Дамировна</strong><br><span class="sk-muted">Руководитель отдела регистрации РИД</span></p>
+      <p><strong>Габдрахманова Эльвира Дамировна</strong></p>
+      <p class="sk-muted">Руководитель отдела регистрации РИД</p>
     </div>
   </div>
 </section>
 
-<section class="sk-detail sk-detail--dark" id="detail-01">
+<section class="sk-detail sk-detail--dark sk-reveal" id="detail-01">
   <span class="sk-detail-bg-num" aria-hidden="true">01</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -239,14 +227,14 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Передача прав на сайт и рекламу</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
         <a class="sk-btn sk-btn-ghost" href="/registraciya_programm_evm/">Регистрация ПО →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sk-detail sk-detail--light" id="detail-02">
+<section class="sk-detail sk-detail--light sk-reveal" id="detail-02">
   <span class="sk-detail-bg-num" aria-hidden="true">02</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -262,13 +250,13 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Подготовка иска при необходимости</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sk-detail sk-detail--dark" id="detail-03">
+<section class="sk-detail sk-detail--dark sk-reveal" id="detail-03">
   <span class="sk-detail-bg-num" aria-hidden="true">03</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -284,13 +272,13 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Подготовка к суду при несогласии</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sk-detail sk-detail--light" id="detail-04">
+<section class="sk-detail sk-detail--light sk-reveal" id="detail-04">
   <span class="sk-detail-bg-num" aria-hidden="true">04</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -306,13 +294,13 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Госпошлина по НК РФ отдельно</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sk-detail sk-detail--dark" id="detail-05">
+<section class="sk-detail sk-detail--dark sk-reveal" id="detail-05">
   <span class="sk-detail-bg-num" aria-hidden="true">05</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -328,14 +316,14 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Смежные вопросы товарного знака</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Написать нам →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Написать нам →</a>
         <a class="sk-btn sk-btn-ghost" href="/registraciya_programm_evm/">Услуга: регистрация ПО →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sk-other">
+<section class="sk-other sk-reveal">
   <span class="sk-detail-bg-num" aria-hidden="true">+</span>
   <div class="sk-wrap sk-detail-grid">
     <div>
@@ -351,18 +339,18 @@ $sk_quote_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-el
         <li>Суд по поручению</li>
       </ul>
       <div class="sk-detail-actions">
-        <a class="sk-btn sk-btn-primary" href="#contact" data-sk-scroll-contact>Связаться →</a>
+        <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact>Связаться →</a>
         <a class="sk-btn sk-btn-ghost" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sk-faq" id="faq">
+<section class="sk-faq sk-reveal" id="faq">
   <div class="sk-wrap sk-faq-grid">
     <div>
-      <p class="sk-kicker">FAQ</p>
-      <h2>Частые вопросы <span class="sk-accent">об авторском праве</span></h2>
+      <p class="sk-label">FAQ</p>
+      <h2>Частые вопросы <span class="sk-h2-accent">об авторском праве</span></h2>
       <p>Не нашли ответ — <a href="#contact" data-sk-scroll-contact>напишите нам</a>, ответим после уточнения ситуации.</p>
     </div>
     <div>

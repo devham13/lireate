@@ -12,6 +12,8 @@ def standalone_index_has_sidebar_v7(index_path):
     if not path.is_file():
         return False, "index.php missing under service dest"
     data = path.read_bytes()
+    if sidebar_v7.index_opts_out_of_sidebar_v7(data):
+        return True, ""
     if sidebar_v7.VERSION.encode() in data:
         return True, ""
     if b"lireate_sitewide_sidebar_v7_head" in data or b"lireate_sitewide_sidebar_v7_render" in data:

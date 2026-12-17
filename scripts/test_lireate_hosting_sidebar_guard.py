@@ -28,6 +28,17 @@ class SidebarGuardTests(unittest.TestCase):
             ok, _ = guard.standalone_index_has_sidebar_v7(index)
             self.assertTrue(ok)
 
+    def test_accepts_sidebar_opt_out_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            index = pathlib.Path(tmp) / "index.php"
+            index.write_bytes(
+                b'<!DOCTYPE html><html><head>'
+                + sidebar_v7.SIDEBAR_V7_OPT_OUT_BYTES
+                + b'</head><body data-lsv7-opt-out="1" class="sk-page"></body></html>'
+            )
+            ok, reason = guard.standalone_index_has_sidebar_v7(index)
+            self.assertTrue(ok, reason)
+
     def test_rejects_bare_lsv7_body(self):
         with tempfile.TemporaryDirectory() as tmp:
             index = pathlib.Path(tmp) / "index.php"
