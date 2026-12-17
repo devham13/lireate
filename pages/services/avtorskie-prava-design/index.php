@@ -106,30 +106,31 @@ $sk_quote_photo = $sk_hero_photo;
 </head>
 <body class="sk-page lireate-svc-body js-sk-page" data-lsv7-opt-out="1">
 
-<div class="sk-potter-shell">
-  <header class="lx-nav-pill sk-potter-pill" role="banner">
-    <a class="sk-potter-logo" href="/">LIREATE</a>
-    <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
-      <a href="#intro">Введение</a>
-      <a href="#services">Услуги</a>
-      <a href="#komanda">Команда</a>
-      <a href="#detail">Подробно</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Заявка</a>
-    </nav>
-    <a class="sk-potter-cta" href="#contact">Получить консультацию</a>
-    <button type="button" class="sk-potter-toggle" data-sk-nav-toggle aria-expanded="false" aria-controls="sk-nav-panel">
-      Меню <span class="sk-potter-toggle-bars" aria-hidden="true"></span>
-    </button>
-  </header>
-</div>
-
 <main id="primary" class="lireate-svc-page sk-main" role="main" tabindex="-1">
 
 <section class="sk-hero sk-hero--slopek" id="top">
   <div class="sk-hero-media" aria-hidden="true">
     <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
     <div class="sk-hero-scrim"></div>
+  </div>
+  <div class="sk-wrap sk-hero-nav-wrap">
+    <div class="sk-potter-shell">
+      <header class="lx-nav-pill sk-potter-pill" role="banner">
+        <a class="sk-potter-logo" href="/">LIREATE</a>
+        <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
+          <a href="#intro">Введение</a>
+          <a href="#services">Услуги</a>
+          <a href="#komanda">Команда</a>
+          <a href="#detail">Подробно</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Заявка</a>
+        </nav>
+        <a class="sk-potter-cta" href="#contact">Получить консультацию</a>
+        <button type="button" class="sk-potter-toggle" data-sk-nav-toggle aria-expanded="false" aria-controls="sk-nav-panel">
+          Меню <span class="sk-potter-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </header>
+    </div>
   </div>
   <div class="sk-wrap sk-hero-inner">
     <div class="sk-hero-copy sk-hero-enter">
