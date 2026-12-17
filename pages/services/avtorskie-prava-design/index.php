@@ -146,6 +146,8 @@ $sk_quote_photo = $sk_hero_photo;
         <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
       </div>
     </div>
+  </div>
+  <div class="sk-hero-card-rail">
     <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
       <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
       <aside class="sk-hero-card">

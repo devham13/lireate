@@ -356,6 +356,11 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   align-items: center;
   gap: 1rem 1.5rem;
 }
+.sk-hero-card-rail {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
 .sk-hero-card-wrap {
   position: relative;
   margin-top: 2rem;
@@ -489,15 +494,21 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     position: relative;
     z-index: 2;
   }
+  .sk-hero-card-rail {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
   .sk-hero-card-wrap {
     position: absolute;
-    left: calc(56% + 8vw);
+    left: 63vw;
     right: auto;
     top: auto;
     bottom: clamp(14rem, 26vh, 16.5rem);
     margin-top: 0;
-    max-width: 16rem;
-    width: min(16rem, calc(90vw - 56% - 8vw - 5.75rem));
+    max-width: min(16rem, calc(27vw - 5.75rem));
+    width: min(16rem, calc(27vw - 5.75rem));
+    pointer-events: auto;
     z-index: 2;
   }
   .sk-hero-card-accent {
@@ -511,13 +522,17 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     object-position: 74% 17%;
   }
   .sk-hero-card-wrap {
-    left: calc(54% + 9vw);
+    left: 62vw;
     bottom: clamp(14.5rem, 25vh, 16rem);
   }
 }
 @media (min-width: 1600px) {
   .sk-hero-bg {
-    object-position: 78% 16%;
+    object-position: 80% 15%;
+  }
+  .sk-hero-card-wrap {
+    left: 65vw;
+    bottom: clamp(15.5rem, 24vh, 18rem);
   }
 }
 @media (max-width: 900px) {
@@ -557,11 +572,26 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   .sk-hero-copy {
     max-width: 100%;
   }
+  .sk-hero-card-rail {
+    position: relative;
+    inset: auto;
+    order: 4;
+    width: var(--sk-wrap);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 0 0;
+    box-sizing: border-box;
+  }
   .sk-hero-card-wrap {
     margin-top: 0.25rem;
     margin-left: 0;
     align-self: stretch;
+    position: relative;
+    left: auto;
+    bottom: auto;
     max-width: 19rem;
+    width: auto;
+    pointer-events: auto;
   }
   .sk-hero-card {
     max-width: none;
