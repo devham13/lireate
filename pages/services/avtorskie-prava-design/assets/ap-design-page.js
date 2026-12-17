@@ -3,6 +3,7 @@
 
   var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var REVEAL_FAILSAFE_MS = 2500;
 
   function selectOne(sel, scope) {
     return (scope || document).querySelector(sel);
@@ -29,37 +30,138 @@
     });
   }
 
+  function revealEl(el, immediate) {
+    if (!el || !el.classList || el.classList.contains('sk-reveal--in')) {
+      return;
+    }
+    if (immediate) {
+      el.style.transitionDelay = '0s';
+    }
+    el.classList.add('sk-reveal--in');
+  }
+
+  function revealAll(items) {
+    items.forEach(function (el) {
+      revealEl(el, true);
+    });
+  }
+
+  function isRoughlyVisible(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var margin = Math.min(120, vh * 0.12);
+    return r.bottom > -margin && r.top < vh + margin;
+  }
+
+  function revealVisibleNow(items) {
+    items.forEach(function (el) {
+      if (isRoughlyVisible(el)) {
+        revealEl(el, true);
+      }
+    });
+  }
+
+  function revealThroughHash(items) {
+    var raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) {
+      return;
+    }
+    var target = document.getElementById(raw);
+    if (!target) {
+      return;
+    }
+    revealEl(target, true);
+    var node = target;
+    while (node && node !== document.body) {
+      if (node.classList && node.classList.contains('sk-reveal')) {
+        revealEl(node, true);
+      }
+      node = node.parentElement;
+    }
+    var passed = false;
+    items.forEach(function (el) {
+      if (el === target || el.contains(target) || target.contains(el)) {
+        passed = true;
+        revealEl(el, true);
+        return;
+      }
+      if (!passed) {
+        revealEl(el, true);
+      }
+    });
+  }
+
+  function startRevealFailsafe(items) {
+    window.setTimeout(function () {
+      revealAll(items);
+    }, REVEAL_FAILSAFE_MS);
+  }
+
   function initReveal() {
     var items = selectAll('.sk-reveal');
     if (!items.length) {
       return;
     }
+
+    var html = document.documentElement;
+
     if (REDUCED || !('IntersectionObserver' in window)) {
-      items.forEach(function (el) {
-        el.classList.add('sk-reveal--in');
-      });
+      revealAll(items);
       return;
     }
-    var delayStep = 0;
+
+    html.classList.add('sk-reveal-io');
+
     items.forEach(function (el, i) {
       if (!el.style.transitionDelay) {
         el.style.transitionDelay = Math.min(i * 0.06, 0.36) + 's';
       }
     });
+
+    revealVisibleNow(items);
+    revealThroughHash(items);
+
     var obs = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('sk-reveal--in');
+            revealEl(entry.target, false);
             obs.unobserve(entry.target);
           }
         });
       },
-      { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+      { root: null, rootMargin: '0px 0px -2% 0px', threshold: 0.08 }
     );
+
     items.forEach(function (el) {
-      obs.observe(el);
+      if (!el.classList.contains('sk-reveal--in')) {
+        obs.observe(el);
+      }
     });
+
+    var onReflow = function () {
+      items.forEach(function (el) {
+        if (!el.classList.contains('sk-reveal--in') && isRoughlyVisible(el)) {
+          revealEl(el, true);
+          try {
+            obs.unobserve(el);
+          } catch (e) {}
+        }
+      });
+    };
+
+    window.addEventListener('hashchange', function () {
+      revealThroughHash(items);
+      onReflow();
+    });
+    window.addEventListener('scroll', onReflow, { passive: true });
+    window.addEventListener('resize', onReflow, { passive: true });
+    window.addEventListener('load', onReflow);
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(onReflow);
+    });
+
+    startRevealFailsafe(items);
   }
 
   function initFaq() {
