@@ -110,8 +110,18 @@ $sk_quote_photo = $sk_hero_photo;
 
 <section class="sk-hero sk-hero--slopek" id="top">
   <div class="sk-hero-media" aria-hidden="true">
-    <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
     <div class="sk-hero-scrim"></div>
+    <div class="sk-hero-photo-panel">
+      <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
+      <div class="sk-hero-photo-fade"></div>
+      <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
+        <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
+        <aside class="sk-hero-card">
+          <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
+          <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
+        </aside>
+      </div>
+    </div>
   </div>
   <div class="sk-wrap sk-hero-nav-wrap">
     <div class="sk-potter-shell">
@@ -145,15 +155,6 @@ $sk_quote_photo = $sk_hero_photo;
         <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero" href="#services">Наши услуги<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
         <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
       </div>
-    </div>
-  </div>
-  <div class="sk-hero-card-rail">
-    <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
-      <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
-      <aside class="sk-hero-card">
-        <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
-        <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
-      </aside>
     </div>
   </div>
 </section>
