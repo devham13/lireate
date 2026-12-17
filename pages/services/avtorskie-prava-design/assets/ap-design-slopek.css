@@ -267,6 +267,11 @@ body.sk-page[data-lsv7-opt-out="1"].lsv7-injected {
     linear-gradient(90deg, rgba(9, 7, 5, 0.97) 0%, rgba(9, 7, 5, 0.88) 32%, rgba(9, 7, 5, 0.35) 52%, rgba(9, 7, 5, 0) 68%),
     linear-gradient(rgba(9, 7, 5, 0) 62%, rgba(9, 7, 5, 0.75) 100%);
 }
+.sk-hero--slopek > .sk-wrap {
+  width: var(--sk-wrap);
+  margin-left: auto;
+  margin-right: auto;
+}
 .sk-hero-inner {
   position: relative;
   z-index: 1;
