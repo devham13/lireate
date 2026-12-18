@@ -11,7 +11,8 @@
     '/prodlenie_tovarnogo_znaka':{photo:'specialist-prolongation.webp',role:'Продление товарных знаков',name:'Ульданова Алёна',position:POS_REG_SPECIALIST,next:'Проверим срок охраны и объясним, какие документы необходимы для продления.'},
     '/vozrazhenie_protiv_registracii_tovarnogo_znaka':{photo:'specialist-opposition.webp',role:'Споры о товарных знаках',name:'Ульданова Алёна',position:POS_REG_SPECIALIST,next:'Разберём основания возражения, документы и возможные варианты защиты.'},
     '/zashchita_avtorskih_prav':{photo:'specialist-copyright.webp',role:'Защита авторских прав',name:'Ульданова Алёна',position:POS_REG_SPECIALIST,next:'Оценим доказательства авторства, нарушение и способы защиты ваших прав.'},
-    '/dogovory':{photo:'specialist-registraciya.webp',role:'Договоры в сфере интеллектуальной собственности',name:'Квасова Анна',position:POS_REG_SPECIALIST,next:'Опишите объект прав и задачу сделки — подберём подходящий вид договора.'}
+    '/dogovory':{photo:'specialist-registraciya.webp',role:'Договоры в сфере интеллектуальной собственности',name:'Квасова Анна',position:POS_REG_SPECIALIST,next:'Опишите объект прав и задачу сделки — подберём подходящий вид договора.'},
+    '/registraciya_programm_evm':{photo:'specialist-certificate.webp',role:'Регистрация программ для ЭВМ и баз данных',name:'Габдрахманова Эльвира Дамировна',position:'Руководитель отдела регистрации интеллектуальной собственности',next:'Оценим объект (код или БД), подскажем пакет документов для Роспатента и порядок госпошлин.'}
   };
   function make(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
   function link(url,label){var a=make('a','',label+' ↗');a.href=url;return a;}
