@@ -90,6 +90,16 @@ class HomeLightV4LayoutTests(unittest.TestCase):
             r"margin-left:\s*var\(--lsv7-width",
         )
 
+    def test_mobile_hamburger_hidden_on_home_light_v4(self):
+        css = HOME_CSS.read_text(encoding="utf-8")
+        marker = "Legacy CMS .hamburger"
+        self.assertIn(marker, css)
+        block_start = css.find(marker)
+        block = css[block_start : block_start + 1200]
+        self.assertIn(".hamburger", block)
+        self.assertIn("display: none", block)
+        self.assertNotIn("padding-top: 52px", css)
+
     def test_lu_viewport_topbar_breakpoint_documented_at_1150(self):
         """Home subnav hide breakpoint must match theme #topBar (1150px in vendored lu-shell CSS)."""
         la = ROOT / "tests/fixtures/live-render/live-assets/template/css"

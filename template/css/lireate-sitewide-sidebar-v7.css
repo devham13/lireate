@@ -58,6 +58,13 @@ body.lsv7-managed .lsv7-mobile-toggle,body.lsv7-managed .lsv7-veil{display:none}
  body.lsv7-managed .lx-site-footer{width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
 }
 @media(max-width:1150px){
+ body.lsv7-managed .hamburger,
+ body.lsv7-managed button.hamburger[data-toggle="offcanvas"],
+ body.lsv7-sidebar-present .hamburger,
+ body.lsv7-managed .lireate-public-cms-burger{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ body.lsv7-managed #topBar{display:none!important}
+ body.lsv7-managed .content,
+ body.lsv7-managed .container.content{padding-top:0!important}
  body.lsv7-managed #leftSideBar.lsv7-sidebar button.lireate-public-cms-collapse{display:none!important}
  body.lsv7-managed.lsv7-open .lsv7-mobile-toggle{left:auto;right:14px}
  html body.lsv7-managed{width:100%!important;min-width:0!important;margin-left:0!important;padding-left:0!important}

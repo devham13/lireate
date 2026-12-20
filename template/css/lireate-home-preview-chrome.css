@@ -79,9 +79,13 @@ body.lireate-home-preview .hamburger .hamb-bottom {
 body.lireate-home-preview .hamburger .hamb-top { top: 14px; }
 body.lireate-home-preview .hamburger .hamb-middle { top: 21px; }
 body.lireate-home-preview .hamburger .hamb-bottom { top: 28px; }
-@media (max-width: 480px) {
+@media (max-width: 1150px) {
+  body.lireate-home-preview.lsv7-managed .hamburger,
+  body.lireate-home-preview.lsv7-managed .lireate-public-cms-burger {
+    display: none !important;
+  }
   body.lireate-home-preview .lh4-root {
-    padding-top: 52px;
+    padding-top: 0;
   }
 }
 /* Desktop: как live — видимый #leftSideBar, без бургера (≥1151px) */
