@@ -643,44 +643,28 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root #lh4-lead-form label
   color: #195acb;
 }
 
-/* CMS hamburger на светлой главной (prod: body.lireate-theme-light-v4) */
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 1201;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #dce8f7;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(31, 46, 76, 0.12);
-}
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger .hamb-top,
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger .hamb-middle,
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger .hamb-bottom,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger .hamb-top,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger .hamb-middle,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger .hamb-bottom {
-  display: block;
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  height: 2px;
-  background: #1f212c;
-  border-radius: 2px;
-}
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger .hamb-top,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger .hamb-top { top: 14px; }
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger .hamb-middle,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger .hamb-middle { top: 21px; }
-body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger .hamb-bottom,
-body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger .hamb-bottom { top: 28px; }
-@media (max-width: 480px) {
+/* Legacy CMS .hamburger (main.php offcanvas): на мобильной главной — только ln3 «Разделы» + lsv7 «Меню». */
+@media (max-width: 1150px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4 .hamburger,
+  body.lireate-theme-light-v4.lireate-home-light-v4 .hamburger,
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lireate-public-cms-burger {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar {
+    display: none !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .content,
+  body.lireate-home-light-v4.lireate-theme-light-v4 .container.content {
+    padding-top: 0 !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lireate-public-cms-content {
+    padding-top: 0 !important;
+  }
   body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root,
   body.lireate-theme-light-v4.lireate-home-light-v4 .main-screen {
-    padding-top: 52px;
+    padding-top: 0 !important;
   }
 }
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .expert-info .role {
