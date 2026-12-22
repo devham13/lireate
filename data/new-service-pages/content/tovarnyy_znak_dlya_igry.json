@@ -130,7 +130,7 @@
         },
         {
           "type": "p",
-          "text": "Госпошлины при одном классе и до десяти позиций с электронным свидетельством — 35 000 ₽ (п. 2.1 + 2.4 + 2.11 ПП РФ 941, см. [Роспатент](https://rospatent.gov.ru/ru/documentarchive))."
+          "text": "Госпошлины при одном классе и до десяти позиций с электронным свидетельством — 35 000 ₽ (п. 2.1 + 2.4 + 2.11 ПП РФ 941, см. [Роспатент](https://rospatent.gov.ru/ru/activities/dues/table))."
         },
         {
           "type": "p",
@@ -185,12 +185,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1259 — объекты авторских прав",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/9489e6b560df698055655d14f93f770f826b9b8b/",
       "checked": "22.12.2026"
     },
     {
-      "title": "ПП РФ 941 — пошлины",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     }
   ],

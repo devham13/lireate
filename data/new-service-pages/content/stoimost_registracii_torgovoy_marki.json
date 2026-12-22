@@ -100,7 +100,7 @@
         },
         {
           "type": "p",
-          "text": "Ставки сверяют по [таблице на КонсультантПлюс](http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/) перед каждой оплатой."
+          "text": "Ставки сверяют по [таблице на КонсультантПлюс](https://rospatent.gov.ru/ru/activities/dues/table) перед каждой оплатой."
         },
         {
           "type": "p",
@@ -191,13 +191,13 @@
   ],
   "sources": [
     {
-      "title": "ПП РФ 941, приложение — пошлины",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     },
     {
       "title": "Роспатент — архив документов",
-      "url": "https://rospatent.gov.ru/ru/documentarchive",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     }
   ],

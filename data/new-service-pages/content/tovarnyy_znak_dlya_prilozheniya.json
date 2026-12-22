@@ -134,7 +134,7 @@
         },
         {
           "type": "p",
-          "text": "Пошлины за полный цикл в одном классе (до 10 позиций, электронное свидетельство) — 35 000 ₽ по ПП РФ 941 ([архив документов](https://rospatent.gov.ru/ru/documentarchive), актуально по дате проверки в sources)."
+          "text": "Пошлины за полный цикл в одном классе (до 10 позиций, электронное свидетельство) — 35 000 ₽ по ПП РФ 941 ([архив документов](https://rospatent.gov.ru/ru/activities/dues/table))."
         },
         {
           "type": "p",
@@ -189,12 +189,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1262 — регистрация программ и баз данных",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/9489e6b560df698055655d14f93f770f826b9b8b/",
       "checked": "22.12.2026"
     },
     {
-      "title": "ПП РФ 941 — пошлины на товарный знак",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     }
   ],

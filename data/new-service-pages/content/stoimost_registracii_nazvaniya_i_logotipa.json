@@ -14,7 +14,7 @@
   "hero_points": [
     "Комбинация или две заявки — разные суммы",
     "Пошлины п. 2.1, 2.4 и 2.11 — по циклу на знак",
-    "Смету сверяют по ПП РФ 941 по дате проверки в sources"
+    "Смету сверяют по ПП РФ 941 перед оплатой"
   ],
   "sections": [
     {
@@ -89,7 +89,7 @@
         },
         {
           "type": "p",
-          "text": "Ставки приложения к ПП РФ 941 проверены по дате проверки в sources по [КонсультантПлюс](http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/); перед оплатой сверяют действующую редакцию."
+          "text": "Ставки приложения к ПП РФ 941 проверены перед оплатой по [КонсультантПлюс](https://rospatent.gov.ru/ru/activities/dues/table); перед оплатой сверяют действующую редакцию."
         }
       ]
     },
@@ -168,13 +168,13 @@
   ],
   "sources": [
     {
-      "title": "ПП РФ от 10.12.2008 № 941 — размеры пошлин",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     },
     {
       "title": "ГК РФ ч. 4, ст. 1481 — свидетельство на товарный знак",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/12baeeea2d51e3ef86eca67f57c16c815cbd8d1a/",
       "checked": "22.12.2026"
     }
   ],

@@ -134,7 +134,7 @@
         },
         {
           "type": "p",
-          "text": "Обязательные взносы в бюджет при одном классе МКТУ, перечне до десяти наименований и выборе электронного свидетельства: 4 000 ₽ + 13 000 ₽ + 18 000 ₽ по приложению к [ПП РФ 941](http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/) (сверка по дате проверки в sources)."
+          "text": "Обязательные взносы в бюджет при одном классе МКТУ, перечне до десяти наименований и выборе электронного свидетельства: 4 000 ₽ + 13 000 ₽ + 18 000 ₽ по приложению к [ПП РФ 941](https://rospatent.gov.ru/ru/activities/dues/table) ()."
         },
         {
           "type": "p",
@@ -185,12 +185,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1259 — объекты авторских прав",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/9489e6b560df698055655d14f93f770f826b9b8b/",
       "checked": "22.12.2026"
     },
     {
       "title": "ГК РФ ч. 4, ст. 1482 — виды товарных знаков",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/f1e2d3c4b5a6978899aabbccddeeff001/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/5e59f46fa72e592f7a8acd44b01e023e03e26944/",
       "checked": "22.12.2026"
     }
   ],
