@@ -655,14 +655,18 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .lh4-subnav-cta {
     background-position: center !important;
     background-size: 65% !important;
   }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .hero {
+    padding-bottom: 24px;
+  }
   body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .hero-note {
-    padding-right: clamp(12px, 6vw, 28px);
+    padding-right: 76px;
+    margin-bottom: 96px;
     max-width: 100%;
     box-sizing: border-box;
   }
   body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock {
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-    right: 12px;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
     z-index: 40;
   }
   body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock #manager_icon,
@@ -1212,6 +1216,9 @@ body.lireate-home-light-v4.lireate-theme-light-v4 {
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 p,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 li,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lead,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 ul,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 ol,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-bullets,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-bullets li,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-note,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-hero-subtitle,
