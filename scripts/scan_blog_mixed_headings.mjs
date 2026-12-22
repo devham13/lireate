@@ -23,10 +23,12 @@ for (const row of rows) {
   urls.push(u.startsWith('http') ? u : BASE.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u));
 }
 
+import {
+  headingHasMixedContent,
+} from './blog_body_prepare.mjs';
+
 function mixed(inner) {
-  if (/<br\b/i.test(inner)) return 'br';
-  if (/<(p|div|ul|ol|table|blockquote|h[1-6])\b/i.test(inner)) return 'block';
-  return '';
+  return headingHasMixedContent(inner) ? 'mixed' : '';
 }
 
 const hits = [];

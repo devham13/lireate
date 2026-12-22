@@ -153,6 +153,107 @@ function lireate_blog_slugify_heading($text)
 }
 }
 
+if (!function_exists('lireate_blog_preg_replace_callback_safe')) {
+function lireate_blog_preg_replace_callback_safe($pattern, $callback, $subject)
+{
+    $result = preg_replace_callback($pattern, $callback, $subject);
+    return ($result === null) ? $subject : $result;
+}
+}
+
+if (!function_exists('lireate_blog_preg_replace_safe')) {
+function lireate_blog_preg_replace_safe($result, $subject)
+{
+    return ($result === null) ? $subject : $result;
+}
+}
+
+if (!function_exists('lireate_blog_heading_has_inline_markup')) {
+function lireate_blog_heading_has_inline_markup($inner)
+{
+    return (bool) preg_match('/<(a|span|strong|em|b|i|u|small|sup|sub|mark|abbr)\b/i', $inner);
+}
+}
+
+if (!function_exists('lireate_blog_heading_plain_collapsed')) {
+function lireate_blog_heading_plain_collapsed($inner)
+{
+    $text = strip_tags((string) $inner);
+    $decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    if (!is_string($decoded)) {
+        $decoded = $text;
+    }
+    $collapsed = preg_replace('/\s+/u', ' ', trim($decoded));
+    if ($collapsed === null) {
+        $collapsed = trim(preg_replace('/\s+/', ' ', trim($decoded)));
+    }
+    return $collapsed;
+}
+}
+
+if (!function_exists('lireate_blog_heading_sentence_boundary_parts')) {
+function lireate_blog_heading_sentence_boundary_parts($plain)
+{
+    $plain = (string) $plain;
+    if ($plain === '' || lireate_blog_strlen($plain) <= 120) {
+        return null;
+    }
+    if (!preg_match_all('/\.\s+/u', $plain, $matches, PREG_OFFSET_CAPTURE)) {
+        return null;
+    }
+    foreach ($matches[0] as $m) {
+        $dotPos = $m[1];
+        if ($dotPos < 20) {
+            continue;
+        }
+        $prefix = lireate_blog_substr($plain, 0, $dotPos);
+        if (preg_match('/(?:^|\s)([^\s\.]{1,4})$/u', $prefix, $abbr) && preg_match('/^[а-яёa-z]{1,4}$/u', $abbr[1])) {
+            continue;
+        }
+        $tail = trim(lireate_blog_substr($plain, $dotPos + lireate_blog_strlen($m[0])));
+        if ($tail === '') {
+            continue;
+        }
+        return array(trim(lireate_blog_substr($plain, 0, $dotPos + 1)), $tail);
+    }
+    return null;
+}
+}
+
+if (!function_exists('lireate_blog_heading_split_inner_at_sentence')) {
+function lireate_blog_heading_split_inner_at_sentence($inner)
+{
+    if (lireate_blog_heading_has_inline_markup($inner)) {
+        return null;
+    }
+    $plain = lireate_blog_heading_plain_collapsed($inner);
+    if (lireate_blog_strlen($plain) <= 120) {
+        return null;
+    }
+    $parts = lireate_blog_heading_sentence_boundary_parts($plain);
+    if ($parts === null) {
+        return null;
+    }
+    if (strpos($inner, '<') !== false) {
+        return null;
+    }
+    $normalized = preg_replace('/\s+/u', ' ', trim($inner));
+    if ($normalized === null) {
+        $normalized = trim(preg_replace('/\s+/', ' ', trim($inner)));
+    }
+    if (!preg_match('/^(.{20,}?\.\s+)(.+)$/su', $normalized, $m)) {
+        return array($parts[0], $parts[1]);
+    }
+    if (lireate_blog_heading_plain_collapsed($normalized) !== $plain) {
+        return array($parts[0], $parts[1]);
+    }
+  if (preg_match('/^(.{20,}?\.\s+)(.+)$/su', $inner, $raw)) {
+        return array(trim($raw[1]), trim($raw[2]));
+    }
+    return array(trim($m[1]), trim($m[2]));
+}
+}
+
 if (!function_exists('lireate_blog_heading_has_mixed_content')) {
 function lireate_blog_heading_has_mixed_content($inner)
 {
@@ -166,10 +267,11 @@ function lireate_blog_heading_has_mixed_content($inner)
     if (preg_match('/<(p|div|ul|ol|table|blockquote|h[1-6]|section)\b/i', $inner)) {
         return true;
     }
-    if (preg_match('/\r?\n\s*\S/', $inner)) {
-        return true;
+    if (lireate_blog_heading_has_inline_markup($inner)) {
+        return false;
     }
-    if (strlen(strip_tags($inner)) > 120) {
+    $plain = lireate_blog_heading_plain_collapsed($inner);
+    if (lireate_blog_strlen($plain) > 120 && lireate_blog_heading_sentence_boundary_parts($plain) !== null) {
         return true;
     }
     return false;
@@ -191,33 +293,17 @@ function lireate_blog_split_heading_inner($inner)
         $title = trim(substr($inner, 0, $pos));
         $body = trim(substr($inner, $pos + strlen($m[0][0])));
     }
-    $title = preg_replace('/<br\s*\/?>\s*$/i', '', trim($title));
-    if ($body === '' && preg_match('/\r?\n/', $inner)) {
-        $pos = strpos($inner, "\n");
-        if ($pos === false) {
-            $pos = strpos($inner, "\r");
-        }
-        if ($pos !== false) {
-            $title = trim(substr($inner, 0, $pos));
-            $body = trim(substr($inner, $pos + 1));
-        }
-    }
+    $title = lireate_blog_preg_replace_safe(preg_replace('/<br\s*\/?>\s*$/i', '', trim($title)), trim($title));
     if ($body === '') {
-        $plain = trim(strip_tags($inner));
-        if (strlen($plain) > 120) {
-            if (preg_match('/^(.{20,200}?\.)\s+(.+)$/su', $plain, $pm)) {
-                $title = trim($pm[1]);
-                $body = trim($pm[2]);
-            } else {
-                $title = trim(substr($plain, 0, 120));
-                $body = trim(substr($plain, 120));
-            }
-            $title = htmlspecialchars($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $sent = lireate_blog_heading_split_inner_at_sentence($inner);
+        if ($sent !== null) {
+            $title = $sent[0];
+            $body = $sent[1];
         }
     }
     if ($body !== '') {
-        $body = preg_replace('/^<br\s*\/?>\s*/i', '', $body);
-        $body = preg_replace('/^\r?\n+/', '', $body);
+        $body = lireate_blog_preg_replace_safe(preg_replace('/^<br\s*\/?>\s*/i', '', $body), $body);
+        $body = lireate_blog_preg_replace_safe(preg_replace('/^\r?\n+/', '', $body), $body);
         if ($body !== '' && !preg_match('/^<(p|div)\b/i', $body)) {
             $body = '<p class="lireate-blog-heading-lead">' . $body . '</p>';
         }
@@ -243,7 +329,7 @@ function lireate_blog_normalize_mixed_headings($html)
     }
     foreach (array('h2', 'h3') as $tag) {
         $pattern = '/<' . $tag . '(\s[^>]*)?>(.*?)<\/' . $tag . '>/isu';
-        $html = preg_replace_callback(
+        $html = lireate_blog_preg_replace_callback_safe(
             $pattern,
             function ($m) use ($tag) {
                 $attrs = isset($m[1]) ? $m[1] : '';
@@ -274,7 +360,7 @@ function lireate_blog_ensure_heading_level_ids($html, $tag, &$used)
         return $html;
     }
     $pattern = '/<' . $tag . '(\s[^>]*)?>(.*?)<\/' . $tag . '>/isu';
-    return preg_replace_callback(
+    return lireate_blog_preg_replace_callback_safe(
         $pattern,
         function ($m) use (&$used, $tag) {
             $attrs = isset($m[1]) ? $m[1] : '';
