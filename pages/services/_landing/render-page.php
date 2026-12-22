@@ -6,9 +6,16 @@ if (!empty($lireate_landing_catalog_file)) {
     return;
 }
 
+$bundle_dir = isset($lireate_landing_bundle_dir) ? $lireate_landing_bundle_dir : null;
 $engine_dir = isset($lireate_landing_engine_dir) ? $lireate_landing_engine_dir : __DIR__;
+if ($bundle_dir === null) {
+    $bundle_dir = $engine_dir;
+}
 $content_path = isset($lireate_landing_content_file) ? $lireate_landing_content_file : ($engine_dir . '/../content.json');
-require_once $engine_dir . '/lireate-landing-lib.php';
+require_once $bundle_dir . '/lireate-landing-lib.php';
+$page_dir = dirname($content_path);
+$lx_service_asset_dir = $bundle_dir;
+$lireate_nsp_bundle_web = isset($lireate_nsp_bundle_web) ? (string) $lireate_nsp_bundle_web : '';
 
 $content = lireate_landing_load_json($content_path);
 if (!$content) {
@@ -17,22 +24,20 @@ if (!$content) {
     exit;
 }
 
-$lx_service_asset_dir = dirname($content_path);
 $path = isset($content['url']) ? $content['url'] : '/';
 if (strpos($path, '/') !== 0) {
     $path = '/' . $path;
 }
-$host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\\-:]/', '', $_SERVER['HTTP_HOST']) : '';
-$site_base = ($host !== '' ? 'https://' . $host : '');
+$site_base = lireate_nsp_site_origin();
 $canonical = $site_base . $path;
 $seo_title = isset($content['title']) ? $content['title'] : 'LIREATE';
 $seo_description = isset($content['description']) ? $content['description'] : '';
 $og_type = 'website';
 $path_trim = trim($path, '/');
-$og_image = $site_base . '/' . $path_trim . '/assets/og-preview.jpg';
+$og_image = rtrim($site_base, '/') . '/' . $path_trim . '/assets/og-preview.jpg';
 $og_image_alt = isset($content['h1']) ? $content['h1'] : $seo_title;
 
-$sk_css_ver_path = $engine_dir . '/lireate-landing-slopek.css.version';
+$sk_css_ver_path = $bundle_dir . '/lireate-landing-slopek.css.version';
 $sk_css_ver = is_file($sk_css_ver_path) ? trim(file_get_contents($sk_css_ver_path)) : '20261222slopek1';
 
 $lnw_shared = $lx_service_asset_dir . '/assets/lireate-shared/';
@@ -43,14 +48,14 @@ $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';
 $lireate_whatsapp = 'https://wa.me/79600484957';
 
-$messenger_inc = $lx_service_asset_dir . '/lireate-service-messenger-include.inc.php';
+$messenger_inc = $bundle_dir . '/lireate-service-messenger-include.inc.php';
 if (is_file($messenger_inc)) {
     require_once $messenger_inc;
 }
 if (is_file($lnw_shared . 'lireate-service-assets.php')) {
     require_once $lnw_shared . 'lireate-service-assets.php';
-} elseif (is_file($lx_service_asset_dir . '/lireate-service-assets.php')) {
-    require_once $lx_service_asset_dir . '/lireate-service-assets.php';
+} elseif (is_file($bundle_dir . '/lireate-service-assets.php')) {
+    require_once $bundle_dir . '/lireate-service-assets.php';
 }
 
 $lireate_max = defined('LIREATE_MAX_CHAT_URL') ? LIREATE_MAX_CHAT_URL : 'https://max.ru/lireate';
@@ -59,45 +64,41 @@ $faq = isset($content['faq']) ? $content['faq'] : array();
 $cta = isset($content['cta']) ? $content['cta'] : array();
 $answer = isset($content['answer']) ? $content['answer'] : array();
 $sections = isset($content['sections']) ? $content['sections'] : array();
-$hero_points = isset($content['hero_points']) ? $content['hero_points'] : array();
+$hero_points = lireate_landing_filter_hero_points(
+    isset($content['hero_points']) ? $content['hero_points'] : array(),
+    isset($content['lead']) ? $content['lead'] : ''
+);
+$intro_body = lireate_landing_intro_text($content);
 
 $breadcrumb_label = isset($content['breadcrumb']) ? $content['breadcrumb'] : $content['h1'];
 $hero_label = isset($content['hero_label']) ? $content['hero_label'] : 'Товарные знаки';
 $hero_expert_key = isset($content['hero_expert']) ? strtolower((string) $content['hero_expert']) : 'elvira';
-$intro_h2_line = isset($content['intro_h2_line']) ? $content['intro_h2_line'] : 'Разбираем тему';
+$intro_h2_line = isset($content['intro_h2_line']) ? $content['intro_h2_line'] : 'Суть вопроса';
 $intro_h2_accent = isset($content['intro_h2_accent']) ? $content['intro_h2_accent'] : $breadcrumb_label;
-$services_h2_accent = isset($content['services_h2_accent']) ? $content['services_h2_accent'] : 'по товарным знакам';
+$services_h2_line = isset($content['services_h2_line']) ? $content['services_h2_line'] : 'О чём говорим';
+$services_h2_accent = isset($content['services_h2_accent']) ? $content['services_h2_accent'] : 'в статье';
 $faq_h2_accent = isset($content['faq_h2_accent']) ? $content['faq_h2_accent'] : $breadcrumb_label;
 $lx_contact_h2 = isset($content['contact_h2']) ? $content['contact_h2'] : 'вашу задачу';
 $lx_contact_lead = isset($content['contact_lead']) ? $content['contact_lead'] : (isset($cta['text']) ? $cta['text'] : '');
 
-require $engine_dir . '/lireate-landing-hero-experts.php';
+require $bundle_dir . '/lireate-landing-hero-experts.php';
 if (!isset($lireate_landing_hero_experts[$hero_expert_key])) {
     $hero_expert_key = 'elvira';
 }
 $sk_hero = $lireate_landing_hero_experts[$hero_expert_key];
-$sk_hero_photo = lireate_service_asset_href($sk_hero['photo'], $lx_service_asset_dir);
+$sk_hero_photo = lireate_landing_asset_href($sk_hero['photo'], $bundle_dir, $lireate_nsp_bundle_web, $page_dir);
 $sk_hero_name = $sk_hero['name'];
 $sk_hero_role = $sk_hero['role'];
 
-$h1_line = isset($content['hero_h1_line']) ? $content['hero_h1_line'] : '';
-$h1_accent = isset($content['hero_h1_accent']) ? $content['hero_h1_accent'] : '';
-if ($h1_line === '' && $h1_accent === '') {
-    $full = isset($content['h1']) ? trim((string) $content['h1']) : '';
-    $words = preg_split('/\\s+/u', $full);
-    if (is_array($words) && count($words) > 2) {
-        $h1_accent = array_pop($words);
-        $h1_line = implode(' ', $words);
-    } else {
-        $h1_line = $full;
-    }
-}
+$h1_parts = lireate_landing_resolve_h1($content);
+$h1_line = $h1_parts['line'];
+$h1_accent = $h1_parts['accent'];
 
 $section_count = count($sections);
 $detail_nav_id = $section_count > 0 ? $sections[0]['id'] : 'intro';
 
-require $engine_dir . '/lireate-landing-team-data.php';
-require $engine_dir . '/lireate-landing-video-reviews-data.php';
+require $bundle_dir . '/lireate-landing-team-data.php';
+require $bundle_dir . '/lireate-landing-video-reviews-data.php';
 
 $schema_graph = array(
     '@context' => 'https://schema.org',
@@ -115,7 +116,7 @@ $schema_graph = array(
         array(
             '@type' => array('LegalService', 'Organization'),
             '@id' => $canonical . '#organization',
-            'name' => 'LIREATE',
+            'name' => 'Лирейт',
             'url' => $site_base . '/',
             'telephone' => '+7-960-048-49-57',
             'sameAs' => array($lireate_telegram, $lireate_whatsapp, $lireate_max),
@@ -145,13 +146,16 @@ $schema_graph = array(
     ),
 );
 
-$lx_lead_topic = isset($cta['lead_topic']) ? $cta['lead_topic'] : 'Заявка LIREATE';
+$lx_lead_topic = isset($cta['lead_topic']) ? $cta['lead_topic'] : 'Заявка с сайта';
 $lx_lead_tomail = $lx_lead_topic;
 $lx_lead_consent_form = isset($cta['consent_form']) ? $cta['consent_form'] : ('lnw-' . preg_replace('/[^a-z0-9_\\-]/', '', isset($content['slug']) ? $content['slug'] : 'lead'));
 $lx_lead_submit_label = isset($cta['button']) ? $cta['button'] : 'Оставить заявку';
 $lx_lead_success_text = 'Заявка принята. Мы свяжемся с вами по указанному телефону.';
 
-$blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir . '/blocks') : ($engine_dir . '/blocks');
+$blocks_dir = $bundle_dir . '/blocks';
+$GLOBALS['lireate_landing_href_bundle'] = $bundle_dir;
+$GLOBALS['lireate_landing_href_web'] = $lireate_nsp_bundle_web;
+$GLOBALS['lireate_landing_href_page'] = $page_dir;
 
 ?><!DOCTYPE html>
 <html lang="ru" class="sk-html" data-lireate-telegram="<?php echo lireate_landing_h($lireate_telegram); ?>" data-lireate-whatsapp="<?php echo lireate_landing_h($lireate_whatsapp); ?>" data-lireate-max="<?php echo lireate_landing_h($lireate_max); ?>">
@@ -163,10 +167,10 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
   <link rel="canonical" href="<?php echo lireate_landing_h($canonical); ?>">
 <?php lireate_service_echo_social_meta($seo_title, $seo_description, $canonical, $og_image, $og_image_alt, $og_type); ?>
   <meta property="og:image:secure_url" content="<?php echo lireate_landing_h($og_image); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/ap-design-slopek.css', $lx_service_asset_dir); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('engine/lireate-landing-prose.css', $lx_service_asset_dir); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('assets/lireate-shared/lireate-service-dark.css'); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('assets/lireate-shared/lireate-light-v4.css'); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('assets/ap-design-slopek.css'); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('engine/lireate-landing-prose.css'); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -185,13 +189,13 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
     <div class="sk-potter-shell">
       <header class="lx-nav-pill sk-potter-pill" role="banner">
         <a class="sk-potter-logo" href="/">LIREATE</a>
-        <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
-          <a href="#intro">Введение</a>
-          <a href="#services">Разделы</a>
+        <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Навигация по странице">
+          <a href="#intro">Кратко</a>
+          <a href="#services">Содержание</a>
           <a href="#otzyvy">Отзывы</a>
           <a href="#komanda">Команда</a>
-          <a href="#<?php echo lireate_landing_h($detail_nav_id); ?>">Материал</a>
-          <a href="#faq">FAQ</a>
+          <a href="#<?php echo lireate_landing_h($detail_nav_id); ?>">Подробнее</a>
+          <a href="#faq">Вопросы</a>
           <a href="#contact">Заявка</a>
         </nav>
         <a class="sk-potter-cta" href="#contact"><?php echo lireate_landing_h($lx_lead_submit_label); ?></a>
@@ -251,7 +255,7 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
     <div>
       <p class="sk-label"><?php echo lireate_landing_h($hero_label); ?></p>
       <h2><?php echo lireate_landing_h($intro_h2_line); ?> <span class="sk-h2-accent"><?php echo lireate_landing_h($intro_h2_accent); ?></span></h2>
-      <p><?php echo lireate_landing_parse_inline($content['lead']); ?></p>
+      <p><?php echo lireate_landing_parse_inline($intro_body); ?></p>
     </div>
     <aside class="sk-alert-card">
       <h3><?php echo lireate_landing_h(isset($answer['question']) ? $answer['question'] : ''); ?></h3>
@@ -264,7 +268,7 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
 <section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
     <p class="sk-label">Содержание</p>
-    <h2>Полезные разделы <span class="sk-h2-accent"><?php echo lireate_landing_h($services_h2_accent); ?></span></h2>
+    <h2><?php echo lireate_landing_h($services_h2_line); ?> <span class="sk-h2-accent"><?php echo lireate_landing_h($services_h2_accent); ?></span></h2>
     <div class="sk-svc-grid">
 <?php
 $svc_idx = 0;
@@ -413,24 +417,24 @@ foreach ($sections as $sec) :
   <a id="dock-max" class="lx-dock-max" href="<?php echo lireate_landing_h($lireate_max); ?>" title="MAX" aria-label="MAX" target="_blank" rel="noopener noreferrer"></a>
 </aside>
 
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-motion-init.js', $lx_service_asset_dir); ?>"></script>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-hero-panel.js', $lx_service_asset_dir); ?>"></script>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-mascot.js', $lx_service_asset_dir); ?>"></script>
-<script src="<?php echo lireate_service_asset_href('assets/ap-design-page.js', $lx_service_asset_dir); ?>"></script>
-<script src="<?php echo lireate_service_asset_href('assets/ap-design-blocks.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-motion-init.js'); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-hero-panel.js'); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-mascot.js'); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/ap-design-page.js'); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/ap-design-blocks.js'); ?>"></script>
 <?php
-$lead_scripts = $lx_service_asset_dir . '/lireate-lead-scripts.inc.php';
+$lead_scripts = $bundle_dir . '/lireate-lead-scripts.inc.php';
 if (is_file($lead_scripts)) {
     include $lead_scripts;
 }
 ?>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-contact.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-contact.js'); ?>"></script>
 <?php
 $metrika = $lnw_shared . 'lireate-metrika.inc.php';
 if (is_file($metrika)) {
     include $metrika;
 }
 ?>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-metrika-goals.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-metrika-goals.js'); ?>"></script>
 </body>
 </html>

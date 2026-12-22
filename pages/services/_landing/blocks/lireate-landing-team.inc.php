@@ -11,7 +11,7 @@ $team_accent = isset($lx_team_h2_accent) ? $lx_team_h2_accent : 'товарны�
     <ul class="sk-ap-team-grid">
 <?php foreach ($lireate_landing_team_members as $member) : ?>
       <li class="sk-ap-team-card">
-        <img src="<?php echo lireate_landing_h(lireate_service_asset_href($member['photo'], $lx_service_asset_dir)); ?>" alt="<?php echo lireate_landing_h($member['name']); ?>" width="320" height="400" loading="lazy" decoding="async">
+        <img src="<?php echo lireate_landing_h(lireate_landing_href($member['photo'])); ?>" alt="<?php echo lireate_landing_h($member['name']); ?>" width="320" height="400" loading="lazy" decoding="async">
         <p class="sk-ap-team-name"><?php echo lireate_landing_h($member['name']); ?></p>
         <p class="sk-ap-team-role"><?php echo lireate_landing_h($member['role']); ?></p>
       </li>

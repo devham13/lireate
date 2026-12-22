@@ -11,7 +11,7 @@ $watch_vk = isset($rev['watch_vk']) ? $rev['watch_vk'] : '';
 $watch_rutube = isset($rev['watch_rutube']) ? $rev['watch_rutube'] : '';
 $watch_youtube = isset($rev['watch_youtube']) ? $rev['watch_youtube'] : '';
 $aria = 'Воспроизвести отзыв: ' . $title;
-$poster_href = $poster !== '' ? lireate_service_asset_href($poster, $lx_service_asset_dir) : '';
+$poster_href = $poster !== '' ? lireate_landing_href($poster) : '';
 ?>
       <article class="sk-ap-review-card" data-sk-video-card>
         <div class="sk-ap-review-player" data-embed-url="<?php echo htmlspecialchars($embed, ENT_QUOTES, 'UTF-8'); ?>">

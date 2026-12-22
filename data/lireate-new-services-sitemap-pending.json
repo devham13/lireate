@@ -2,27 +2,27 @@
   "comment": "Merge into data/lireate-sitemap-static.json after REG.RU cron (sitemap_index still false).",
   "paths": [
     {
+      "hosting_ready": true,
       "lastmod_source": "site",
       "path": "/registraciya_logotipa/",
-      "hosting_ready": true,
       "slug": "registraciya_logotipa"
     },
     {
+      "hosting_ready": true,
       "lastmod_source": "site",
       "path": "/tovarnyy_znak_na_angliyskom_yazyke/",
-      "hosting_ready": true,
       "slug": "tovarnyy_znak_na_angliyskom_yazyke"
     },
     {
+      "hosting_ready": true,
       "lastmod_source": "site",
       "path": "/zapatentovat_nazvanie/",
-      "hosting_ready": true,
       "slug": "zapatentovat_nazvanie"
     },
     {
+      "hosting_ready": true,
       "lastmod_source": "site",
       "path": "/uslugi_po_tovarnym_znakam/",
-      "hosting_ready": true,
       "slug": "uslugi_po_tovarnym_znakam"
     }
   ]

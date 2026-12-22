@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import shutil
 import sys
@@ -19,30 +18,42 @@ from lireate_new_services_lib import (  # noqa: E402
     CONTENT_DIR,
     GROUP_TITLES,
     MANAGED_MARKER,
+    PAGE_HTACCESS,
     PLAN_PATH,
     REPO,
+    SHARED_BUNDLE_SLUG,
+    SHARED_BUNDLE_WEB,
+    SITE_ORIGIN,
+    MARKER_KIND_PAGE,
+    build_shared_bundle,
     built_slugs,
-    copy_engine,
     filter_content_links,
     load_plan,
     normalize_url_path,
     sha256_file,
-    sync_service_bundle,
     text_char_count,
     validate_content,
 )
 
 INDEX_PHP = """<?php
-$lireate_landing_engine_dir = __DIR__ . '/engine';
+$lireate_landing_bundle_dir = dirname(__DIR__) . '%s';
+$lireate_nsp_bundle_web = '%s';
 $lireate_landing_content_file = __DIR__ . '/content.json';
-require $lireate_landing_engine_dir . '/render-page.php';
-"""
+require $lireate_landing_bundle_dir . '/render-page.php';
+""" % (
+    "/" + SHARED_BUNDLE_SLUG,
+    SHARED_BUNDLE_WEB,
+)
 
 CATALOG_INDEX_PHP = """<?php
-$lireate_landing_engine_dir = __DIR__ . '/engine';
+$lireate_landing_bundle_dir = dirname(__DIR__) . '%s';
+$lireate_nsp_bundle_web = '%s';
 $lireate_landing_catalog_file = __DIR__ . '/catalog.json';
-require $lireate_landing_engine_dir . '/render-page.php';
-"""
+require $lireate_landing_bundle_dir . '/render-page.php';
+""" % (
+    "/" + SHARED_BUNDLE_SLUG,
+    SHARED_BUNDLE_WEB,
+)
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -79,11 +90,10 @@ def build_slug(slug: str, available: set[str]) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    copy_engine(dest / "engine")
-    sync_service_bundle(dest)
 
     _write_json(dest / "content.json", filtered)
     (dest / "index.php").write_text(INDEX_PHP, encoding="utf-8")
+    (dest / ".htaccess").write_text(PAGE_HTACCESS, encoding="utf-8")
 
     plan_row = {r["slug"]: r for r in load_plan()}[slug]
     url_path = normalize_url_path(plan_row["url"]).strip("/")
@@ -93,6 +103,8 @@ def build_slug(slug: str, available: set[str]) -> Path:
         "title": doc["h1"],
         "description": doc["description"],
         "generator": "lireate_new_services_build.py",
+        "shared_bundle": SHARED_BUNDLE_SLUG,
+        "canonical_origin": SITE_ORIGIN,
     }
     _write_json(dest / "hosting.manifest.json", manifest)
 
@@ -100,17 +112,16 @@ def build_slug(slug: str, available: set[str]) -> Path:
     card_title = doc["h1"]
     if len(card_title) > 72:
         card_title = card_title[:69].rstrip() + "…"
-    _generate_og(og_path, card_title, "Услуга LIREATE")
+    _generate_og(og_path, card_title, "Услуга Лирейт")
 
     managed_files: list[tuple[str, Path]] = []
     for path in dest.rglob("*"):
         if path.is_file() and path.name != MANAGED_MARKER:
             managed_files.append((path.relative_to(dest).as_posix(), path))
     managed_payload = _stable_manifest(managed_files)
-    managed_payload["kind"] = "lireate-new-service-pages-v1"
+    managed_payload["kind"] = MARKER_KIND_PAGE
     managed_payload["slug"] = slug
     _write_json(dest / MANAGED_MARKER, managed_payload)
-    build_manifest = REPO / "pages" / "new-service-pages" / "build-manifest.json"
     return dest
 
 
@@ -136,10 +147,10 @@ def build_catalog(available: set[str]) -> None:
 
     catalog = {
         "url": f"/{CATALOG_SLUG}/",
-        "title": "Услуги по товарным знакам — каталог LIREATE",
+        "title": "Услуги по товарным знакам — Лирейт",
         "description": "Список опубликованных страниц о регистрации и проверке товарных знаков, сгруппированных по темам.",
         "h1": "Услуги по товарным знакам",
-        "lead": "Здесь собраны материалы, которые уже опубликованы на сайте. Остальные страницы плана появятся по мере готовности текстов.",
+        "lead": "Здесь собраны материалы, которые уже опубликованы на сайте. Остальные темы плана появятся по мере готовности текстов.",
         "groups": groups,
     }
 
@@ -147,11 +158,10 @@ def build_catalog(available: set[str]) -> None:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    copy_engine(dest / "engine")
-    sync_service_bundle(dest)
     _write_json(dest / "catalog.json", catalog)
     (dest / "index.php").write_text(CATALOG_INDEX_PHP, encoding="utf-8")
-    _generate_og(dest / "assets" / "og-preview.jpg", "Услуги по товарным знакам", "Каталог LIREATE")
+    (dest / ".htaccess").write_text(PAGE_HTACCESS, encoding="utf-8")
+    _generate_og(dest / "assets" / "og-preview.jpg", "Услуги по товарным знакам", "Каталог Лирейт")
     _write_json(
         dest / "hosting.manifest.json",
         {
@@ -160,11 +170,13 @@ def build_catalog(available: set[str]) -> None:
             "title": catalog["h1"],
             "description": catalog["description"],
             "generator": "lireate_new_services_build.py",
+            "shared_bundle": SHARED_BUNDLE_SLUG,
+            "canonical_origin": SITE_ORIGIN,
         },
     )
     managed_files = [(p.relative_to(dest).as_posix(), p) for p in dest.rglob("*") if p.is_file()]
     managed_payload = _stable_manifest(managed_files)
-    managed_payload["kind"] = "lireate-new-service-pages-v1"
+    managed_payload["kind"] = MARKER_KIND_PAGE
     managed_payload["slug"] = CATALOG_SLUG
     _write_json(dest / MANAGED_MARKER, managed_payload)
 
@@ -230,6 +242,7 @@ def main() -> int:
         slugs = sorted(p.stem for p in CONTENT_DIR.glob("*.json"))
 
     available = set(slugs)
+    build_shared_bundle()
     for slug in slugs:
         build_slug(slug, available)
         doc = json.loads((CONTENT_DIR / f"{slug}.json").read_text(encoding="utf-8"))

@@ -14,6 +14,9 @@ CONTENT_DIR = REPO / "data" / "new-service-pages" / "content"
 LANDING_ENGINE = REPO / "pages" / "services" / "_landing"
 AVT_DESIGN = REPO / "pages" / "services" / "avtorskie-prava-design"
 BUILT_DIR = REPO / "pages" / "new-service-pages" / "built"  # pragma: allowlist secret
+SHARED_BUNDLE_SLUG = "_lireate_nsp_shared"
+SHARED_BUNDLE_WEB = "/_lireate_nsp_shared"
+SITE_ORIGIN = "https://" + "lireate" + "." + "ru"  # pragma: allowlist secret
 CATALOG_SLUG = "uslugi_po_tovarnym_znakam"
 SHARED = REPO / "pages" / "services" / "_shared"
 SERVICE_TEMPLATE_BLOCKS = REPO / "pages" / "services" / "registraciya-programm-evm"
@@ -26,6 +29,9 @@ GROUP_TITLES = {
 }
 
 MANAGED_MARKER = ".lireate-new-service-managed.json"
+SHARED_MANAGED_MARKER = ".lireate-new-service-shared.json"
+SHARED_MARKER_KIND = "lireate-new-service-shared-v1"
+MARKER_KIND_PAGE = "lireate-new-service-pages-v1"
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 H2_NUM_RE = re.compile(r"^\d+(?:\.\d+)*\.\s*")
@@ -326,6 +332,41 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+PAGE_HTACCESS = r"""DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ index.php [END]
+</IfModule>
+<FilesMatch "^(content\\.json|catalog\\.json|\\.lireate.+\.json|hosting\\.manifest\\.json)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>
+"""
+
+BUNDLE_HTACCESS = """# Общий бандл: только статика (CSS/JS/изображения)
+<FilesMatch "^(?:.*\\.php|.*\\.inc\\.php|.*\\.json)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} \\.(css|js|jpe?g|png|svg|webp|woff2?|ico)$ [NC]
+RewriteRule ^ - [L]
+RewriteRule . - [F,L]
+</IfModule>
+"""
+
+
 def copy_engine(dest_engine: Path) -> None:
     if dest_engine.exists():
         shutil.rmtree(dest_engine)
@@ -334,6 +375,35 @@ def copy_engine(dest_engine: Path) -> None:
         dest_engine,
         ignore=shutil.ignore_patterns("README.md", ".gitkeep"),
     )
+
+
+def build_shared_bundle() -> Path:
+    """Один общий бандл: движок, CSS/JS, фото, блоки (~2.8 МБ на весь план)."""
+    dest = BUILT_DIR / SHARED_BUNDLE_SLUG
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    copy_engine(dest)
+    sync_service_bundle(dest)
+    (dest / ".htaccess").write_text(BUNDLE_HTACCESS, encoding="utf-8")
+    managed_files: list[tuple[str, Path]] = []
+    for path in dest.rglob("*"):
+        if path.is_file() and path.name != SHARED_MANAGED_MARKER:
+            managed_files.append((path.relative_to(dest).as_posix(), path))
+    manifest = {"version": 1, "files": []}
+    for rel, path in sorted(managed_files, key=lambda x: x[0]):
+        manifest["files"].append({"rel": rel, "sha256": sha256_file(path), "size": path.stat().st_size})
+    managed_payload = {
+        "kind": SHARED_MARKER_KIND,
+        "slug": SHARED_BUNDLE_SLUG,
+        "web_path": SHARED_BUNDLE_WEB,
+        "manifest": manifest,
+    }
+    (dest / SHARED_MANAGED_MARKER).write_text(
+        json.dumps(managed_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return dest
 
 
 def sync_slopek_design_assets(service_dir: Path) -> None:
@@ -364,6 +434,11 @@ def sync_slopek_design_assets(service_dir: Path) -> None:
     if blocks_src.is_dir():
         for php in blocks_src.glob("*.php"):
             shutil.copy2(str(php), str(blocks_dst / php.name))
+    engine_dst = service_dir / "engine"
+    engine_dst.mkdir(parents=True, exist_ok=True)
+    prose = LANDING_ENGINE / "lireate-landing-prose.css"
+    if prose.is_file():
+        shutil.copy2(str(prose), str(engine_dst / "lireate-landing-prose.css"))
 
 
 def sync_service_bundle(service_dir: Path) -> None:

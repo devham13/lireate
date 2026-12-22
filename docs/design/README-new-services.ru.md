@@ -2,27 +2,58 @@
 
 **Дизайн:** эталон live `/avtorskie_prava/` (`pages/services/avtorskie-prava-design`, CSS `ap-design-slopek.css`). Движок шаблона — `pages/services/_landing/`. Тёплая палитра `docs/design/lireate-design-rules.md` относится к главной и отдельным warm-экспериментам, **не** к этим 178 страницам.
 
+Каждая опубликованная страница на диске — **лёгкий каталог** (`index.php`, `.htaccess`, `content.json`, `assets/og-preview.jpg`). Общий движок, CSS/JS, фото команды и отзывов, блоки формы и подвала — в **`/_lireate_nsp_shared/`** (сборка: `pages/new-service-pages/built/_lireate_nsp_shared/`).
+
 ## Сборка
 
 ```bash
 python3 scripts/lireate_new_services_check.py
+python3 scripts/lireate_new_services_quality.py slug1 slug2   # тексты, пороги plan
 python3 scripts/lireate_new_services_build.py --only slug1,slug2
 ```
 
-Повторный прогон build пересоздаёт каталоги в `pages/new-service-pages/built/<slug>/` детерминированно.
+Повторный прогон build пересоздаёт `built/_lireate_nsp_shared/` и `built/<slug>/` детерминированно.
+
+## Общие файлы (бандл)
+
+После build в `built/_lireate_nsp_shared/`:
+
+- `render-page.php`, `render-catalog.php`, `lireate-landing-lib.php`, `blocks/*.inc.php`
+- `assets/ap-design-slopek.css`, `assets/ap-design-page.js`, `assets/ap-design-blocks.js`
+- `assets/lireate-shared/*` (форма, метрика, lx-nav, lead-mail, messenger)
+- `assets/team/*`, `assets/ap-reviews/*`
+- `engine/lireate-landing-prose.css`
+- `lireate-lead-scripts.inc.php`, `lireate-service-footer.inc.php`, messenger includes
+- `.lireate-new-service-shared.json` — манифест для установщика и отката
+
+На странице услуги только: `index.php` (подключает бандл), `.htaccess` (закрывает `content.json`), `content.json`, `assets/og-preview.jpg`, `.lireate-new-service-managed.json`.
 
 ## Выкладка на REG.RU
+
+Сначала общий бандл, затем страницы (установщик всегда кладёт shared, если его нет):
 
 ```bash
 export LIREATE_WWW_PATH=/path/to/www
 export LIREATE_ALLOW_HOSTING_INSTALL=yes
-python3 scripts/lireate_new_services_hosting_install.py --install-dir "$LIREATE_WWW_PATH" --apply zapatentovat_nazvanie
+python3 scripts/lireate_new_services_build.py --only slug1,slug2
+python3 scripts/lireate_new_services_hosting_install.py --install-dir "$LIREATE_WWW_PATH" --apply slug1
 ```
 
-Откат:
+Корневые `index.php`, `.htaccess`, `mail.php`, `consent-gate.php` **не перезаписываются**. Каталоги без маркера `.lireate-new-service-managed.json` установщик не трогает.
+
+Откат (stamp из строки `BACKUP_STAMP` в логе `--apply`):
 
 ```bash
-python3 scripts/lireate_new_services_hosting_install.py --rollback 20261222T120000Z slug
+python3 scripts/lireate_new_services_hosting_install.py --install-dir "$LIREATE_WWW_PATH" --rollback 20261222T153000Z slug1
+python3 scripts/lireate_new_services_hosting_install.py --install-dir "$LIREATE_WWW_PATH" --rollback 20261222T153000Z _lireate_nsp_shared
+```
+
+## Локальный превью
+
+```bash
+python3 scripts/lireate_new_services_build.py --only zapatentovat_nazvanie
+php -S 127.0.0.1:8780 pages/new-service-pages/dev-router.php
+node scripts/capture_nsp_v2_screenshots.mjs http://127.0.0.1:8780
 ```
 
 ## Sitemap

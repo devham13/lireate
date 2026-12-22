@@ -81,6 +81,7 @@ jobs:
         run: |
           pip install pillow -q
           python3 scripts/lireate_new_services_check.py
+          python3 scripts/lireate_new_services_quality.py zapatentovat_nazvanie registraciya_logotipa tovarnyy_znak_na_angliyskom_yazyke
           python3 scripts/lireate_new_services_build.py --only zapatentovat_nazvanie,registraciya_logotipa,tovarnyy_znak_na_angliyskom_yazyke
           python3 -m unittest scripts.test_lireate_new_services -q
       - name: home Light V4 install apply rollback

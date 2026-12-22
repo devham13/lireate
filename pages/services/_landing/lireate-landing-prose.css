@@ -1,4 +1,15 @@
 /* Дополнения к ap-design-slopek для контента из JSON */
+.sk-detail {
+  position: relative;
+  overflow: hidden;
+}
+.sk-detail-grid {
+  position: relative;
+  z-index: 1;
+}
+.sk-detail-bg-num {
+  z-index: 0;
+}
 .sk-detail-steps {
   margin: 1.25rem 0 0;
   padding: 0;
@@ -38,18 +49,68 @@
 }
 .sk-detail-note {
   padding: 0.75rem 1rem;
-  background: var(--sk-gray-bg);
   border-radius: 8px;
+}
+.sk-detail--light .sk-detail-note {
+  background: var(--sk-gray-bg);
+  color: var(--sk-text, #1f212c);
+}
+.sk-detail--dark .sk-detail-note {
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sk-detail--dark a,
+.sk-other a,
+.sk-intro .sk-alert-card a {
+  color: #7eb8ff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.sk-detail--dark a:hover,
+.sk-other a:hover {
+  color: #a8d4ff;
+}
+.sk-detail-source-date {
+  opacity: 0.85;
 }
 .sk-catalog-grid .sk-svc-card {
   text-decoration: none;
   color: inherit;
 }
+.sk-catalog-group {
+  margin-bottom: 2.5rem;
+}
+.sk-catalog-group-title {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
 .sk-hero-situation-desc:empty {
   display: none;
 }
 .sk-hero-copy h1 {
-  max-width: 11em;
+  max-width: min(100%, 14em);
+}
+.sk-hero-h1-line,
+.sk-hero-h1-accent {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+@media (min-width: 901px) {
+  .sk-hero-copy {
+    max-width: min(52ch, 100%);
+  }
+  .sk-detail-list {
+    display: block;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .sk-detail-list li {
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    padding: 0.65rem 0;
+  }
 }
 @media (max-width: 480px) {
   .sk-hero-actions .sk-btn {
@@ -62,5 +123,13 @@
   }
   body.sk-page {
     overflow-x: hidden;
+  }
+  .sk-detail-table td:last-child,
+  .sk-detail-table th:last-child {
+    white-space: nowrap;
+  }
+  .sk-detail-table td,
+  .sk-detail-table th {
+    font-variant-numeric: tabular-nums;
   }
 }

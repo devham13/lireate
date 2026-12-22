@@ -1,7 +1,17 @@
 <?php
+$bundle_dir = isset($lireate_landing_bundle_dir) ? $lireate_landing_bundle_dir : null;
 $engine_dir = isset($lireate_landing_engine_dir) ? $lireate_landing_engine_dir : __DIR__;
+if ($bundle_dir === null) {
+    $bundle_dir = $engine_dir;
+}
 $catalog_path = isset($lireate_landing_catalog_file) ? $lireate_landing_catalog_file : ($engine_dir . '/../catalog.json');
-require_once $engine_dir . '/lireate-landing-lib.php';
+require_once $bundle_dir . '/lireate-landing-lib.php';
+$page_dir = dirname($catalog_path);
+$lx_service_asset_dir = $bundle_dir;
+$lireate_nsp_bundle_web = isset($lireate_nsp_bundle_web) ? (string) $lireate_nsp_bundle_web : '';
+$GLOBALS['lireate_landing_href_bundle'] = $bundle_dir;
+$GLOBALS['lireate_landing_href_web'] = $lireate_nsp_bundle_web;
+$GLOBALS['lireate_landing_href_page'] = $page_dir;
 
 $catalog = lireate_landing_load_json($catalog_path);
 if (!$catalog) {
@@ -10,32 +20,30 @@ if (!$catalog) {
     exit;
 }
 
-$lx_service_asset_dir = dirname($catalog_path);
 $path = isset($catalog['url']) ? $catalog['url'] : '/uslugi_po_tovarnym_znakam/';
-$host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\\-:]/', '', $_SERVER['HTTP_HOST']) : '';
-$site_base = ($host !== '' ? 'https://' . $host : '');
+$site_base = lireate_nsp_site_origin();
 $canonical = $site_base . $path;
-$seo_title = isset($catalog['title']) ? $catalog['title'] : 'Услуги по товарным знакам | LIREATE';
+$seo_title = isset($catalog['title']) ? $catalog['title'] : 'Услуги по товарным знакам | Лирейт';
 $seo_description = isset($catalog['description']) ? $catalog['description'] : '';
 $path_trim = trim($path, '/');
-$og_image = $site_base . '/' . $path_trim . '/assets/og-preview.jpg';
+$og_image = rtrim($site_base, '/') . '/' . $path_trim . '/assets/og-preview.jpg';
 
-$sk_css_ver_path = $engine_dir . '/lireate-landing-slopek.css.version';
+$sk_css_ver_path = $bundle_dir . '/lireate-landing-slopek.css.version';
 $sk_css_ver = is_file($sk_css_ver_path) ? trim(file_get_contents($sk_css_ver_path)) : '20261222slopek1';
 
-$lnw_shared = $lx_service_asset_dir . '/assets/lireate-shared/';
+$lnw_shared = $bundle_dir . '/assets/lireate-shared/';
 require_once $lnw_shared . 'lireate-service-social-meta.inc.php';
 if (is_file($lnw_shared . 'lireate-service-assets.php')) {
     require_once $lnw_shared . 'lireate-service-assets.php';
-} elseif (is_file($lx_service_asset_dir . '/lireate-service-assets.php')) {
-    require_once $lx_service_asset_dir . '/lireate-service-assets.php';
+} elseif (is_file($bundle_dir . '/lireate-service-assets.php')) {
+    require_once $bundle_dir . '/lireate-service-assets.php';
 }
 
 $lireate_phone_display = '+7 (960) 048-49-57';
 $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';
 $lireate_whatsapp = 'https://wa.me/79600484957';
-$messenger_inc = $lx_service_asset_dir . '/lireate-service-messenger-include.inc.php';
+$messenger_inc = $bundle_dir . '/lireate-service-messenger-include.inc.php';
 if (is_file($messenger_inc)) {
     require_once $messenger_inc;
 }
@@ -66,15 +74,15 @@ $lx_lead_tomail = $lx_lead_topic;
 $lx_lead_consent_form = 'lnw-uslugi-catalog';
 $lx_lead_submit_label = 'Оставить заявку';
 $lx_contact_h2 = 'подбор услуги';
-$lx_contact_lead = 'Расскажите о задаче — подскажем подходящий материал или примем заявку на сопровождение.';
+$lx_contact_lead = 'Расскажите о задаче — подскажем подходящую страницу или примем заявку на сопровождение.';
 
-require $engine_dir . '/lireate-landing-hero-experts.php';
+require $bundle_dir . '/lireate-landing-hero-experts.php';
 $sk_hero = $lireate_landing_hero_experts['elvira'];
-$sk_hero_photo = lireate_service_asset_href($sk_hero['photo'], $lx_service_asset_dir);
+$sk_hero_photo = lireate_landing_href($sk_hero['photo']);
 $sk_hero_name = $sk_hero['name'];
 $sk_hero_role = $sk_hero['role'];
 
-$blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir . '/blocks') : ($engine_dir . '/blocks');
+$blocks_dir = $bundle_dir . '/blocks';
 
 ?><!DOCTYPE html>
 <html lang="ru" class="sk-html" data-lireate-telegram="<?php echo lireate_landing_h($lireate_telegram); ?>" data-lireate-whatsapp="<?php echo lireate_landing_h($lireate_whatsapp); ?>" data-lireate-max="<?php echo lireate_landing_h($lireate_max); ?>">
@@ -85,10 +93,10 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
   <meta name="description" content="<?php echo lireate_landing_h($seo_description); ?>">
   <link rel="canonical" href="<?php echo lireate_landing_h($canonical); ?>">
 <?php lireate_service_echo_social_meta($seo_title, $seo_description, $canonical, $og_image, 'Услуги по товарным знакам', 'website'); ?>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/ap-design-slopek.css', $lx_service_asset_dir); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('engine/lireate-landing-prose.css', $lx_service_asset_dir); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('assets/lireate-shared/lireate-service-dark.css'); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('assets/lireate-shared/lireate-light-v4.css'); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('assets/ap-design-slopek.css'); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
+  <link rel="stylesheet" href="<?php echo lireate_landing_href('engine/lireate-landing-prose.css'); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -103,8 +111,8 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
     <div class="sk-potter-shell">
       <header class="lx-nav-pill sk-potter-pill" role="banner">
         <a class="sk-potter-logo" href="/">LIREATE</a>
-        <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
-          <a href="#catalog-groups">Разделы каталога</a>
+        <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Навигация по каталогу">
+          <a href="#catalog-groups">Список услуг</a>
           <a href="#contact">Заявка</a>
         </nav>
         <a class="sk-potter-cta" href="#contact"><?php echo lireate_landing_h($lx_lead_submit_label); ?></a>
@@ -142,7 +150,7 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
 <section class="sk-services sk-reveal" id="catalog-groups">
   <div class="sk-wrap">
     <p class="sk-label">Каталог</p>
-    <h2>Материалы <span class="sk-h2-accent">по группам</span></h2>
+    <h2>Готовые страницы <span class="sk-h2-accent">по группам</span></h2>
 <?php foreach ((array) $catalog['groups'] as $group) : ?>
     <div class="sk-catalog-group" id="group-<?php echo lireate_landing_h(isset($group['id']) ? $group['id'] : ''); ?>">
       <h3 class="sk-catalog-group-title"><?php echo lireate_landing_h(isset($group['title']) ? $group['title'] : ''); ?></h3>
@@ -167,10 +175,10 @@ $blocks_dir = is_dir($lx_service_asset_dir . '/blocks') ? ($lx_service_asset_dir
 <?php include $blocks_dir . '/lireate-landing-sk-contact.inc.php'; ?>
 </main>
 <?php include $blocks_dir . '/sk-footer.inc.php'; ?>
-<script src="<?php echo lireate_service_asset_href('assets/ap-design-page.js', $lx_service_asset_dir); ?>"></script>
-<script src="<?php echo lireate_service_asset_href('assets/ap-design-blocks.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/ap-design-page.js'); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/ap-design-blocks.js'); ?>"></script>
 <?php
-$lead_scripts = $lx_service_asset_dir . '/lireate-lead-scripts.inc.php';
+$lead_scripts = $bundle_dir . '/lireate-lead-scripts.inc.php';
 if (is_file($lead_scripts)) {
     include $lead_scripts;
 }
@@ -179,7 +187,7 @@ if (is_file($metrika)) {
     include $metrika;
 }
 ?>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-contact.js', $lx_service_asset_dir); ?>"></script>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-metrika-goals.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-contact.js'); ?>"></script>
+<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-metrika-goals.js'); ?>"></script>
 </body>
 </html>
