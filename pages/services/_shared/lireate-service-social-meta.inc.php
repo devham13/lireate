@@ -87,7 +87,7 @@ if (!function_exists('lireate_service_resolve_og_urls')) {
         }
         if ($rel === '') {
             $safe = preg_replace('/[^a-zA-Z0-9_\-\.]/', '-', $slug);
-            $rel = '/template/images/og/' . $safe . '-light-v4-v2.jpg';
+            $rel = '/template/images/og/' . $safe . '-light-v4-v4.jpg';
         }
         $image = rtrim((string) $site_base, '/') . '/' . ltrim($rel, '/');
         if (function_exists('lireate_seo_https_url')) {

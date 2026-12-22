@@ -28,7 +28,7 @@ class OgRegistryTest(unittest.TestCase):
             row.get("service_og_asset"),
             "pages/services/avtorskie-prava-design/assets/og/lireate-avtorskie-prava-og.jpg",
         )
-        self.assertFalse((OG_DIR / "avtorskie_prava-light-v4-v3.jpg").is_file())
+        self.assertFalse((OG_DIR / "avtorskie_prava-light-v4-v4.jpg").is_file())
 
     def test_registry_photo_not_under_template_og(self):
         for key, row in self._pages().items():

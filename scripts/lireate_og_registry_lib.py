@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 import csv
+import difflib
 import json
 import re
+import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlparse
+from urllib.request import Request, urlopen
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data"
 OG_DIR = REPO / "template" / "images" / "og"
-OG_VERSION = "v3"
+OG_VERSION = "v4"
 OG_SUFFIX = f"-light-v4-{OG_VERSION}.jpg"
 OG_JPEG_MAX_BYTES = 200 * 1024
 
@@ -110,9 +114,12 @@ def _repo_file(rel: str) -> Path | None:
     p = REPO / rel
     if p.is_file():
         return p
-  # webp -> try jpg
     if rel.endswith(".webp"):
         alt = REPO / (rel[:-5] + ".jpg")
+        if alt.is_file():
+            return alt
+    if rel.endswith(".jpg"):
+        alt = REPO / (rel[:-4] + ".webp")
         if alt.is_file():
             return alt
     return None
@@ -206,6 +213,126 @@ def _hero_from_service_dir(service_dir: Path) -> Path | None:
     return None
 
 
+PORTFOLIO_REVIEW_DIR = (
+    REPO / "hosting-snapshots" / "lireate-com-live" / "pages" / "main" / "img" / "reviews"
+)
+
+STATIC_SECTION_LABELS = {
+    "home": "Главная",
+    "contacts": "Контакты",
+    "team": "Команда",
+    "news": "Блог",
+    "portfolio": "Портфолио",
+    "docs": "Документы",
+    "uslugi": "Услуги",
+    "mktu": "МКТУ",
+}
+
+
+def portfolio_case_image(slug_key: str) -> Path | None:
+    if not slug_key.startswith("portfolio__"):
+        return None
+    case = slug_key.replace("portfolio__", "")
+    if not PORTFOLIO_REVIEW_DIR.is_dir():
+        return None
+    for name in (case.replace("-", "_") + ".jpg", case + ".jpg"):
+        p = PORTFOLIO_REVIEW_DIR / name
+        if p.is_file() and not _is_forbidden_photo_ref(str(p)):
+            return p
+    return None
+
+
+def _cms_route_slugs() -> set[str]:
+    overrides = _load_json("lireate-seo-cms-overrides.json")
+    out = {k.replace("/", "__") for k in overrides}
+    out.update(overrides.keys())
+    return out
+
+
+def is_article_slug(slug_key: str) -> bool:
+    if re.fullmatch(r"\d{1,2}", slug_key):
+        return False
+    if slug_key.startswith("portfolio__"):
+        return False
+    if slug_key in STATIC_SECTION_LABELS or slug_key in _cms_route_slugs():
+        return False
+    first = slug_key.split("__")[0]
+    if first in CMS_HERO_PHOTOS:
+        return False
+    global _SERVICE_DIRS
+    if _SERVICE_DIRS is None:
+        _SERVICE_DIRS = _service_dirs_by_url_path()
+    if first in _SERVICE_DIRS or slug_key in _SERVICE_DIRS:
+        return False
+    return True
+
+
+def section_label_for_slug(slug_key: str) -> str:
+    if re.fullmatch(r"\d{1,2}", slug_key):
+        return "Класс МКТУ"
+    if slug_key.startswith("portfolio__"):
+        return "Кейс"
+    if slug_key in STATIC_SECTION_LABELS:
+        return STATIC_SECTION_LABELS[slug_key]
+    first = slug_key.split("__")[0]
+    if first in CMS_HERO_PHOTOS or first in _cms_route_slugs():
+        return "Услуга"
+    global _SERVICE_DIRS
+    if _SERVICE_DIRS is None:
+        _SERVICE_DIRS = _service_dirs_by_url_path()
+    if first in _SERVICE_DIRS or slug_key in _SERVICE_DIRS:
+        return "Услуга"
+    if is_article_slug(slug_key):
+        return "Статья"
+    return "Страница"
+
+
+def short_card_title(title: str, slug_key: str = "") -> str:
+    overrides = _load_json("lireate-seo-cms-overrides.json")
+    route = slug_key.replace("__", "/")
+    for key in (slug_key, route, slug_key.split("__")[0]):
+        row = overrides.get(key)
+        if row and row.get("title"):
+            title = row.get("title") or title
+            break
+    t = clean_og_title(title)
+    if " — " in (title or ""):
+        t = clean_og_title((title or "").split(" — ", 1)[0])
+    parts = t.split()
+    incomplete = {
+        "в",
+        "и",
+        "для",
+        "на",
+        "по",
+        "с",
+        "или",
+        "как",
+        "при",
+        "к",
+        "о",
+        "от",
+        "до",
+        "без",
+        "под",
+    }
+    while len(parts) > 2 and parts[-1].lower().rstrip(".,") in incomplete:
+        parts.pop()
+    t = " ".join(parts).strip()
+    t = re.sub(r"\s+в\s+Роспатенте\s*$", "", t, flags=re.I)
+    t = re.sub(
+        r"\s+интеллектуальной\s+собственности\s*$",
+        " ИС",
+        t,
+        flags=re.I,
+    )
+    if len(t) > 58 and ":" in t:
+        left = t.split(":", 1)[0].strip()
+        if len(left) >= 24:
+            t = left
+    return t or clean_og_title(title)
+
+
 def pick_photo(slug_key: str, live_image: str) -> Path | None:
     if re.fullmatch(r"\d{1,2}", slug_key):
         return None
@@ -213,7 +340,7 @@ def pick_photo(slug_key: str, live_image: str) -> Path | None:
         return None
     if slug_key == "team":
         return _repo_file(TEAM_ROTATION[1])
-    if slug_key.startswith("portfolio__"):
+    if slug_key.startswith("portfolio__") or is_article_slug(slug_key):
         return None
     if _is_forbidden_photo_ref(live_image):
         live_image = ""
@@ -224,9 +351,6 @@ def pick_photo(slug_key: str, live_image: str) -> Path | None:
             cand = _repo_file(rel)
             if cand:
                 return cand
-    cov = blog_cover_for_slug(slug_key)
-    if cov:
-        return cov
     first = slug_key.split("__")[0]
     if first in CMS_HERO_PHOTOS:
         return _repo_file(CMS_HERO_PHOTOS[first])
@@ -315,7 +439,7 @@ def collect_slug_keys(audit_csv: Path | None = None) -> dict[str, dict]:
             key = slug_from_url(url)
             title = (row.get("og_title") or row.get("title") or "").strip()
             desc = (row.get("og_description") or row.get("meta_description") or "").strip()
-            live_img = (row.get("og_image") or "").strip()
+            live_img = (row.get("og_image") or row.get("twitter_image") or "").strip()
             out[key] = {"title": title, "description": desc, "live_image": live_img}
     mktu = _load_json("lireate-seo-mktu-classes.json")
     for n in range(1, 46):
@@ -344,6 +468,14 @@ def is_og_managed_service_page(slug_key: str) -> bool:
 
 def build_registry_entries(slugs: dict[str, dict]) -> dict:
     pages: dict[str, dict] = {}
+    photo_plan: dict[str, Path | None] = {}
+    for slug_key, row in sorted(slugs.items()):
+        if is_og_managed_service_page(slug_key):
+            continue
+        photo_plan[slug_key] = pick_photo(slug_key, row.get("live_image") or "")
+
+    used_photo_keys: set[str] = set()
+
     for slug_key, row in sorted(slugs.items()):
         if is_og_managed_service_page(slug_key):
             managed = OG_MANAGED_SERVICE_PAGES[slug_key]
@@ -357,8 +489,9 @@ def build_registry_entries(slugs: dict[str, dict]) -> dict:
             pages[slug_key] = {
                 "title": title,
                 "description": desc,
-                "card_title": clean_og_title(title),
-                "subtitle": card_subtitle(desc),
+                "card_title": short_card_title(title, slug_key),
+                "subtitle": "",
+                "section": section_label_for_slug(slug_key),
                 "layout": "service-page",
                 "og_managed": "service-page",
                 "service_dir": managed["service_dir"],
@@ -377,21 +510,54 @@ def build_registry_entries(slugs: dict[str, dict]) -> dict:
         if not title:
             title = slug_key.replace("__", " / ")
         desc = clean_og_description(slug_key, desc, title)
-        card_title = clean_og_title(title)
-        subtitle = card_subtitle(desc)
-        photo = pick_photo(slug_key, row.get("live_image") or "")
-        layout = "mktu" if re.fullmatch(r"\d{1,2}", slug_key) else "photo"
-        if layout != "mktu" and (photo is None or not photo.is_file()):
-            layout = "text"
+        card_title = short_card_title(title, slug_key)
+        section = section_label_for_slug(slug_key)
+        layout = "text"
+        photo: Path | None = None
+
+        if re.fullmatch(r"\d{1,2}", slug_key):
+            layout = "mktu"
+            card_title = f"Класс {int(slug_key)} МКТУ"
+        else:
+            case_img = portfolio_case_image(slug_key)
+            blog_img = None
+            if is_article_slug(slug_key):
+                blog_img = resolve_article_cover(slug_key, row.get("live_image") or "")
+            if case_img and case_img.is_file():
+                layout = "cover"
+                photo = case_img
+            elif blog_img and blog_img.is_file():
+                layout = "cover"
+                photo = blog_img
+            else:
+                candidate = photo_plan.get(slug_key)
+                if candidate and candidate.is_file():
+                    key = str(candidate.resolve())
+                    if key not in used_photo_keys:
+                        layout = "card"
+                        photo = candidate
+                        used_photo_keys.add(key)
+                    else:
+                        layout = "text"
+                        photo = None
+                else:
+                    layout = "text"
+                    photo = None
+
         image_path = og_web_path(slug_key)
         photo_rel = ""
-        if photo and photo.is_file():
+        if photo and photo.is_file() and _is_forbidden_photo_ref(str(photo)):
+            photo = None
+            if layout in ("card", "cover"):
+                layout = "text"
+        if photo and photo.is_file() and layout in ("card", "cover"):
             photo_rel = str(photo.relative_to(REPO))
         pages[slug_key] = {
             "title": title,
             "description": desc,
             "card_title": card_title,
-            "subtitle": subtitle,
+            "subtitle": "",
+            "section": section,
             "layout": layout,
             "image": image_path,
             "image_alt": card_title or title,
@@ -403,6 +569,149 @@ def build_registry_entries(slugs: dict[str, dict]) -> dict:
         "generated_by": "lireate_og_registry_build.py",
         "pages": pages,
     }
+
+
+OG_SOURCES_BLOG = REPO / "template" / "images" / "og-sources" / "blog"
+OG_SOURCES_STATIC = REPO / "template" / "images" / "og-sources" / "site-images"
+OG_SOURCE_MIN_BYTES = 4096
+OG_SOURCE_IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+
+def _slug_norm_for_blog(slug: str) -> str:
+    s = slug.lower().replace("-", "_")
+    s = s.replace("tovarnyiy", "tovarnyj").replace("yiy", "yj")
+    return re.sub(r"[^a-z0-9_]", "", s)
+
+
+def _live_image_path(live_image: str) -> str:
+    if not live_image or _is_forbidden_photo_ref(live_image):
+        return ""
+    parsed = urlparse(live_image.strip())
+    path = (parsed.path or live_image).strip()
+    if "://" in path and not parsed.path:
+        return ""
+    path = path.lstrip("/")
+    if _is_forbidden_photo_ref(path):
+        return ""
+    return path
+
+
+def _og_source_cache_dest(url_path: str) -> Path:
+    name = Path(url_path).name
+    if url_path.startswith("images/"):
+        return OG_SOURCES_STATIC / name
+    return OG_SOURCES_BLOG / name
+
+
+def _fuzzy_blog_file(slug_key: str) -> Path | None:
+    blog_dir = REPO / "template" / "images" / "blog"
+    if not blog_dir.is_dir():
+        return None
+    want = _slug_norm_for_blog(slug_key)
+    best: tuple[float, Path] | None = None
+    for p in blog_dir.iterdir():
+        if p.suffix.lower() not in OG_SOURCE_IMAGE_EXT or p.name.startswith("."):
+            continue
+        stem = p.stem.replace("-430", "").replace("-", "_").lower()
+        stem_n = re.sub(r"[^a-z0-9_]", "", stem)
+        if want in stem_n or stem_n in want:
+            return p
+        ratio = difflib.SequenceMatcher(a=want, b=stem_n).ratio()
+        if ratio >= 0.72 and (best is None or ratio > best[0]):
+            best = (ratio, p)
+    return best[1] if best else None
+
+
+def _fetch_og_source_image(url_path: str) -> Path | None:
+    from lireate_og_site_lib import lireate_public_origin
+
+    url_path = url_path.lstrip("/")
+    if not url_path or _is_forbidden_photo_ref(url_path):
+        return None
+    if "/images/og/" in url_path.lower() or "og_image" in url_path.lower():
+        return None
+    dest = _og_source_cache_dest(url_path)
+    if dest.is_file() and dest.stat().st_size >= OG_SOURCE_MIN_BYTES:
+        return dest
+    origin = lireate_public_origin().rstrip("/")
+    url = origin + quote("/" + url_path, safe="/:@")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = Request(url, headers={"User-Agent": "LIREATE-OG-Builder/1.0"})
+    try:
+        with urlopen(req, timeout=45) as resp:
+            data = resp.read()
+    except (HTTPError, URLError, TimeoutError):
+        return None
+    if len(data) < OG_SOURCE_MIN_BYTES:
+        return None
+    dest.write_bytes(data)
+    return dest
+
+
+def resolve_article_cover(slug_key: str, live_image: str = "") -> Path | None:
+    if not is_article_slug(slug_key):
+        return None
+    cov = blog_cover_for_slug(slug_key)
+    if cov and cov.is_file():
+        return cov
+    fuzzy = _fuzzy_blog_file(slug_key)
+    if fuzzy and fuzzy.is_file():
+        return fuzzy
+    for base in (OG_SOURCES_BLOG, OG_SOURCES_STATIC):
+        if not base.is_dir():
+            continue
+        for ext in OG_SOURCE_IMAGE_EXT:
+            direct = base / f"{slug_key}{ext}"
+            if direct.is_file():
+                return direct
+    path = _live_image_path(live_image)
+    if path:
+        repo = _repo_file(path) or (REPO / path if (REPO / path).is_file() else None)
+        if repo and repo.is_file():
+            return repo
+        cached = _og_source_cache_dest(path)
+        if cached.is_file() and cached.stat().st_size >= OG_SOURCE_MIN_BYTES:
+            return cached
+    return None
+
+
+def ensure_article_cover(slug_key: str, live_image: str = "") -> Path | None:
+    found = resolve_article_cover(slug_key, live_image)
+    if found:
+        return found
+    path = _live_image_path(live_image)
+    if not path:
+        return None
+    return _fetch_og_source_image(path)
+
+
+def prefetch_article_covers(slugs: dict[str, dict], *, delay_s: float = 0.05) -> None:
+    for slug_key in sorted(slugs.keys()):
+        if not is_article_slug(slug_key):
+            continue
+        row = slugs[slug_key]
+        live = (row.get("live_image") or "").strip()
+        if ensure_article_cover(slug_key, live):
+            continue
+        path = _live_image_path(live)
+        if path:
+            _fetch_og_source_image(path)
+        if delay_s:
+            time.sleep(delay_s)
+
+
+def article_cover_stats(slugs: dict[str, dict]) -> tuple[int, int]:
+    with_cover = 0
+    without = 0
+    for slug_key in slugs:
+        if not is_article_slug(slug_key):
+            continue
+        row = slugs[slug_key]
+        if resolve_article_cover(slug_key, row.get("live_image") or ""):
+            with_cover += 1
+        else:
+            without += 1
+    return with_cover, without
 
 
 def validate_registry_photos(pages: dict) -> list[str]:

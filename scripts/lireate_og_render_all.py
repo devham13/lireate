@@ -108,9 +108,9 @@ def main() -> int:
         compose(
             photo if photo and photo.is_file() else None,
             row.get("card_title") or row.get("title") or key,
-            row.get("subtitle") or "",
             out,
-            layout=row.get("layout") or "auto",
+            layout=row.get("layout") or "text",
+            section=row.get("section") or "",
             mktu_class=key if (row.get("layout") == "mktu") else "",
         )
         done += 1

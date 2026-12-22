@@ -14,11 +14,13 @@ alwaysApply: true
 - интерактивный «Как работаем», scroll reveal/stagger, карусель реальных сотрудников, улучшенный FAQ, reduced motion, клавиатура;
 - только подтверждённые кейсы, цены, тексты, контакты и фотографии.
 
-Open Graph / соцпревью (каждая публичная URL):
-- у страницы свой `og:image` 1200×630 (актуальная версия в `template/images/og/*-light-v4-vN.jpg`), без повторного использования чужих OG-JPEG и без `template/images/og/*` как поля `photo` в реестре;
-- в картинке только исходные фото/обложки из репозитория (hero услуги, обложка статьи, логотип кейса), не готовые OG и не фото Юрия; при отсутствии источника — текстовая карточка; классы МКТУ — номер класса вместо фото;
-- заголовок на превью без хвостов «— Лирейт» / «| Лирейт»; подзаголовок до ~90 знаков законченной фразой или без него; canonical/og:url/og:image — только официальный хост из `lireate_og_site_lib.py`, не cloud preview host;
-- после правок: `scripts/lireate_og_registry_build.py` + `lireate_og_render_all.py`, проверка `--check-only`.
+Open Graph / соцпревью (каждая публичная URL, рендер `scripts/lireate_og_compose_light_v4.py`, версия **v4**):
+- свой JPEG 1200×630 в `template/images/og/*-light-v4-v4.jpg`; поле `photo` в реестре — только исходники (hero услуги, обложка блога, изображение кейса из `hosting-snapshots/.../reviews/`), не сгенерированные OG;
+- **статья/кейс** с обложкой: `layout=cover`, вписать изображение целиком (contain), поля — тёмный фон или размытая копия; без текста поверх; источники статей — `template/images/blog/`, `og-sources/` (см. `lireate_og_article_covers.py`); иначе **текстовая карточка**: фон `#1F212C`, белый заголовок, красный лейбл раздела («Статья», «Кейс», «Услуга», «Класс МКТУ»), без описания на картинке (описание — только `og:description`);
+- **услуга с hero**: split-card, заголовок 60–72px, блок по вертикали по центру; повтор того же исходного фото у другой URL → текстовая карточка;
+- **МКТУ**: тёмная карточка, крупный номер класса и подпись «МКТУ» без наложений; портреты — с запасом сверху (лицо целиком);
+- заголовок на картинке — короткая законченная формулировка по H1 (до 3 строк, без обрезки слов), без хвостов «— Лирейт»; `/avtorskie_prava/` — `og_managed: service-page`, JPEG услуги, не шаблон v4;
+- canonical/og:url/og:image — официальный хост из `scripts/lireate_og_site_lib.py`; после правок: `lireate_og_registry_build.py`, `lireate_og_render_all.py`, `--check-only`.
 
 Для новой услуги: pages/services/_template/ → assets из _shared; style lireate-light-v4.css + JS; body.lireate-theme-light-v4. Для существующей услуги — миграция scripts/lireate_light_v4_migrate.py с review. Для блога — страницы списка и статьи с lireate-blog-light-v4.css; при новых статьях сохранять текущий full_story и SEO.
 

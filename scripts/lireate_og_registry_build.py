@@ -13,8 +13,10 @@ if str(SCRIPTS) not in sys.path:
 
 from lireate_og_registry_lib import (  # noqa: E402
     REPO,
+    article_cover_stats,
     build_registry_entries,
     collect_slug_keys,
+    prefetch_article_covers,
     validate_registry_photos,
 )
 
@@ -35,8 +37,17 @@ def main() -> int:
         type=Path,
         default=REGISTRY_PATH,
     )
+    parser.add_argument(
+        "--skip-fetch",
+        action="store_true",
+        help="Do not download missing article covers from the public site",
+    )
     args = parser.parse_args()
     slugs = collect_slug_keys(args.audit_csv if args.audit_csv.is_file() else None)
+    if not args.skip_fetch and args.audit_csv.is_file():
+        prefetch_article_covers(slugs)
+        with_cov, without = article_cover_stats(slugs)
+        print("article_covers:", with_cov, "article_text_og:", without)
     registry = build_registry_entries(slugs)
     errs = validate_registry_photos(registry.get("pages") or {})
     if errs:
