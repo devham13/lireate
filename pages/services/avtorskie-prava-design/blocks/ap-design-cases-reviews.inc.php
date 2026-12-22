@@ -18,7 +18,7 @@ $ap_sk_abs = function ($path) use ($site_base) {
 <?php foreach ($ap_sk_cases as $case) : ?>
       <article class="sk-ap-case-card">
         <a class="sk-ap-case-media" href="<?php echo htmlspecialchars($case['url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars('Кейс: ' . $case['title'], ENT_QUOTES, 'UTF-8'); ?>">
-          <img src="<?php echo htmlspecialchars($ap_sk_abs($case['image']), ENT_QUOTES, 'UTF-8'); ?>" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <img src="<?php echo htmlspecialchars($ap_sk_abs($case['image']), ENT_QUOTES, 'UTF-8'); ?>" alt="" width="640" height="360" loading="eager" decoding="async">
         </a>
         <div class="sk-ap-case-body">
           <h3><a href="<?php echo htmlspecialchars($case['url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($case['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3>

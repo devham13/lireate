@@ -11,7 +11,7 @@ $ap_sk_photo = function ($path) use ($site_base) {
 ?>
     <p class="sk-label">Команда LIREATE</p>
     <h2>Специалисты по <span class="sk-h2-accent">интеллектуальной собственности</span></h2>
-    <p class="sk-ap-lead">12 сотрудниц патентного бюро: регистрация РИД, договоры, претензии и сопровождение споров. Полный состав — на странице <a href="/team">команды</a>.</p>
+    <p class="sk-ap-lead">12 сотрудниц патентного бюро: регистрация РИД, договоры, претензии и сопровождение споров.</p>
     <ul class="sk-ap-team-grid">
 <?php foreach ($ap_sk_team_members as $member) : ?>
       <li class="sk-ap-team-card">
@@ -21,4 +21,3 @@ $ap_sk_photo = function ($path) use ($site_base) {
       </li>
 <?php endforeach; ?>
     </ul>
-    <p class="sk-ap-team-more"><a class="sk-btn sk-btn-grad" href="/team">Вся команда<span class="sk-btn-arrow" aria-hidden="true">→</span></a></p>
