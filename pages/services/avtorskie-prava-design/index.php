@@ -83,7 +83,7 @@ $schema_graph = array(
 $sk_hero_photo = lireate_service_asset_href('assets/team/hero-gabdrakhmanova-elvira-2026-11.jpg', $lx_service_asset_dir);
 $sk_hero_name = 'Габдрахманова Эльвира Дамировна';
 $sk_hero_role = 'Руководитель отдела регистрации РИД';
-$sk_quote_photo = $sk_hero_photo;
+require __DIR__ . '/ap-design-blocks-data.php';
 ?><!DOCTYPE html>
 <html lang="ru" class="sk-html" data-lireate-telegram="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" data-lireate-whatsapp="<?php echo htmlspecialchars($lireate_whatsapp, ENT_QUOTES, 'UTF-8'); ?>" data-lireate-max="<?php echo htmlspecialchars($lireate_max, ENT_QUOTES, 'UTF-8'); ?>">
 <head>
@@ -117,6 +117,8 @@ $sk_quote_photo = $sk_hero_photo;
         <nav class="sk-potter-nav" data-sk-nav-panel aria-label="Разделы страницы">
           <a href="#intro">Введение</a>
           <a href="#services">Услуги</a>
+          <a href="#cases">Кейсы</a>
+          <a href="#otzyvy">Отзывы</a>
           <a href="#komanda">Команда</a>
           <a href="#detail">Подробно</a>
           <a href="#faq">FAQ</a>
@@ -195,20 +197,11 @@ $sk_quote_photo = $sk_hero_photo;
   </div>
 </section>
 
-<section class="sk-quote sk-reveal" id="komanda">
-  <div class="sk-wrap sk-quote-grid">
-    <div class="sk-quote-photo-wrap">
-      <span class="sk-quote-photo-accent" aria-hidden="true"></span>
-      <img class="sk-quote-photo" alt="Габдрахманова Эльвира Дамировна" width="480" height="640" src="<?php echo htmlspecialchars($sk_quote_photo, ENT_QUOTES, 'UTF-8'); ?>">
-    </div>
-    <div>
-      <p class="sk-label">Команда LIREATE</p>
-      <h2><span class="sk-h2-accent">Скопировано</span> — не значит разрешено</h2>
-      <p>Размещение чужого фото на сайте, заимствование текста или макета без договора часто образует спор об авторском праве. Мы сопоставляем исходники, договоры с авторами и фиксацию использования, чтобы вы понимали риски и варианты действий.</p>
-      <p>Если вы правообладатель — готовим претензию и согласованные документы. Если получили требование — разбираем основания и готовим ответ.</p>
-      <p><strong>Габдрахманова Эльвира Дамировна</strong></p>
-      <p class="sk-muted">Руководитель отдела регистрации РИД</p>
-    </div>
+<?php include __DIR__ . '/blocks/ap-design-cases-reviews.inc.php'; ?>
+
+<section class="sk-quote sk-ap-team-section sk-reveal" id="komanda">
+  <div class="sk-wrap">
+<?php include __DIR__ . '/blocks/ap-design-team.inc.php'; ?>
   </div>
 </section>
 
@@ -347,6 +340,8 @@ $sk_quote_photo = $sk_hero_photo;
   </div>
 </section>
 
+<?php include __DIR__ . '/blocks/ap-design-media.inc.php'; ?>
+
 <section class="sk-faq sk-reveal" id="faq">
   <div class="sk-wrap sk-faq-grid">
     <div>
@@ -369,7 +364,10 @@ $sk_quote_photo = $sk_hero_photo;
 
 </main>
 
-<?php include __DIR__ . '/lireate-service-footer.inc.php'; ?>
+<?php
+// Подвал страницы: blocks/sk-footer.inc.php (замена lireate-service-footer.inc.php только для этого slug).
+include __DIR__ . '/blocks/sk-footer.inc.php';
+?>
 
 <aside class="lx-dock" aria-label="Быстрый контакт">
   <a href="#contact" class="lx-dock-lead" title="Получить консультацию" aria-label="Получить консультацию"></a>
@@ -381,6 +379,7 @@ $sk_quote_photo = $sk_hero_photo;
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-hero-panel.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-mascot.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/ap-design-page.js', $lx_service_asset_dir); ?>"></script>
+<script src="<?php echo lireate_service_asset_href('assets/ap-design-blocks.js', $lx_service_asset_dir); ?>"></script>
 <?php include __DIR__ . '/lireate-lead-scripts.inc.php'; ?>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-contact.js', $lx_service_asset_dir); ?>"></script>
 <?php include dirname(__DIR__) . '/_shared/lireate-metrika.inc.php'; ?>
