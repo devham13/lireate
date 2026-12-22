@@ -2,6 +2,54 @@
 """Quality gate for data/new-service-pages/content/*.json. Usage: quality.py [slug ...]"""
 import json,re,sys,os,collections
 R=os.path.join(os.getcwd(),'data/new-service-pages');C=os.path.join(R,'content')
+_GK_PATH=os.path.join(R,'gk-articles.json')
+_GK=json.load(open(_GK_PATH,encoding='utf-8')) if os.path.isfile(_GK_PATH) else {}
+_GK_ART=_GK.get('articles',{})
+_GK_TOC=_GK.get('part4_toc_hash','')
+_GK_FORBIDDEN=set(_GK.get('forbidden_consultant_law_ids',[]))
+_GK_ARTICLE_RE=re.compile(r'(?:ст\.?|статья)\s*\.?\s*(\d{3,4})\b',re.I)
+_GK_HASH_RE=re.compile(r'consultant\.ru/document/cons_doc_LAW_64629/([a-f0-9]{40})')
+_MD_FORBIDDEN=re.compile(r'\[.+?\]\(.+?\)|\*\*.+?\*\*|`[^`]+`')
+_GK1477='9489e6b560df698055655d14f93f770f826b9b8b'
+def _gk_article_from_label(label):
+    nums=_GK_ARTICLE_RE.findall(label or '')
+    return nums[0] if nums else None
+def _check_gk_url(label,url):
+    errs=[]
+    if not url or 'consultant.ru' not in url.lower():
+        return errs
+    for law in _GK_FORBIDDEN:
+        if 'LAW_%s'%law in url:
+            errs.append('запрещённый consultant LAW_%s'%law);return errs
+    m=_GK_HASH_RE.search(url)
+    if not m:
+        return errs
+    h=m.group(1); art=_gk_article_from_label(label)
+    if h==_GK_TOC and art:
+        errs.append('ссылка ГК ведёт на оглавление ч.4, а не ст. %s'%art)
+    if art and art in _GK_ART and h!=_GK_ART[art]:
+        errs.append('URL ГК не совпадает со ст. %s в подписи'%art)
+    if h==_GK1477 and art and art!='1477':
+        errs.append('хэш ст. 1477 подписан как ст. %s'%art)
+    return errs
+def _meta_no_markdown(d):
+    errs=[]
+    for k in ('title','description','h1'):
+        v=d.get(k,'')
+        if isinstance(v,str) and _MD_FORBIDDEN.search(v):
+            errs.append('markdown в поле %s'%k)
+    ans=d.get('answer') or {}
+    for k in ('question','text'):
+        v=ans.get(k,'')
+        if isinstance(v,str) and _MD_FORBIDDEN.search(v):
+            errs.append('markdown в answer.%s'%k)
+    for i,v in enumerate(d.get('hero_points') or []):
+        if isinstance(v,str) and _MD_FORBIDDEN.search(v):
+            errs.append('markdown в hero_points[%d]'%i)
+    for i,f in enumerate(d.get('faq') or []):
+        if _MD_FORBIDDEN.search(f.get('q','')):
+            errs.append('markdown в faq[%d].q'%i)
+    return errs
 plan=json.load(open(os.path.join(R,'plan.json'),encoding='utf-8'))
 plan=plan if isinstance(plan,list) else plan.get('pages',plan)
 ev={}
@@ -68,6 +116,21 @@ for s in (sys.argv[1:] or D):
             if re.search(r'консультантплюс', lab, re.I) and 'consultant.ru' not in url.lower():
                 e.append('подпись «КонсультантПлюс» не ведёт на consultant.ru: %s'%lab[:40])
                 break
+        else:
+            continue
+        break
+    e.extend(_meta_no_markdown(d))
+    for src in d.get('sources',[]):
+        u=src.get('url','')
+        for ge in _check_gk_url(src.get('title',''),u):
+            e.append(ge);break
+        else:
+            continue
+        break
+    for x in raw:
+        for m in re.finditer(r'\[([^\]]+)\]\(([^)]+)\)', x):
+            for ge in _check_gk_url(m.group(1),m.group(2)):
+                e.append(ge);break
         else:
             continue
         break
