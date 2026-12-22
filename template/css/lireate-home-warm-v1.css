@@ -17,6 +17,8 @@ body.lireate-home-light-v4.lireate-theme-light-v4 {
 
 html:has(body.lireate-home-light-v4.lireate-theme-light-v4) {
   background: var(--lhw-page);
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 body.lireate-home-light-v4.lireate-theme-light-v4 {
@@ -200,5 +202,6 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.l
 }
 
 body.lireate-home-light-v4.lireate-theme-light-v4 {
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }

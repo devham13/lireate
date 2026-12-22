@@ -20,6 +20,11 @@ class HomeWarmV1Tests(unittest.TestCase):
         self.assertIn("label.lx-consent", css)
         self.assertNotRegex(css, r"body\.lireate-home[^\n]*#leftSideBar")
         self.assertNotRegex(css, r"#topBar[^}]*display:\s*flex\s*!important")
+        self.assertNotRegex(
+            css,
+            r"body\.lireate-home-light-v4[^\{]*\{[^}]*overflow-x:\s*hidden",
+        )
+        self.assertIn("overflow-x:clip", css.replace(" ", "").lower())
         self.assertNotIn("lx-site-footer", css)
 
     def test_font_file_cyrillic_faces(self):

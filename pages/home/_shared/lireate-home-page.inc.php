@@ -21,7 +21,7 @@ $lh_hero_portrait = lireate_home_hero_expert_portrait();
 $lh_spam_guard = md5(date('m.Y'));
 $lh_mail_action = '/mail.php';
 $lh_preview = defined('LIREATE_HOME_PREVIEW') && LIREATE_HOME_PREVIEW;
-$lh_warm_v = '20261222-warmv1';
+$lh_warm_v = '20261222-warmv2';
 ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

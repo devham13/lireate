@@ -13,7 +13,10 @@ from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = Path("/opt/cursor/artifacts")
-HOME_WARM_CSS_VERSION = "20261222-warmv1"
+HOME_WARM_CSS_VERSION = "20261222-warmv2"
+STICKY_TOLERANCE_PX = 3.0
+STICKY_SCROLL_Y = (0, 900, 3000, 6000)
+VIEWPORT_WIDTHS_NO_HSCROLL = (360, 390, 768, 1024, 1440)
 
 FONT_CSS = REPO / "template/css/lireate-home-font-v1.css"
 WARM_CSS = REPO / "template/css/lireate-home-warm-v1.css"
@@ -40,6 +43,38 @@ async () => {
   await wait(600);
   window.dispatchEvent(new Event('scroll'));
   await wait(300);
+}
+"""
+
+STICKY_MEASURE_JS = """
+async ([scrollY, selector]) => {
+  window.scrollTo(0, scrollY);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const el = document.querySelector(selector);
+  if (!el) {
+    return { scrollY: window.scrollY, missing: selector };
+  }
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const b = getComputedStyle(document.body);
+  return {
+    scrollY: window.scrollY,
+    top: Math.round(r.top * 1000) / 1000,
+    position: cs.position,
+    bodyOverflowX: b.overflowX,
+    bodyOverflowY: b.overflowY,
+  };
+}
+"""
+
+HSCROLL_CHECK_JS = """
+() => {
+  const sw = Math.max(
+    document.documentElement.scrollWidth,
+    document.body.scrollWidth
+  );
+  const cw = document.documentElement.clientWidth;
+  return { scrollWidth: sw, clientWidth: cw, ok: sw <= cw + 1 };
 }
 """
 
@@ -98,20 +133,89 @@ def _prep_page(page):
     page.wait_for_timeout(350)
 
 
-def _viewport_slices(page, prefix: str, width: int, height: int, max_shots: int = 24):
-    _prep_page(page)
-    total = page.evaluate(
-        "Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"
+def _new_home_page(browser, live: str, width: int, height: int, warm: bool):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.route("**/*", _block_forms)
+    page.goto(live + "/", wait_until="domcontentloaded", timeout=120000)
+    page.wait_for_timeout(2000)
+    if warm:
+        _inject_overlay_css(page, live)
+        page.wait_for_timeout(900)
+    return page
+
+
+def _measure_sticky(page, scroll_y: int, selector: str) -> dict:
+    return page.evaluate(STICKY_MEASURE_JS, [scroll_y, selector])
+
+
+def _sticky_suite(browser, live: str, sticky_report: dict) -> list[str]:
+    errors = []
+    suites = (
+        ("lh4Subnav", 1440, 900, "#lh4Subnav"),
+        ("ln3AnchorBar", 390, 844, "#ln3AnchorBar"),
     )
-    stride = max(340, int(height * 0.82))
-    y = 0
-    idx = 1
-    while y < total and idx <= max_shots:
-        page.evaluate("y => window.scrollTo(0, y)", y)
-        page.wait_for_timeout(220)
-        page.screenshot(path=str(OUT / f"{prefix}-{idx:02d}.png"), full_page=False)
-        y += stride
-        idx += 1
+    measurements = sticky_report.setdefault("measurements", {})
+
+    for key, width, height, selector in suites:
+        live_by_y = {}
+        warm_by_y = {}
+        for warm_flag, bucket in ((False, live_by_y), (True, warm_by_y)):
+            page = _new_home_page(browser, live, width, height, warm=warm_flag)
+            for sy in STICKY_SCROLL_Y:
+                m = _measure_sticky(page, sy, selector)
+                bucket[str(sy)] = m
+                if m.get("missing"):
+                    errors.append("{0} @ {1}px warm={2} missing {3}".format(
+                        key, width, warm_flag, selector
+                    ))
+            page.close()
+
+        row = {}
+        for sy in STICKY_SCROLL_Y:
+            sk = str(sy)
+            lv = live_by_y[sk]
+            wm = warm_by_y[sk]
+            delta = None
+            if "top" in lv and "top" in wm:
+                delta = abs(lv["top"] - wm["top"])
+            row[sk] = {"live": lv, "warm": wm, "deltaTop": delta}
+            if delta is not None and delta > STICKY_TOLERANCE_PX:
+                errors.append(
+                    "sticky mismatch {0} scrollY={1}: live.top={2} warm.top={3} delta={4}".format(
+                        key, sy, lv["top"], wm["top"], delta
+                    )
+                )
+            if sy == 900 and "top" in wm and wm["top"] < -50:
+                errors.append(
+                    "warm sticky broken {0} scrollY=900 top={1}".format(key, wm["top"])
+                )
+        measurements[key] = row
+
+    sticky_report["tolerancePx"] = STICKY_TOLERANCE_PX
+    sticky_report["scrollY"] = list(STICKY_SCROLL_Y)
+    sticky_report["pass"] = len(errors) == 0
+    sticky_report["errors"] = errors
+    return errors
+
+
+def _horizontal_overflow_suite(browser, live: str, sticky_report: dict) -> list[str]:
+    errors = []
+    hscroll = {}
+    page = _new_home_page(browser, live, 1440, 900, warm=True)
+    for w in VIEWPORT_WIDTHS_NO_HSCROLL:
+        page.set_viewport_size({"width": w, "height": 844 if w < 768 else 900})
+        page.wait_for_timeout(400)
+        check = page.evaluate(HSCROLL_CHECK_JS)
+        hscroll[str(w)] = check
+        if not check.get("ok"):
+            errors.append(
+                "horizontal overflow @ {0}px: scrollWidth={1} clientWidth={2}".format(
+                    w, check.get("scrollWidth"), check.get("clientWidth")
+                )
+            )
+    page.close()
+    sticky_report["horizontalOverflow"] = hscroll
+    return errors
 
 
 def _open_sidebar_menu(page):
@@ -133,48 +237,62 @@ def _open_sidebar_menu(page):
     return page.evaluate("document.body.classList.contains('lsv7-open')")
 
 
-def capture(browser, report: dict):
+def capture_warm6(browser, report: dict):
     live = _live_url()
     if not live:
         raise SystemExit("Set LIREATE_PUBLIC_SITE_URL or PUBLIC_SITE_HOST for capture")
     report["liveUrl"] = live + "/"
     report["warmVersion"] = HOME_WARM_CSS_VERSION
 
-    for warm, live_tag, warm_tag in (
-        (False, "live5", None),
-        (True, None, "home-warm5"),
-    ):
-        for name, width, height in (("1440", 1440, 900), ("390", 390, 844)):
-            page = browser.new_page(viewport={"width": width, "height": height})
-            page.route("**/*", _block_forms)
-            page.goto(live + "/", wait_until="domcontentloaded", timeout=120000)
-            page.wait_for_timeout(2000)
-            if warm:
-                _inject_overlay_css(page, live)
-                page.wait_for_timeout(900)
-                if name == "1440":
-                    report["fontsWarm"] = page.evaluate(FONT_AUDIT_JS)
-            elif name == "1440":
-                report["fontsLive"] = page.evaluate(FONT_AUDIT_JS)
+    sticky_report = {
+        "liveUrl": live + "/",
+        "warmVersion": HOME_WARM_CSS_VERSION,
+    }
+    all_errors = []
+    all_errors.extend(_sticky_suite(browser, live, sticky_report))
+    all_errors.extend(_horizontal_overflow_suite(browser, live, sticky_report))
 
-            _prep_page(page)
-            tag = warm_tag if warm else live_tag
-            page.screenshot(path=str(OUT / f"{tag}-top-{name}.png"), full_page=False)
-            _prep_page(page)
-            page.screenshot(path=str(OUT / f"{tag}-full-{name}.png"), full_page=True)
-            _viewport_slices(page, f"{tag}-{name}", width, height)
-            page.close()
+    sticky_path = OUT / "home-warm6-sticky.json"
+    sticky_path.write_text(
+        json.dumps(sticky_report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    report["sticky"] = sticky_report
+    report["stickyPath"] = str(sticky_path)
 
-    menu = browser.new_page(viewport={"width": 390, "height": 844})
-    menu.route("**/*", _block_forms)
-    menu.goto(live + "/", wait_until="domcontentloaded", timeout=120000)
-    menu.wait_for_timeout(2000)
-    _inject_overlay_css(menu, live)
-    menu.wait_for_timeout(900)
+    for name, width, height in (("1440", 1440, 900), ("390", 390, 844)):
+        page_live = _new_home_page(browser, live, width, height, warm=False)
+        page_warm = _new_home_page(browser, live, width, height, warm=True)
+        if name == "1440":
+            report["fontsLive"] = page_live.evaluate(FONT_AUDIT_JS)
+            report["fontsWarm"] = page_warm.evaluate(FONT_AUDIT_JS)
+
+        _prep_page(page_warm)
+        page_warm.screenshot(path=str(OUT / f"home-warm6-top-{name}.png"), full_page=False)
+
+        page_warm.evaluate("window.scrollTo(0, 0)")
+        page_warm.wait_for_timeout(200)
+        page_warm.evaluate("window.scrollTo(0, 900)")
+        page_warm.wait_for_timeout(450)
+        page_warm.screenshot(
+            path=str(OUT / f"home-warm6-scroll900-{name}.png"), full_page=False
+        )
+
+        _prep_page(page_warm)
+        page_warm.screenshot(path=str(OUT / f"home-warm6-full-{name}.png"), full_page=True)
+
+        page_live.close()
+        page_warm.close()
+
+    menu = _new_home_page(browser, live, 390, 844, warm=True)
     opened = _open_sidebar_menu(menu)
     report["menuOpen"] = opened
-    menu.screenshot(path=str(OUT / f"home-warm5-menu-open-390.png"), full_page=False)
+    menu.screenshot(path=str(OUT / f"home-warm6-menu-open-390.png"), full_page=False)
     menu.close()
+
+    if all_errors:
+        report["stickyErrors"] = all_errors
+    report["stickyPass"] = len(all_errors) == 0
+    return all_errors
 
 
 def main():
@@ -182,12 +300,15 @@ def main():
     report = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--no-sandbox"])
-        capture(browser, report)
+        errors = capture_warm6(browser, report)
         browser.close()
-    report_path = OUT / "home-warm5-capture-report.json"
+
+    report_path = OUT / "home-warm6-capture-report.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("saved to", OUT)
     print("report", report_path)
+    print("sticky", OUT / "home-warm6-sticky.json")
+
     fonts = report.get("fontsWarm") or {}
     for key in ("eyebrow", "expertRole", "p", "h1"):
         ff = (fonts.get(key) or {}).get("fontFamily", "")
@@ -196,6 +317,11 @@ def main():
             sys.exit(1)
     if not report.get("menuOpen"):
         print("WARN: sidebar menu did not open for screenshot", file=sys.stderr)
+        sys.exit(1)
+    if errors:
+        print("FAIL sticky/overflow:", file=sys.stderr)
+        for e in errors:
+            print(" ", e, file=sys.stderr)
         sys.exit(1)
 
 

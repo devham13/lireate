@@ -46,6 +46,7 @@
 - `label.lx-consent`: одна строка рядом с чекбоксом (flex row), не столбик по словам.
 - Mobile `#topBar`: логотип, бургер и телефон **контрастны** на `#F8F6F2`.
 - `#floatingBlock` не перекрывает hero-текст и CTA (сдвиг/отступы в warm-v1).
+- **Не задавать `overflow: hidden` / `overflow-x: hidden` на `html` или `body`.** Это ломает `position: sticky` у `#lh4Subnav` и `#ln3AnchorBar`. Для защиты от горизонтальной прокрутки — только `overflow-x: clip` (и при необходимости `overflow-y: visible`, как на live).
 
 ---
 
