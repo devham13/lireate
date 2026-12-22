@@ -39,15 +39,16 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn("#leftSideBar", home_css)
         self.assertIn("min-height: 100vh", cms_css)
 
-    def test_tablet_header_breakpoint_hides_subnav_through_1150(self):
-        """992–1150px: #topBar visible — lh4-subnav must stay hidden (no double header)."""
+    def test_mobile_subnav_shows_single_menu_through_1150(self):
+        """≤1150px: lh4-subnav visible with .lh4-home-header-menu; без FAB/«Разделы»."""
         css = HOME_CSS.read_text(encoding="utf-8")
-        self.assertIn(".lh4-subnav", css)
         block_start = css.find("@media (max-width: 1150px)")
         self.assertGreater(block_start, 0)
-        block = css[block_start : block_start + 400]
+        block = css[block_start : block_start + 2200]
         self.assertIn(".lh4-subnav", block)
-        self.assertIn("display: none", block)
+        self.assertIn("display: block !important", block)
+        self.assertIn(".lh4-home-header-menu", block)
+        self.assertIn("lsv7-mobile-toggle", block)
         stale = css.find("@media (max-width: 991px)")
         if stale >= 0:
             stale_block = css[stale : stale + 400]

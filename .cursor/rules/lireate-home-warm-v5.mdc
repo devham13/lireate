@@ -1,0 +1,20 @@
+---
+description: Главная LIREATE — Warm V5 (одобрено Юрием 22.12.2026)
+globs:
+  - template/css/lireate-home-light-v4.css
+  - template/css/lireate-home-font-v1.css
+  - template/js/lireate-home-light-v4.js
+  - pages/home/_shared/**
+  - template/page/home/**
+---
+
+# Warm V5 — только главная (`body.lireate-home-light-v4`)
+
+Одобрено Юрием 22.12.2026 по образцу ds3. Не переносить на услуги/блог без отдельного согласования.
+
+- Фон `#F8F6F2`, секции чередуют `#F0ECE4`, карточки `#FFFFFF`, без hero-градиента и голубых radial на услугах.
+- Шрифты: Manrope (текст) + Inter Tight (заголовки), локальные woff2, `lireate-home-font-v1.css`.
+- Ссылки в тексте `#0F4DB8`; `#3A86FF` — focus/декор.
+- ≤1150px: одна кнопка `.lh4-home-header-menu` в `lh4-subnav`, без FAB и «Разделы».
+- Контент, SEO, schema, форма `/mail.php`, аналитика — не ломать. PHP 5.6.
+- Детали: `docs/design/lireate-design-rules.md`.

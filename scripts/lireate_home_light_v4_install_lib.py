@@ -142,7 +142,10 @@ def copy_plan(office_repo):
                 pairs.append((path, SHARED_DOCROOT_REL / path.name))
     for rel in (
         Path("template/css/lireate-home-light-v4.css"),
+        Path("template/css/lireate-home-font-v1.css"),
         Path("template/js/lireate-home-light-v4.js"),
+        Path("template/fonts/inter-tight/inter-tight-cyrillic.woff2"),
+        Path("template/fonts/inter-tight/inter-tight-latin.woff2"),
         Path("template/images/home/gabdrakhmanova-elvira-2026-11.jpg"),
         Path("template/images/home/gabdrakhmanova-elvira-2026-11.webp"),
         Path("pages/services/_shared/lireate-lead-consent-fields.inc.php"),
@@ -175,6 +178,7 @@ def _head_snippet():
         "imagesrcset=\"/template/images/home/gabdrakhmanova-elvira-2026-11.webp type('image/webp'), "
         "/template/images/home/gabdrakhmanova-elvira-2026-11.jpg type('image/jpeg')\" "
         "imagesizes=\"(min-width:861px) 42vw, 92vw\" fetchpriority=\"high\">\n"
+        "<link rel=\"stylesheet\" href=\"/template/css/lireate-home-font-v1.css?v=%s\">\n"
         "<link rel=\"stylesheet\" href=\"/template/css/lireate-home-light-v4.css?v=%s\"><!-- %s -->\n"
         "<link rel=\"stylesheet\" href=\"/template/css/lireate-light-v4.css?v=%s\">\n"
         "<link rel=\"stylesheet\" href=\"/template/page/news/lireate-blog-footer.css?v=%s\">\n"
@@ -183,7 +187,7 @@ def _head_snippet():
         "<script src=\"/template/js/lireate-home-light-v4.js?v=%s\" defer></script>\n"
         "<script src=\"/template/js/lireate-light-v4.js?v=%s\" defer></script>\n"
         "<?php } ?>\n"
-    ) % (HOME_CSS_VERSION, HEAD_MARKER, version, version, version, version, version, version)
+    ) % (HOME_CSS_VERSION, HOME_CSS_VERSION, HEAD_MARKER, version, version, version, version, version, version)
 
 
 def patch_head_assets(text):

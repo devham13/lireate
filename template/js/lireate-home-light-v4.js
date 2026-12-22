@@ -6,8 +6,9 @@
     return;
   }
   body.classList.remove("lireate-cms-page-dark", "lireate-home-dark");
-  body.style.backgroundColor = "#ffffff";
+  body.style.backgroundColor = "#f8f6f2";
   body.style.color = "#1f212c";
+  document.documentElement.style.backgroundColor = "#f8f6f2";
   var footerCss = document.querySelector('link[href*="lireate-blog-footer.css"]');
   if (footerCss && !document.querySelector('link[href*="lireate-blog-footer-light-v4.css"]')) {
     var ver = "20261126r20";
@@ -451,4 +452,64 @@
     }
     setStep(0);
   }
+
+  var mobileMenuMq = "(max-width: 1150px)";
+
+  function setHomeMenuOpen(open) {
+    document.body.classList.toggle("lsv7-open", open);
+    var btn = document.querySelector(".lh4-home-header-menu");
+    if (btn) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "✕ Закрыть" : "☰ Меню";
+    }
+    var veil = document.querySelector(".lsv7-veil");
+    if (veil) {
+      veil.hidden = !open;
+    }
+  }
+
+  function wireHomeHeaderMenu() {
+    var subnav = scope.querySelector(".lh4-subnav-in");
+    if (!subnav || subnav.querySelector(".lh4-home-header-menu")) {
+      return;
+    }
+    var menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "lh4-home-header-menu";
+    menuBtn.setAttribute("aria-controls", "leftSideBar");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰ Меню";
+    subnav.insertBefore(menuBtn, subnav.firstChild);
+    menuBtn.addEventListener("click", function () {
+      setHomeMenuOpen(!document.body.classList.contains("lsv7-open"));
+    });
+    if (window.matchMedia && window.matchMedia(mobileMenuMq).addListener) {
+      window.matchMedia(mobileMenuMq).addListener(function () {
+        if (!window.matchMedia(mobileMenuMq).matches) {
+          setHomeMenuOpen(false);
+        }
+      });
+    } else if (window.matchMedia) {
+      window.matchMedia(mobileMenuMq).addEventListener("change", function () {
+        if (!window.matchMedia(mobileMenuMq).matches) {
+          setHomeMenuOpen(false);
+        }
+      });
+    }
+    var sidebar = document.getElementById("leftSideBar");
+    if (sidebar) {
+      sidebar.addEventListener("click", function (ev) {
+        if (ev.target.closest("a") && window.matchMedia(mobileMenuMq).matches) {
+          setHomeMenuOpen(false);
+        }
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        setHomeMenuOpen(false);
+      }
+    });
+  }
+
+  wireHomeHeaderMenu();
 })();

@@ -1,11 +1,16 @@
 /* LIREATE Light V4 home CMS — scoped from design-proposals/lireate-light-v4/home */
+/* pragma: allowlist secret */
 body.lireate-home-light-v4.lireate-theme-light-v4{
-  --lh4-bg:#ffffff;--lh4-ink:#1f212c;--lh4-ink-2:#292d40;--lh4-blue:#3a86ff;--lh4-blue-soft:#eef5ff;
-  --lh4-blue-softer:#f7fbff;--lh4-line:#e1e8f3;--lh4-muted:#52637b;--lh4-max:1280px;--lh4-radius:24px;
-  --lh4-shadow:0 18px 60px rgba(31,33,44,.09);--lh4-brand-red:#e32020;--lh4-brand-red-hover:#c71313;
+  --lh4-bg:#f8f6f2;--lh4-ink:#1f212c;--lh4-ink-2:#292d40;--lh4-blue:#0f4db8;--lh4-blue-soft:#eef4fa;
+  --lh4-blue-softer:#f4f8fc;--lh4-line:#d8e2ee;--lh4-muted:#4a5c72;--lh4-max:1280px;--lh4-radius:24px;
+  --lh4-shadow:0 12px 32px rgba(31,33,44,.06);--lh4-brand-red:#e32020;--lh4-brand-red-hover:#c71313;
   --lh4-blue-brand:#3a86ff;--lh4-ease:cubic-bezier(.21,.7,.2,1);--lh4-motion-ease:cubic-bezier(.21,.78,.19,1);
-  --process-blue:#f3f8ff;--process-border:#dce8f7;--process-ink:#1f212c;--process-red:#e32020;
-  background:#fff;color:var(--lh4-ink);font:400 16px/1.65 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  --process-blue:#eef4fa;--process-border:#d8e2ee;--process-ink:#1f212c;--process-red:#e32020;
+  --lh4-page-alt:rgb(240,236,228);
+  background:#f8f6f2;color:var(--lh4-ink);font:400 16px/1.65 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+}
+html:has(body.lireate-home-light-v4.lireate-theme-light-v4){
+  background:#f8f6f2;
 }
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root{
   --bg:var(--lh4-bg);--ink:var(--lh4-ink);--ink-2:var(--lh4-ink-2);--blue:var(--lh4-blue);--blue-soft:var(--lh4-blue-soft);
@@ -16,14 +21,14 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root{
   box-sizing:border-box;width:100%;
 }
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root, body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root *, body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root *::before, body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root *::after{box-sizing:border-box}
-body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root{--bg:#ffffff;
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root{--bg:#f8f6f2; /* pragma: allowlist secret */
   --ink:#1f212c;
   --ink-2:#292d40;
-  --blue:#3a86ff;
-  --blue-soft:#eef5ff;
-  --blue-softer:#f7fbff;
-  --line:#e1e8f3;
-  --muted:#52637b;
+  --blue:#0f4db8;
+  --blue-soft:#eef4fa;
+  --blue-softer:#f4f8fc;
+  --line:#d8e2ee;
+  --muted:#4a5c72;
   --max:1280px;
 }
 body.lireate-home-light-v4.lireate-public-cms-chrome.lireate-theme-light-v4 .lh4-root .lh4-subnav>.wrap.lh4-subnav-in{
@@ -255,7 +260,7 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .stat:after{content:
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .stat:hover:after{width:100%}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .stat strong{color:var(--ink)}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .stat .checkmark{color:var(--brand-red)}
-body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .motion-strip{border-block:1px solid var(--line);overflow:hidden;background:#fff;white-space:nowrap;padding:14px 0}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .motion-strip{border-block:1px solid var(--line);overflow:hidden;background:var(--lh4-page-alt);white-space:nowrap;padding:14px 0} /* pragma: allowlist secret */
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .motion-strip-inner{display:flex;gap:40px;width:max-content;align-items:center;animation:motion-strip 38s linear infinite;color:#425572;font-size:11px;font-weight:800;letter-spacing:.22em}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .motion-strip-inner i{font-style:normal;color:var(--brand-red)}
 @keyframes motion-strip{to{transform:translateX(-50%)}}
@@ -407,7 +412,7 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .expert-mini{bottom:
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-seo-h1 .lh4-brand-red{color:var(--brand-red)}
 /* Light V4 service backgrounds — visible original symbols, not raster images. */
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root #services .service-card{position:relative;overflow:hidden;isolation:isolate;
- background:radial-gradient(ellipse at 98% 8%,#f1f7ff 0%,#fff 58%);border-color:#dce8f7;
+ background:#fff;border-color:#dce8f7;
  transition:transform .38s cubic-bezier(.21,.7,.2,1),border-color .38s,box-shadow .38s;}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root #services .service-card > *{position:relative;z-index:1}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root #services .service-card::before{position:absolute;right:12px;top:20px;font:800 116px/1 Georgia,serif;
@@ -572,8 +577,8 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-subnav {
   position: sticky;
   top: 0;
   z-index: 35;
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid #e3edf7;
+  background: rgba(248, 246, 242, 0.97);
+  border-bottom: 1px solid #d8e2ee;
   backdrop-filter: blur(10px);
   max-height: none;
 }
@@ -613,11 +618,42 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-subnav-cta {
   padding: 8px 14px;
   white-space: nowrap;
 }
-/* ≤1150px: CMS #topBar (бургер-шапка) — без дубля lh4-subnav (см. lu-viewport / #leftSideBar @1150px) */
+/* ≤1150px: одна кнопка «Меню» в lh4-subnav (одобрено Warm V5 22.12.2026) */
 @media (max-width: 1150px) {
-  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .lh4-subnav {
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-subnav {
+    display: block !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-subnav-links {
     display: none !important;
   }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-subnav-cta {
+    display: none !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-home-header-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid #d8e2ee;
+    border-radius: 12px;
+    background: #fff;
+    color: #1f212c;
+    font: 700 13px/1.3 Manrope, Arial, sans-serif;
+    cursor: pointer;
+    margin-right: auto;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .ln3-anchor-mobile-bar,
+  body.lireate-home-light-v4.lireate-theme-light-v4 .anchor-mobile.ln3-anchor-mobile,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lsv7-mobile-toggle {
+    display: none !important;
+  }
+}
+@media (min-width: 1151px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-home-header-menu {
+    display: none !important;
+  }
+}
 }
 @media (max-width: 480px) {
   body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root .cta-box {
@@ -655,6 +691,12 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root #lh4-lead-form label
   body.lireate-home-light-v4.lireate-theme-light-v4 #topBar {
     display: none !important;
   }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .ln3-anchor-mobile-bar,
+  body.lireate-home-light-v4.lireate-theme-light-v4 .anchor-mobile.ln3-anchor-mobile,
+  body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .lsv7-mobile-toggle {
+    display: none !important;
+  }
+
   body.lireate-home-light-v4.lireate-theme-light-v4 .content,
   body.lireate-home-light-v4.lireate-theme-light-v4 .container.content {
     padding-top: 0 !important;
@@ -1063,5 +1105,62 @@ body.lireate-home-light-v4.lireate-theme-light-v4.lsv7-managed .container.conten
     max-width: min(var(--max, 1280px), 100%);
     margin-inline: auto;
     box-sizing: border-box;
+  }
+}
+/* Warm V5 — одобрено Юрием 22.12.2026 (только главная) */
+body.lireate-home-light-v4.lireate-theme-light-v4 .wrapper,
+body.lireate-home-light-v4.lireate-theme-light-v4 .container.content,
+body.lireate-home-light-v4.lireate-theme-light-v4 .page_container,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lireate-public-cms-content {
+  background-color: #f8f6f2 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .hero {
+  background: #f8f6f2 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .hero::before {
+  display: none !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section:nth-of-type(odd) {
+  background: #f8f6f2 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section:nth-of-type(even) {
+  background: rgb(240,236,228) !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section .wrap,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section .section-head,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section .service-grid,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section .wide-grid,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section .why-grid,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] main > section.section .case-grid {
+  background: transparent !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .cta {
+  background: #f8f6f2;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .hero h1,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .section-head h2,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .wide-title,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-seo-h1 {
+  letter-spacing: 0 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .btn.primary {
+  background: var(--lh4-brand-red, #e32020);
+  border-color: var(--lh4-brand-red, #e32020);
+  color: #fff;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .btn.primary:hover {
+  background: var(--lh4-brand-red-hover, #c71313);
+  border-color: var(--lh4-brand-red-hover, #c71313);
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 {
+  overflow-x: hidden;
+}
+@media (max-width: 1150px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-subnav-in {
+    flex-wrap: wrap;
+    min-height: 52px;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-[REDACTED] .lh4-subnav-right {
+    margin-left: auto;
   }
 }

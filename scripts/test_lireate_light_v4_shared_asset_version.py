@@ -95,6 +95,9 @@ class LightV4SharedAssetVersionTests(unittest.TestCase):
 
         snippet = home_lib._head_snippet()
         self.assertIn(
+            "/template/css/lireate-home-font-v1.css?v={0}".format(ver.HOME_CSS_VERSION), snippet
+        )
+        self.assertIn(
             "/template/css/lireate-home-light-v4.css?v={0}".format(ver.HOME_CSS_VERSION), snippet
         )
         self.assertNotIn(
