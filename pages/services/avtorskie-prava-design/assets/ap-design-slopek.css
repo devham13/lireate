@@ -1538,14 +1538,14 @@ body.sk-page.lireate-svc-body {
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1.35;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .sk-ap-team-role {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--sk-muted);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .sk-ap-media-grid {
@@ -1606,7 +1606,7 @@ body.sk-page.lireate-svc-body {
   line-height: 1.25;
   font-weight: 500;
   color: #1f212c;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   hyphens: auto;
 }
 
@@ -1635,6 +1635,6 @@ body.sk-page.lireate-svc-body {
     font-size: 0.82rem;
   }
   .sk-ap-team-role {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 }

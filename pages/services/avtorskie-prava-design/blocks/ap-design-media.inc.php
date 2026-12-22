@@ -21,7 +21,7 @@ if (!isset($ap_sk_media_outlets) || !isset($lx_service_asset_dir)) {
       <li>
         <a class="sk-ap-media-tile" href="<?php echo htmlspecialchars($outlet['url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($aria, ENT_QUOTES, 'UTF-8'); ?>">
           <span class="sk-ap-media-logo" aria-hidden="true">
-            <img src="<?php echo htmlspecialchars($logo_href, ENT_QUOTES, 'UTF-8'); ?>" alt="" width="160" height="48" loading="lazy" decoding="async">
+            <img src="<?php echo $logo_href; ?>" alt="" width="160" height="48" loading="lazy" decoding="async">
           </span>
           <span class="sk-ap-media-name"><?php echo htmlspecialchars($tile_label, ENT_QUOTES, 'UTF-8'); ?></span>
         </a>

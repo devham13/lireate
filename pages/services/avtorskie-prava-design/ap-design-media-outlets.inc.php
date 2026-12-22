@@ -56,7 +56,7 @@ $ap_sk_media_outlets = array(
     'tile_label' => 'Tproger',
     'url' => 'https://tproger.ru/author/1143813',
     'logo' => 'assets/ap-media-logos/tproger.png',
-    'logo_source' => 'https://tproger.ru/logo/logo2x.png (регулярная версия из материалов ap10)',
+    'logo_source' => 'https://tproger.ru/apple-touch-icon.png',
   ),
   array(
     'name' => 'TenChat',
@@ -114,7 +114,7 @@ $ap_sk_media_outlets = array(
     'tile_label' => 'Лайкни',
     'url' => 'https://www.likeni.ru/analytics/upominanie-chuzhogo-brenda-v-reklame-i-smm-zakonnye-formaty-i-riski/',
     'logo' => 'assets/ap-media-logos/likeni-heart.png',
-    'logo_source' => 'https://www.likeni.ru/assets/img/logo-mini.png',
+    'logo_source' => 'https://www.google.com/s2/favicons?domain=likeni.ru&sz=128',
   ),
   array(
     'name' => 'Сетка (Setka.ru от hh.ru)',
