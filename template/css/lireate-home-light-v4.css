@@ -652,6 +652,9 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-root #lh4-lead-form label
     visibility: hidden !important;
     pointer-events: none !important;
   }
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar {
+    display: none !important;
+  }
   body.lireate-home-light-v4.lireate-theme-light-v4 .content,
   body.lireate-home-light-v4.lireate-theme-light-v4 .container.content {
     padding-top: 0 !important;
