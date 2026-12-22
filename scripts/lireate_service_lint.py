@@ -388,12 +388,19 @@ def lint_slug(slug):
         errors.append("missing canonical link")
 
     social_via_inc = "lireate_service_echo_social_meta" in raw
+    uses_og_resolver = "lireate_service_resolve_og_urls" in raw
     if social_via_inc:
-        if not _php_assign(raw, "og_description"):
+        if not uses_og_resolver and not _php_assign(raw, "og_description"):
             errors.append("missing $og_description for lireate_service_echo_social_meta")
-        if not _php_assign(raw, "og_image") and not re.search(r"\$og_image\s*=", raw):
+        if not uses_og_resolver and not _php_assign(raw, "og_image") and not re.search(
+            r"\$og_image\s*=", raw
+        ):
             errors.append("missing $og_image for lireate_service_echo_social_meta")
-        if not _php_assign(raw, "og_image_alt"):
+        if (
+            not uses_og_resolver
+            and not _php_assign(raw, "og_image_alt")
+            and not re.search(r"\$og_image_alt\s*=", raw)
+        ):
             errors.append("missing $og_image_alt for lireate_service_echo_social_meta")
     else:
         for prop in ("og:title", "og:description", "og:url", "og:type"):

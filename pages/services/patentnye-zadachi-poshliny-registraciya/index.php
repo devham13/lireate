@@ -6,6 +6,14 @@ $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
 $seo_title = 'Калькулятор пошлин регистрации ТЗ — LIREATE';
 $seo_description = 'Калькулятор пошлин Роспатента за регистрацию ТЗ: режим по числу классов или перечню МКТУ. Пункты 2.1, 2.4, 2.11 и бумажное свидетельство. LIREATE.';
+$og_type = 'website';
+
+$og_description = isset($og_description) ? $og_description : $seo_description;
+require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
+require_once dirname(__DIR__) . '/_shared/lireate-service-og-resolve.inc.php';
+$_lireate_og = lireate_service_resolve_og_urls($path, $site_url, $seo_title);
+$og_image = $_lireate_og['image'];
+$og_image_alt = $_lireate_og['image_alt'];
 $lireate_telegram = 'https://t.me/lireate_patent';
 require_once dirname(__DIR__) . '/_shared/lireate-service-messenger-include.inc.php';
 require_once dirname(__DIR__) . '/_shared/lireate-service-assets.php';
@@ -33,6 +41,7 @@ $schema_graph = array(
   <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
   <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="canonical" href="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
+<?php lireate_service_echo_social_meta($seo_title, $og_description, $canonical, $og_image, $og_image_alt, $og_type); ?>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-patent-tools.css', $lx_service_asset_dir); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -56,13 +56,30 @@ def _wrap(draw, text: str, font, max_w: int) -> list[str]:
     lines: list[str] = []
     cur: list[str] = []
     for word in words:
-        trial = " ".join(cur + [word])
-        if draw.textlength(trial, font=font) <= max_w:
-            cur.append(word)
-        else:
-            if cur:
-                lines.append(" ".join(cur))
-            cur = [word]
+        chunks = [word]
+        if draw.textlength(word, font=font) > max_w:
+            chunks = []
+            buf = ""
+            for ch in word:
+                if draw.textlength(buf + ch, font=font) <= max_w:
+                    buf += ch
+                else:
+                    if buf:
+                        chunks.append(buf)
+                    buf = ch
+            if buf:
+                chunks.append(buf)
+        for piece in chunks:
+            trial = " ".join(cur + [piece]) if cur else piece
+            if draw.textlength(trial, font=font) <= max_w:
+                if cur:
+                    cur.append(piece)
+                else:
+                    cur = [piece]
+            else:
+                if cur:
+                    lines.append(" ".join(cur))
+                cur = [piece]
     if cur:
         lines.append(" ".join(cur))
     return lines[:4]
@@ -82,29 +99,45 @@ def _paste_cover(canvas: Image.Image, photo: Image.Image) -> None:
     canvas.paste(crop, (PHOTO_X, 0))
 
 
-def compose(photo: Path, title: str, subtitle: str, out: Path, quality: int = 88) -> None:
+def _draw_text_column(draw, title: str, subtitle: str, col_w: int = TEXT_COL_W, inner_w: int = TEXT_INNER_W) -> None:
+    title_font, logo_font, sub_font, site_font = _fonts()
+    draw.rectangle((0, 0, col_w, H), fill=SOFT)
+    draw.rectangle((0, 0, 6, H), fill=RED)
+    _logo(draw, PAD_LEFT, 44, logo_font)
+    draw.line((PAD_LEFT, 92, PAD_LEFT + 168, 92), fill=RED, width=3)
+    y = 118
+    for line in _wrap(draw, title, title_font, inner_w):
+        draw.text((PAD_LEFT, y), line, font=title_font, fill=INK)
+        y += 46
+    y += 10
+    for line in _wrap(draw, subtitle, sub_font, inner_w):
+        draw.text((PAD_LEFT, y), line, font=sub_font, fill=MUTED)
+        y += 26
+    draw.text((PAD_LEFT, H - 36), DOMAIN_BADGE, font=site_font, fill=GRAY_SITE)
+
+
+def compose_text_only(title: str, subtitle: str, out: Path, quality: int = 88) -> None:
+    canvas = Image.new("RGB", (W, H), WHITE)
+    draw = ImageDraw.Draw(canvas)
+    _draw_text_column(draw, title, subtitle, col_w=W, inner_w=W - PAD_LEFT - GAP_PHOTO)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    q = quality
+    while q >= 72:
+        canvas.save(out, "JPEG", quality=q, optimize=True, progressive=True)
+        if out.stat().st_size <= 300 * 1024:
+            break
+        q -= 4
+    print(f"{out}: {out.stat().st_size // 1024} KB q={q} (text-only)")
+
+
+def compose(photo: Path | None, title: str, subtitle: str, out: Path, quality: int = 88) -> None:
+    if photo is None or not photo.is_file():
+        compose_text_only(title, subtitle, out, quality=quality)
+        return
     title_font, logo_font, sub_font, site_font = _fonts()
     canvas = Image.new("RGB", (W, H), WHITE)
     draw = ImageDraw.Draw(canvas)
-
-    draw.rectangle((0, 0, TEXT_COL_W, H), fill=SOFT)
-    draw.rectangle((0, 0, 6, H), fill=RED)
-
-    _logo(draw, PAD_LEFT, 44, logo_font)
-    draw.line((PAD_LEFT, 92, PAD_LEFT + 168, 92), fill=RED, width=3)
-
-    y = 118
-    title_lines = _wrap(draw, title, title_font, TEXT_INNER_W)
-    for line in title_lines:
-        draw.text((PAD_LEFT, y), line, font=title_font, fill=INK)
-        y += 46
-
-    y += 10
-    for line in _wrap(draw, subtitle, sub_font, TEXT_INNER_W):
-        draw.text((PAD_LEFT, y), line, font=sub_font, fill=MUTED)
-        y += 26
-
-    draw.text((PAD_LEFT, H - 36), DOMAIN_BADGE, font=site_font, fill=GRAY_SITE)
+    _draw_text_column(draw, title, subtitle)
 
     photo_img = Image.open(photo)
     if photo_img.mode == "RGBA":
@@ -135,15 +168,20 @@ def compose(photo: Path, title: str, subtitle: str, out: Path, quality: int = 88
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("photo", type=Path)
-    parser.add_argument("title")
-    parser.add_argument("subtitle")
-    parser.add_argument("output", type=Path)
+    parser.add_argument("photo", type=Path, nargs="?", default=None)
+    parser.add_argument("title", nargs="?")
+    parser.add_argument("subtitle", nargs="?")
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--text-only", action="store_true")
     args = parser.parse_args()
-    if not args.photo.is_file():
-        print(f"Missing photo: {args.photo}", file=sys.stderr)
-        return 1
-    compose(args.photo.resolve(), args.title, args.subtitle, args.output.resolve())
+    if args.text_only:
+        if not args.title or not args.output:
+            parser.error("--text-only requires title and --output")
+        compose_text_only(args.title, args.subtitle or "", args.output.resolve())
+        return 0
+    if not args.photo or not args.title or not args.output:
+        parser.error("photo title subtitle output required unless --text-only")
+    compose(args.photo.resolve() if args.photo else None, args.title, args.subtitle or "", args.output.resolve())
     return 0
 
 

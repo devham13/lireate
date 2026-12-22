@@ -8,9 +8,13 @@ $seo_title = 'Проверка товарного знака перед реги
 $seo_description = 'Проверим название и логотип по реестрам Роспатента, оценим сходство и риски отказа. Закажите экспертную проверку перед подачей заявки в Роспатент.';
 $og_description = 'Проверим обозначение по реестру Роспатента и оценим риски до подачи заявки. Экспертное сопровождение LIREATE.';
 $og_type = 'website';
-$og_image = $site_root . '/template/images/og/proverka-tovarnogo-znaka-v1.jpg';
-$og_image_alt = 'Проверка товарного знака перед регистрацией — LIREATE';
+
+$og_description = isset($og_description) ? $og_description : $seo_description;
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
+require_once dirname(__DIR__) . '/_shared/lireate-service-og-resolve.inc.php';
+$_lireate_og = lireate_service_resolve_og_urls($path, $site_url, $seo_title);
+$og_image = $_lireate_og['image'];
+$og_image_alt = $_lireate_og['image_alt'];
 $lireate_phone_display = '+7 (960) 048-49-57';
 $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';

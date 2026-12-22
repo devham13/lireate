@@ -8,9 +8,13 @@ $seo_title = 'Регистрация товарного знака под клю
 $seo_description = 'Проверим название и логотип, подберём МКТУ, подадим заявку и сопроводим экспертизу в Роспатенте. Рассчитаем стоимость услуг и пошлины отдельно.';
 $og_description = 'Проверим название и логотип, подберём МКТУ, подадим заявку и сопроводим экспертизу в Роспатенте. Патентное бюро Лирейт.';
 $og_type = 'website';
-$og_image = $site_root . '/template/images/og/registraciya-tovarnogo-znaka-v1.jpg';
-$og_image_alt = 'Регистрация товарного знака под ключ — LIREATE';
+
+$og_description = isset($og_description) ? $og_description : $seo_description;
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
+require_once dirname(__DIR__) . '/_shared/lireate-service-og-resolve.inc.php';
+$_lireate_og = lireate_service_resolve_og_urls($path, $site_url, $seo_title);
+$og_image = $_lireate_og['image'];
+$og_image_alt = $_lireate_og['image_alt'];
 $lireate_phone_display = '+7 (960) 048-49-57';
 $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';
