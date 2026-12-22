@@ -70,6 +70,8 @@ function init(){
  });
 }
 function bind(sidebar){
+ var soc=sidebar.querySelector(".leftSideSoc");
+ if(soc)soc.classList.add("lr-menu01-soc");
  var page=(location.pathname||"/").replace(/\/+$/,"")||"/";
  var questions=Array.prototype.slice.call(sidebar.querySelectorAll(".js-question"));
  var answers=Array.prototype.slice.call(sidebar.querySelectorAll(".js-answer"));

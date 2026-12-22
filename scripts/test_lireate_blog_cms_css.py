@@ -41,7 +41,8 @@ class BlogCmsCssTests(unittest.TestCase):
 
     def test_prose_h2_display(self):
         self.assertIn("#articleBox .lireate-blog-prose h2", self.text)
-        self.assertIn("Unbounded", self.text)
+        self.assertIn("Inter", self.text)
+        self.assertNotIn("Unbounded", self.text)
 
     def test_tables_and_blockquote(self):
         self.assertIn("#articleBox .lireate-blog-prose blockquote", self.text)

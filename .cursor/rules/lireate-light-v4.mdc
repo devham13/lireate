@@ -16,6 +16,10 @@ alwaysApply: true
 
 Для новой услуги: pages/services/_template/ → assets из _shared; style lireate-light-v4.css + JS; body.lireate-theme-light-v4. Для существующей услуги — миграция scripts/lireate_light_v4_migrate.py с review. Для блога — страницы списка и статьи с lireate-blog-light-v4.css; при новых статьях сохранять текущий full_story и SEO.
 
+Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`).
+
+Статья блога: шрифт Inter для `h1`–`h4` и FAQ-`h3` (`.lireate-blog-prose h3`), `letter-spacing: 0`; отступы `#articleBox .lireate-blog-page` — `clamp(44px, 3.6vw, 56px)` desktop / ≥20px mobile; TOC `.lireate-blog-toc-list a` — `#1f212c`, `font-weight: 600`; ссылки в prose — `font-family: inherit`, цвет ссылок не менять. См. `docs/lireate-blog-article.ru.md`.
+
 Существующие рабочие формы, Метрика, canonical, JSON-LD, robots, FAQ, аналитика и юридические оговорки важнее визуального эффекта. Meta noindex из HTML-прототипа НИКОГДА не переносить в прод.
 
 Не менять production или main ради демонстрации. Для редизайна — отдельная ветка/PR/QA, затем Grok/Cursor выполняет штатную выкладку после разрешения владельца.
