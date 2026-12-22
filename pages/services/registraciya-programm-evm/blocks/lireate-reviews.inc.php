@@ -218,7 +218,6 @@ foreach ($items as $idx => $item) :
               <?php endif; ?>
               <span class="lx-review-video-play" aria-hidden="true">▶</span>
             </div>
-            <span class="lx-review-tag-pill"><?php echo htmlspecialchars($tag, ENT_QUOTES, 'UTF-8'); ?></span>
             <span class="lx-review-author"><?php echo htmlspecialchars($author, ENT_QUOTES, 'UTF-8'); ?></span>
           </button>
           <div class="lx-review-full" id="lx-review-full-<?php echo htmlspecialchars($card_id, ENT_QUOTES, 'UTF-8'); ?>" hidden>
