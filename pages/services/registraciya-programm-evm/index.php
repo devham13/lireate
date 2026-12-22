@@ -114,10 +114,10 @@ $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/registraciya-programm-evm-hero.css', $lx_service_asset_dir); ?>?v=20261222-evm2">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/registraciya-programm-evm-hero.css', $lx_service_asset_dir); ?>?v=20261222-evm4">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center">
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center registraciya-programm-evm-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
 <div class="lx-nav-shell">
