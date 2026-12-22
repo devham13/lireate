@@ -1,4 +1,4 @@
-/* LIREATE Light V4 home — ES5, scoped to .lh4-shell */
+/* LIREATE Light V4 home — ES5, scoped to .lh4-root */
 (function () {
   "use strict";
   var body = document.body;
@@ -6,9 +6,8 @@
     return;
   }
   body.classList.remove("lireate-cms-page-dark", "lireate-home-dark");
-  body.style.backgroundColor = "#f8f6f2";
+  body.style.backgroundColor = "#ffffff";
   body.style.color = "#1f212c";
-  document.documentElement.style.backgroundColor = "#f8f6f2";
   var footerCss = document.querySelector('link[href*="lireate-blog-footer.css"]');
   if (footerCss && !document.querySelector('link[href*="lireate-blog-footer-light-v4.css"]')) {
     var ver = "20261126r20";
@@ -30,11 +29,11 @@
     legacyHome.style.display = "none";
     legacyHome.setAttribute("aria-hidden", "true");
   }
-  var homeEl = document.getElementById("lireate-home-light-v4"); /* pragma: allowlist secret */
-  if (!homeEl) {
+  var root = document.getElementById("lireate-home-light-v4");
+  if (!root) {
     return;
   }
-  var scope = homeEl.classList.contains("lh4-shell") ? homeEl : homeEl.querySelector(".lh4-shell");
+  var scope = root.classList.contains("lh4-root") ? root : root.querySelector(".lh4-root");
   if (!scope) {
     return;
   }
@@ -64,20 +63,9 @@
       parent.appendChild(holder);
     };
     img.addEventListener("error", fallback, false);
-    img.addEventListener(
-      "load",
-      function () {
-        if (img.naturalWidth > 0) {
-          var stale = img.parentElement && img.parentElement.querySelector(".portrait-fallback");
-          if (stale) {
-            stale.parentElement.removeChild(stale);
-          }
-          img.hidden = false;
-          img.style.display = "";
-        }
-      },
-      false
-    );
+    if (img.complete && img.naturalWidth === 0) {
+      fallback();
+    }
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -463,100 +451,4 @@
     }
     setStep(0);
   }
-
-  var mobileMenuMq = "(max-width: 1150px)";
-
-  function setHomeMenuOpen(open) {
-    document.body.classList.toggle("lsv7-open", open);
-    var btn = document.querySelector(".lh4-home-header-menu");
-    if (btn) {
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "✕ Закрыть" : "☰ Меню";
-    }
-    var topBtn = document.querySelector("#topBar .topBarButton");
-    if (topBtn) {
-      topBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      topBtn.classList.toggle("is-open", open);
-    }
-    var veil = document.querySelector(".lsv7-veil");
-    if (!veil) {
-      veil = document.getElementById("veil");
-    }
-    if (veil) {
-      veil.hidden = !open;
-      veil.style.display = open ? "block" : "none";
-    }
-  }
-
-  function purgeDuplicateMobileMenuToggle() {
-    if (!window.matchMedia || !window.matchMedia(mobileMenuMq).matches) {
-      return;
-    }
-    var dup = document.getElementById("lsv7-mobile-toggle");
-    if (dup && dup.parentNode) {
-      dup.parentNode.removeChild(dup);
-    }
-  }
-
-  function wireHomeHeaderMenu() {
-    purgeDuplicateMobileMenuToggle();
-    setTimeout(purgeDuplicateMobileMenuToggle, 50);
-    setTimeout(purgeDuplicateMobileMenuToggle, 600);
-
-    var topBarBtn = document.querySelector("#topBar .topBarButton");
-    if (topBarBtn && !topBarBtn.getAttribute("data-lh4-menu-wired")) {
-      topBarBtn.setAttribute("data-lh4-menu-wired", "1");
-      topBarBtn.setAttribute("role", "button");
-      topBarBtn.setAttribute("aria-controls", "leftSideBar");
-      topBarBtn.setAttribute("aria-expanded", "false");
-      topBarBtn.addEventListener("click", function () {
-        setHomeMenuOpen(!document.body.classList.contains("lsv7-open"));
-      });
-    }
-    var subnav = scope.querySelector(".lh4-subnav-in");
-    if (!subnav || subnav.querySelector(".lh4-home-header-menu")) {
-      return;
-    }
-    if (window.matchMedia && window.matchMedia(mobileMenuMq).matches) {
-      return;
-    }
-    var menuBtn = document.createElement("button");
-    menuBtn.type = "button";
-    menuBtn.className = "lh4-home-header-menu";
-    menuBtn.setAttribute("aria-controls", "leftSideBar");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "☰ Меню";
-    subnav.insertBefore(menuBtn, subnav.firstChild);
-    menuBtn.addEventListener("click", function () {
-      setHomeMenuOpen(!document.body.classList.contains("lsv7-open"));
-    });
-    if (window.matchMedia && window.matchMedia(mobileMenuMq).addListener) {
-      window.matchMedia(mobileMenuMq).addListener(function () {
-        if (!window.matchMedia(mobileMenuMq).matches) {
-          setHomeMenuOpen(false);
-        }
-      });
-    } else if (window.matchMedia) {
-      window.matchMedia(mobileMenuMq).addEventListener("change", function () {
-        if (!window.matchMedia(mobileMenuMq).matches) {
-          setHomeMenuOpen(false);
-        }
-      });
-    }
-    var sidebar = document.getElementById("leftSideBar");
-    if (sidebar) {
-      sidebar.addEventListener("click", function (ev) {
-        if (ev.target.closest("a") && window.matchMedia(mobileMenuMq).matches) {
-          setHomeMenuOpen(false);
-        }
-      });
-    }
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        setHomeMenuOpen(false);
-      }
-    });
-  }
-
-  wireHomeHeaderMenu();
 })();

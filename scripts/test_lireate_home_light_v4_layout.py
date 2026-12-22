@@ -39,18 +39,15 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn("#leftSideBar", home_css)
         self.assertIn("min-height: 100vh", cms_css)
 
-    def test_mobile_subnav_shows_single_menu_through_1150(self):
-        """≤1150px: компактный #topBar (лого, телефон, меню); lh4-subnav скрыт."""
+    def test_tablet_header_breakpoint_hides_subnav_through_1150(self):
+        """992–1150px: #topBar visible — lh4-subnav must stay hidden (no double header)."""
         css = HOME_CSS.read_text(encoding="utf-8")
-        block_start = css.find("/* ≤1150px: компактная шапка как на live")
+        self.assertIn(".lh4-subnav", css)
+        block_start = css.find("@media (max-width: 1150px)")
         self.assertGreater(block_start, 0)
-        block = css[block_start : block_start + 2400]
+        block = css[block_start : block_start + 400]
         self.assertIn(".lh4-subnav", block)
-        self.assertIn("display: none !important", block)
-        self.assertIn("#topBar", block)
-        self.assertIn("display: flex !important", block)
-        css_all = css[block_start : block_start + 5200]
-        self.assertIn("lsv7-mobile-toggle", css_all)
+        self.assertIn("display: none", block)
         stale = css.find("@media (max-width: 991px)")
         if stale >= 0:
             stale_block = css[stale : stale + 400]
@@ -103,15 +100,6 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn("display: none", block)
         self.assertNotIn("padding-top: 52px", css)
 
-    def test_home_cms_typography_left_manrope_overrides(self):
-        css = HOME_CSS.read_text(encoding="utf-8")
-        self.assertIn("Warm V5 — типографика CMS shell", css)
-        self.assertIn("#lireate-home-light-v4 p", css)
-        self.assertIn("text-align: left !important", css)
-        self.assertIn("Manrope", css)
-        self.assertIn("expert-photo .portrait-fallback:after", css)
-        self.assertIn("content:none!important", css.replace(" ", ""))
-
     def test_lu_viewport_topbar_breakpoint_documented_at_1150(self):
         """Home subnav hide breakpoint must match theme #topBar (1150px in vendored lu-shell CSS)."""
         la = ROOT / "tests/fixtures/live-render/live-assets/template/css"
@@ -149,73 +137,45 @@ class HomeLightV4HeaderPlaywrightTests(unittest.TestCase):
     WIDTH_SHOW = (1151,)
 
     def test_subnav_display_matches_viewport(self):
-        import subprocess
-        import time
-
         from playwright.sync_api import sync_playwright
 
         if not self.FIXTURE.is_file():
             self.skipTest("fixture home.html missing")
 
-        port = 19201
-        server = subprocess.Popen(
-            ["python3", "-m", "http.server", str(port), "--bind", "127.0.0.1"],
-            cwd=str(ROOT),  # pragma: allowlist secret
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        time.sleep(0.6)
-        url = "http://127.0.0.1:{0}/tests/fixtures/live-render/after/home.html".format(port)
-
-        def allow_local(route):
-            from urllib.parse import urlparse
-
-            host = urlparse(route.request.url).hostname or ""
-            if host in ("127.0.0.1", "localhost"):
-                route.continue_()
-            else:
-                route.abort()
-
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(args=["--no-sandbox"])
-                for width in self.WIDTHS_HIDE:
-                    page = browser.new_page(viewport={"width": width, "height": 900})
-                    page.route("**/*", allow_local)
-                    page.goto(url, wait_until="domcontentloaded")
-                    page.wait_for_timeout(800)
-                    sub = page.locator(".lh4-subnav").first
-                    if sub.count():
-                        self.assertEqual(
-                            sub.evaluate("el => getComputedStyle(el).display"),
-                            "none",
-                            "subnav must be hidden at {}px".format(width),
-                        )
-                    top = page.locator("#topBar").first
-                    if top.count():
-                        disp = top.evaluate("el => getComputedStyle(el).display")
-                        self.assertIn(
-                            disp,
-                            ("flex", "block"),
-                            "#topBar expected visible at {}px, got {}".format(width, disp),
-                        )
-                    page.close()
-                for width in self.WIDTH_SHOW:
-                    page = browser.new_page(viewport={"width": width, "height": 900})
-                    page.route("**/*", allow_local)
-                    page.goto(url, wait_until="domcontentloaded")
-                    page.wait_for_timeout(800)
-                    sub = page.locator(".lh4-subnav").first
-                    if sub.count():
-                        self.assertNotEqual(
-                            sub.evaluate("el => getComputedStyle(el).display"),
-                            "none",
-                            "subnav must show at {}px".format(width),
-                        )
-                    page.close()
-                browser.close()
-        finally:
-            server.kill()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(args=["--no-sandbox"])
+            for width in self.WIDTHS_HIDE:
+                page = browser.new_page(viewport={"width": width, "height": 900})
+                page.goto(self.FIXTURE.as_uri())
+                page.wait_for_timeout(800)
+                sub = page.locator(".lh4-subnav").first
+                if sub.count():
+                    self.assertEqual(
+                        sub.evaluate("el => getComputedStyle(el).display"),
+                        "none",
+                        "subnav must be hidden at {}px".format(width),
+                    )
+                top = page.locator("#topBar").first
+                if top.count():
+                    self.assertNotEqual(
+                        top.evaluate("el => getComputedStyle(el).display"),
+                        "none",
+                        "#topBar expected visible at {}px".format(width),
+                    )
+                page.close()
+            for width in self.WIDTH_SHOW:
+                page = browser.new_page(viewport={"width": width, "height": 900})
+                page.goto(self.FIXTURE.as_uri())
+                page.wait_for_timeout(800)
+                sub = page.locator(".lh4-subnav").first
+                if sub.count():
+                    self.assertNotEqual(
+                        sub.evaluate("el => getComputedStyle(el).display"),
+                        "none",
+                        "subnav must show at {}px".format(width),
+                    )
+                page.close()
+            browser.close()
 
 
 if __name__ == "__main__":
