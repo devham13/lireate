@@ -33,7 +33,7 @@ if (!defined('LIREATE_HOME_PHONE_TEL')) {
 }
 
 $lh_preview_v = defined('LIREATE_HOME_CSS_VERSION') ? LIREATE_HOME_CSS_VERSION : 'warm5';
-$warm_asset_qs = '20261222warm1';
+$warm_asset_qs = '20261222warm3';
 if (!defined('LIREATE_NAV_V3_ASSET_QS')) {
     define('LIREATE_NAV_V3_ASSET_QS', '20261126r4');
 }
@@ -54,9 +54,11 @@ $seo_description = 'Локальный образец тёплой палитр�
   <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=20261129s1">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=20261129s1">
   <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261129s1">
   <link rel="stylesheet" href="/template/css/lireate-home-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/design-proposals/lireate-warm-v5-preview/assets/lireate-warm-v5.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/design-proposals/lireate-warm-v5-preview/assets/lireate-warm-v5-sidebar.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/design-proposals/lireate-warm-v5-preview/assets/lireate-warm-v5-mobile-nav.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
 <?php
 $footer_lib = $warm_preview_base . '/pages/_shared/lireate-cms-sitewide-footer-lib.php';

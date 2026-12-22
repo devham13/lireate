@@ -1,13 +1,19 @@
-/* Warm V5: mobile «Меню» — top-right, not over content (preview + spec) */
+/* Warm V5: FAB «Меню» — справа снизу, не перекрывает subnav/шапку */
 @media (max-width:1150px){
   body.lireate-warm-v5-preview.lsv7-managed .lsv7-mobile-toggle{
     left:auto!important;
     right:14px!important;
-    top:calc(env(safe-area-inset-top,0px) + 12px)!important;
-    bottom:auto!important;
+    top:auto!important;
+    bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+    z-index:9902!important;
   }
   body.lireate-warm-v5-preview.lsv7-managed.lsv7-open .lsv7-mobile-toggle{
-    top:calc(env(safe-area-inset-top,0px) + 12px)!important;
+    top:auto!important;
     right:14px!important;
+    bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body.lireate-warm-v5-preview.lireate-svc-body.lsv7-managed .lsv7-mobile-toggle,
+  body.lireate-warm-v5-preview.lsv7-managed.lireate-svc-body .lsv7-mobile-toggle{
+    bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
   }
 }

@@ -2,9 +2,15 @@
 /**
  * Данные главной: команда (reuse contacts), этапы процесса.
  */
-$lh_contacts_data = __DIR__ . '/../kontaktyi/lireate-contacts-data.php';
-if (is_file($lh_contacts_data)) {
-    require_once $lh_contacts_data;
+$lh_contacts_candidates = array(
+    __DIR__ . '/../../../template/page/kontaktyi/lireate-contacts-data.php',
+    __DIR__ . '/../kontaktyi/lireate-contacts-data.php',
+);
+foreach ($lh_contacts_candidates as $lh_contacts_data) {
+    if ($lh_contacts_data !== '' && is_file($lh_contacts_data)) {
+        require_once $lh_contacts_data;
+        break;
+    }
 }
 
 if (!function_exists('lireate_home_team_group')) {
