@@ -1,4 +1,4 @@
-/* Главная LIREATE — локальные шрифты (одобрено Warm V5, 22.12.2026). Только для home. */
+/* Главная LIREATE — локальные шрифты (Warm overlay, 22.12.2026). */
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
@@ -32,15 +32,47 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-body.lireate-home-light-v4.lireate-theme-light-v4 {
-  font-family: Manrope, Arial, sans-serif;
+/* Контент главной (не меню/подвал). */
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4-wrap,
+body.lireate-home-light-v4.lireate-theme-light-v4 #topBar {
+  font-family: Manrope, Arial, sans-serif !important;
 }
+
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h1,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h2,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h3,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .wide-title,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-seo-h1,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .section-head h2,
-body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .stat strong {
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .stat strong,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-legacy-hero-title,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__lead,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__fact-num {
   font-family: 'Inter Tight', Manrope, Arial, sans-serif !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 p,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 li,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 span,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 strong,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 b,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 input,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 textarea,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .btn,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 button,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home p,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home li,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home strong,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__btn,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .main-button,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__service-txt,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-brand-red {
+  font-family: Manrope, Arial, sans-serif !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-links a,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-phone {
+  font-family: Manrope, Arial, sans-serif !important;
 }

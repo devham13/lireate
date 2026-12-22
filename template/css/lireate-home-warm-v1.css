@@ -1,0 +1,223 @@
+/* LIREATE Home Warm V1 — тёплая надстройка поверх живой главной (HTML/JS без изменений).
+ * Scope: контент справа от #leftSideBar; меню и подвал не перекрашиваем.
+ * lireate-home-warm-v1-install:v1 */
+body.lireate-home-light-v4.lireate-theme-light-v4 {
+  --lhw-page: #f8f6f2;
+  --lhw-alt: #f0ece4;
+  --lhw-card: #ffffff;
+  --lhw-ink: #1f212c;
+  --lhw-muted: #4a5c72;
+  --lhw-line: #d8e2ee;
+  --lhw-red: #e32020;
+  --lhw-red-hover: #c71313;
+  --lhw-link: #0f4db8;
+  --lhw-section-pad-min: 48px;
+  --lhw-section-pad-max: 96px;
+}
+
+html:has(body.lireate-home-light-v4.lireate-theme-light-v4) {
+  background: var(--lhw-page);
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 {
+  background: var(--lhw-page) !important;
+  color: var(--lhw-ink) !important;
+}
+
+/* Не менять display legacy #lireate-home — на live он скрыт bundle light-v4, виден блок #lireate-home-light-v4. */
+
+body.lireate-home-light-v4.lireate-theme-light-v4 .wrapper,
+body.lireate-home-light-v4.lireate-theme-light-v4 .container.content,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lireate-public-cms-content,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4-wrap,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 {
+  background: transparent !important;
+  color: var(--lhw-ink) !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 .lireate-public-cms-content {
+  background: var(--lhw-page) !important;
+}
+
+/* Полосы чередования на всю ширину области контента (не только .wrap). */
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .section,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .cta,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .motion-strip,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lu-section,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lh-product.lu-section {
+  position: relative;
+  isolation: isolate;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .hero,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .main-screen.lireate-hero-v4 {
+  background: var(--lhw-page) !important;
+  background-image: none !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .section:nth-of-type(even),
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .stats,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .motion-strip,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lh-why-grid.lu-section,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lh-product.lu-section:nth-of-type(even) {
+  background: var(--lhw-alt) !important;
+  box-shadow: 0 0 0 100vmax var(--lhw-alt);
+  clip-path: inset(0 -100vmax);
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .section:nth-of-type(odd),
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .hero {
+  box-shadow: 0 0 0 100vmax var(--lhw-page);
+  clip-path: inset(0 -100vmax);
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .wrap {
+  background: transparent !important;
+}
+
+/* Отступы секций: заголовки не прилипают к кромке полосы. */
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .section,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 > .cta {
+  padding-top: clamp(var(--lhw-section-pad-min), 6vw, var(--lhw-section-pad-max)) !important;
+  padding-bottom: clamp(40px, 4.5vw, 80px) !important;
+}
+
+@media (max-width: 750px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4 {
+    --lhw-section-pad-min: 48px;
+    --lhw-section-pad-max: 64px;
+  }
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .section-head {
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .section-head h2,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .wide-title,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h1,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h2,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h3,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-legacy-hero-title,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__lead {
+  text-align: left !important;
+  text-align-last: left !important;
+  word-spacing: normal !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .service-card h3,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .why-card h3,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .case-card h3,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .price-card h3,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .blog-card h3 {
+  letter-spacing: -0.02em !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 p,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 li,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lead,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label:not(.lx-consent) {
+  text-align: left !important;
+  text-justify: auto !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .service-card,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .why-card,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .case-card,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .blog-card,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .price-card,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .team-shell,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .expert-card,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .cta-box,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__service {
+  background: var(--lhw-card) !important;
+  border-color: var(--lhw-line) !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .btn.primary,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-cta.btn.primary,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .main-button.btn,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__btn--primary {
+  background: var(--lhw-red) !important;
+  border-color: var(--lhw-red) !important;
+  color: #fff !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .btn.primary:hover,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .main-button.btn:hover {
+  background: var(--lhw-red-hover) !important;
+  border-color: var(--lhw-red-hover) !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 a:not(.btn):not(.lh4-subnav-cta),
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .link-arrow,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home a.lireate-hero-v4__btn--ghost {
+  color: var(--lhw-link) !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-brand-red,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .brand-highlight {
+  color: var(--lhw-red) !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav {
+  background: rgba(248, 246, 242, 0.98) !important;
+  border-bottom: 1px solid var(--lhw-line) !important;
+}
+
+/* Согласия: строка рядом с чекбоксом. */
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.lx-consent {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  max-width: 100% !important;
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.lx-consent .lx-consent-text,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.lx-consent span {
+  display: inline !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: anywhere;
+}
+
+/* Мобильная шапка #topBar: контраст на тёплом фоне. */
+@media (max-width: 1150px) {
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar {
+    display: flex !important;
+    background: rgba(248, 246, 242, 0.98) !important;
+    border-bottom: 1px solid var(--lhw-line) !important;
+    color: var(--lhw-ink) !important;
+  }
+
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarButton > div {
+    background: var(--lhw-ink) !important;
+  }
+
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarPhoneContact {
+    color: var(--lhw-ink) !important;
+  }
+
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarPhoneMobile {
+    filter: none !important;
+    opacity: 1 !important;
+    background-color: transparent !important;
+  }
+
+  body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__note,
+  body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-note {
+    padding-right: 72px;
+    margin-bottom: 88px;
+  }
+
+  body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock {
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+  }
+}
+
+body.lireate-home-light-v4.lireate-theme-light-v4 {
+  overflow-x: hidden;
+}

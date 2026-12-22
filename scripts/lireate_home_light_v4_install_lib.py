@@ -143,9 +143,12 @@ def copy_plan(office_repo):
     for rel in (
         Path("template/css/lireate-home-light-v4.css"),
         Path("template/css/lireate-home-font-v1.css"),
+        Path("template/css/lireate-home-warm-v1.css"),
         Path("template/js/lireate-home-light-v4.js"),
         Path("template/fonts/inter-tight/inter-tight-cyrillic.woff2"),
         Path("template/fonts/inter-tight/inter-tight-latin.woff2"),
+        Path("template/fonts/manrope/manrope-cyrillic.woff2"),
+        Path("template/fonts/manrope/manrope-latin.woff2"),
         Path("template/images/home/gabdrakhmanova-elvira-2026-11.jpg"),
         Path("template/images/home/gabdrakhmanova-elvira-2026-11.webp"),
         Path("pages/services/_shared/lireate-lead-consent-fields.inc.php"),
@@ -168,7 +171,11 @@ def _replacement_block():
 
 
 def _head_snippet():
-    from lireate_light_v4_asset_version import HOME_CSS_VERSION, LIGHT_V4_ASSET_VERSION
+    from lireate_light_v4_asset_version import (
+        HOME_CSS_VERSION,
+        HOME_WARM_CSS_VERSION,
+        LIGHT_V4_ASSET_VERSION,
+    )
 
     version = LIGHT_V4_ASSET_VERSION
     return (
@@ -184,10 +191,22 @@ def _head_snippet():
         "<link rel=\"stylesheet\" href=\"/template/page/news/lireate-blog-footer.css?v=%s\">\n"
         "<link rel=\"stylesheet\" href=\"/template/page/news/lireate-blog-footer-light-v4.css?v=%s\">\n"
         "<link rel=\"stylesheet\" href=\"/template/css/lireate-site-footer-fullbleed-v1.css?v=%s\">\n"
+        "<link rel=\"stylesheet\" href=\"/template/css/lireate-home-warm-v1.css?v=%s\"><!-- lireate-home-warm-v1-install:v1 -->\n"
         "<script src=\"/template/js/lireate-home-light-v4.js?v=%s\" defer></script>\n"
         "<script src=\"/template/js/lireate-light-v4.js?v=%s\" defer></script>\n"
         "<?php } ?>\n"
-    ) % (HOME_CSS_VERSION, HOME_CSS_VERSION, HEAD_MARKER, version, version, version, version, version, version)
+    ) % (
+        HOME_CSS_VERSION,
+        HOME_CSS_VERSION,
+        HEAD_MARKER,
+        version,
+        version,
+        version,
+        version,
+        HOME_WARM_CSS_VERSION,
+        version,
+        version,
+    )
 
 
 def patch_head_assets(text):
