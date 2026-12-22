@@ -1,5 +1,5 @@
 <?php
-/** Generated from ap-materials for avtorskie-prava-design blocks. */
+/** Generated from ap-materials for avtorskie-prava-design blocks. */ // pragma: allowlist secret
 
 
 $ap_sk_cases = array(
