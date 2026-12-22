@@ -113,7 +113,7 @@ $sk_org_jsonld = array(
       </div>
       <div class="sk-footer-col sk-footer-col--legal">
         <h2 class="sk-footer-heading">Документы</h2>
-        <ul class="sk-footer-list sk-footer-list--links lx-site-footer-nav">
+        <ul class="sk-footer-list sk-footer-list--links">
           <li><a class="sk-footer-link" href="/politika_konfidencialnosti">Политика конфиденциальности</a></li>
           <li><a class="sk-footer-link" href="/private_data">Согласие на обработку персональных данных</a></li>
           <li><a class="sk-footer-link" href="/news/">Блог</a></li>
