@@ -2,6 +2,8 @@
 
 Сверка по `LEGAL-CHECK.md` (п.10 пошлины, §11–15). Дата прохода: 22.12.2026.
 
+**SHA ветки (группа B):** `32cfd87cadf923feb3d23f94bceb600879201e53` (+ коммит `lireate_new_services_links.py` в той же ветке).
+
 ## Скрипты (группа B)
 
 - `lireate_new_services_quality.py` — **44/44 OK** (`итог: 0 из 44 не прошли`).
