@@ -371,7 +371,10 @@ $sk_quote_photo = $sk_hero_photo;
 
 </main>
 
-<?php include __DIR__ . '/lireate-service-footer.inc.php'; ?>
+<?php
+// Подвал страницы: blocks/sk-footer.inc.php (замена lireate-service-footer.inc.php только для этого slug).
+include __DIR__ . '/blocks/sk-footer.inc.php';
+?>
 
 <aside class="lx-dock" aria-label="Быстрый контакт">
   <a href="#contact" class="lx-dock-lead" title="Получить консультацию" aria-label="Получить консультацию"></a>
