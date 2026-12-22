@@ -1,5 +1,12 @@
 /* LIREATE left menu variant 01 — scoped to #leftSideBar.lr-menu01 only */
 
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):link,
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):visited,
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback) {
+  color: var(--lr01-ink) !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
 #leftSideBar.lr-menu01 {
   --lr01-ink: #1f212c;
   --lr01-icon: #5d7087;
@@ -130,6 +137,19 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideTitle {
   text-transform: uppercase !important;
 }
 
+#leftSideBar.lr-menu01 .lr-menu01-scroll > .leftSideNaviButton,
+#leftSideBar.lr-menu01 .lr-menu01-scroll > a.leftSideNaviButton,
+#leftSideBar.lr-menu01 a.leftSideNaviButton.lr-menu01-row,
+#leftSideBar.lr-menu01 a.leftSideNaviButton.lr-menu01-link {
+  font-weight: 600 !important;
+}
+
+#leftSideBar.lr-menu01 .lr-menu01-scroll > .leftSideNaviButton.lsv7-current,
+#leftSideBar.lr-menu01 .lr-menu01-scroll > .leftSideNaviButton.lsn-current,
+#leftSideBar.lr-menu01 .lr-menu01-scroll > .leftSideNaviButton[aria-expanded="true"] {
+  font-weight: 700 !important;
+}
+
 #leftSideBar.lr-menu01 .lr-menu01-row,
 #leftSideBar.lr-menu01 .leftSideNaviButton.lr-menu01-row,
 body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton {
@@ -227,21 +247,25 @@ body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-ico--tz svg .lr-ico-mark {
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico,
-#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico {
-  color: var(--lr01-red) !important;
+#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico,
+#leftSideBar.lr-menu01 .leftSideNaviButton.lsv7-current .lr-menu01-ico,
+#leftSideBar.lr-menu01 .leftSideNaviButton.lsn-current .lr-menu01-ico {
+  color: var(--lr01-icon) !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-ring,
-#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-ring {
-  fill: var(--lr01-red) !important;
-  stroke: var(--lr01-red) !important;
+#leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-ring,
+#leftSideBar.lr-menu01 .leftSideNaviButton.lsv7-current .lr-menu01-ico--tz svg .lr-ico-ring {
+  fill: none !important;
+  stroke: currentColor !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-mark,
 #leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark,
 body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-row[aria-expanded="true"] .lr-menu01-ico--tz svg .lr-ico-mark,
-body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark {
-  fill: #fff !important;
+body.lsv7-managed #leftSideBar.lr-menu01 .lr-menu01-row.lr-menu01-has-current .lr-menu01-ico--tz svg .lr-ico-mark,
+#leftSideBar.lr-menu01 .leftSideNaviButton.lsv7-current .lr-menu01-ico--tz svg .lr-ico-mark {
+  fill: currentColor !important;
   stroke: none !important;
 }
 
@@ -304,8 +328,9 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
 #leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection.lsv7-current,
 #leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection.lsn-current,
 #leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection[aria-current="page"] {
-  color: var(--lr01-current) !important;
-  background: transparent !important;
+  color: var(--lr01-ink) !important;
+  font-weight: 700 !important;
+  background: #eef2f7 !important;
   border-left: 0 !important;
   padding-left: 14px !important;
 }
@@ -321,7 +346,7 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
   height: 22px !important;
   margin-top: -11px !important;
   border-radius: 2px !important;
-  background: var(--lr01-red) !important;
+  background: #9aa8bc !important;
   display: block !important;
 }
 
@@ -373,13 +398,21 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
   font: 500 15px/1.4 Inter, system-ui, sans-serif !important;
 }
 
-#leftSideBar.lr-menu01 .lr-menu01-soc.leftSideSoc {
+#leftSideBar.lr-menu01 .lr-menu01-soc.leftSideSoc,
+#leftSideBar.lr-menu01 .leftSideSoc.lr-menu01-soc {
   display: flex !important;
   flex-wrap: nowrap !important;
   gap: 6px !important;
   margin: 4px 2px 0 !important;
   padding: 0 !important;
   background: transparent !important;
+  grid-template-columns: unset !important;
+}
+
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .leftSideSoc.lr-menu01-soc,
+body.lsv7-managed #leftSideBar.lsv7-sidebar.lr-menu01 .lr-menu01-soc {
+  display: flex !important;
+  grid-template-columns: none !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-soc a {
@@ -391,20 +424,29 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
   border: 0 !important;
   border-radius: 8px !important;
   background: transparent !important;
-  color: var(--lr01-icon) !important;
+  color: var(--lr01-ink) !important;
   box-shadow: none !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-soc a:hover,
 #leftSideBar.lr-menu01 .lr-menu01-soc a:focus-visible {
-  color: var(--lr01-red) !important;
-  background: #f7fafd !important;
+  color: var(--lr01-ink) !important;
+  background: #f3f6fb !important;
   transform: none !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-soc svg {
   width: 22px !important;
   height: 22px !important;
+}
+
+#leftSideBar.lr-menu01 .lr-menu01-soc a svg,
+#leftSideBar.lr-menu01 .lr-menu01-soc a svg path,
+#leftSideBar.lr-menu01 .lr-menu01-soc a svg circle,
+#leftSideBar.lr-menu01 .lr-menu01-soc a svg rect {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  color: inherit !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-callback,
@@ -444,4 +486,97 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton .leftSideArrow,
   #leftSideBar.lr-menu01 * {
     transition: none !important;
   }
+}
+
+/* Единый тёмный цвет пунктов: перебивает #leftSideBar a { color: #0f4db8 } на статьях и CMS-страницах */
+html body.lireate-theme-light-v4 #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-legacy-article-lu #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-blog-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-reviews-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-team-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-contacts-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-home-light-v4 #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback) {
+  color: var(--lr01-ink) !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):link,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):visited,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):hover,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):active,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-phone-toggle,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-phone-line,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:visited,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:hover {
+  color: var(--lr01-ink) !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton[aria-expanded="true"],
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton.lsv7-current,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviInSection.lsv7-current {
+  color: var(--lr01-ink) !important;
+  background: #eef2f7 !important;
+  border-color: transparent !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-ico {
+  color: var(--lr01-icon) !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a.leftSideNaviButton,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a.leftSideNaviButton.lr-menu01-row,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a.leftSideNaviButton.lr-menu01-link,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton.lr-menu01-link {
+  font-weight: 600 !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar a.leftSideNaviButton.lsv7-current,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a.leftSideNaviButton.lsn-current {
+  font-weight: 700 !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton.lsv7-current,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton.lsn-current,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton[aria-expanded="true"],
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton.lsn-has-current {
+  color: var(--lr01-ink) !important;
+  background: #eef2f7 !important;
+  font-weight: 700 !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviInSection.lsn-current,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviInSection.lsn-current::before {
+  color: var(--lr01-ink) !important;
+  border-left-color: transparent !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviInSection.lsn-current::before {
+  background: #9aa8bc !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:link,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:visited,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:hover,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideSoc.lr-menu01-soc a,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideSoc a {
+  color: var(--lr01-ink) !important;
+  background: #fff !important;
+  border: 1px solid var(--lr01-line) !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc svg,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc svg path,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideSoc a svg,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideSoc a svg path {
+  fill: currentColor !important;
+  color: var(--lr01-ink) !important;
+}
+
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav a.lsn-current,
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNaviButton:hover,
+body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNaviInSection:hover {
+  color: var(--lr01-ink) !important;
+  background: #eef2f7 !important;
 }
