@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write data/lireate-seo-og-registry.json from live audit CSV + repo meta."""
+"""Write data/lireate-og-pages.json from live audit CSV + repo meta."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ from lireate_og_registry_lib import (  # noqa: E402
 )
 
 DEFAULT_AUDIT = Path("/opt/cursor/artifacts/og-audit-before.csv")
-REGISTRY_PATH = REPO / "data" / "lireate-seo-og-registry.json"
+REGISTRY_PATH = REPO / "data" / "lireate-og-pages.json"
 
 
 def main() -> int:

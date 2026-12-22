@@ -1,13 +1,13 @@
 <?php
 /**
- * Per-page Open Graph image paths (lireate-seo-og-registry.json).
+ * Per-page Open Graph image paths (lireate-og-pages.json).
  * PHP 5.6 compatible.
  */
 
 if (!function_exists('lireate_seo_og_registry_path')) {
     function lireate_seo_og_registry_path()
     {
-        return dirname(__FILE__) . '/lireate-seo-og-registry.json';
+        return dirname(__FILE__) . '/lireate-og-pages.json';
     }
 }
 
