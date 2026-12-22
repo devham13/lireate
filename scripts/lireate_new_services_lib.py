@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -11,6 +12,20 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 PLAN_PATH = REPO / "data" / "new-service-pages" / "plan.json"
 CONTENT_DIR = REPO / "data" / "new-service-pages" / "content"
+
+
+def get_content_dir() -> Path:
+    override = os.environ.get("LIREATE_NSP_CONTENT_DIR", "").strip()
+    if override:
+        return Path(override)
+    return CONTENT_DIR
+
+
+def get_built_dir() -> Path:
+    override = os.environ.get("LIREATE_NSP_BUILT_DIR", "").strip()
+    if override:
+        return Path(override)
+    return BUILT_DIR
 LANDING_ENGINE = REPO / "pages" / "services" / "_landing"
 AVT_DESIGN = REPO / "pages" / "services" / "avtorskie-prava-design"
 BUILT_DIR = REPO / "pages" / "new-service-pages" / "built"  # pragma: allowlist secret
@@ -379,7 +394,7 @@ def copy_engine(dest_engine: Path) -> None:
 
 def build_shared_bundle() -> Path:
     """Один общий бандл: движок, CSS/JS, фото, блоки (~2.8 МБ на весь план)."""
-    dest = BUILT_DIR / SHARED_BUNDLE_SLUG
+    dest = get_built_dir() / SHARED_BUNDLE_SLUG
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)

@@ -25,6 +25,26 @@ if (!function_exists('lireate_landing_h2_html')) {
     }
 }
 
+if (!function_exists('lireate_landing_format_checked_date')) {
+    function lireate_landing_format_checked_date($value)
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+        if (preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})$/', $value, $m)) {
+            return $m[3] . '.' . $m[2] . '.' . $m[1];
+        }
+        if (preg_match('/^(\\d{2})\\.(\\d{2})\\.(\\d{4})$/', $value)) {
+            return $value;
+        }
+        if (preg_match('/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/', $value, $m)) {
+            return $m[1] . '.' . $m[2] . '.' . $m[3];
+        }
+        return $value;
+    }
+}
+
 if (!function_exists('lireate_nsp_site_origin')) {
     function lireate_nsp_site_origin()
     {
@@ -411,10 +431,17 @@ if (!function_exists('lireate_landing_render_blocks_detail')) {
                 }
                 $html .= '</ol>';
             } elseif ($type === 'table') {
-                $html .= '<div class="sk-detail-table-wrap"><table class="sk-detail-table">';
-                if (!empty($block['caption'])) {
-                    $html .= '<caption>' . lireate_landing_h($block['caption']) . '</caption>';
+                $heads = array();
+                if (!empty($block['head']) && is_array($block['head'])) {
+                    foreach ($block['head'] as $cell) {
+                        $heads[] = preg_replace('/\\s+/', ' ', strip_tags(lireate_landing_parse_inline((string) $cell)));
+                    }
                 }
+                $html .= '<div class="sk-detail-table-wrap sk-detail-table-wrap--stack">';
+                if (!empty($block['caption'])) {
+                    $html .= '<p class="sk-table-caption">' . lireate_landing_h($block['caption']) . '</p>';
+                }
+                $html .= '<table class="sk-detail-table sk-detail-table--stack">';
                 if (!empty($block['head']) && is_array($block['head'])) {
                     $html .= '<thead><tr>';
                     foreach ($block['head'] as $cell) {
@@ -425,8 +452,13 @@ if (!function_exists('lireate_landing_render_blocks_detail')) {
                 $html .= '<tbody>';
                 foreach ((array) $block['rows'] as $row) {
                     $html .= '<tr>';
+                    $col = 0;
                     foreach ((array) $row as $cell) {
-                        $html .= '<td>' . lireate_landing_parse_inline($cell) . '</td>';
+                        $label = isset($heads[$col]) ? $heads[$col] : '';
+                        $html .= '<td data-label="' . lireate_landing_h($label) . '">';
+                        $html .= lireate_landing_parse_inline($cell);
+                        $html .= '</td>';
+                        $col += 1;
                     }
                     $html .= '</tr>';
                 }

@@ -65,6 +65,13 @@ body.sk-page {
   color: var(--sk-muted);
 }
 
+.sk-table-caption {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: inherit;
+}
+
 .sk-detail-table-wrap {
   display: block;
   width: 100%;
@@ -78,6 +85,54 @@ body.sk-page {
   width: max-content;
   min-width: 100%;
   border-collapse: collapse;
+}
+
+@media (max-width: 768px) {
+  .sk-detail-table-wrap--stack {
+    overflow-x: visible;
+  }
+
+  .sk-detail-table-wrap--stack .sk-detail-table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sk-detail-table-wrap--stack .sk-detail-table thead {
+    display: none;
+  }
+
+  .sk-detail-table-wrap--stack .sk-detail-table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--sk-gray-12);
+  }
+
+  .sk-detail--dark .sk-detail-table-wrap--stack .sk-detail-table tbody tr {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .sk-detail-table-wrap--stack .sk-detail-table td {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    max-width: none;
+    border: none;
+    padding: 0.35rem 0;
+  }
+
+  .sk-detail-table-wrap--stack .sk-detail-table td::before {
+    content: attr(data-label);
+    flex: 0 0 42%;
+    font-weight: 600;
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  .sk-detail-table-wrap--stack .sk-detail-table td[data-label=""]::before {
+    display: none;
+  }
 }
 
 .sk-detail-table th,
@@ -114,22 +169,31 @@ body.sk-page {
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Ссылки в тёмных полосах (не кнопки) */
+/* Ссылки в тёмных полосах (не кнопки) — как /avtorskie_prava/, без голубого */
 .sk-detail--dark a:not(.sk-btn):not([class*="sk-btn"]),
-.sk-other a:not(.sk-btn):not([class*="sk-btn"]),
 .sk-intro .sk-alert-card a:not(.sk-btn) {
-  color: #7eb8ff;
+  color: rgba(255, 255, 255, 0.95);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
 
 .sk-detail--dark a:not(.sk-btn):hover,
-.sk-other a:not(.sk-btn):hover {
-  color: #a8d4ff;
+.sk-intro .sk-alert-card a:not(.sk-btn):hover {
+  color: var(--sk-accent-2);
 }
 
 /* Ссылки в светлых блоках — как /avtorskie_prava/ */
+.sk-intro-points {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+  color: #2d2d2d;
+}
+
+.sk-intro-points li {
+  margin: 0.35rem 0;
+}
+
 .sk-intro p a:not(.sk-btn),
 .sk-detail--light a:not(.sk-btn):not([class*="sk-btn"]),
 .sk-detail--light .sk-detail-list a,
@@ -147,12 +211,28 @@ body.sk-page {
   color: var(--sk-accent-2);
 }
 
-/* Кнопки в тёмных секциях — белый текст, не стиль ссылок */
+/* Кнопки в тёмных секциях */
 .sk-detail--dark a.sk-btn,
 .sk-detail--dark a.sk-btn-grad,
-.sk-detail--dark a.sk-btn-ghost,
-.sk-other a.sk-btn,
-.sk-other a.sk-btn-grad {
+.sk-detail--dark a.sk-btn-ghost {
+  color: var(--sk-white) !important;
+  text-decoration: none !important;
+}
+
+/* Красная полоса CTA: белая кнопка — тёмный текст */
+.sk-other a.sk-btn.sk-btn-grad,
+.sk-other a.sk-btn.sk-btn-primary {
+  color: var(--sk-dark) !important;
+  background: var(--sk-white) !important;
+  text-decoration: none !important;
+}
+
+.sk-faq-q {
+  color: #111111 !important;
+  background: transparent !important;
+}
+
+.sk-other a.sk-btn-ghost {
   color: var(--sk-white) !important;
   text-decoration: none !important;
 }

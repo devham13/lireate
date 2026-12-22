@@ -1,7 +1,8 @@
 <?php
 /** Local preview: php -S 127.0.0.1:8780 pages/new-service-pages/dev-router.php */ // pragma: allowlist secret
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$built = __DIR__ . '/built';
+$builtEnv = getenv('LIREATE_NSP_BUILT_DIR');
+$built = ($builtEnv !== false && $builtEnv !== '') ? $builtEnv : (__DIR__ . '/built');
 $shared_web = '/_lireate_nsp_shared';
 
 $serve_file = function ($file) {

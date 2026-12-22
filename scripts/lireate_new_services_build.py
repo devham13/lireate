@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -13,9 +14,9 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from lireate_new_services_lib import (  # noqa: E402
-    BUILT_DIR,
     CATALOG_SLUG,
-    CONTENT_DIR,
+    get_built_dir,
+    get_content_dir,
     GROUP_TITLES,
     MANAGED_MARKER,
     PAGE_HTACCESS,
@@ -77,7 +78,9 @@ def _generate_og(out: Path, title: str, section: str) -> None:
 
 
 def build_slug(slug: str, available: set[str]) -> Path:
-    src = CONTENT_DIR / f"{slug}.json"
+    content_dir = get_content_dir()
+    built_dir = get_built_dir()
+    src = content_dir / f"{slug}.json"
     if not src.is_file():
         raise SystemExit(f"missing content: {src}")
     doc = json.loads(src.read_text(encoding="utf-8"))
@@ -86,7 +89,7 @@ def build_slug(slug: str, available: set[str]) -> Path:
         raise SystemExit("content invalid: " + "; ".join(errs))
 
     filtered = filter_content_links(doc, available)
-    dest = BUILT_DIR / slug
+    dest = built_dir / slug
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
@@ -154,7 +157,7 @@ def build_catalog(available: set[str]) -> None:
         "groups": groups,
     }
 
-    dest = BUILT_DIR / CATALOG_SLUG
+    dest = get_built_dir() / CATALOG_SLUG
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
@@ -196,7 +199,7 @@ def update_sitemap_pending(slugs: set[str]) -> None:
                 "hosting_ready": True,
             }
         )
-    if (BUILT_DIR / CATALOG_SLUG).is_dir():
+    if (get_built_dir() / CATALOG_SLUG).is_dir():
         rows.append(
             {
                 "path": f"/{CATALOG_SLUG}/",
@@ -239,17 +242,18 @@ def main() -> int:
     if args.only.strip():
         slugs = [s.strip() for s in args.only.split(",") if s.strip()]
     else:
-        slugs = sorted(p.stem for p in CONTENT_DIR.glob("*.json"))
+        slugs = sorted(p.stem for p in get_content_dir().glob("*.json"))
 
     available = set(slugs)
     build_shared_bundle()
     for slug in slugs:
         build_slug(slug, available)
-        doc = json.loads((CONTENT_DIR / f"{slug}.json").read_text(encoding="utf-8"))
+        doc = json.loads((get_content_dir() / f"{slug}.json").read_text(encoding="utf-8"))
         print(f"built {slug} chars={text_char_count(doc)}")
     if not args.skip_catalog:
         build_catalog(available)
-    update_sitemap_pending(available)
+    if os.environ.get("LIREATE_NSP_SKIP_SITEMAP", "").strip() != "1":
+        update_sitemap_pending(available)
     print("STATUS: NEW_SERVICES_BUILD_OK")
     return 0
 

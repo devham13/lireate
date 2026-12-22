@@ -68,7 +68,7 @@ $hero_points = lireate_landing_filter_hero_points(
     isset($content['hero_points']) ? $content['hero_points'] : array(),
     isset($content['lead']) ? $content['lead'] : ''
 );
-$intro_body = lireate_landing_intro_text($content);
+$intro_lead = isset($content['lead']) ? trim((string) $content['lead']) : '';
 
 $breadcrumb_label = isset($content['breadcrumb']) ? $content['breadcrumb'] : $content['h1'];
 $hero_label = isset($content['hero_label']) ? $content['hero_label'] : 'Товарные знаки';
@@ -218,7 +218,6 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
           <span class="sk-hero-h1-line"><?php echo lireate_landing_h($h1_line); ?></span>
 <?php endif; ?>
         </h1>
-        <p class="sk-hero-lead"><?php echo lireate_landing_parse_inline($content['lead']); ?></p>
         <div class="sk-hero-mid">
           <div class="sk-hero-actions">
             <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact><?php echo lireate_landing_h($lx_lead_submit_label); ?><span class="sk-btn-arrow" aria-hidden="true">→</span></a>
@@ -256,7 +255,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
     <div>
       <p class="sk-label"><?php echo lireate_landing_h($hero_label); ?></p>
       <h2><?php echo lireate_landing_h2_html($intro_h2_line, $intro_h2_accent); ?></h2>
-      <p><?php echo lireate_landing_parse_inline($intro_body); ?></p>
+      <p><?php echo lireate_landing_parse_inline($intro_lead); ?></p>
     </div>
     <aside class="sk-alert-card">
       <h3><?php echo lireate_landing_h(isset($answer['question']) ? $answer['question'] : ''); ?></h3>
@@ -342,7 +341,7 @@ foreach ($sections as $sec) :
         <li>
           <a href="<?php echo lireate_landing_h(isset($src['url']) ? $src['url'] : '#'); ?>" target="_blank" rel="noopener noreferrer"><?php echo lireate_landing_h(isset($src['title']) ? $src['title'] : ''); ?></a>
 <?php if (!empty($src['checked'])) : ?>
-          <span class="sk-detail-source-date"> (проверено: <?php echo lireate_landing_h($src['checked']); ?>)</span>
+          <span class="sk-detail-source-date"> (проверено: <?php echo lireate_landing_h(lireate_landing_format_checked_date(isset($src['checked']) ? $src['checked'] : '')); ?>)</span>
 <?php endif; ?>
         </li>
 <?php endforeach; ?>
