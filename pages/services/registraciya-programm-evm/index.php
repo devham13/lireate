@@ -114,6 +114,7 @@ $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/registraciya-programm-evm-hero.css', $lx_service_asset_dir); ?>?v=20261222-evm2">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center">
@@ -149,7 +150,7 @@ $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL
       <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
       <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars($lx_hero_max_href, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
     </div>
-    <div class="lx-hero-mini">
+    <div class="lx-hero-mini lx-hero-mini--evm-menu-safe">
       <div class="lx-mini-stat"><strong class="lx-stat-value">2015</strong><span>на рынке с</span></div>
       <div class="lx-mini-stat"><strong class="lx-stat-value">15</strong><span>специалистов</span></div>
       <div class="lx-mini-stat"><strong class="lx-stat-value">15 мин</strong><span>ответ на заявку</span></div>

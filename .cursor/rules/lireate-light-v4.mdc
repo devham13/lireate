@@ -26,6 +26,8 @@ Open Graph / соцпревью (каждая публичная URL, ренде
 
 Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`).
 
+Первый экран услуги (hero + photo-v4): голубая подложка текста — внутри скруглённой панели с `padding` и `border` (не «обрезать» фон по краю колонки); проверить 1440 / 1024 / 768 / 390. На мобиле `body.lsv7-managed` плавающая кнопка `☰ Меню` (`.lsv7-mobile-toggle`, `template/css/lireate-sitewide-sidebar-v7.css`) не должна перекрывать `.lx-hero-mini` и текст — правки только в CSS/разметке **конкретной** страницы услуги, без изменений `lireate-sitewide-sidebar-v7.*`. При локальном CSS страницы — обновлять `?v=` в `index.php`.
+
 Статья блога: шрифт Inter для `h1`–`h4` и FAQ-`h3` (`.lireate-blog-prose h3`), `letter-spacing: 0`; отступы `#articleBox .lireate-blog-page` — `clamp(44px, 3.6vw, 56px)` desktop / ≥20px mobile; TOC `.lireate-blog-toc-list a` — `#1f212c`, `font-weight: 600`; ссылки в prose — `font-family: inherit`, цвет ссылок не менять. См. `docs/lireate-blog-article.ru.md`.
 
 Существующие рабочие формы, Метрика, canonical, JSON-LD, robots, FAQ, аналитика и юридические оговорки важнее визуального эффекта. Meta noindex из HTML-прототипа НИКОГДА не переносить в прод.

@@ -1,0 +1,74 @@
+/* registraciya_programm_evm — first-screen panel + mobile safe zone for lsv7-mobile-toggle.
+   Scope: .registraciya-programm-evm-page only. v=20261222-evm2 */
+
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero {
+  background: #fff !important;
+  padding-left: clamp(0px, 1.2vw, 8px) !important;
+  padding-right: clamp(0px, 1.2vw, 8px) !important;
+  box-sizing: border-box;
+}
+
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy {
+  background: linear-gradient(152deg, #f3f8ff 0%, #f7fbff 55%, #eef5ff 100%) !important;
+  border: 1px solid #d6e6f7;
+  border-radius: clamp(16px, 1.8vw, 22px);
+  padding: clamp(20px, 2.8vw, 32px) clamp(18px, 2.4vw, 28px);
+  box-sizing: border-box;
+  box-shadow: 0 12px 36px rgba(31, 64, 102, 0.07);
+  max-width: 100%;
+}
+
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-hero-lead,
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-hero-cta,
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-tags,
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy h1 {
+  max-width: 100%;
+}
+
+body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini {
+  margin-top: clamp(22px, 3vw, 30px) !important;
+  margin-bottom: 0;
+  padding: clamp(12px, 1.6vw, 16px);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid #dce8f7;
+}
+
+@media (max-width: 1150px) {
+  body.lsv7-managed.lireate-svc-body .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy {
+    padding-left: clamp(16px, 4.2vw, 22px);
+    padding-right: clamp(16px, 4.2vw, 22px);
+    padding-bottom: clamp(18px, 3.5vw, 24px);
+  }
+
+  body.lsv7-managed.lireate-svc-body .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini.lx-hero-mini--evm-menu-safe {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    /* ☰ Меню: fixed left 14px, ~86px wide — keep stats out of that column. */
+    padding-left: 108px;
+  }
+
+  body.lsv7-managed.lireate-svc-body .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini .lx-mini-stat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body.lsv7-managed.lireate-svc-body .registraciya-programm-evm-page > .lx-hero {
+    padding-bottom: 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy {
+    border-radius: 18px;
+    padding: 18px 16px 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  body.lsv7-managed.lireate-svc-body .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini.lx-hero-mini--evm-menu-safe {
+    padding-left: 100px;
+  }
+}
