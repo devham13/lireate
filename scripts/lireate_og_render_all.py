@@ -11,7 +11,12 @@ SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from lireate_og_registry_lib import REPO, OG_DIR  # noqa: E402
+from lireate_og_registry_lib import (  # noqa: E402
+    OG_JPEG_MAX_BYTES,
+    REPO,
+    OG_DIR,
+    validate_registry_photos,
+)
 
 REGISTRY_PATH = REPO / "data" / "lireate-og-pages.json"
 
@@ -38,9 +43,23 @@ def _validate_only(pages: dict) -> int:
     if len(pages) < 500:
         print("too few registry pages")
         return 1
+    managed = sum(1 for row in pages.values() if row.get("og_managed"))
+    rendered_expected = len(pages) - managed
+    if rendered_expected < 499:
+        print("too few renderable registry pages")
+        return 1
+    photo_errs = validate_registry_photos(pages)
+    if photo_errs:
+        print(photo_errs[0])
+        return 1
     seen = set()
     for key, row in pages.items():
+        if row.get("og_managed"):
+            continue
         img = (row.get("image") or "").strip()
+        if not img:
+            print("missing image path", key)
+            return 1
         if img in seen:
             print("duplicate image", key)
             return 1
@@ -50,7 +69,7 @@ def _validate_only(pages: dict) -> int:
             print("legacy og path", key)
             return 1
         path = REPO / img.lstrip("/")
-        if not path.is_file() or path.stat().st_size > 300 * 1024:
+        if not path.is_file() or path.stat().st_size > OG_JPEG_MAX_BYTES:
             print("bad asset", img)
             return 1
         if jpeg_size(path) != (1200, 630):
@@ -81,14 +100,18 @@ def main() -> int:
     done = 0
     for key in keys:
         row = pages[key]
+        if row.get("og_managed"):
+            continue
         out = OG_DIR / Path(row["image"]).name
         photo_rel = (row.get("photo") or "").strip()
         photo = REPO / photo_rel if photo_rel else None
         compose(
             photo if photo and photo.is_file() else None,
-            row.get("title") or key,
-            row.get("subtitle") or row.get("description") or "",
+            row.get("card_title") or row.get("title") or key,
+            row.get("subtitle") or "",
             out,
+            layout=row.get("layout") or "auto",
+            mktu_class=key if (row.get("layout") == "mktu") else "",
         )
         done += 1
     print("rendered:", done)

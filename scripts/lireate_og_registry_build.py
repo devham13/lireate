@@ -15,6 +15,7 @@ from lireate_og_registry_lib import (  # noqa: E402
     REPO,
     build_registry_entries,
     collect_slug_keys,
+    validate_registry_photos,
 )
 
 DEFAULT_AUDIT = Path("/opt/cursor/artifacts/og-audit-before.csv")
@@ -37,6 +38,10 @@ def main() -> int:
     args = parser.parse_args()
     slugs = collect_slug_keys(args.audit_csv if args.audit_csv.is_file() else None)
     registry = build_registry_entries(slugs)
+    errs = validate_registry_photos(registry.get("pages") or {})
+    if errs:
+        print("BLOCKER:", errs[0])
+        return 1
     args.output.write_text(
         json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
