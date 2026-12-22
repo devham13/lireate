@@ -59,11 +59,27 @@
     {
      "type": "table",
      "caption": "До решения о регистрации (1 класс, ≤10 позиций; сверка 22.12.2026)",
-     "head": ["Событие", "Пункт", "₽"],
+     "head": [
+      "Событие",
+      "Пункт",
+      "₽"
+     ],
      "rows": [
-      ["Подача", "п. 2.1", "4 000"],
-      ["Экспертиза знака", "п. 2.4", "13 000"],
-      ["Итого", "—", "17 000"]
+      [
+       "Подача",
+       "п. 2.1",
+       "4 000"
+      ],
+      [
+       "Экспертиза знака",
+       "п. 2.4",
+       "13 000"
+      ],
+      [
+       "Итого",
+       "—",
+       "17 000"
+      ]
      ]
     },
     {
@@ -115,9 +131,18 @@
     {
      "type": "steps",
      "items": [
-      {"title": "Макет", "text": "Вектор или крупный растр, варианты транслитерации."},
-      {"title": "Ассортимент", "text": "Что продаёте сейчас и что добавите в течение года."},
-      {"title": "Заявитель", "text": "ИП, ООО или иная форма с реквизитами."}
+      {
+       "title": "Макет",
+       "text": "Вектор или крупный растр, варианты транслитерации."
+      },
+      {
+       "title": "Ассортимент",
+       "text": "Что продаёте сейчас и что добавите в течение года."
+      },
+      {
+       "title": "Заявитель",
+       "text": "ИП, ООО или иная форма с реквизитами."
+      }
      ]
     },
     {
@@ -154,14 +179,39 @@
   }
  ],
  "sources": [
-  {"title": "Госуслуга Роспатента — регистрация знака", "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov", "checked": "2026-12-22"},
-  {"title": "ПП РФ 12.08.2008 N 941 на pravo.gov.ru", "url": "http://publication.pravo.gov.ru/Document/View/0001200808120029", "checked": "2026-12-22"}
+  {
+   "title": "Госуслуга Роспатента — регистрация знака",
+   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "checked": "2026-12-22"
+  },
+  {
+   "title": "ПП РФ 12.08.2008 N 941 на pravo.gov.ru",
+   "url": "http://publication.pravo.gov.ru/Document/View/0001200808120029",
+   "checked": "2026-12-22"
+  }
  ],
  "related": [
-  {"url": "/mktu", "title": "Подобрать классы МКТУ"},
-  {"url": "/stoimost_registracii_tovarnogo_znaka/", "title": "Стоимость регистрации знака"},
-  {"url": "/skolko_stoit_zaregistrirovat_tovarnyy_znak/", "title": "Сколько стоит товарный знак"},
-  {"url": "/poshliny_za_tovarnyy_znak/", "title": "Пошлины"}
+  {
+   "url": "/mktu",
+   "title": "Подобрать классы МКТУ"
+  },
+  {
+   "url": "/stoimost_registracii_tovarnogo_znaka/",
+   "title": "Стоимость регистрации знака"
+  },
+  {
+   "url": "/skolko_stoit_zaregistrirovat_tovarnyy_znak/",
+   "title": "Сколько стоит товарный знак"
+  },
+  {
+   "url": "/poshliny_za_tovarnyy_znak/",
+   "title": "Пошлины"
+  }
  ],
- "cta": {"title": "Расчёт торгового знака", "text": "Опишите обозначение — разделим пошлины и сопровождение.", "button": "Запросить расчёт", "lead_topic": "стоимость торгового знака"}
+ "cta": {
+  "title": "Расчёт торгового знака",
+  "text": "Опишите обозначение — разделим пошлины и сопровождение.",
+  "button": "Запросить расчёт",
+  "lead_topic": "стоимость торгового знака"
+ }
 }
