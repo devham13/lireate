@@ -8,8 +8,8 @@ ALL_SLUGS=set()
 for p in plan:
     s=p.get('slug') or (p.get('url') or '').rstrip('/').split('/')[-1]
     if s: ALL_SLUGS.add(s)
-BAD=['Показать ','Выделить совпадение','Тема страницы','материалы сверены','По услуге «','В разделе «','в блоке «','опираемся на практику','Напоминаем:','бриф','LIREATE','гарантируем','№ 1','уникальный подход',
-     'Ниже — практические шаги','» по теме','Раздел «','findtz и Лирейт','Какие сведения собрать (']
+BAD=['Показать ','Выделить совпадение','Тема страницы','материалы сверены','По услуге «',     'В разделе «','опираемся на практику','Напоминаем:','бриф','LIREATE','гарантируем','№ 1','уникальный подход',
+     'Ниже — практические шаги','» по теме','Раздел «','по теме отбора имени','findtz и Лирейт','Какие сведения собрать (']
 MARKER=re.compile(r'\[[a-z0-9_]+ · [\d.]+\]\s*',re.I)
 LATIN_SLUG_IN_TEXT=re.compile(r'\b[a-z][a-z0-9]*(?:_[a-z0-9_]+)+\b')
 PAREN_LATIN=re.compile(r'\([a-z][a-z0-9_]{2,}\)')
@@ -52,8 +52,11 @@ def bare_site_path(s):
     return bool(BARE_PATH_IN_BODY.search(t))
 def hero_truncated(point):
     if MARKER.search(point): return True
-    if len(point)<28 and not re.search(r'[.!?…»]$',point.strip()): return True
-    if re.search(r'\s[a-zA-Zа-яА-ЯёЁ]{1,3}$',point) and len(point)<50: return True
+    if re.search(r'\[[a-z0-9_]+ ·', point): return True
+    p=point.strip()
+    if len(p)<18: return True
+    # обрезанный тезис: короткая строка без завершения и с хвостом в 1–4 символа
+    if len(p)<42 and not re.search(r'[.!?…»:]$', p) and re.search(r'(?<!\S)[\wа-яА-ЯёЁ]{1,4}$', p): return True
     return False
 D={f[:-5]:json.load(open(os.path.join(C,f),encoding='utf-8')) for f in sorted(os.listdir(C)) if f.endswith('.json')}
 where=collections.defaultdict(set)
