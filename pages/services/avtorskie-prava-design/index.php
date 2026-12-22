@@ -72,7 +72,10 @@ $schema_graph = array(
         return array(
           '@type' => 'Question',
           'name' => $pair[0],
-          'acceptedAnswer' => array('@type' => 'Answer', 'text' => strip_tags($pair[1])),
+          'acceptedAnswer' => array(
+            '@type' => 'Answer',
+            'text' => html_entity_decode(strip_tags($pair[1]), ENT_QUOTES, 'UTF-8'),
+          ),
         );
       }, $faq_entities),
     ),
