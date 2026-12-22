@@ -1,5 +1,12 @@
 /* LIREATE left menu variant 01 — scoped to #leftSideBar.lr-menu01 only */
 
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):link,
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):visited,
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback) {
+  color: var(--lr01-ink) !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
 #leftSideBar.lr-menu01 {
   --lr01-ink: #1f212c;
   --lr01-icon: #5d7087;

@@ -294,8 +294,10 @@ body.lireate-legacy-article-lu.lireate-cms-page-dark #leftSideBar,
 body.lireate-legacy-article-lu.lireate-cms-page-dark #leftSideBar p,
 body.lireate-legacy-article-lu.lireate-cms-page-dark #leftSideBar li{
   background-color:#fff!important;color:#1f212c!important}
-body.lireate-legacy-article-lu.lireate-cms-page-dark #leftSideBar a:not(.leftSideLogo){
+body.lireate-legacy-article-lu.lireate-cms-page-dark #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo){
   background-color:transparent!important;color:#0f4db8!important;font-weight:700!important}
+body.lireate-legacy-article-lu.lireate-cms-page-dark #leftSideBar.lr-menu01 a:not(.leftSideLogo){
+  background-color:transparent!important;color:#1f212c!important;font-weight:inherit!important}
 body.lireate-legacy-article-lu.lireate-cms-page-dark .returnBlog,
 body.lireate-legacy-article-lu.lireate-cms-page-dark #articleInfo,
 body.lireate-legacy-article-lu.lireate-cms-page-dark #articleInfo p,
@@ -306,7 +308,8 @@ body.lireate-legacy-article-lu.lireate-cms-page-dark #articleInfo a{color:#0f4db
 body.lireate-theme-light-v4 #leftSideBar .leftSideNaviButton,
 body.lireate-theme-light-v4 #leftSideBar div,
 body.lireate-theme-light-v4 #leftSideBar li{color:#1f212c!important}
-body.lireate-theme-light-v4 #leftSideBar a.leftSideNaviButton{color:#0f4db8!important}
+body.lireate-theme-light-v4 #leftSideBar:not(.lr-menu01) a.leftSideNaviButton{color:#0f4db8!important}
+body.lireate-theme-light-v4 #leftSideBar.lr-menu01 a.leftSideNaviButton{color:#1f212c!important}
 body.lireate-legacy-article-lu time,
 body.lireate-legacy-article-lu .lireate-blog-published,
 body.lireate-theme-light-v4 .lireate-blog-page time{color:#52637b!important}
@@ -627,6 +630,14 @@ body.lireate-legacy-article-lu #articleBox .lireate-blog-prose {
 #articleBox .lireate-blog-toc-list a:hover,
 #articleBox .lireate-blog-toc-list a.is-active {
   color: #1f212c !important;
+}
+
+body.lireate-legacy-article-lu.lireate-cms-page-dark #articleBox .lireate-blog-toc-card a,
+body.lireate-legacy-article-lu.lireate-cms-page-dark #articleBox .lireate-blog-toc-list a,
+body.lireate-legacy-article-lu.lireate-cms-page-dark #articleBox .lireate-blog-toc-mobile a {
+  color: #1f212c !important;
+  font-weight: 600 !important;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif !important;
 }
 
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose .tableBox,

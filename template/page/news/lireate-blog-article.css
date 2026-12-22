@@ -298,7 +298,7 @@ body.lireate-blog-body {
   letter-spacing: 0;
   color: #cbd5e1;
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: background 0.15s, border-color 0.15s;
 }
 .lireate-blog-toc-list a:hover {
   color: #fff;

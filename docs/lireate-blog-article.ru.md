@@ -18,6 +18,7 @@
 - **Отступы колонки статьи** (только light v4): desktop `#articleBox .lireate-blog-page` — `padding-left/right: clamp(44px, 3.6vw, 56px)`; mobile — не меньше `20px`. Заголовки, списки, таблицы (`.tableBox`), картинки — в той же сетке, `max-width: 100%`, без горизонтальной прокрутки страницы.
 - **Оглавление:** `.lireate-blog-toc-list a` — цвет `#1f212c`, `font-weight: 600`, без синего в `:link`/`:visited`/`:hover`; активный `.is-active` — фон `#eef2f7`. Ссылки внутри `.lireate-blog-prose` — прежний цвет, только `font-family: inherit`.
 - **CSS:** `pages/blog/_shared/lireate-blog-light-v4.css` (оверлей), база `lireate-blog-article.css`. Cache-bust: `LIREATE_BLOG_TEMPLATE_VERSION` в `lireate-blog-config.php`.
+- **Без синего «мигания»:** inline `#lireate-blog-critical-ink` в `lireate-blog-layout.inc.php` (TOC + menu-01 visited); в `lireate-blog-light-v4.css` не красить `#leftSideBar.lr-menu01` в `#0f4db8`; у `.lireate-blog-toc-list a` нет `transition` по `color`.
 
 ## Левое меню на страницах с sidebar v7
 

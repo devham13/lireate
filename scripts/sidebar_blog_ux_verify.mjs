@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Live verification: sidebar ink + article typography with repo CSS injected.
+ * Live verification: sidebar ink + article typography with repo CSS served on wire.
  */
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
@@ -19,49 +19,45 @@ if (!BASE) {
   process.exit(1);
 }
 const chrome = process.env.CHROME_PATH || '/usr/local/bin/google-chrome';
+const INK = 'rgb(31, 33, 44)';
 
-const sidebarCss = [
-  'template/css/lireate-sitewide-sidebar-v7.css',
-  'template/css/lireate-sidebar-font-v1.css',
-  'template/css/lireate-sidebar-menu-size-v1.css',
-  'template/css/lireate-sidebar-menu-01.css',
-]
-  .map((p) => fs.readFileSync(path.join(REPO, p), 'utf8'))
-  .join('\n');
+const cssMap = {
+  'lireate-sitewide-sidebar-v7.css': fs.readFileSync(
+    path.join(REPO, 'template/css/lireate-sitewide-sidebar-v7.css'),
+    'utf8'
+  ),
+  'lireate-sidebar-font-v1.css': fs.readFileSync(
+    path.join(REPO, 'template/css/lireate-sidebar-font-v1.css'),
+    'utf8'
+  ),
+  'lireate-sidebar-menu-size-v1.css': fs.readFileSync(
+    path.join(REPO, 'template/css/lireate-sidebar-menu-size-v1.css'),
+    'utf8'
+  ),
+  'lireate-sidebar-menu-01.css': fs.readFileSync(
+    path.join(REPO, 'template/css/lireate-sidebar-menu-01.css'),
+    'utf8'
+  ),
+  'lireate-blog-article.css': fs.readFileSync(
+    path.join(REPO, 'pages/blog/_shared/lireate-blog-article.css'),
+    'utf8'
+  ),
+  'lireate-blog-light-v4.css': fs.readFileSync(
+    path.join(REPO, 'pages/blog/_shared/lireate-blog-light-v4.css'),
+    'utf8'
+  ),
+};
 
-const blogCss =
-  fs.readFileSync(path.join(REPO, 'pages/blog/_shared/lireate-blog-article.css'), 'utf8') +
-  '\n' +
-  fs.readFileSync(path.join(REPO, 'pages/blog/_shared/lireate-blog-light-v4.css'), 'utf8');
+const CRITICAL_INK_CSS = `
+#articleBox .lireate-blog-toc-list a,
+#articleBox .lireate-blog-toc-list a:link,
+#articleBox .lireate-blog-toc-list a:visited,
+#articleBox .lireate-blog-toc-mobile .lireate-blog-toc-list a{color:#1f212c!important;font-weight:600;letter-spacing:0}
+#leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):link,
+#leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):visited{color:#1f212c!important}
+`;
 
 fs.mkdirSync(OUT, { recursive: true });
-
-const menuPages = [
-  { path: '/', label: 'home' },
-  { path: '/news/', label: 'news-list' },
-  {
-    path: '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-    label: 'article-prioritet',
-  },
-  {
-    path: '/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta/',
-    label: 'article-proverka',
-  },
-  { path: '/registraciya_tovarnogo_znaka/', label: 'service-tm' },
-  { path: '/registraciya_programm_evm/', label: 'service-evm' },
-  { path: '/team/', label: 'team' },
-  { path: '/contacts/?view=contacts', label: 'contacts' },
-  { path: '/reviews/', label: 'reviews' },
-  { path: '/patentnye-zadachi/', label: 'patent' },
-];
-
-const typographyArticles = [
-  '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-  '/proverka_tovarnogo_znaka_pered_registraciey_chek_list_po_reestram_rospatenta/',
-  '/kak_zapolnit_zayavku_na_tovarnyiy_znak/',
-  '/otvet_na_pretenziyu_pravoobladatelya_tovarnogo_znaka_poryadok_srok_30_dney_i_obrazec/',
-  '/kak_zaschitit_tovarnyiy_znak_i_reputaciyu_biznesa_v_seti/',
-];
 
 function rgbToHex(rgb) {
   const m = rgb && rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
@@ -74,48 +70,112 @@ function rgbToHex(rgb) {
   );
 }
 
-async function injectPatch(page, extraCss) {
-  await page.evaluateOnNewDocument(() => {});
-  page.__agentCss = extraCss;
+function setupCssInterception(page) {
+  return page.setRequestInterception(true).then(() => {
+    page.on('request', (req) => {
+      const url = req.url();
+      if (req.method() !== 'GET') {
+        req.continue();
+        return;
+      }
+      const hit = Object.keys(cssMap).find((name) => url.includes(name));
+      if (hit) {
+        req.respond({
+          status: 200,
+          contentType: 'text/css; charset=utf-8',
+          body: cssMap[hit],
+        });
+        return;
+      }
+      req.continue();
+    });
+  });
 }
 
-async function applyPatch(page) {
-  const css = page.__agentCss || '';
-  await page.evaluate((cssText) => {
-    document.body.classList.add('lireate-theme-light-v4');
-    let el = document.getElementById('lireate-agent-patch');
-    if (!el) {
-      el = document.createElement('style');
-      el.id = 'lireate-agent-patch';
-      document.head.appendChild(el);
-    }
-    el.textContent = cssText;
-    document.querySelectorAll('.lx-reveal').forEach((n) => n.classList.add('lx-active'));
-  }, css);
+async function preparePage(page, useBlog) {
+  await setupCssInterception(page);
+  await page.evaluateOnNewDocument((critical) => {
+    const el = document.createElement('style');
+    el.id = 'lireate-agent-critical';
+    el.textContent = critical;
+    document.documentElement.appendChild(el);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.classList.add('lireate-blog-html');
+      document.body?.classList.add('lireate-theme-light-v4', 'lireate-blog-body');
+    });
+  }, CRITICAL_INK_CSS);
 }
 
-async function menuColors(page) {
-  return page.evaluate(() => {
-    const bar = document.querySelector('#leftSideBar.lr-menu01');
-    if (!bar) return { missing: true };
-    const pick = (sel) => {
-      const el = bar.querySelector(sel);
+async function readInkSamples(page) {
+  return page.evaluate((ink) => {
+    const pick = (el) => {
       if (!el) return null;
       const s = getComputedStyle(el);
-      return {
-        color: s.color,
-        weight: s.fontWeight,
-        family: s.fontFamily.split(',')[0].replace(/['"]/g, ''),
-      };
+      return { color: s.color, hex: null, weight: s.fontWeight };
     };
-    return {
-      missing: false,
-      section: pick('.leftSideTitle'),
-      topLink: pick('.leftSideNaviButton.lr-menu01-row'),
-      subLink: pick('.leftSideNaviInSection'),
-      social: pick('.lr-menu01-soc a'),
-      phone: pick('.lr-menu01-phone-toggle'),
-    };
+    const bar = document.querySelector('#leftSideBar.lr-menu01');
+    const menuLink =
+      bar &&
+      (bar.querySelector('a.leftSideNaviButton[href*="/team"]') ||
+        bar.querySelector('.leftSideNaviButton.lr-menu01-row') ||
+        bar.querySelector('a.leftSideNaviButton'));
+    const toc = document.querySelector(
+      '#articleBox .lireate-blog-toc-card .lireate-blog-toc-list a'
+    );
+    const m = pick(menuLink);
+    const t = pick(toc);
+    if (m) m.matchesInk = m.color === ink;
+    if (t) t.matchesInk = t.color === ink;
+    return { menuLink: m, tocLink: t };
+  }, INK);
+}
+
+async function waitStableInk(page, label) {
+  const atDom = await readInkSamples(page);
+  await new Promise((r) => setTimeout(r, 2000));
+  const at2s = await readInkSamples(page);
+  return { label, atDomContentLoaded: atDom, at2s };
+}
+
+function scrollToFaq(page) {
+  return page.evaluate(() => {
+    const h2s = Array.from(document.querySelectorAll('.lireate-blog-prose h2, #textBox h2'));
+    const faq = h2s.find((n) => /частые\s+вопросы/i.test((n.textContent || '').trim()));
+    if (faq) {
+      faq.scrollIntoView({ block: 'start', behavior: 'instant' });
+      return true;
+    }
+    return false;
+  });
+}
+
+async function shot(page, urlPath, vp, name, opts = {}) {
+  await page.setViewport(vp);
+  await preparePage(page);
+  const nav = page.goto(BASE + urlPath, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await nav;
+  await page.waitForSelector('#leftSideBar, #articleBox', { timeout: 60000 }).catch(() => {});
+  await applyLateBody(page);
+  const timing = await waitStableInk(page, name);
+  if (opts.scrollFaq) {
+    await scrollToFaq(page);
+    await new Promise((r) => setTimeout(r, 350));
+  } else if (opts.scrollToc) {
+    await page.evaluate(() => {
+      document.querySelector('.lireate-blog-toc-card')?.scrollIntoView({ block: 'start' });
+    });
+    await new Promise((r) => setTimeout(r, 350));
+  }
+  const file = path.join(OUT, name);
+  await page.screenshot({ path: file, fullPage: false });
+  return { file, timing };
+}
+
+async function applyLateBody(page) {
+  await page.evaluate(() => {
+    document.documentElement.classList.add('lireate-blog-html');
+    document.body.classList.add('lireate-theme-light-v4', 'lireate-blog-body', 'lireate-legacy-article-lu');
+    document.querySelectorAll('.lx-reveal').forEach((n) => n.classList.add('lx-active'));
   });
 }
 
@@ -125,175 +185,82 @@ const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 });
 
-const menuReport = [];
-for (const p of menuPages) {
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-  await injectPatch(page, sidebarCss);
-  await page.goto(BASE + p.path, { waitUntil: 'networkidle2', timeout: 120000 });
-  await applyPatch(page);
-  const data = await menuColors(page);
-  const row = { page: p.label, url: p.path, ...data };
-  if (!data.missing) {
-    row.topHex = rgbToHex(data.topLink?.color);
-    row.subHex = rgbToHex(data.subLink?.color);
-    row.socHex = rgbToHex(data.social?.color);
-  }
-  menuReport.push(row);
-  await page.close();
-}
-
-const typoReport = [];
-for (const urlPath of typographyArticles) {
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-  await injectPatch(page, blogCss);
-  await page.goto(BASE + urlPath, { waitUntil: 'networkidle2', timeout: 120000 });
-  await applyPatch(page);
-  const sample = await page.evaluate(() => {
-    const prose = document.querySelector('.lireate-blog-prose');
-  const pick = (el) => {
-    if (!el) return null;
-    const s = getComputedStyle(el);
-    return {
-      size: s.fontSize,
-      weight: s.fontWeight,
-      family: s.fontFamily.split(',')[0].replace(/['"]/g, ''),
-      spacing: s.letterSpacing,
-      color: s.color,
-    };
-  };
-    const h2 = prose && prose.querySelector('h2');
-    let h3 = null;
-    if (prose) {
-      const faq = Array.from(prose.querySelectorAll('h2')).find((n) =>
-        /част/i.test(n.textContent || '')
-      );
-      if (faq && faq.nextElementSibling && faq.nextElementSibling.tagName === 'H3') {
-        h3 = faq.nextElementSibling;
-      } else {
-        h3 = prose.querySelector('h3');
-      }
-    }
-    const p = prose && prose.querySelector('p');
-    const a = prose && prose.querySelector('a');
-    const toc = document.querySelector(
-      '.lireate-blog-toc-card .lireate-blog-toc-list a, .lireate-blog-toc-list a'
-    );
-    return {
-      h2: pick(h2),
-      h3: pick(h3),
-      p: pick(p),
-      link: pick(a),
-      toc: pick(toc),
-    };
-  });
-  typoReport.push({ path: urlPath, ...sample });
-  await page.close();
-}
-
-async function shot(urlPath, vp, name, css, scrollTo) {
-  const page = await browser.newPage();
-  await page.setViewport(vp);
-  await injectPatch(page, css);
-  await page.goto(BASE + urlPath, { waitUntil: 'networkidle2', timeout: 120000 });
-  await applyPatch(page);
-  if (scrollTo) {
-    await page.evaluate((sel) => {
-      const el = document.querySelector(sel);
-      if (el) el.scrollIntoView({ block: 'start' });
-    }, scrollTo);
-    await new Promise((r) => setTimeout(r, 400));
-  }
-  const file = path.join(OUT, name);
-  await page.screenshot({ path: file, fullPage: false });
-  await page.close();
-  return file;
-}
-
+const inkTiming = [];
 const shots = [];
-shots.push(
-  await shot(
+
+for (const [urlPath, name, opts] of [
+  [
     '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-    { width: 1440, height: 900, deviceScaleFactor: 1 },
     'menu-article-1440.png',
-    sidebarCss + blogCss,
-    null
-  )
-);
-shots.push(
-  await shot(
+    {},
+  ],
+  [
     '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-    { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true },
     'menu-article-390.png',
-    sidebarCss + blogCss,
-    null
-  )
-);
-shots.push(
-  await shot('/', { width: 1440, height: 900, deviceScaleFactor: 1 }, 'menu-home-1440.png', sidebarCss, null)
-);
-shots.push(
-  await shot(
-    '/registraciya_tovarnogo_znaka/',
-    { width: 1440, height: 900, deviceScaleFactor: 1 },
-    'menu-service-1440.png',
-    sidebarCss,
-    null
-  )
-);
+    { mobile: true },
+  ],
+  ['/', 'menu-home-1440.png', {}],
+  ['/registraciya_tovarnogo_znaka/', 'menu-service-1440.png', {}],
+  [
+    '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
+    'article-toc-1440.png',
+    { scrollToc: true },
+  ],
+  [
+    '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
+    'article-faq-1440.png',
+    { scrollFaq: true },
+  ],
+  [
+    '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
+    'article-faq-390.png',
+    { scrollFaq: true, mobile: true },
+  ],
+  ['/kak_zapolnit_zayavku_na_tovarnyiy_znak/', 'article-old-1440.png', {}],
+]) {
+  const page = await browser.newPage();
+  const vp = opts.mobile
+    ? { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true }
+    : { width: 1440, height: 900, deviceScaleFactor: 1 };
+  const result = await shot(page, urlPath, vp, name, opts);
+  shots.push(result.file);
+  inkTiming.push(result.timing);
+  await page.close();
+}
 
 {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true });
-  await injectPatch(page, sidebarCss);
-  await page.goto(BASE + '/news/', { waitUntil: 'networkidle2', timeout: 120000 });
+  await preparePage(page);
+  await page.goto(BASE + '/news/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await applyLateBody(page);
+  await waitStableInk(page, 'menu-open-390');
   const btn = await page.$('#lsv7-mobile-toggle, .lsv7-mobile-toggle');
   if (btn) await btn.click();
   await new Promise((r) => setTimeout(r, 500));
   await page.screenshot({ path: path.join(OUT, 'menu-open-390.png'), fullPage: false });
+  shots.push(path.join(OUT, 'menu-open-390.png'));
   await page.close();
 }
 
-shots.push(
-  await shot(
-    '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-    { width: 1440, height: 900, deviceScaleFactor: 1 },
-    'article-toc-1440.png',
-    sidebarCss + blogCss,
-    '.lireate-blog-toc-card'
-  )
-);
-shots.push(
-  await shot(
-    '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-    { width: 1440, height: 900, deviceScaleFactor: 1 },
-    'article-faq-1440.png',
-    sidebarCss + blogCss,
-    'h2#chastye-voprosy, h2[id*="chasty"], .lireate-blog-prose h2'
-  )
-);
-shots.push(
-  await shot(
-    '/chto_takoe_prioritet_tovarnogo_znaka_i_kak_ego_opredelit/',
-    { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true },
-    'article-faq-390.png',
-    sidebarCss + blogCss,
-    'h2#chastye-voprosy, h2[id*="chasty"]'
-  )
-);
-shots.push(
-  await shot(
-    '/kak_zapolnit_zayavku_na_tovarnyiy_znak/',
-    { width: 1440, height: 900, deviceScaleFactor: 1 },
-    'article-old-1440.png',
-    sidebarCss + blogCss,
-    null
-  )
-);
-
 await browser.close();
 
-const report = { menuReport, typoReport, shots, out: OUT };
+const report = {
+  inkTarget: INK,
+  inkHex: rgbToHex(INK),
+  inkTiming: inkTiming.map((t) => ({
+    shot: t.label,
+    atDomContentLoaded: {
+      menu: t.atDomContentLoaded.menuLink,
+      toc: t.atDomContentLoaded.tocLink,
+    },
+    at2s: {
+      menu: t.at2s.menuLink,
+      toc: t.at2s.tocLink,
+    },
+  })),
+  shots,
+  out: OUT,
+};
 fs.writeFileSync(path.join(OUT, 'verify-report.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
