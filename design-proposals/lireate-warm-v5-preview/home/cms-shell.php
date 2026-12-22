@@ -33,7 +33,7 @@ if (!defined('LIREATE_HOME_PHONE_TEL')) {
 }
 
 $lh_preview_v = defined('LIREATE_HOME_CSS_VERSION') ? LIREATE_HOME_CSS_VERSION : 'warm5';
-$warm_asset_qs = '20261222warm3';
+$warm_asset_qs = '20261222warm5';
 if (!defined('LIREATE_NAV_V3_ASSET_QS')) {
     define('LIREATE_NAV_V3_ASSET_QS', '20261126r4');
 }
@@ -44,7 +44,7 @@ $_SERVER['DOCUMENT_ROOT'] = $warm_preview_base; // pragma: allowlist secret
 $seo_title = 'Превью Warm V5 — главная Лирейт (согласование)';
 $seo_description = 'Локальный образец тёплой палитры и типографики. Не индексируется.';
 ?><!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="lireate-warm-v5-preview">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,8 +54,8 @@ $seo_description = 'Локальный образец тёплой палитр�
   <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=20261129s1">
-  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=20261129s1">
-  <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=20261129s1">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/template/css/lireate-home-light-v4.css?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/design-proposals/lireate-warm-v5-preview/assets/lireate-warm-v5.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="/design-proposals/lireate-warm-v5-preview/assets/lireate-warm-v5-sidebar.css?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>">
@@ -71,12 +71,13 @@ if (is_file($footer_lib)) {
 ?>
   <script defer src="/template/js/lireate-home-light-v4.js?v=<?php echo htmlspecialchars($lh_preview_v, ENT_QUOTES, 'UTF-8'); ?>"></script>
   <script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=20261129s1"></script>
+  <script defer src="/design-proposals/lireate-warm-v5-preview/assets/lireate-warm-v5-preview.js?v=<?php echo htmlspecialchars($warm_asset_qs, ENT_QUOTES, 'UTF-8'); ?>"></script>
 </head>
-<body class="cms-default lireate-home-light-v4 lireate-theme-light-v4 lireate-home-preview lireate-warm-v5-preview lireate-public-cms-chrome lsv7-managed lsv7-sidebar-present">
+<body class="cms-default lireate-home-light-v4 lireate-theme-light-v4 lireate-home-preview lireate-warm-v5-preview lsv7-managed lsv7-sidebar-present">
 <div class="warm-preview-banner">Образец Warm V5 · noindex · не продакшен</div>
 <?php
 require_once $warm_preview_base . '/pages/_shared/lireate-public-cms-chrome-lib.php';
-lireate_public_cms_include_chrome();
+require __DIR__ . '/../assets/lireate-warm-v5-preview-chrome.php';
 lireate_public_cms_content_open();
 ?>
 <div class="wrapper">

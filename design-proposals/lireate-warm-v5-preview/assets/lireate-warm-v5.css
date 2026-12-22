@@ -38,21 +38,45 @@ body.lireate-warm-v5-preview .warm-preview-banner{
   text-align:center;
   text-transform:uppercase;
 }
+body.lireate-warm-v5-preview.lireate-home-light-v4,
+body.lireate-warm-v5-preview.lsv7-managed .lireate-public-cms-content,
+body.lireate-warm-v5-preview .wrapper,
+body.lireate-warm-v5-preview .container.content,
+body.lireate-warm-v5-preview .container.text-center,
+body.lireate-warm-v5-preview .page_container{
+  background-color:#f8f6f2!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4{
+  background:#f8f6f2!important;
+}
 body.lireate-warm-v5-preview #lireate-home-light-v4 main{
   background:#f8f6f2;
 }
 body.lireate-warm-v5-preview #lireate-home-light-v4 .hero{
-  background:linear-gradient(180deg,#f4f8fc 0%,#f8f6f2 85%);
+  background:#f8f6f2!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .hero::before{
+  display:none!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .service-card{
+  background:#fff!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section{
+  background:#f8f6f2!important;
+  box-shadow:none!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section:nth-of-type(even){
+  background:#f0ece4!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .wrap,
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .section-head,
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .service-grid,
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .wide-grid{
+  background:transparent!important;
 }
 body.lireate-warm-v5-preview #lireate-home-light-v4 .stats,
 body.lireate-warm-v5-preview #lireate-home-light-v4 .motion-strip{
   background:#f0ece4;
-}
-body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section:nth-of-type(odd){
-  background:#f8f6f2!important;
-}
-body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section:nth-of-type(even){
-  background:#f0ece4!important;
 }
 body.lireate-warm-v5-preview #lireate-home-light-v4 .cta{
   background:#f8f6f2;
@@ -70,7 +94,7 @@ body.lireate-warm-v5-preview #lireate-home-light-v4 .process-detail{
   box-shadow:0 12px 32px rgba(31,33,44,.06);
 }
 body.lireate-warm-v5-preview #lireate-home-light-v4 #services .service-card{
-  background:radial-gradient(ellipse at 98% 8%,#f1f7ff 0%,#fff 58%);
+  background:#fff!important;
 }
 body.lireate-warm-v5-preview #lireate-home-light-v4 h1,
 body.lireate-warm-v5-preview #lireate-home-light-v4 h2,

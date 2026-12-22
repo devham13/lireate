@@ -1,5 +1,12 @@
 /* LIREATE left menu variant 01 — scoped to #leftSideBar.lr-menu01 only */
 
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):link,
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):visited,
+#leftSideBar.lr-menu01 a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback) {
+  color: var(--lr01-ink) !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
 #leftSideBar.lr-menu01 {
   --lr01-ink: #1f212c;
   --lr01-icon: #5d7087;
@@ -304,8 +311,9 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
 #leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection.lsv7-current,
 #leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection.lsn-current,
 #leftSideBar.lr-menu01 .lr-menu01-sub .leftSideNaviInSection[aria-current="page"] {
-  color: var(--lr01-current) !important;
-  background: transparent !important;
+  color: var(--lr01-ink) !important;
+  font-weight: 700 !important;
+  background: #eef2f7 !important;
   border-left: 0 !important;
   padding-left: 14px !important;
 }
@@ -391,14 +399,14 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviInSection {
   border: 0 !important;
   border-radius: 8px !important;
   background: transparent !important;
-  color: var(--lr01-icon) !important;
+  color: var(--lr01-ink) !important;
   box-shadow: none !important;
 }
 
 #leftSideBar.lr-menu01 .lr-menu01-soc a:hover,
 #leftSideBar.lr-menu01 .lr-menu01-soc a:focus-visible {
-  color: var(--lr01-red) !important;
-  background: #f7fafd !important;
+  color: var(--lr01-ink) !important;
+  background: #f3f6fb !important;
   transform: none !important;
 }
 
@@ -444,4 +452,39 @@ body.lsv7-managed #leftSideBar.lr-menu01 .leftSideNaviButton .leftSideArrow,
   #leftSideBar.lr-menu01 * {
     transition: none !important;
   }
+}
+
+/* Единый тёмный цвет пунктов: перебивает #leftSideBar a { color: #0f4db8 } на статьях и CMS-страницах */
+html body.lireate-theme-light-v4 #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-legacy-article-lu #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-blog-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-reviews-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-team-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-contacts-body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback),
+html body.lireate-home-light-v4 #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback) {
+  color: var(--lr01-ink) !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):link,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):visited,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):hover,
+html body #leftSideBar.lr-menu01.lsv7-sidebar a:not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lr-menu01-callback):active,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-phone-toggle,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-phone-line,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:visited,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-soc a:hover {
+  color: var(--lr01-ink) !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton[aria-expanded="true"],
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviButton.lsv7-current,
+html body #leftSideBar.lr-menu01.lsv7-sidebar .leftSideNaviInSection.lsv7-current {
+  color: var(--lr01-ink) !important;
+  background: #eef2f7 !important;
+  border-color: transparent !important;
+}
+
+html body #leftSideBar.lr-menu01.lsv7-sidebar .lr-menu01-ico {
+  color: var(--lr01-ink) !important;
 }
