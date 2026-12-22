@@ -1822,32 +1822,35 @@ body.sk-page.lireate-svc-body {
   padding: 3.5rem 0 4rem;
   background: var(--sk-gray-bg);
 }
-.sk-ap14-comp-inner {
-  border-left: 4px solid var(--sk-accent);
-  padding-left: clamp(1rem, 2.5vw, 2rem);
-}
 .sk-ap14-comp-lead {
-  margin: 0 0 1.25rem;
-  max-width: 46rem;
+  margin: 0 0 1.5rem;
   line-height: 1.6;
   font-size: 1rem;
 }
+.sk-ap14-comp-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.75rem;
+  align-items: start;
+}
+.sk-ap14-comp-col {
+  min-width: 0;
+}
 .sk-ap14-comp-ways {
-  margin: 0 0 2rem;
+  margin: 0;
   padding-left: 1.25rem;
-  max-width: 46rem;
   line-height: 1.6;
 }
 .sk-ap14-comp-ways li {
   margin-bottom: 0.75rem;
 }
 .sk-ap14-comp-factors {
-  max-width: 46rem;
-  padding-top: 0.5rem;
-  border-top: 1px dashed rgba(31, 33, 44, 0.18);
+  margin: 0;
+  padding: 0;
+  border-top: none;
 }
 .sk-ap14-comp-subtitle {
-  margin: 1.25rem 0 0.65rem;
+  margin: 0 0 0.65rem;
   font-size: 1.05rem;
   font-weight: 600;
 }
@@ -1864,7 +1867,7 @@ body.sk-page.lireate-svc-body {
 }
 .sk-ap14-factor-list li {
   position: relative;
-  padding: 0.35rem 0 0.35rem 1.1rem;
+  padding: 0.35rem 0 0.35rem calc(1ch + 8px);
   line-height: 1.5;
   font-size: 0.95rem;
 }
@@ -1872,11 +1875,12 @@ body.sk-page.lireate-svc-body {
   content: "—";
   position: absolute;
   left: 0;
+  width: 1ch;
   color: var(--sk-red);
   font-weight: 600;
 }
 .sk-ap14-comp-disclaimer {
-  margin: 0;
+  margin: 1.75rem 0 0;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--sk-muted);
@@ -1892,12 +1896,14 @@ body.sk-page.lireate-svc-body {
   display: flex;
   flex-direction: column;
   gap: 0;
-  max-width: 52rem;
+  width: 100%;
+  max-width: none;
 }
 .sk-ap14-doc-row {
   display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-  gap: 1rem 1.75rem;
+  grid-template-columns: minmax(12rem, 22%) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  width: 100%;
   padding: 1.15rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -1922,9 +1928,6 @@ body.sk-page.lireate-svc-body {
   padding: 2.25rem 0;
   background: #f7f7f7;
   border-top: 1px solid rgba(31, 33, 44, 0.08);
-}
-.sk-ap14-privacy-inner {
-  max-width: 40rem;
 }
 .sk-ap14-privacy-title {
   margin: 0 0 0.65rem;
@@ -1951,9 +1954,13 @@ body.sk-page.lireate-svc-body {
   .sk-ap14-today-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sk-ap14-comp-inner {
-    border-left-width: 3px;
-    padding-left: 1rem;
+  .sk-ap14-comp-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .sk-ap14-comp-factors {
+    padding-top: 1.25rem;
+    border-top: 1px dashed rgba(31, 33, 44, 0.18);
   }
   .sk-ap14-doc-row {
     grid-template-columns: minmax(0, 1fr);
