@@ -1,0 +1,13 @@
+/* Warm V5: mobile «Меню» — top-right, not over content (preview + spec) */
+@media (max-width:1150px){
+  body.lireate-warm-v5-preview.lsv7-managed .lsv7-mobile-toggle{
+    left:auto!important;
+    right:14px!important;
+    top:calc(env(safe-area-inset-top,0px) + 12px)!important;
+    bottom:auto!important;
+  }
+  body.lireate-warm-v5-preview.lsv7-managed.lsv7-open .lsv7-mobile-toggle{
+    top:calc(env(safe-area-inset-top,0px) + 12px)!important;
+    right:14px!important;
+  }
+}

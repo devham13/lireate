@@ -1,0 +1,90 @@
+/* LIREATE Warm V5 — preview overlay (no production) */
+body.lireate-warm-v5-preview.lireate-home-light-v4.lireate-theme-light-v4{
+  --lh4-bg:#f8f6f2;
+  --lh4-blue-softer:#f4f8fc;
+  --lh4-blue-soft:#eef4fa;
+  --lh4-line:#d8e2ee;
+  --lh4-muted:#4a5c72;
+  --process-blue:#eef4fa;
+  --process-border:#d8e2ee;
+  background:var(--lh4-bg);
+}
+body.lireate-warm-v5-preview.lireate-home-light-v4 #lireate-home-light-v4{
+  --bg:#f8f6f2;
+  --blue-softer:#f4f8fc;
+  --blue-soft:#eef4fa;
+  --line:#d8e2ee;
+  --muted:#4a5c72;
+}
+body.lireate-warm-v5-preview .warm-preview-banner{
+  background:#f0ece4;
+  border-bottom:1px solid #d8e2ee;
+  color:#4a5c72;
+  font:700 11px/1.4 Manrope,system-ui,sans-serif;
+  letter-spacing:.14em;
+  padding:10px 20px;
+  text-align:center;
+  text-transform:uppercase;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .hero{
+  background:linear-gradient(180deg,#f4f8fc 0%,#f8f6f2 72%);
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .section.section--alt{
+  background:#f0ece4;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .service-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .why-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .case-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .blog-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .price-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .team-shell,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .cta-box,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .expert-card{
+  background:#fff;
+  box-shadow:0 12px 32px rgba(31,33,44,.06);
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lead,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-answer-intro{
+  font-weight:500;
+  font-size:17px;
+  line-height:1.7;
+  color:#4a5c72;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .eyebrow{
+  color:#5b6e84;
+  font-weight:700;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .process-card-hint,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .process-step-caption{
+  color:#5b6e84;
+  font-weight:600;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .btn.primary{
+  background:var(--lh4-brand-red,#e32020);
+  border-color:var(--lh4-brand-red,#e32020);
+  color:#fff;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .btn.primary:hover{
+  background:var(--lh4-brand-red-hover,#c71313);
+  border-color:var(--lh4-brand-red-hover,#c71313);
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav{
+  background:rgba(248,246,242,.97);
+}
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar{
+  background:#fbfaf7!important;
+}
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideTitle{
+  color:#5b6e84!important;
+}
+body.lireate-warm-v5-preview #lh4-lead-form[data-warm-preview="1"] .lx-form-submit{
+  pointer-events:none;
+  opacity:.92;
+}
+body.lireate-warm-v5-preview #lh4-lead-form[data-warm-preview="1"]::after{
+  content:"Превью: заявка не отправляется";
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+  color:#5b6e84;
+}
