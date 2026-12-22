@@ -148,7 +148,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Пошлины: п. 2.1 и 2.4 оплачивают до экспертизы по существу, п. 2.11 — после решения о регистрации. Суммы по дате проверки в sources — в [архиве публикаций Роспатента](https://rospatent.gov.ru/ru/documentarchive)."
+          "text": "Пошлины: п. 2.1 и 2.4 оплачивают до экспертизы по существу, п. 2.11 — после решения о регистрации. Суммы перед оплатой — в [архиве публикаций Роспатента](https://rospatent.gov.ru/ru/activities/dues/table)."
         },
         {
           "type": "p",
@@ -207,13 +207,13 @@
   ],
   "sources": [
     {
-      "title": "ПП РФ 941, приложение — ставки пошлин",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     },
     {
       "title": "ГК РФ ч. 4, ст. 1473 «Фирменное наименование»",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/2d7e4f8a1c3b5d6e7f9a0b1c2d3e4f5a/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/d36a4b7f0e75db56ba6e7f8c76a44a8b8a22ade5/",
       "checked": "22.12.2026"
     }
   ],

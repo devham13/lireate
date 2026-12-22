@@ -138,7 +138,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Пошлины за товарный знак те же, что для любого словесного обозначения: при одном классе и до десяти позиций — 35 000 ₽ по пп. 2.1, 2.4 и 2.11 ПП РФ 941 ([таблица](https://rospatent.gov.ru/ru/documentarchive))."
+          "text": "Пошлины за товарный знак те же, что для любого словесного обозначения: при одном классе и до десяти позиций — 35 000 ₽ по пп. 2.1, 2.4 и 2.11 ПП РФ 941 ([таблица](https://rospatent.gov.ru/ru/activities/dues/table))."
         },
         {
           "type": "p",
@@ -184,12 +184,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1473 «Фирменное наименование»",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/2d7e4f8a1c3b5d6e7f9a0b1c2d3e4f5a/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/d36a4b7f0e75db56ba6e7f8c76a44a8b8a22ade5/",
       "checked": "22.12.2026"
     },
     {
       "title": "ГК РФ ч. 4, ст. 1477 «Право на товарный знак»",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/c05f3c96b7c6eeaabb5e8d80c8b8d7c9c8f4e2b4/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/9489e6b560df698055655d14f93f770f826b9b8b/",
       "checked": "22.12.2026"
     }
   ],
