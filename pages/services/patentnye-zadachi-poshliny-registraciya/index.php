@@ -10,7 +10,6 @@ $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
-require_once dirname(__DIR__) . '/_shared/lireate-service-og-resolve.inc.php';
 $_lireate_og = lireate_service_resolve_og_urls($path, $site_url, $seo_title);
 $og_image = $_lireate_og['image'];
 $og_image_alt = $_lireate_og['image_alt'];
