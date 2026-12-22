@@ -7,7 +7,7 @@
   "extra_tiles": [
     {
       "id": "video-rt-d0fd6bee",
-      "title": "Криохахакинг",
+      "title": "Криохакинг",
       "rutube_id": "d0fd6beeec50844328ca9b25e3ee8dcd"
     },
     {
@@ -100,12 +100,12 @@
       "rutube_id": "1699b73ed3f68b7625d4085aa58b7327"
     },
     {
-      "id": "video-vk-456239204",
+      "id": "video-vk-456239205",
       "title": "Видеоотзыв клиента",
-      "vk_id": "456239204"
+      "vk_id": "456239205"
     }
   ],
-  "skip_vk_ids": {
-    "456239205": "18 сек — дубликат ролика Нерудгрупп (Rutube 2a658…, 18 сек), плитка Матвеев"
+  "merge_vk_into_reviews_json_id": {
+    "video-EFbDYvhO7X8": "456239204"
   }
 }

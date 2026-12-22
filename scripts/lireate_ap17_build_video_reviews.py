@@ -18,8 +18,8 @@ EXTRA_JSON = REPO / "pages/services/avtorskie-prava-design/ap-design-reviews-ext
 COVERS_SRC = REPO / "pages/services/registraciya-tovarnogo-znaka/assets/reviews/covers"
 COVERS_DST = REPO / "pages/services/avtorskie-prava-design/assets/ap-reviews/covers"
 OUT_PHP = REPO / "pages/services/avtorskie-prava-design/ap-design-video-reviews-data.php"
-OUT_CSV = Path("/opt/cursor/artifacts/ap18-reviews.csv")
-STORE_CSV = Path("/cursor/stores/self/ap18-reviews.csv")
+OUT_CSV = Path("/tmp/ap19-reviews.csv")
+STORE_CSV = Path("/tmp/ap19-reviews-copy.csv")
 
 EXTRA_RUTUBE_BY_ITEM_ID = {
     "video-AEzy1-l7Ca8": "2a658ad74c576c81d6c9847ebfc5e85c",
@@ -117,12 +117,19 @@ def image_is_dark(path: Path) -> bool:
         return True
 
 
+def ready_cover(tile_id: str) -> str:
+    """Готовая обложка 16:9 с ручным кадрированием по лицу: не перезаписывать."""
+    jpg = COVERS_DST / f"{tile_id}.jpg"
+    if not jpg.is_file() or image_is_dark(jpg):
+        return ""
+    w, h = Image.open(jpg).size
+    return f"assets/ap-reviews/covers/{tile_id}.jpg" if abs(w / h - 16 / 9) < 0.02 else ""
+
+
 def save_cover_pair(im: Image.Image, base: Path) -> None:
     im = ImageOps.fit(im.convert("RGB"), (480, 270), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
     jpg = base.with_suffix(".jpg")
-    webp = base.with_suffix(".webp")
     im.save(jpg, "JPEG", quality=86, optimize=True)
-    im.save(webp, "WEBP", quality=84, method=6)
 
 
 def download_url_bytes(url: str) -> bytes:
@@ -132,6 +139,8 @@ def download_url_bytes(url: str) -> bytes:
 
 
 def ensure_rutube_poster(tile_id: str, rutube_id: str) -> str:
+    if ready_cover(tile_id):
+        return ready_cover(tile_id)
     base = COVERS_DST / tile_id
     jpg = base.with_suffix(".jpg")
     if jpg.is_file() and not image_is_dark(jpg):
@@ -148,6 +157,8 @@ def ensure_rutube_poster(tile_id: str, rutube_id: str) -> str:
 
 
 def ensure_youtube_poster(tile_id: str, youtube_id: str) -> str:
+    if ready_cover(tile_id):
+        return ready_cover(tile_id)
     base = COVERS_DST / tile_id
     jpg = base.with_suffix(".jpg")
     src_jpg = COVERS_SRC / f"{tile_id}.jpg"
@@ -171,6 +182,8 @@ def ensure_youtube_poster(tile_id: str, youtube_id: str) -> str:
 
 
 def copy_legacy_poster(tile_id: str) -> str:
+    if ready_cover(tile_id):
+        return ready_cover(tile_id)
     base = COVERS_DST / tile_id
     jpg = COVERS_SRC / f"{tile_id}.jpg"
     webp = COVERS_SRC / f"{tile_id}.webp"
@@ -263,8 +276,8 @@ def tile_from_extra(entry: dict, order: int) -> dict:
     rutube = rutube_watch(rutube_id) if rutube_id else ""
     youtube = ""
     embed = pick_embed(vk, rutube_id, youtube)
-    poster = ""
-    if rutube_id:
+    poster = ready_cover(tid)
+    if rutube_id and not poster:
         poster = ensure_rutube_poster(tid, rutube_id)
     if vk_id and not poster:
         VK_POSTER_MISSING.append(f"{title} ({tid}, VK {vk_id})")
@@ -318,6 +331,11 @@ def main() -> int:
     items_by_id = {i["id"]: i for i in videos}
     for json_id, rt in extra.get("merge_rutube_into_reviews_json_id", {}).items():
         apply_merge_rutube(tiles, json_id, rt, items_by_id[json_id])
+
+    for json_id, vk_id in extra.get("merge_vk_into_reviews_json_id", {}).items():
+        t = tiles[json_id]
+        t["watch_vk"] = vk_watch(vk_id)
+        t["embed"] = vk_embed(vk_id)
 
     base_len = len(videos)
     for j, entry in enumerate(extra.get("extra_tiles", [])):
