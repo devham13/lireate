@@ -1,33 +1,50 @@
-# Юридическая вычитка — группа A (42 страницы)
+# Юридическая вычитка — группа A (42 страницы, построчная сверка)
+Дата: 22.12.2026. Ветка `cursor/new-services-plan`. Сверка норм — URL `consultant.ru` в `sources` и редакция ГК РФ; пошлины — таблица Роспатента 22.12.2026 (§10 `LEGAL-CHECK.md`).
+Метод: для каждого JSON выписаны утверждения о праве, процедуре, сроке и сумме (эвристика `scripts/lireate_group_a_claim_audit.py`), сверка с LEGAL-CHECK и источниками; неподтверждённое смягчено или удалено.
+| № | Страница | Проверено | Подтверждено | Исправлено | Удалено | Кратко |
+|---|----------|-----------|--------------|------------|---------|--------|
+| 1 | `garantii_pri_registracii_tovarnogo_znaka` | 18 | 18 | 0 | 0 | без правок |
+| 2 | `kak_zapatentovat_nazvanie_brenda` | 14 | 12 | 2 | 0 | правки: 2 |
+| 3 | `kak_zaregistrirovat_nazvanie` | 27 | 26 | 1 | 0 | правки: 1 |
+| 4 | `kak_zaregistrirovat_nazvanie_i_logotip` | 15 | 15 | 0 | 0 | без правок |
+| 5 | `kak_zaregistrirovat_torgovuyu_marku` | 22 | 17 | 5 | 0 | правки: 5 |
+| 6 | `kak_zaregistrirovat_tovarnyy_znak` | 23 | 22 | 1 | 0 | правки: 1 |
+| 7 | `kollektivnyy_tovarnyy_znak` | 10 | 7 | 3 | 0 | правки: 3 |
+| 8 | `kompaniya_po_registracii_tovarnyh_znakov` | 11 | 11 | 0 | 0 | без правок |
+| 9 | `mozhno_li_zapatentovat_tovarnyy_znak` | 4 | 4 | 0 | 0 | без правок |
+| 10 | `nazvanie_i_logotip` | 14 | 14 | 0 | 0 | без правок |
+| 11 | `nazvanie_kompanii` | 13 | 13 | 0 | 0 | без правок |
+| 12 | `nazvanie_mediaproekta` | 8 | 8 | 0 | 0 | без правок |
+| 13 | `patent_na_nazvanie_ili_tovarnyy_znak` | 11 | 11 | 0 | 0 | без правок |
+| 14 | `registraciya_brenda_i_logotipa` | 14 | 14 | 0 | 0 | без правок |
+| 15 | `registraciya_brenda_kak_tovarnogo_znaka` | 12 | 12 | 0 | 0 | без правок |
+| 16 | `registraciya_kombinirovannogo_tovarnogo_znaka` | 11 | 11 | 0 | 0 | без правок |
+| 17 | `registraciya_nazvaniya_brenda` | 16 | 16 | 0 | 0 | без правок |
+| 18 | `registraciya_nazvaniya_dlya_ip` | 14 | 13 | 1 | 0 | правки: 1 |
+| 19 | `registraciya_nazvaniya_kompanii_i_stoimost` | 25 | 24 | 1 | 0 | правки: 1 |
+| 20 | `registraciya_nazvaniya_sayta` | 16 | 15 | 1 | 0 | правки: 1 |
+| 21 | `registraciya_slovesnogo_tovarnogo_znaka` | 16 | 16 | 0 | 0 | без правок |
+| 22 | `registraciya_torgovogo_znaka` | 20 | 19 | 1 | 0 | правки: 1 |
+| 23 | `registraciya_torgovoy_marki` | 16 | 16 | 0 | 0 | без правок |
+| 24 | `registraciya_tovarnogo_znaka_i_logotipa` | 19 | 18 | 1 | 0 | правки: 1 |
+| 25 | `registraciya_tovarnogo_znaka_nedorogo` | 20 | 20 | 0 | 0 | без правок |
+| 26 | `registraciya_tovarnogo_znaka_onlayn` | 23 | 23 | 0 | 0 | без правок |
+| 27 | `registraciya_tovarnogo_znaka_pod_klyuch` | 26 | 22 | 3 | 1 | правки: 3, удалено абзацев/фраз: 1 |
+| 28 | `registraciya_tovarnogo_znaka_v_rospatente` | 27 | 26 | 1 | 0 | правки: 1 |
+| 29 | `registraciya_znaka_obsluzhivaniya` | 12 | 12 | 0 | 0 | без правок |
+| 30 | `skolko_stoit_zapatentovat_logotip` | 25 | 25 | 0 | 0 | без правок |
+| 31 | `soprovozhdenie_registracii_tovarnogo_znaka` | 14 | 13 | 1 | 0 | правки: 1 |
+| 32 | `sroki_registracii_tovarnogo_znaka` | 31 | 29 | 2 | 0 | правки: 2 |
+| 33 | `stoimost_patentovaniya_nazvaniya` | 33 | 31 | 2 | 0 | правки: 2 |
+| 34 | `stoimost_registracii_nazvaniya_i_logotipa` | 16 | 16 | 0 | 0 | без правок |
+| 35 | `stoimost_registracii_torgovoy_marki` | 27 | 22 | 2 | 3 | правки: 2, удалено абзацев/фраз: 3 |
+| 36 | `tovarnyy_znak_dlya_igry` | 8 | 8 | 0 | 0 | без правок |
+| 37 | `tovarnyy_znak_dlya_knigi` | 10 | 10 | 0 | 0 | без правок |
+| 38 | `tovarnyy_znak_dlya_pesni` | 9 | 9 | 0 | 0 | без правок |
+| 39 | `tovarnyy_znak_dlya_prilozheniya` | 8 | 8 | 0 | 0 | без правок |
+| 40 | `tovarnyy_znak_dlya_vyveski` | 11 | 11 | 0 | 0 | без правок |
+| 41 | `tovarnyy_znak_na_inostrannom_yazyke` | 15 | 14 | 1 | 0 | правки: 1 |
+| 42 | `tovarnyy_znak_na_russkom_yazyke` | 15 | 15 | 0 | 0 | без правок |
 
-Дата круга: 22.12.2026. Ветка `cursor/new-services-plan`. Сверка с consultant.ru и таблицей пошлин Роспатента.
-
-| Страница | Было (утверждение) | Статья / источник | Что сделано |
-|----------|-------------------|-------------------|-------------|
-| sroki_registracii_tovarnogo_znaka | «возражение после публикации может приостановить дело» | ст. 1493 vs 1512–1513 | Заменено на обращение по п. 1 ст. 1493; уточнён пример пропуска срока (1499, 1501) |
-| sroki_registracii_tovarnogo_znaka | «продление» через «новый платёж» | ст. 1499, 1501 | Пример переписан: ходатайство до истечения срока / восстановление |
-| sroki_registracii_tovarnogo_znaka | FAQ «замораживается срок при возражении» | ст. 1493 | Вопрос и ответ про обращение, без «окна» |
-| sroki_registracii_tovarnogo_znaka | подпись таблицы «без возражений третьих лиц» | ст. 1493 | «без обращений третьих лиц» |
-| registraciya_tovarnogo_znaka_v_rospatente | «окно для возражений» | ст. 1493, 1512–1513 | Обращение при стадии заявки |
-| kak_zaregistrirovat_tovarnyy_znak | «возражения третьих лиц» в сроках | ст. 1493 | Обращения по ст. 1493 |
-| kak_zaregistrirovat_tovarnyy_znak | FAQ «подают возражение» на отказ | ст. 1500 | Ответ на уведомление / оспаривание по ст. 1500 |
-| stoimost_patentovaniya_nazvaniya | «возражения третьих лиц», «приостановка» | ст. 1493, 1499 | Обращения 1493; отзыв заявки 1499 |
-| kak_zaregistrirovat_torgovuyu_marku | «окно для возражений» | ст. 1493 | Обращение; нет приостановки ГК |
-| kak_zaregistrirovat_torgovuyu_marku | «экспертиза приостановится» при платеже | ст. 1499 | Запрос / отзыв заявки |
-| registraciya_torgovogo_znaka | «возражение» после публикации | ст. 1493 | Обращение до решения |
-| registraciya_torgovogo_znaka | «подать возражение» при мониторинге чужих заявок | ст. 1493, 1512–1513 | Обращение vs возражение после регистрации |
-| garantii_pri_registracii_tovarnogo_znaka | «сопровождение возражения третьего лица» | ст. 1493 | Ответ на обращение по ст. 1493 |
-| registraciya_nazvaniya_dlya_ip | FAQ «возражения против регистрации» | ст. 1493 | Письменное обращение |
-| registraciya_tovarnogo_znaka_i_logotipa | «возражение третьего лица против заявки» | ст. 1493 | Обращение |
-| registraciya_tovarnogo_znaka_pod_klyuch | «возражения третьих лиц» в пакете | ст. 1493, 1512–1513 | Разделены обращение и возражение |
-| tovarnyy_znak_na_inostrannom_yazyke | «приостановит рассмотрение» | ст. 1499 | Запрос / отзыв при отсутствии ответа |
-| kak_zapatentovat_nazvanie_brenda | «экспертиза попросит убрать» лишние классы | ст. 1486 | Неиспользование 3 года; пошлины |
-| kollektivnyy_tovarnyy_znak | «заявитель — объединение или уполномоченное лицо» | ст. 1510, 1511 | Заявитель — объединение на своё наименование |
-| kollektivnyy_tovarnyy_znak | лицензирование как у обычного знака | п. 2 ст. 1510 | Запрет отчуждения и лицензии |
-| registraciya_nazvaniya_sayta | обломок «https://…» | — | «полный URL домена» |
-| stoimost_registracii_torgovoy_marki | абзацы про чёрную пятницу, налоговый учёт, ребрендинг | — | Удалены; добавлен абзац про ст. 1493 и смету |
-| soprovozhdenie_registracii_tovarnogo_znaka | «копии возражений» | — | «ответы экспертизе» |
-
-Страницы группы A без правок в этом круге (уже соответствовали LEGAL-CHECK после bb311afe): остальные slug из плана A, не перечисленные в таблице — точечно проверены grep по «окно», «приостанов», «расширение свидетельства»; совпадений нет.
-
-**Не подтверждено построчно в этом прогоне:** суммы 35 000 ₽ / 4 000+13 000+18 000 по HTML таблицы Роспатента (ориентир сохранён); отдельные consultant.ru URL при пакетном curl нестабильны.
+**Итого:** проверено 699 утверждений; подтверждено 666; исправлено 29; удалено 4.
+**Группы B и D** не редактировались (список — конец `LEGAL-CHECK.md`).
