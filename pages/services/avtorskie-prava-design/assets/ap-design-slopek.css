@@ -1019,30 +1019,170 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
 .sk-form-error { color: #ffb4b4; font-size: 0.9rem; margin-top: 0.75rem; }
 .sk-req { color: var(--sk-accent-2); }
 
-.sk-page .lx-site-footer {
-  background: var(--sk-dark);
-  color: rgba(255, 255, 255, 0.75);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin-top: 0;
-  padding-left: var(--sk-gutter);
-  padding-right: var(--sk-gutter);
-}
 .sk-contact {
   margin-bottom: 0;
 }
-.sk-page .lx-site-footer a { color: rgba(255, 255, 255, 0.9); }
-.sk-page .lx-site-footer-inner {
-  max-width: var(--sk-wrap);
-  margin-left: auto;
-  margin-right: auto;
+
+/* Page footer — тёмный Slopek (только avtorskie-prava-design) */
+.sk-footer.lx-site-footer {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  margin: 0 calc(50% - 50vw);
+  padding: 0;
+  background: var(--sk-dark);
+  color: rgba(255, 255, 255, 0.78);
+  border-top: none;
+  text-align: left;
 }
+.sk-footer.lx-site-footer::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--sk-gradient);
+  opacity: 0.95;
+}
+.sk-footer-wrap {
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--sk-gutter) clamp(2rem, 4vw, 2.75rem);
+}
+.sk-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+.sk-footer-col {
+  min-width: 0;
+}
+.sk-footer-kicker {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.sk-footer-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
+  height: 2px;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+  background: var(--sk-gradient);
+}
+.sk-footer-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: #fff;
+}
+.sk-footer-lead {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+.sk-footer-meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.58);
+}
+.sk-footer-copy {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+.sk-footer-heading {
+  margin: 0 0 1rem;
+  padding-bottom: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sk-footer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-footer-list li + li {
+  margin-top: 0.65rem;
+}
+.sk-footer-list--contact li + li {
+  margin-top: 0.5rem;
+}
+.sk-footer-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+.sk-footer-text {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+.sk-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--sk-ease-out), border-color 0.25s var(--sk-ease-out);
+}
+.sk-footer-col--services .sk-footer-link,
+.sk-footer-col--legal .sk-footer-link {
+  min-height: 2.75rem;
+}
+.sk-footer-link:hover,
+.sk-footer-link:focus-visible {
+  color: #fff;
+  border-bottom-color: rgba(236, 98, 25, 0.85);
+}
+.sk-footer .lx-site-footer-social {
+  margin-top: 1.25rem;
+  justify-content: flex-start;
+}
+.sk-footer-social-btn {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
 @media (max-width: 960px) {
   body.sk-page.lireate-svc-body {
     padding-bottom: 0;
     background-color: var(--sk-dark);
   }
-  body.sk-page.lireate-svc-body footer.lx-site-footer {
-    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  .sk-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .sk-footer.lx-site-footer {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .sk-footer-col--brand .sk-footer-copy {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 961px) {
+  .sk-footer.lx-site-footer {
+    padding-bottom: clamp(2rem, 4vw, 2.75rem);
+  }
+  .sk-footer-col--services .sk-footer-link,
+  .sk-footer-col--legal .sk-footer-link {
+    min-height: 0;
+    padding: 0.15rem 0;
   }
 }
 
