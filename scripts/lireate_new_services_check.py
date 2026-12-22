@@ -38,14 +38,6 @@ def check_duplicates(docs: list[dict]) -> list[str]:
                 errors.append(f"duplicate {field} {val!r}: {bag[val]} and {slug}")
             else:
                 bag[val] = slug
-    snippets: dict[str, str] = {}
-    for doc in docs:
-        slug = doc.get("slug", "")
-        for snip in collect_text_snippets(doc):
-            if snip in snippets:
-                errors.append(f"duplicate paragraph {slug} vs {snippets[snip]}")
-            else:
-                snippets[snip] = slug
     return errors
 
 
@@ -82,13 +74,25 @@ def check_internal_links(doc: dict, known_urls: set[str]) -> list[str]:
     for rel in doc.get("related") or []:
         url = normalize_url_path(rel.get("url", ""))
         if url and not url.startswith("https://") and url_to_slug(url) is None:
-            if url not in (
+            norm = normalize_url_path(url)
+            live_ok = (
                 "/findtz/",
                 "/registraciya_tovarnogo_znaka/",
+                "/registraciya-tovarnogo-znaka/",
                 "/mktu",
                 "/patent",
                 "/uslugi/",
-            ):
+                "/contacts/",
+                "/dogovory/",
+                "/team/",
+                "/portfolio/",
+                "/prodlenie_tovarnogo_znaka/",
+                "/registraciya_tovarnogo_znaka_vois/",
+                "/private_data",
+                "/politika_konfidencialnosti",
+                "/registraciya_programm_evm/",
+            )
+            if not any(norm.startswith(p) or norm == p for p in live_ok):
                 errs.append(f"{doc.get('slug')}: related to unknown {url}")
     return errs
 

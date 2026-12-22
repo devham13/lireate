@@ -24,6 +24,8 @@ TARGETS = [
     ROOT / "scripts" / "lireate_blog_cgi_gate.py",
     ROOT / "scripts" / "lireate_hosting_services_lib.py",
     ROOT / "scripts" / "lireate_install_rollback_lib.py",
+    ROOT / "scripts" / "lireate_new_services_hosting_install.py",  # pragma: allowlist secret
+    ROOT / "scripts" / "lireate_new_services_hosting_lib.py",  # pragma: allowlist secret
 ]
 
 IMPORT_MODULES = [
@@ -37,6 +39,8 @@ IMPORT_MODULES = [
     "lireate_blog_install_lib",
     "lireate_blog_cgi_gate",
     "lireate_hosting_services_lib",
+    "lireate_new_services_hosting_install",
+    "lireate_new_services_hosting_lib",
 ]
 
 FORBIDDEN = [

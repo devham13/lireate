@@ -115,6 +115,8 @@ class NewServicesPipelineTests(unittest.TestCase):
                     "scripts/lireate_new_services_hosting_install.py",
                     "--install-dir",
                     str(www),
+                    "--built-dir",
+                    str(BUILT),
                     "--apply",
                     "zapatentovat_nazvanie",
                 ],
@@ -134,12 +136,31 @@ class NewServicesPipelineTests(unittest.TestCase):
                 if line.startswith("BACKUP_STAMP zapatentovat_nazvanie "):
                     stamp = line.split()[-1]
             self.assertTrue(stamp)
+            reapply = subprocess.run(
+                [
+                    "python3",
+                    "scripts/lireate_new_services_hosting_install.py",
+                    "--install-dir",
+                    str(www),
+                    "--built-dir",
+                    str(BUILT),
+                    "--apply",
+                    "zapatentovat_nazvanie",
+                ],
+                cwd=REPO,
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+            self.assertEqual(reapply.returncode, 0, reapply.stdout + reapply.stderr)
             rb = subprocess.run(
                 [
                     "python3",
                     "scripts/lireate_new_services_hosting_install.py",
                     "--install-dir",
                     str(www),
+                    "--built-dir",
+                    str(BUILT),
                     "--rollback",
                     stamp,
                     "zapatentovat_nazvanie",
