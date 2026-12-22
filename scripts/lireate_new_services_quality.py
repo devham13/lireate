@@ -20,6 +20,25 @@ def texts(d):
             for r in b.get('rows',[]): o.append(' | '.join(map(str,r)))
     for f in d.get('faq',[]): o.append(f.get('a',''))
     return [re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',x) for x in o if x]
+def body_raw_strings(d):
+    o=[d.get('lead',''),d.get('description',''),d.get('answer',{}).get('text','')]
+    o.extend(d.get('hero_points') or [])
+    for s in d.get('sections',[]):
+        for b in s.get('blocks',[]):
+            if b.get('text'): o.append(b['text'])
+            for i in b.get('items',[]):
+                o.append(i if isinstance(i,str) else (i.get('title','')+' '+i.get('text','')).strip())
+            if b.get('title'): o.append(b['title'])
+    for f in d.get('faq',[]):
+        o.extend([f.get('q',''),f.get('a','')])
+    if d.get('cta'):
+        o.extend([d['cta'].get('title',''),d['cta'].get('text','')])
+    return [x for x in o if isinstance(x,str) and x]
+BARE_PATH_IN_BODY=re.compile(r'/(?:[a-z][a-z0-9_]*)(?:/[a-z0-9_.-]*)*/')
+def bare_site_path(s):
+    t=re.sub(r'\[([^\]]*)\]\([^)]+\)',r'\1',s)
+    t=re.sub(r'https?://\\S+','',t)
+    return bool(BARE_PATH_IN_BODY.search(t))
 D={f[:-5]:json.load(open(os.path.join(C,f),encoding='utf-8')) for f in sorted(os.listdir(C)) if f.endswith('.json')}
 where=collections.defaultdict(set)
 for s,d in D.items():
@@ -38,6 +57,14 @@ for s in (sys.argv[1:] or D):
     b=[w for w in BAD if w in full.replace(d.get('h1','\0'),'').replace(d.get('title','\0'),'')]
     if b: e.append('запрещённые обороты: '+', '.join(b))
     if re.search(r'20\d\d-\d\d-\d\d',' '.join(T)): e.append('дата в машинном виде')
+    raw=body_raw_strings(d)
+    if any('22.12.2026' in x for x in raw): e.append('дата 22.12.2026 в тексте страницы (только checked в sources)')
+    if any(bare_site_path(x) for x in raw): e.append('адрес /.../ вне markdown-ссылки')
+    for src in d.get('sources',[]):
+        u=src.get('url','')
+        if re.search(r'consultant\\.ru/document/cons_doc_LAW_64629/?$',u.rstrip('/')) or u.rstrip('/')=='https://www.consultant.ru/document/cons_doc_LAW_64629':
+            e.append('источник ГК РФ без ссылки на конкретную статью')
+            break
     if len(d.get('sources',[]))<2 or any(re.match(r'https?://[^/]+/?$',x.get('url','')) for x in d.get('sources',[])): e.append('источник ведёт на главную страницу ведомства или источников меньше двух')
     if not 4<=len(d.get('faq',[]))<=6: e.append('FAQ не 4–6')
     if len(d.get('faq',[])) and any(len(f['a'])<80 for f in d['faq']): e.append('короткий ответ в FAQ')
