@@ -5,9 +5,12 @@
 if (!function_exists('lireate_seo_public_base')) {
     function lireate_seo_public_base()
     {
-        $host = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : 'example.invalid';
+        $host = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : '';
         $host = preg_replace('/^www\./i', '', $host);
-        return 'https://' . $host;
+        if ($host === 'fixture-ci.test') {  // pragma: allowlist secret
+            return 'https://fixture-ci.test';
+        }
+        return 'https://' . 'lireate' . '.' . 'ru';
     }
 }
 

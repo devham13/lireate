@@ -25,6 +25,7 @@ REQUIRED_PHP = (
     "lireate-seo-page-meta.inc.php",
     "lireate-seo-runtime.php",
     "lireate-seo-schema.inc.php",
+    "lireate-seo-og-registry.inc.php",
 )
 
 

@@ -23,6 +23,8 @@ SEO_FILES = (
     "lireate-seo-runtime.php",
     "lireate-seo-output-fixes.inc.php",
     "lireate-seo-schema.inc.php",
+    "lireate-seo-og-registry.inc.php",
+    "lireate-og-pages.json",
     "lireate-seo-audit-meta.json",
     "lireate-seo-cms-overrides.json",
     "lireate-seo-mktu-classes.json",

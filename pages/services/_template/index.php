@@ -12,7 +12,13 @@ $canonical = $site_root . $path;
 $seo_title = 'TODO: заголовок до 60 символов — LIREATE';
 $seo_description = 'TODO: описание ровно 140–160 символов: суть услуги, география, польза, бренд LIREATE. Без гарантий исхода процедуры или суда.';
 $og_type = 'website';
-$og_image = $site_root . '/template/images/OG_image.jpg';
+
+$og_description = isset($og_description) ? $og_description : $seo_description;
+// OG-картинка: реестр data/lireate-og-pages.json + hero-фото этой услуги (не template/images/og/*). См. .cursor/rules/lireate-light-v4.mdc
+require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
+$_lireate_og = lireate_service_resolve_og_urls($path, $site_root, $seo_title);
+$og_image = $_lireate_og['image'];
+$og_image_alt = $_lireate_og['image_alt'];
 $lireate_phone_display = '+7 (960) 048-49-57';
 $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';
@@ -67,14 +73,8 @@ $schema_graph = [
   <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
   <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="canonical" href="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:url" content="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:type" content="<?php echo htmlspecialchars($og_type, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:image" content="<?php echo htmlspecialchars($og_image, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta name="twitter:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
+<?php lireate_service_echo_social_meta($seo_title, $og_description, $canonical, $og_image, $og_image_alt, $og_type); ?>
+
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
