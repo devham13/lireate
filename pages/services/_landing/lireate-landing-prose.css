@@ -227,9 +227,9 @@ body.sk-page {
   text-decoration: none !important;
 }
 
-.sk-faq-q {
-  color: #111111 !important;
-  background: transparent !important;
+.sk-faq .sk-faq-q {
+  color: var(--sk-text, #212326) !important;
+  background-color: var(--sk-gray-bg, #f1f1f0) !important;
 }
 
 .sk-other a.sk-btn-ghost {

@@ -1,0 +1,2 @@
+# Paths under /template/ allowed 404 in local dev-router (exist only on production host).
+# One relative path per line, no leading slash.

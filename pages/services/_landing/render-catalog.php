@@ -187,7 +187,6 @@ if (is_file($metrika)) {
     include $metrika;
 }
 ?>
-<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-contact.js'); ?>"></script>
 <script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-metrika-goals.js'); ?>"></script>
 </body>
 </html>

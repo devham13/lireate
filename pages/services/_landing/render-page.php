@@ -227,7 +227,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
           <div class="sk-hero-situations" role="list" aria-label="Краткие тезисы">
 <?php foreach ($hero_points as $point) : ?>
             <div class="sk-hero-situation" role="listitem">
-              <p class="sk-hero-situation-title"><?php echo lireate_landing_parse_inline($point); ?></p>
+              <p class="sk-hero-situation-title"><?php echo lireate_landing_h(lireate_landing_plain_text($point)); ?></p>
             </div>
 <?php endforeach; ?>
           </div>
@@ -258,7 +258,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
       <p><?php echo lireate_landing_parse_inline($intro_lead); ?></p>
     </div>
     <aside class="sk-alert-card">
-      <h3><?php echo lireate_landing_h(isset($answer['question']) ? $answer['question'] : ''); ?></h3>
+      <h3><?php echo lireate_landing_h(lireate_landing_plain_text(isset($answer['question']) ? $answer['question'] : '')); ?></h3>
       <p><?php echo lireate_landing_parse_inline(isset($answer['text']) ? $answer['text'] : ''); ?></p>
       <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact><?php echo lireate_landing_h($lx_lead_submit_label); ?><span class="sk-btn-arrow" aria-hidden="true">→</span></a>
     </aside>
@@ -399,7 +399,7 @@ foreach ($sections as $sec) :
     <div>
 <?php foreach ($faq as $pair) : ?>
       <div class="sk-faq-item">
-        <button type="button" class="sk-faq-q" aria-expanded="false"><?php echo lireate_landing_h(isset($pair['q']) ? $pair['q'] : ''); ?></button>
+        <button type="button" class="sk-faq-q" aria-expanded="false"><?php echo lireate_landing_h(lireate_landing_plain_text(isset($pair['q']) ? $pair['q'] : '')); ?></button>
         <div class="sk-faq-a"><p><?php echo lireate_landing_parse_inline(isset($pair['a']) ? $pair['a'] : ''); ?></p></div>
       </div>
 <?php endforeach; ?>
@@ -431,7 +431,6 @@ if (is_file($lead_scripts)) {
     include $lead_scripts;
 }
 ?>
-<script src="<?php echo lireate_landing_href('assets/lireate-shared/lireate-contact.js'); ?>"></script>
 <?php
 $metrika = $lnw_shared . 'lireate-metrika.inc.php';
 if (is_file($metrika)) {

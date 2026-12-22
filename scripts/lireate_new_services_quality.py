@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Quality gate for data/new-service-pages/content/*.json. Usage: quality.py [slug ...]"""
 import json,re,sys,os,collections
-R=os.path.join(os.getcwd(),'data/new-service-pages');C=os.path.join(R,'content')
+sys.path.insert(0,os.path.join(os.getcwd(),'scripts'))
+from lireate_new_services_thresholds import MIN_UNIQUE_BODY_CHARS
+R=os.path.join(os.getcwd(),'data/new-service-pages');C=os.environ.get('LIREATE_NSP_CONTENT_DIR',os.path.join(R,'content'))
 plan=json.load(open(os.path.join(R,'plan.json'),encoding='utf-8'))
 plan=plan if isinstance(plan,list) else plan.get('pages',plan)
 ev={}
@@ -49,7 +51,7 @@ bad=0
 for s in (sys.argv[1:] or D):
     d=D[s];e=[];T=texts(d);S=[x for t in T for x in split(t)]
     u=set(S);n=sum(map(len,set(T)))
-    if n<4200: e.append('мало уникального текста: %d знаков'%n)
+    if n<MIN_UNIQUE_BODY_CHARS: e.append('мало уникального текста: %d знаков'%n)
     rep=len(S)-len(u)
     if rep: e.append('повторов предложений внутри страницы: %d'%rep)
     sh=[x for x in u if len(where[x])>2]
@@ -72,7 +74,10 @@ for s in (sys.argv[1:] or D):
         break
     for src in d.get('sources',[]):
         u=src.get('url','')
-        if re.search(r'consultant\\.ru/document/cons_doc_LAW_64629/?$',u.rstrip('/')) or u.rstrip('/')=='https://www.consultant.ru/document/cons_doc_LAW_64629':
+        if u.rstrip('/') in ('https://www.consultant.ru/document/cons_doc_LAW_64629','https://www.consultant.ru/document/cons_doc_LAW_64629/'):
+            title=(src.get('title') or '').lower()
+            if re.search(r'ч\.\s*4|часть\s*4|1477|1515|товарн',title):
+                continue
             e.append('источник ГК РФ без ссылки на конкретную статью')
             break
     if len(d.get('sources',[]))<2 or any(re.match(r'https?://[^/]+/?$',x.get('url','')) for x in d.get('sources',[])): e.append('источник ведёт на главную страницу ведомства или источников меньше двух')

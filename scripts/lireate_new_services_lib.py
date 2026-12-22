@@ -7,9 +7,19 @@ import json
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+_SCRIPTS = REPO / "scripts"
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+from lireate_new_services_thresholds import (  # noqa: E402
+    MAX_BODY_CHARS,
+    MIN_SOURCES,
+    MIN_UNIQUE_BODY_CHARS,
+)
+
 PLAN_PATH = REPO / "data" / "new-service-pages" / "plan.json"
 CONTENT_DIR = REPO / "data" / "new-service-pages" / "content"
 
@@ -70,6 +80,42 @@ REQUIRED_TOP = (
 )
 
 BLOCK_TYPES = {"p", "h3", "list", "steps", "table", "example", "note"}
+
+_LINK_MD_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+
+
+def _quality_text_blobs(doc: dict) -> list[str]:
+    out: list[str] = [
+        doc.get("lead", ""),
+        (doc.get("answer") or {}).get("text", ""),
+    ]
+    for sec in doc.get("sections") or []:
+        for block in sec.get("blocks") or []:
+            if block.get("type") == "h3":
+                continue
+            if block.get("text"):
+                out.append(block["text"])
+            for item in block.get("items") or []:
+                if isinstance(item, str):
+                    out.append(item)
+                elif isinstance(item, dict):
+                    out.append((item.get("title", "") + ". " + item.get("text", "")).strip())
+            for row in block.get("rows") or []:
+                out.append(" | ".join(map(str, row)))
+    for pair in doc.get("faq") or []:
+        out.append(pair.get("a", ""))
+    return [_LINK_MD_RE.sub(r"\1", x) for x in out if x]
+
+
+def quality_unique_body_chars(doc: dict) -> int:
+    """Same metric as lireate_new_services_quality.py: sum(len(x) for x in set(T))."""
+    blobs = _quality_text_blobs(doc)
+    return sum(len(s) for s in set(blobs))
+
+
+def body_chars_for_cap(doc: dict) -> int:
+    """Upper bound check aligned with full on-page copy volume."""
+    return text_char_count(doc)
 
 
 def load_plan() -> list[dict]:
@@ -192,13 +238,16 @@ def validate_content(doc: dict, *, slug: str | None = None) -> list[str]:
         errors.append(f"{doc['slug']}: sections empty")
     if not 4 <= len(doc.get("faq") or []) <= 6:
         errors.append(f"{doc['slug']}: faq must be 4-6")
-    if len(doc.get("sources") or []) < 3:
-        errors.append(f"{doc['slug']}: sources < 3")
+    if len(doc.get("sources") or []) < MIN_SOURCES:
+        errors.append(f"{doc['slug']}: sources < {MIN_SOURCES}")
     if not 3 <= len(doc.get("related") or []) <= 5:
         errors.append(f"{doc['slug']}: related must be 3-5")
-    chars = text_char_count(doc)
-    if chars < 5000 or chars > 9500:
-        errors.append(f"{doc['slug']}: text length {chars} outside 5000-9000")
+    uniq = quality_unique_body_chars(doc)
+    if uniq < MIN_UNIQUE_BODY_CHARS:
+        errors.append(f"{doc['slug']}: unique body text {uniq} < {MIN_UNIQUE_BODY_CHARS}")
+    total = body_chars_for_cap(doc)
+    if total > MAX_BODY_CHARS:
+        errors.append(f"{doc['slug']}: text length {total} > {MAX_BODY_CHARS}")
     for field in ("title", "description", "h1", "lead"):
         if HTML_TAG_RE.search(doc.get(field) or ""):
             errors.append(f"{doc['slug']}: HTML in {field}")
@@ -464,7 +513,6 @@ def sync_service_bundle(service_dir: Path) -> None:
     sync_slopek_design_assets(service_dir)
     for name in (
         "lireate-service-footer.inc.php",
-        "lireate-lead-scripts.inc.php",
         "lireate-lead-consent-resolve.inc.php",
         "lireate-messenger-urls.php",
         "lireate-messenger-load.php",
@@ -476,6 +524,9 @@ def sync_service_bundle(service_dir: Path) -> None:
         src = SHARED / name
         if src.is_file():
             shutil.copy2(str(src), str(service_dir / name))
+    lead_src = LANDING_ENGINE / "lireate-landing-lead-scripts.inc.php"
+    if lead_src.is_file():
+        shutil.copy2(str(lead_src), str(service_dir / "lireate-lead-scripts.inc.php"))
     blocks_src = SERVICE_TEMPLATE_BLOCKS / "blocks"
     blocks_dst = service_dir / "blocks"
     blocks_dst.mkdir(parents=True, exist_ok=True)

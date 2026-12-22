@@ -195,6 +195,18 @@ if (!function_exists('lireate_landing_sanitize_url')) {
     }
 }
 
+if (!function_exists('lireate_landing_plain_text')) {
+    function lireate_landing_plain_text($text)
+    {
+        $text = (string) $text;
+        $text = preg_replace('/\\[([^\\]]+)\\]\\([^)]+\\)/', '$1', $text);
+        $text = preg_replace('/\\*\\*([^*]+)\\*\\*/', '$1', $text);
+        $text = preg_replace('/\\*([^*]+)\\*/', '$1', $text);
+        $text = preg_replace('/_([^_]+)_/', '$1', $text);
+        return trim(preg_replace('/\\s+/u', ' ', $text));
+    }
+}
+
 if (!function_exists('lireate_landing_parse_inline')) {
     function lireate_landing_parse_inline($text)
     {
@@ -262,7 +274,7 @@ if (!function_exists('lireate_landing_render_block')) {
         if ($type === 'p') {
             $html = '<p>' . lireate_landing_parse_inline($block['text']) . '</p>';
         } elseif ($type === 'h3') {
-            $html = '<h3>' . lireate_landing_h($block['text']) . '</h3>';
+            $html = '<h3>' . lireate_landing_h(lireate_landing_plain_text($block['text'])) . '</h3>';
         } elseif ($type === 'note') {
             $html = '<aside class="lnw-note"><p>' . lireate_landing_parse_inline($block['text']) . '</p></aside>';
         } elseif ($type === 'list') {
@@ -279,14 +291,14 @@ if (!function_exists('lireate_landing_render_block')) {
                 }
                 $num = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
                 $html .= '<li class="lnw-step"><span class="lnw-step-num">' . $num . '</span>';
-                $html .= '<h3>' . lireate_landing_h(isset($item['title']) ? $item['title'] : '') . '</h3>';
+                $html .= '<h3>' . lireate_landing_h(lireate_landing_plain_text(isset($item['title']) ? $item['title'] : '')) . '</h3>';
                 $html .= '<p>' . lireate_landing_parse_inline(isset($item['text']) ? $item['text'] : '') . '</p></li>';
             }
             $html .= '</ol>';
         } elseif ($type === 'table') {
             $html = '<div class="lnw-table-wrap"><table class="lnw-table">';
             if (!empty($block['caption'])) {
-                $html .= '<caption>' . lireate_landing_h($block['caption']) . '</caption>';
+                $html .= '<caption>' . lireate_landing_h(lireate_landing_plain_text($block['caption'])) . '</caption>';
             }
             if (!empty($block['head']) && is_array($block['head'])) {
                 $html .= '<thead><tr>';
@@ -309,7 +321,7 @@ if (!function_exists('lireate_landing_render_block')) {
             $tag = $conditional ? 'Условный пример' : 'Пример';
             $html = '<figure class="lnw-example"' . ($conditional ? ' data-conditional="1"' : '') . '>';
             if (!empty($block['title'])) {
-                $html .= '<figcaption class="lnw-example-label">' . lireate_landing_h($tag) . ': ' . lireate_landing_h($block['title']) . '</figcaption>';
+                $html .= '<figcaption class="lnw-example-label">' . lireate_landing_h($tag) . ': ' . lireate_landing_h(lireate_landing_plain_text($block['title'])) . '</figcaption>';
             }
             $html .= '<p>' . lireate_landing_parse_inline(isset($block['text']) ? $block['text'] : '') . '</p></figure>';
         }
@@ -327,10 +339,10 @@ if (!function_exists('lireate_landing_faq_schema')) {
             }
             $entities[] = array(
                 '@type' => 'Question',
-                'name' => isset($pair['q']) ? $pair['q'] : '',
+                'name' => lireate_landing_plain_text(isset($pair['q']) ? $pair['q'] : ''),
                 'acceptedAnswer' => array(
                     '@type' => 'Answer',
-                    'text' => strip_tags(lireate_landing_parse_inline(isset($pair['a']) ? $pair['a'] : '')),
+                    'text' => lireate_landing_plain_text(isset($pair['a']) ? $pair['a'] : ''),
                 ),
             );
         }
@@ -409,7 +421,7 @@ if (!function_exists('lireate_landing_render_blocks_detail')) {
             if ($type === 'p') {
                 $html .= '<p>' . lireate_landing_parse_inline($block['text']) . '</p>';
             } elseif ($type === 'h3') {
-                $html .= '<h4 class="sk-detail-h3">' . lireate_landing_h($block['text']) . '</h4>';
+                $html .= '<h4 class="sk-detail-h3">' . lireate_landing_h(lireate_landing_plain_text($block['text'])) . '</h4>';
             } elseif ($type === 'note') {
                 $html .= '<p class="sk-detail-note"><strong>Примечание.</strong> ' . lireate_landing_parse_inline($block['text']) . '</p>';
             } elseif ($type === 'list') {
@@ -426,7 +438,7 @@ if (!function_exists('lireate_landing_render_blocks_detail')) {
                     }
                     $num = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
                     $html .= '<li><span class="sk-detail-step-num">' . $num . '</span>';
-                    $html .= '<strong>' . lireate_landing_h(isset($item['title']) ? $item['title'] : '') . '</strong>';
+                    $html .= '<strong>' . lireate_landing_h(lireate_landing_plain_text(isset($item['title']) ? $item['title'] : '')) . '</strong>';
                     $html .= '<span> ' . lireate_landing_parse_inline(isset($item['text']) ? $item['text'] : '') . '</span></li>';
                 }
                 $html .= '</ol>';
@@ -439,7 +451,7 @@ if (!function_exists('lireate_landing_render_blocks_detail')) {
                 }
                 $html .= '<div class="sk-detail-table-wrap sk-detail-table-wrap--stack">';
                 if (!empty($block['caption'])) {
-                    $html .= '<p class="sk-table-caption">' . lireate_landing_h($block['caption']) . '</p>';
+                    $html .= '<p class="sk-table-caption">' . lireate_landing_h(lireate_landing_plain_text($block['caption'])) . '</p>';
                 }
                 $html .= '<table class="sk-detail-table sk-detail-table--stack">';
                 if (!empty($block['head']) && is_array($block['head'])) {
