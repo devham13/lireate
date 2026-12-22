@@ -91,7 +91,6 @@ $schema_graph = array(
     ),
   ),
 );
-$lx_breadcrumb_current = 'Регистрация программ для ЭВМ и баз данных';
 $lx_lead_submit_label = 'Рассчитать стоимость за 15 минут';
 $lx_lead_success_text = 'Спасибо, заявка принята.';
 $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate';
@@ -137,8 +136,6 @@ $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL
 </div>
 
 <main id="primary" class="lireate-svc-page registraciya-programm-evm-page" role="main" tabindex="-1">
-
-<?php include __DIR__ . '/blocks/lireate-breadcrumbs.inc.php'; ?>
 
 <section class="lx-hero" id="top">
   <div class="lx-hero-mascot-slot" data-lx-mascot="software"></div>
