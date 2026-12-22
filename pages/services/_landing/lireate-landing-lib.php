@@ -10,6 +10,21 @@ if (!function_exists('lireate_landing_h')) {
     }
 }
 
+if (!function_exists('lireate_landing_h2_html')) {
+    function lireate_landing_h2_html($line, $accent)
+    {
+        $line = trim((string) $line);
+        $accent = trim((string) $accent);
+        if ($line === '') {
+            return '';
+        }
+        if ($accent === '') {
+            return lireate_landing_h($line);
+        }
+        return lireate_landing_h($line) . ' <span class="sk-h2-accent">' . lireate_landing_h($accent) . '</span>';
+    }
+}
+
 if (!function_exists('lireate_nsp_site_origin')) {
     function lireate_nsp_site_origin()
     {

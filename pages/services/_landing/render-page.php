@@ -73,11 +73,12 @@ $intro_body = lireate_landing_intro_text($content);
 $breadcrumb_label = isset($content['breadcrumb']) ? $content['breadcrumb'] : $content['h1'];
 $hero_label = isset($content['hero_label']) ? $content['hero_label'] : 'Товарные знаки';
 $hero_expert_key = isset($content['hero_expert']) ? strtolower((string) $content['hero_expert']) : 'elvira';
-$intro_h2_line = isset($content['intro_h2_line']) ? $content['intro_h2_line'] : 'Суть вопроса';
-$intro_h2_accent = isset($content['intro_h2_accent']) ? $content['intro_h2_accent'] : $breadcrumb_label;
-$services_h2_line = isset($content['services_h2_line']) ? $content['services_h2_line'] : 'О чём говорим';
-$services_h2_accent = isset($content['services_h2_accent']) ? $content['services_h2_accent'] : 'в статье';
-$faq_h2_accent = isset($content['faq_h2_accent']) ? $content['faq_h2_accent'] : $breadcrumb_label;
+$intro_h2_line = isset($content['intro_h2_line']) ? $content['intro_h2_line'] : 'Коротко о главном';
+$intro_h2_accent = isset($content['intro_h2_accent']) ? $content['intro_h2_accent'] : '';
+$services_h2_line = isset($content['services_h2_line']) ? $content['services_h2_line'] : 'Что на этой странице';
+$services_h2_accent = isset($content['services_h2_accent']) ? $content['services_h2_accent'] : '';
+$faq_h2_line = isset($content['faq_h2_line']) ? $content['faq_h2_line'] : 'Частые вопросы';
+$faq_h2_accent = isset($content['faq_h2_accent']) ? $content['faq_h2_accent'] : '';
 $lx_contact_h2 = isset($content['contact_h2']) ? $content['contact_h2'] : 'вашу задачу';
 $lx_contact_lead = isset($content['contact_lead']) ? $content['contact_lead'] : (isset($cta['text']) ? $cta['text'] : '');
 
@@ -221,7 +222,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
         <div class="sk-hero-mid">
           <div class="sk-hero-actions">
             <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact><?php echo lireate_landing_h($lx_lead_submit_label); ?><span class="sk-btn-arrow" aria-hidden="true">→</span></a>
-            <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero" href="#services">К разделам<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
+            <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero" href="#services">Смотреть разделы<span class="sk-btn-arrow" aria-hidden="true">→</span></a>
             <a class="sk-btn sk-btn-ghost sk-btn-ghost--hero lx-btn--with-icon" id="hero-max" href="<?php echo lireate_landing_h($lireate_max); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
           </div>
           <div class="sk-hero-situations" role="list" aria-label="Краткие тезисы">
@@ -254,7 +255,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
   <div class="sk-wrap sk-intro-grid">
     <div>
       <p class="sk-label"><?php echo lireate_landing_h($hero_label); ?></p>
-      <h2><?php echo lireate_landing_h($intro_h2_line); ?> <span class="sk-h2-accent"><?php echo lireate_landing_h($intro_h2_accent); ?></span></h2>
+      <h2><?php echo lireate_landing_h2_html($intro_h2_line, $intro_h2_accent); ?></h2>
       <p><?php echo lireate_landing_parse_inline($intro_body); ?></p>
     </div>
     <aside class="sk-alert-card">
@@ -268,8 +269,11 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
 <section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
     <p class="sk-label">Содержание</p>
-    <h2><?php echo lireate_landing_h($services_h2_line); ?> <span class="sk-h2-accent"><?php echo lireate_landing_h($services_h2_accent); ?></span></h2>
-    <div class="sk-svc-grid">
+    <h2><?php echo lireate_landing_h2_html($services_h2_line, $services_h2_accent); ?></h2>
+<?php
+$svc_card_count = min(5, count($sections)) + 1;
+?>
+    <div class="sk-svc-grid sk-svc-grid--items-<?php echo (int) $svc_card_count; ?>">
 <?php
 $svc_idx = 0;
 foreach ($sections as $sec) :
@@ -390,7 +394,7 @@ foreach ($sections as $sec) :
   <div class="sk-wrap sk-faq-grid">
     <div>
       <p class="sk-label">FAQ</p>
-      <h2>Частые вопросы <span class="sk-h2-accent"><?php echo lireate_landing_h($faq_h2_accent); ?></span></h2>
+      <h2><?php echo lireate_landing_h2_html($faq_h2_line, $faq_h2_accent); ?></h2>
       <p>Не нашли ответ — <a href="#contact" data-sk-scroll-contact>напишите нам</a>, ответим после уточнения ситуации.</p>
     </div>
     <div>

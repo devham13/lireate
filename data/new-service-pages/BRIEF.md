@@ -29,7 +29,14 @@
 }
 ```
 **Необязательные поля** (оформление как `/avtorskie_prava/`, схему ломать не нужно):
-`hero_label`, `hero_expert` (`elvira` | `anna` | `alena`), `hero_h1_line`, `hero_h1_accent`, `intro_h2_line`, `intro_h2_accent`, `services_h2_accent`, `faq_h2_accent`, `contact_h2`, `contact_lead`, `cta.consent_form`.
+`hero_label`, `hero_expert` (`elvira` | `anna` | `alena`), `hero_h1_line`, `hero_h1_accent`, `intro_h2_line`, `intro_h2_accent`, `services_h2_line`, `services_h2_accent`, `faq_h2_line`, `faq_h2_accent`, `contact_h2`, `contact_lead`, `cta.consent_form`.
+
+## Вёрстка и тексты интерфейса
+
+- Страницы **услуг**, не статей: блок содержания — «Что на этой странице»; hero-кнопка — «Смотреть разделы»; вступление — «Коротко о главном» (без подстановки `breadcrumb` в accent).
+- Каталог: без упоминания «плана» и «готовности текстов»; карточки со светлым текстом на тёмном фоне.
+- Таблицы — только внутри прокручиваемой обёртки; на мобильном контент не должен выходить за край экрана.
+- Перед выкладкой партии: `python3 scripts/lireate_new_services_browser_qa.py` (см. `docs/design/README-new-services.ru.md`).
 
 Во всех `text`, `items`, `a` и ячейках таблиц: обычный текст, разрешены только ссылки `[текст](url)`. HTML запрещён.
 

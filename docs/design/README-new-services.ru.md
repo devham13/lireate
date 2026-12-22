@@ -48,12 +48,39 @@ python3 scripts/lireate_new_services_hosting_install.py --install-dir "$LIREATE_
 python3 scripts/lireate_new_services_hosting_install.py --install-dir "$LIREATE_WWW_PATH" --rollback 20261222T153000Z _lireate_nsp_shared
 ```
 
+## Вёрстка и UX (обязательно)
+
+- **Мобиль (320–390):** у колонок `sk-detail-grid` — `min-width: 0`; таблица только в `.sk-detail-table-wrap` с горизонтальной прокруткой; перенос в ячейках; видимые `h1–h3`, `p`, `li`, кнопки не шире viewport.
+- **Ссылки:** в светлых блоках — `var(--sk-red)` / hover `var(--sk-accent-2)` как на `/avtorskie_prava/`; не `rgb(0,0,238)`; кнопки `.sk-btn` не наследуют стиль ссылок.
+- **Каталог:** карточки `sk-svc-card` — светлый текст на тёмном фоне.
+- **Заголовки:** без склейки с `breadcrumb` (`Коротко о главном`, `Что на этой странице`, `Частые вопросы`); это услуги, не статьи; без формулировок про «план».
+- **h1:** слова не рвутся (`overflow-wrap: normal` на hero); при необходимости `hero_h1_line` / `hero_h1_accent` в JSON.
+- **Сетка содержания:** класс `sk-svc-grid--items-N` (4–7 карточек) — ровная сетка на 1440.
+- **Фоновые цифры:** не под таблицами; на ≤900px скрыты.
+- Доп. стили — `pages/services/_landing/lireate-landing-prose.css`.
+
+## Browser QA (каждая партия slug)
+
+```bash
+python3 scripts/lireate_new_services_build.py --only slug1,slug2
+python3 scripts/lireate_new_services_browser_qa.py --start-server
+# или: php -S 127.0.0.1:8780 pages/new-service-pages/dev-router.php &
+#      python3 scripts/lireate_new_services_browser_qa.py --base http://127.0.0.1:8780
+```
+
+Проверяет все собранные slug (и каталог): overflow видимого текста на 320/390/1024/1440; таблица шире экрана только внутри wrap; контраст ≥4.5:1 (крупный текст ≥3:1); нет `rgb(0,0,238)`; слова h1 не рвутся; нет битых `img`.
+
+Скриншоты v3 (с прокруткой до конца и назад):
+
+```bash
+python3 scripts/capture_nsp_v3_screenshots.py http://127.0.0.1:8780
+```
+
 ## Локальный превью
 
 ```bash
 python3 scripts/lireate_new_services_build.py --only zapatentovat_nazvanie
 php -S 127.0.0.1:8780 pages/new-service-pages/dev-router.php
-node scripts/capture_nsp_v2_screenshots.mjs http://127.0.0.1:8780
 ```
 
 ## Sitemap

@@ -150,7 +150,7 @@ $blocks_dir = $bundle_dir . '/blocks';
 <section class="sk-services sk-reveal" id="catalog-groups">
   <div class="sk-wrap">
     <p class="sk-label">Каталог</p>
-    <h2>Готовые страницы <span class="sk-h2-accent">по группам</span></h2>
+    <h2>Разделы <span class="sk-h2-accent">каталога</span></h2>
 <?php foreach ((array) $catalog['groups'] as $group) : ?>
     <div class="sk-catalog-group" id="group-<?php echo lireate_landing_h(isset($group['id']) ? $group['id'] : ''); ?>">
       <h3 class="sk-catalog-group-title"><?php echo lireate_landing_h(isset($group['title']) ? $group['title'] : ''); ?></h3>

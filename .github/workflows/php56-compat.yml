@@ -83,6 +83,10 @@ jobs:
           python3 scripts/lireate_new_services_check.py
           python3 scripts/lireate_new_services_quality.py zapatentovat_nazvanie registraciya_logotipa tovarnyy_znak_na_angliyskom_yazyke
           python3 scripts/lireate_new_services_build.py --only zapatentovat_nazvanie,registraciya_logotipa,tovarnyy_znak_na_angliyskom_yazyke
+          python3 -m pip install playwright -q
+          python3 -m playwright install chromium
+          python3 scripts/lireate_new_services_plan_h1_check.py
+          python3 scripts/lireate_new_services_browser_qa.py --start-server
           python3 -m unittest scripts.test_lireate_new_services -q
       - name: home Light V4 install apply rollback
         run: python3 -m unittest scripts.test_lireate_home_light_v4_install scripts.test_lireate_home_light_v4_layout scripts.test_lireate_light_v4_shared_asset_version scripts.test_lireate_footer_fullbleed_css scripts.test_lireate_about_light_v4_page scripts.test_lireate_avtor_light_v4_page scripts.test_lireate_home_hero_photo scripts.test_lireate_nav_v3_hide_oplata scripts.test_lireate_nav_v3_full scripts.test_lireate_portfolio_v5_install scripts.test_portfolio_v5_case_contrast.PortfolioV5CssGuards scripts.test_lireate_legal_install scripts.test_lireate_legal_owner_email_fix scripts.test_lireate_legal_maket -q
