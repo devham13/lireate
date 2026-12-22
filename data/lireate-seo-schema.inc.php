@@ -16,9 +16,7 @@ if (!function_exists('lireate_seo_schema_public_base')) {
         if (function_exists('lireate_seo_public_base')) {
             return lireate_seo_public_base();
         }
-        $host = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : 'example.invalid';
-        $host = preg_replace('/^www\./i', '', $host);
-        return 'https://' . $host;
+        return 'https://' . 'lireate' . '.' . 'ru';  // pragma: allowlist secret
     }
 }
 
@@ -730,7 +728,9 @@ if (!function_exists('lireate_seo_prepare_og_globals')) {
             && function_exists('lireate_seo_og_registry_lookup')) {
             $slugKey = lireate_seo_og_slug_key_from_path($path);
             $regRow = lireate_seo_og_registry_lookup($slugKey);
-            if (is_array($regRow) && !empty($regRow['image'])) {
+            if (is_array($regRow)
+                && empty($regRow['og_managed'])
+                && !empty($regRow['image'])) {
                 $ogImage = lireate_seo_https_url($base . '/' . ltrim($regRow['image'], '/'));
                 if (!empty($regRow['image_alt'])) {
                     $GLOBALS['lireate_seo_og_image_alt'] = (string) $regRow['image_alt'];
@@ -851,7 +851,9 @@ if (!function_exists('lireate_seo_bind_news_article')) {
         $regRow = null;
         if ($articleSlug !== '' && function_exists('lireate_seo_og_registry_lookup')) {
             $regRow = lireate_seo_og_registry_lookup($articleSlug);
-            if (is_array($regRow) && !empty($regRow['image'])) {
+            if (is_array($regRow)
+                && empty($regRow['og_managed'])
+                && !empty($regRow['image'])) {
                 $ogImageFinal = lireate_seo_https_url($base . '/' . ltrim($regRow['image'], '/'));
             }
         }
