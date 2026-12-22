@@ -1,4 +1,4 @@
-/* LIREATE Light V4 home — ES5, scoped to .lh4-root */
+/* LIREATE Light V4 home — ES5, scoped to .lh4-shell */
 (function () {
   "use strict";
   var body = document.body;
@@ -30,11 +30,11 @@
     legacyHome.style.display = "none";
     legacyHome.setAttribute("aria-hidden", "true");
   }
-  var root = document.getElementById("lireate-home-light-v4");
-  if (!root) {
+  var homeEl = document.getElementById("lireate-home-light-v4"); /* pragma: allowlist secret */
+  if (!homeEl) {
     return;
   }
-  var scope = root.classList.contains("lh4-root") ? root : root.querySelector(".lh4-root");
+  var scope = homeEl.classList.contains("lh4-shell") ? homeEl : homeEl.querySelector(".lh4-shell");
   if (!scope) {
     return;
   }
@@ -462,13 +462,32 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "✕ Закрыть" : "☰ Меню";
     }
+    var topBtn = document.querySelector("#topBar .topBarButton");
+    if (topBtn) {
+      topBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      topBtn.classList.toggle("is-open", open);
+    }
     var veil = document.querySelector(".lsv7-veil");
+    if (!veil) {
+      veil = document.getElementById("veil");
+    }
     if (veil) {
       veil.hidden = !open;
+      veil.style.display = open ? "block" : "none";
     }
   }
 
   function wireHomeHeaderMenu() {
+    var topBarBtn = document.querySelector("#topBar .topBarButton");
+    if (topBarBtn && !topBarBtn.getAttribute("data-lh4-menu-wired")) {
+      topBarBtn.setAttribute("data-lh4-menu-wired", "1");
+      topBarBtn.setAttribute("role", "button");
+      topBarBtn.setAttribute("aria-controls", "leftSideBar");
+      topBarBtn.setAttribute("aria-expanded", "false");
+      topBarBtn.addEventListener("click", function () {
+        setHomeMenuOpen(!document.body.classList.contains("lsv7-open"));
+      });
+    }
     var subnav = scope.querySelector(".lh4-subnav-in");
     if (!subnav || subnav.querySelector(".lh4-home-header-menu")) {
       return;

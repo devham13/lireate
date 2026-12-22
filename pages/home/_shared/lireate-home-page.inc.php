@@ -22,7 +22,7 @@ $lh_spam_guard = md5(date('m.Y'));
 $lh_mail_action = '/mail.php';
 $lh_preview = defined('LIREATE_HOME_PREVIEW') && LIREATE_HOME_PREVIEW;
 ?>
-<div id="lireate-home-light-v4" class="lh4-root">
+<div id="lireate-home-light-v4" class="lh4-shell">
 <div class="scroll-progress" aria-hidden="true"></div>
 
 <main id="lh4-top">

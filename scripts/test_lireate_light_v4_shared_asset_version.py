@@ -109,7 +109,7 @@ class LightV4SharedAssetVersionTests(unittest.TestCase):
     def test_home_hero_grid_aligns_top(self):
         """Hero: left column (eyebrow/H1) starts at the photo top, not vertically centred."""
         css = (ROOT / "template" / "css" / "lireate-home-light-v4.css").read_text(encoding="utf-8")
-        rule = re.search(r"\.lh4-root \.hero-grid\{([^}]*)\}", css)
+        rule = re.search(r"\.lh4-shell \.hero-grid\{([^}]*)\}", css)
         self.assertIsNotNone(rule)
         self.assertIn("align-items:start", rule.group(1))
         self.assertNotIn("align-items:center", rule.group(1))

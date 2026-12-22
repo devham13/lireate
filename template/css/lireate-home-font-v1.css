@@ -42,5 +42,5 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .wide-t
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-seo-h1,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .section-head h2,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .stat strong {
-  font-family: 'Inter Tight', Manrope, Arial, sans-serif;
+  font-family: 'Inter Tight', Manrope, Arial, sans-serif !important;
 }
