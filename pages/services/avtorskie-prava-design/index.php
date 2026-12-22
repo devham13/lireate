@@ -7,7 +7,7 @@ $canonical = $site_base . $path;
 $seo_title = 'Авторские права — Лирейт';
 $seo_description = 'Помощь при копировании фото, текстов, дизайна и программ в РФ. Проверим права и доказательства, подготовим претензию и позицию по спору. Лирейт.';
 $og_type = 'website';
-$og_image = 'https://lireate.ru/avtorskie_prava/assets/og-avtorskie-prava-1200-v2.jpg'; // pragma: allowlist secret
+$og_image = 'https://lireate.ru/avtorskie_prava/assets/og-avtorskie-prava-1200-v3.jpg'; // pragma: allowlist secret
 $og_image_alt = 'LIREATE — ваше бюро по авторским правам: фото, тексты, дизайн, программы';
 require_once __DIR__ . '/assets/lireate-shared/lireate-service-social-meta.inc.php';
 $lireate_phone_display = '+7 (960) 048-49-57';

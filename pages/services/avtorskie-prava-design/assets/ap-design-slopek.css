@@ -571,16 +571,18 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     column-gap: clamp(0.85rem, 1.6vw, 1.35rem);
     flex: 1 1 auto;
     min-height: 0;
-    align-content: space-evenly;
+    align-content: start;
+    align-items: start;
     padding-bottom: 0.25rem;
   }
   .sk-hero-situation {
-    padding: clamp(0.35rem, 1.2vh, 0.85rem) 0 clamp(0.35rem, 1.2vh, 0.85rem) clamp(0.85rem, 1.4vw, 1.15rem);
+    padding: 0 0 clamp(0.35rem, 1.2vh, 0.85rem) clamp(0.85rem, 1.4vw, 1.15rem);
     border-top: none;
     border-left: 1px solid rgba(255, 255, 255, 0.16);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    align-self: start;
   }
   .sk-hero-situation-title {
     font-size: 1.125rem;
@@ -600,7 +602,7 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     order: 2;
     flex-wrap: nowrap;
     margin-top: auto;
-    padding-top: 0.35rem;
+    padding-top: 1.75rem;
   }
   .sk-hero-actions .sk-btn {
     flex-shrink: 0;
