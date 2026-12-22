@@ -1,0 +1,66 @@
+/* Дополнения к ap-design-slopek для контента из JSON */
+.sk-detail-steps {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-detail-steps li {
+  margin: 0 0 0.85rem;
+  padding-left: 2.5rem;
+  position: relative;
+}
+.sk-detail-step-num {
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  color: var(--sk-muted);
+}
+.sk-detail-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+.sk-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 280px;
+}
+.sk-detail-table th,
+.sk-detail-table td {
+  border: 1px solid var(--sk-gray-12);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.sk-detail-h3 {
+  margin: 1.35rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+.sk-detail-note {
+  padding: 0.75rem 1rem;
+  background: var(--sk-gray-bg);
+  border-radius: 8px;
+}
+.sk-catalog-grid .sk-svc-card {
+  text-decoration: none;
+  color: inherit;
+}
+.sk-hero-situation-desc:empty {
+  display: none;
+}
+.sk-hero-copy h1 {
+  max-width: 11em;
+}
+@media (max-width: 480px) {
+  .sk-hero-actions .sk-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .sk-detail-actions .sk-btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  body.sk-page {
+    overflow-x: hidden;
+  }
+}

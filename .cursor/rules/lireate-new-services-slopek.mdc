@@ -1,0 +1,20 @@
+---
+description: Новые страницы услуг (178-plan) — дизайн avtorskie_prava / slopek
+globs:
+  - pages/services/_landing/**
+  - pages/new-service-pages/**
+  - data/new-service-pages/**
+  - scripts/lireate_new_services*.py
+alwaysApply: false
+---
+
+# Новые лендинги услуг — Slopek (как /avtorskie_prava/)
+
+Эталон: `pages/services/avtorskie-prava-design/` и live `/avtorskie_prava/`. Тёплая палитра (V5 warm) **не** применяется к этим страницам; тёплый дизайн — только главная сайта.
+
+Движок: `pages/services/_landing/` (`render-page.php`, `ap-design-slopek.css`, блоки отзывов/команды/формы). Сборка: `scripts/lireate_new_services_build.py`. Контент только из `data/new-service-pages/content/<slug>.json`.
+
+- `data-lsv7-opt-out="1"`, без левого меню.
+- Одно фото в hero: Эльвира / Анна / Алёна (`hero_expert`), без Юрия.
+- Тексты, title, og, breadcrumb, `consent_form` / `lead_topic` — из JSON страницы, не копировать копирайт авторских прав.
+- Видеоотзывы — те же, что на `/avtorskie_prava/`, без подписей про регистрацию ТЗ.
