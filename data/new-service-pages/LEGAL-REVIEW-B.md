@@ -22,7 +22,7 @@
 - `kak_zapatentovat_brend` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `kak_zaregistrirovat_svoy_brend` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `konsultaciya_po_registracii_brenda` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
-- `nazvanie_salona_krasoty` — внимание: ?проверить разбивку 35k
+- `nazvanie_salona_krasoty` — разбивка 35k подтверждена (4+13+18, ≤10 поз.)
 - `podacha_zayavki_na_tovarnyy_znak` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `poshliny_za_tovarnyy_znak` — исправлено; quality OK
 - `registraciya_brenda` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
@@ -45,19 +45,19 @@
 - `stoimost_soprovozhdeniya_registracii_tovarnogo_znaka` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_dlya_biznesa` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_dlya_bytovoy_himii` — исправлено; quality OK
-- `tovarnyy_znak_dlya_igrushek` — внимание: ?проверить разбивку 35k
-- `tovarnyy_znak_dlya_kormov` — внимание: ?проверить разбивку 35k
-- `tovarnyy_znak_dlya_kosmetiki` — внимание: ?проверить разбивку 35k
-- `tovarnyy_znak_dlya_mebeli_i_posudy` — внимание: ?проверить разбивку 35k
+- `tovarnyy_znak_dlya_igrushek` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
+- `tovarnyy_znak_dlya_kormov` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
+- `tovarnyy_znak_dlya_kosmetiki` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
+- `tovarnyy_znak_dlya_mebeli_i_posudy` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
 - `tovarnyy_znak_dlya_mediciny` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_dlya_napitkov_i_piva` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_dlya_produktov` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_dlya_proizvoditelya` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_dlya_samozanyatyh` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
-- `tovarnyy_znak_dlya_selhozprodukcii` — внимание: ?проверить разбивку 35k
-- `tovarnyy_znak_dlya_tabachnoy_produkcii` — внимание: ?проверить разбивку 35k
-- `tovarnyy_znak_dlya_yuridicheskih_uslug` — внимание: ?проверить разбивку 35k
-- `tovarnyy_znak_dlya_yuvelirnyh_izdeliy` — внимание: ?проверить разбивку 35k
+- `tovarnyy_znak_dlya_selhozprodukcii` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
+- `tovarnyy_znak_dlya_tabachnoy_produkcii` — разбивка 35k подтверждена (4+13+18 в тексте, ≤10 поз.)
+- `tovarnyy_znak_dlya_yuridicheskih_uslug` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
+- `tovarnyy_znak_dlya_yuvelirnyh_izdeliy` — разбивка 35k подтверждена (ориентир полного цикла, ≤10 поз.)
 - `tovarnyy_znak_na_fizicheskoe_lico` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
 - `tovarnyy_znak_v_rossii_dlya_inostrannyh_kompaniy` — quality OK; формулировки по LEGAL-CHECK без находок скрипта; поверенные обязательны — ст.1247 (проверено)
 - `zapatentovat_nazvanie_brenda_samozanyatomu` — quality OK; формулировки по LEGAL-CHECK без находок скрипта
