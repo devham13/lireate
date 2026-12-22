@@ -14,6 +14,7 @@ $seo_description = 'TODO: описание ровно 140–160 символов
 $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
+// OG-картинка: реестр data/lireate-og-pages.json + hero-фото этой услуги (не template/images/og/*). См. .cursor/rules/lireate-light-v4.mdc
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
 $_lireate_og = lireate_service_resolve_og_urls($path, $site_url, $seo_title);
 $og_image = $_lireate_og['image'];
