@@ -1,0 +1,17 @@
+---
+description: Главная LIREATE — Warm overlay (одобрено Юрием 22.12.2026)
+globs:
+  - template/css/lireate-home-warm-v1.css
+  - template/css/lireate-home-font-v1.css
+  - pages/home/_shared/lireate-home-page.inc.php
+  - template/page/home/lireate-home-page.inc.php
+---
+
+# Warm — только главная (надстройка над live HTML)
+
+Одобрено Юрием 22.12.2026: **только** тёплый фон и шрифты. Разметку/live DOM не менять.
+
+- `template/css/lireate-home-warm-v1.css` — последний CSS на home (`lireate-home-warm-v1-install:v1`).
+- `lireate-home-font-v1.css` + woff2 Manrope / Inter Tight.
+- QA: `scripts/capture_home_warm_live.py` (live + инъекция warm).
+- Детали: `docs/design/lireate-design-rules.md`.
