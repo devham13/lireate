@@ -21,7 +21,7 @@ import tempfile
 
 REPO_HOME = Path(__file__).resolve().parent.parent
 VERSION = "lireate-sitewide-sidebar-v7-20261220homeburger1"
-ASSET_QS = "20261213m05"
+ASSET_QS = "20261222m04"
 SIDEBAR_V7_OPT_OUT_MARKER = "<!-- lireate-sitewide-sidebar-v7-opt-out -->"
 SIDEBAR_V7_OPT_OUT_BYTES = SIDEBAR_V7_OPT_OUT_MARKER.encode("utf-8")
 MAIN = Path("template/main.php")
