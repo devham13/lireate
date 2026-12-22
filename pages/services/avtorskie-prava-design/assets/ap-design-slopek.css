@@ -1024,6 +1024,12 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
 }
 
 /* Page footer — тёмный Slopek (только avtorskie-prava-design) */
+body.sk-page footer.sk-footer.lx-site-footer {
+  background: var(--sk-dark) !important;
+  background-color: var(--sk-dark) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
 .sk-footer.lx-site-footer {
   position: relative;
   width: 100vw;
