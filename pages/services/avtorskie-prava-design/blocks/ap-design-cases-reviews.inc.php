@@ -32,6 +32,8 @@ $ap_sk_abs = function ($path) use ($site_base) {
   </div>
 </section>
 
+<?php include __DIR__ . '/blocks/ap-design-deliverables.inc.php'; ?>
+
 <section class="sk-ap-block sk-ap-block--light sk-reveal" id="otzyvy">
   <div class="sk-wrap">
     <p class="sk-label">Отзывы</p>

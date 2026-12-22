@@ -1758,3 +1758,205 @@ body.sk-page.lireate-svc-body {
     font-size: 0.75rem;
   }
 }
+
+/* ap14: блоки «сегодня», компенсация, документы, конфиденциальность */
+.sk-ap14-intro {
+  margin: 0 0 2rem;
+  max-width: 38rem;
+  color: var(--sk-muted);
+  line-height: 1.55;
+  font-size: 1rem;
+}
+.sk-ap14-today {
+  padding: 4rem 0;
+  background: #fff;
+}
+.sk-ap14-today-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 1.5rem;
+}
+.sk-ap14-today-col {
+  border: 1px solid rgba(31, 33, 44, 0.12);
+  border-top: 3px solid var(--sk-red);
+  padding: 1.5rem 1.35rem 1.35rem;
+  background: #fafafa;
+}
+.sk-ap14-today-heading {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--sk-text);
+}
+.sk-ap14-steps {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  line-height: 1.55;
+  font-size: 0.95rem;
+  color: var(--sk-text);
+}
+.sk-ap14-steps li {
+  margin-bottom: 0.55rem;
+}
+.sk-ap14-steps li:last-child {
+  margin-bottom: 0;
+}
+.sk-ap14-today-cta {
+  margin: 1.25rem 0 0;
+}
+.sk-ap14-text-cta {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--sk-red);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(227, 32, 32, 0.35);
+}
+.sk-ap14-text-cta:hover {
+  color: var(--sk-accent);
+  border-bottom-color: var(--sk-accent);
+}
+
+.sk-ap14-comp {
+  padding: 3.5rem 0 4rem;
+  background: var(--sk-gray-bg);
+}
+.sk-ap14-comp-inner {
+  border-left: 4px solid var(--sk-accent);
+  padding-left: clamp(1rem, 2.5vw, 2rem);
+}
+.sk-ap14-comp-lead {
+  margin: 0 0 1.25rem;
+  max-width: 46rem;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+.sk-ap14-comp-ways {
+  margin: 0 0 2rem;
+  padding-left: 1.25rem;
+  max-width: 46rem;
+  line-height: 1.6;
+}
+.sk-ap14-comp-ways li {
+  margin-bottom: 0.75rem;
+}
+.sk-ap14-comp-factors {
+  max-width: 46rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(31, 33, 44, 0.18);
+}
+.sk-ap14-comp-subtitle {
+  margin: 1.25rem 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.sk-ap14-comp-note {
+  margin: 0 0 0.85rem;
+  line-height: 1.55;
+  font-size: 0.95rem;
+  color: var(--sk-muted);
+}
+.sk-ap14-factor-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.sk-ap14-factor-list li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.1rem;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+.sk-ap14-factor-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--sk-red);
+  font-weight: 600;
+}
+.sk-ap14-comp-disclaimer {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--sk-muted);
+}
+
+.sk-ap14-docs-lead {
+  margin: 0 0 2rem;
+  max-width: 40rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+.sk-ap14-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 52rem;
+}
+.sk-ap14-doc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 1rem 1.75rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sk-ap14-doc-row:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sk-ap14-doc-name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: #fff;
+}
+.sk-ap14-doc-why {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sk-ap14-privacy {
+  padding: 2.25rem 0;
+  background: #f7f7f7;
+  border-top: 1px solid rgba(31, 33, 44, 0.08);
+}
+.sk-ap14-privacy-inner {
+  max-width: 40rem;
+}
+.sk-ap14-privacy-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.sk-ap14-privacy p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--sk-muted);
+}
+.sk-ap14-privacy a {
+  color: var(--sk-red);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.sk-ap14-privacy a:hover {
+  color: var(--sk-accent);
+}
+
+@media (max-width: 720px) {
+  .sk-ap14-today-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sk-ap14-comp-inner {
+    border-left-width: 3px;
+    padding-left: 1rem;
+  }
+  .sk-ap14-doc-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+}
