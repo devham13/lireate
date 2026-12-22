@@ -104,7 +104,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Базовый цикл пошлин при одном классе и до десяти позициях в перечне — 35 000 ₽ при электронном свидетельстве (п. 2.1, 2.4 и 2.11, сверка по дате проверки в sources по ПП РФ 941)."
+          "text": "Базовый цикл пошлин при одном классе и до десяти позициях в перечне — 35 000 ₽ при электронном свидетельстве (п. 2.1, 2.4 и 2.11 по ПП РФ 941)."
         },
         {
           "type": "p",
@@ -172,12 +172,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1499 — экспертиза обозначения",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/a1b2c3d4e5f6789012345678abcdef90/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/42114f8819a5a871c211331ca2b2d5ae1ebda818/",
       "checked": "22.12.2026"
     },
     {
-      "title": "ПП РФ от 10.12.2008 № 941 — размеры пошлин",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     }
   ],

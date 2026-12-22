@@ -82,7 +82,7 @@
             [
               "П. 2.1 + п. 2.4",
               "Клиент → Роспатент",
-              "17 000 ₽ по дате проверки в sources"
+              "17 000 ₽ перед оплатой"
             ],
             [
               "Ответ на уведомление экспертизы",
@@ -183,12 +183,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1492 — заявка на товарный знак",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/c05f3c96b7c6eeaabb5e8d80c8b8d7c9c8f4e2b4/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
       "checked": "22.12.2026"
     },
     {
-      "title": "ПП РФ от 10.12.2008 № 941 — размеры пошлин",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     }
   ],
