@@ -8,7 +8,8 @@ ev={}
 for p in plan:
     s=p.get('slug') or (p.get('url') or '').rstrip('/').split('/')[-1]
     ev[s]=p
-BAD=['Показать ','Выделить совпадение','Тема страницы','материалы сверены','По услуге «','В разделе «','в блоке «','опираемся на практику','Напоминаем:','бриф','LIREATE','гарантируем','№ 1','уникальный подход']
+BAD=['Показать ','Выделить совпадение','Тема страницы','материалы сверены','По услуге «','В разделе «','в блоке «','опираемся на практику','Напоминаем:','бриф','LIREATE','гарантируем','№ 1','уникальный подход',
+     'Практический совет по запросу','расширения свидетельства','расширение свидетельства','в том же регионе с той же организационно-правовой формой','свободно в регионе','Дополнительно по теме']
 def split(t): return [x.strip() for x in re.split(r'(?<=[.!?])\s+',t) if len(x.strip())>45]
 def texts(d):
     o=[d.get('lead',''),d.get('answer',{}).get('text','')]
@@ -60,6 +61,15 @@ for s in (sys.argv[1:] or D):
     raw=body_raw_strings(d)
     if any('22.12.2026' in x for x in raw): e.append('дата 22.12.2026 в тексте страницы (только checked в sources)')
     if any(bare_site_path(x) for x in raw): e.append('адрес /.../ вне markdown-ссылки')
+    for x in raw:
+        for m in re.finditer(r'\[([^\]]+)\]\(([^)]+)\)', x):
+            lab, url = m.group(1), m.group(2)
+            if re.search(r'консультантплюс', lab, re.I) and 'consultant.ru' not in url.lower():
+                e.append('подпись «КонсультантПлюс» не ведёт на consultant.ru: %s'%lab[:40])
+                break
+        else:
+            continue
+        break
     for src in d.get('sources',[]):
         u=src.get('url','')
         if re.search(r'consultant\\.ru/document/cons_doc_LAW_64629/?$',u.rstrip('/')) or u.rstrip('/')=='https://www.consultant.ru/document/cons_doc_LAW_64629':
