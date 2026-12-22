@@ -7,7 +7,9 @@ $canonical = $site_base . $path;
 $seo_title = 'Авторские права — Лирейт';
 $seo_description = 'Помощь при копировании фото, текстов, дизайна и программ в РФ. Проверим права и доказательства, подготовим претензию и позицию по спору. Лирейт.';
 $og_type = 'website';
-$og_image = $site_base . '/template/images/OG_image.jpg';
+$og_image = 'https://lireate.ru/avtorskie_prava/assets/og-avtorskie-prava-1200.jpg'; // pragma: allowlist secret
+$og_image_alt = 'LIREATE — ваше бюро по авторским правам: фото, тексты, дизайн, программы';
+require_once __DIR__ . '/assets/lireate-shared/lireate-service-social-meta.inc.php';
 $lireate_phone_display = '+7 (960) 048-49-57';
 $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';
@@ -32,7 +34,7 @@ $faq_entities = array(
   ),
   array(
     'Какая ответственность за нарушение?',
-    'По ст. 1301 ГК РФ суд может определить компенсацию от 10&nbsp;000 до 5&nbsp;000&nbsp;000 руб. либо в двукратном размере стоимости использования. Конкретную сумму определяет суд.',
+    'По ст. 1301 ГК РФ правообладатель вместо убытков может требовать компенсацию: от 10&nbsp;000 до 10&nbsp;000&nbsp;000 ₽, двукратную стоимость контрафактных экземпляров или двукратную стоимость права использования. Сумму определяет суд.',
   ),
   array(
     'Гарантируете ли выигрыш в суде?',
@@ -48,6 +50,7 @@ $schema_graph = array(
       'name' => 'Авторские права — юридическое сопровождение',
       'url' => $canonical,
       'description' => $seo_description,
+      'image' => $og_image,
       'areaServed' => 'RU',
       'provider' => array('@id' => $canonical . '#organization'),
     ),
@@ -87,14 +90,8 @@ require __DIR__ . '/ap-design-blocks-data.php';
   <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
   <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="canonical" href="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:url" content="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:type" content="<?php echo htmlspecialchars($og_type, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:image" content="<?php echo htmlspecialchars($og_image, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta name="twitter:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
+<?php lireate_service_echo_social_meta($seo_title, $seo_description, $canonical, $og_image, $og_image_alt, $og_type); ?>
+  <meta property="og:image:secure_url" content="<?php echo htmlspecialchars($og_image, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/ap-design-slopek.css', $lx_service_asset_dir); ?>">
