@@ -41,8 +41,7 @@ if (!function_exists('lireate_service_og_slug_from_path')) {
         if ($path === '') {
             return 'home';
         }
-        $segments = explode('/', $path);
-        return $segments[0];
+        return str_replace('/', '__', $path);
     }
 }
 

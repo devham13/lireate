@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -45,6 +46,18 @@ class OgRegistryTest(unittest.TestCase):
         row = self._pages()["avtorskie_prava"]
         rel = row.get("service_og_asset") or ""
         self.assertTrue(rel.startswith("pages/services/avtorskie-prava-design/"))
+
+    def test_service_pages_pass_defined_site_base(self):
+        for page in sorted((REPO / "pages/services").glob("*/index.php")):
+            text = page.read_text(encoding="utf-8")
+            call = re.search(r"lireate_service_resolve_og_urls\(\$path, \$(\w+),", text)
+            if not call:
+                continue
+            self.assertRegex(
+                text[: call.start()],
+                r"(?m)^\$" + call.group(1) + r"\s*=",
+                msg=f"{page}: ${call.group(1)} is not defined",
+            )
 
 
 if __name__ == "__main__":
