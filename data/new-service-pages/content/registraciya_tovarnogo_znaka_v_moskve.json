@@ -1,6 +1,6 @@
 {
  "slug": "registraciya_tovarnogo_znaka_v_moskve",
- "url": "/registraciya_tovarnogo_znaka_v_moskve/",
+ "url": "[registraciya_tovarnogo_znaka](/registraciya_tovarnogo_znaka)_v_moskve/",
  "row": 74,
  "title": "Регистрация товарного знака в Москве и области — цена | Лирейт",
  "description": "Регистрация названия и логотипа для бизнеса Москвы и Подмосковья. Согласуйте формат консультации, перечень документов и смету по этапам.",
@@ -73,7 +73,7 @@
     },
     {
      "type": "table",
-     "caption": "Каналы связи для заявителей из МСК и МО (актуально на 22.12.2026)",
+     "caption": "Каналы связи для заявителей из МСК и МО (актуально на декабрь 2026)",
      "head": [
       "Канал",
       "Назначение",
@@ -140,7 +140,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Базовые пошлины Роспатента для одного класса (до 10 позиций; сверка 22.12.2026)",
+     "caption": "Базовые пошлины Роспатента для одного класса (до 10 позиций; сверка декабрь 2026)",
      "head": [
       "Этап",
       "Пункт Положения",
@@ -219,7 +219,7 @@
  ],
  "related": [
   {
-   "url": "/registraciya_tovarnogo_znaka_v_regionah_rossii/",
+   "url": "/registraciya_tovarnogo_znaka",
    "title": "ТЗ в регионах"
   },
   {

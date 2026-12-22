@@ -1,6 +1,6 @@
 {
  "slug": "registraciya_tovarnogo_znaka_v_regionah_rossii",
- "url": "/registraciya_tovarnogo_znaka_v_regionah_rossii/",
+ "url": "[registraciya_tovarnogo_znaka](/registraciya_tovarnogo_znaka)_v_regionah_rossii/",
  "row": 79,
  "title": "Регистрация товарного знака в регионах России онлайн | Лирейт",
  "description": "Как зарегистрировать товарный знак из своего города. Электронная подача, согласование документов и расчёт пошлин для регионального бизнеса.",
@@ -65,7 +65,7 @@
     },
     {
      "type": "table",
-     "caption": "Примеры субъектов и типичные классы (учебная таблица, 22.12.2026)",
+     "caption": "Примеры субъектов и типичные классы (учебная таблица, декабрь 2026)",
      "head": [
       "Сегмент",
       "Город (пример)",
@@ -145,7 +145,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Базовые пошлины Роспатента (1 класс; 22.12.2026)",
+     "caption": "Базовые пошлины Роспатента (1 класс; декабрь 2026)",
      "head": [
       "Платёж",
       "₽",
@@ -232,11 +232,11 @@
  ],
  "related": [
   {
-   "url": "/registraciya_tovarnogo_znaka_v_moskve/",
+   "url": "/registraciya_tovarnogo_znaka",
    "title": "Москва"
   },
   {
-   "url": "/registraciya_tovarnogo_znaka_v_krasnoyarske/",
+   "url": "/registraciya_tovarnogo_znaka",
    "title": "Красноярск"
   },
   {

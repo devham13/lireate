@@ -1,6 +1,6 @@
 {
  "slug": "registraciya_tovarnogo_znaka_v_krasnoyarske",
- "url": "/registraciya_tovarnogo_znaka_v_krasnoyarske/",
+ "url": "[registraciya_tovarnogo_znaka](/registraciya_tovarnogo_znaka)_v_krasnoyarske/",
  "row": 78,
  "title": "Регистрация товарного знака в Красноярске | Лирейт",
  "description": "Порядок подачи из Красноярска, дистанционная консультация и обмен документами. Уточните удобное время связи и стоимость оформления.",
@@ -65,7 +65,7 @@
     },
     {
      "type": "table",
-     "caption": "Доказательства для сметы (пример структуры для клиента, 22.12.2026)",
+     "caption": "Доказательства для сметы (пример структуры для клиента, декабрь 2026)",
      "head": [
       "Документ",
       "Зачем",
@@ -137,7 +137,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Госпошлины, один класс (Положение о пошлинах, сверка 22.12.2026)",
+     "caption": "Госпошлины, один класс (Положение о пошлинах, сверка декабрь 2026)",
      "head": [
       "Стадия",
       "Пункт",
@@ -220,11 +220,11 @@
  ],
  "related": [
   {
-   "url": "/registraciya_tovarnogo_znaka_v_regionah_rossii/",
+   "url": "/registraciya_tovarnogo_znaka",
    "title": "Все регионы"
   },
   {
-   "url": "/registraciya_tovarnogo_znaka_v_ekaterinburge/",
+   "url": "/registraciya_tovarnogo_znaka",
    "title": "Екатеринбург"
   },
   {
