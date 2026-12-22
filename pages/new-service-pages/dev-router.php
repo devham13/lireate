@@ -42,6 +42,5 @@ if ($rel !== '' && preg_match('#\.(css|js|jpg|jpeg|png|svg|woff2?|ico|webp|php)$
     }
 }
 
-}
 chdir($base);
 require $base . '/index.php';
