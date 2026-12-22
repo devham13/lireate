@@ -20,6 +20,8 @@ scripts/.lireate-php56-docker-wrap.sh
 .dev-docroot-patent/
 .dev-docroot-legal/
 output/
+pages/new-service-pages/built/
+.ci-new-services-site/
 .cursor/nero-network-handoff.md
 .cursor/nero-network-fragments/
 .cursor/lireate-handoff.md
