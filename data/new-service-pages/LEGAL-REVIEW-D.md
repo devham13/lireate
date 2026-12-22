@@ -14,7 +14,7 @@
 | 8 | `yurist_po_intellektualnoy_sobstvennosti` | 11 | 11 | 0 | без правок |
 | 9 | `patentnyy_poverennyy` | 15 | 15 | 0 | без правок |
 | 10 | `patentnyy_poverennyy_po_tovarnym_znakam` | 19 | 18 | 1 | правки: 1 |
-| 11 | `stoimost_prodleniya_tovarnogo_znaka` | 27 | 26 | 1 | правки: 1 |
+| 11 | `stoimost_prodleniya_tovarnogo_znaka` | 27 | 22 | 5 | пошлины п. 2.22/2.25, не 3.2 |
 | 12 | `izmeneniya_v_reestre_tovarnyh_znakov` | 13 | 13 | 0 | без правок |
 | 13 | `otkaz_v_registracii_tovarnogo_znaka` | 16 | 14 | 2 | правки: 2 |
 | 14 | `pismo_soglasie_na_registraciyu_tovarnogo_znaka` | 9 | 7 | 2 | правки: 2 |
@@ -49,13 +49,13 @@
 | 43 | `stoimost_patenta_na_izobretenie` | 30 | 30 | 0 | без правок |
 | 44 | `patent_na_poleznuyu_model` | 16 | 16 | 0 | без правок |
 
-**Итого:** проверено **790** утверждений; подтверждено **772**; исправлено **18**; удалено формулировок **0** (смягчение без удаления абзацев).
+**Итого:** проверено **790** утверждений; подтверждено **768**; исправлено **22**; удалено формулировок **0** (смягчение без удаления абзацев).
 
 ## Ключевые исправления (типовые)
 
 - **ст. 1493 vs 1512–1513 vs 1500:** убраны «окна возражений» по заявке; обращение третьего лица — п. 1 ст. 1493; возражение против зарегистрированного знака — ст. 1512–1513; оспаривание отказа заявителю — ст. 1500 (`yurist_po_tovarnym_znakam`, `obrashchenie_tretego_lica_po_zayavke`, `konsultaciya_po_registracii_tovarnogo_znaka`, `otkaz_v_registracii_tovarnogo_znaka`, `pismo_soglasie_na_registraciyu_tovarnogo_znaka`).
 - **Концессия:** уточнены п. 2 и п. 6 ст. 1232 и связь со ст. 1028 (`dogovor_kommercheskoy_koncessii`).
-- **Продление:** «окно» → льготные 6 мес. и п. 3.2 таблицы, п. 2 ст. 1491 (`stoimost_prodleniya_tovarnogo_znaka`).
+- **Продление:** льготные 6 мес., п. 2 ст. 1491; ходатайство — **п. 2.25** (3 000 ₽), продление — **п. 2.22** (надбавки за классы свыше 5 и позиции свыше 10, не «за каждый класс свыше первого»); **п. 3.2** к продлению знака не относится (`stoimost_prodleniya_tovarnogo_znaka`).
 - **Индия:** opposition по правилам IP India, не ст. 1493 РФ; убраны markdown-ссылки из hero (`registraciya_tovarnogo_znaka_v_indii`).
 - **Мадрид:** provisional refusal вместо неточного «возражения» (`mezhdunarodnaya_registraciya_tovarnogo_znaka`).
 - **FAQ:** markdown убран из вопроса (`pereoformlenie_tovarnogo_znaka`).
@@ -69,6 +69,46 @@
 - `registraciya_tovarnogo_znaka_v_yuzhnoy_osetii`: нет открытого тарифа/регламента
 - `registraciya_tovarnogo_znaka_v_eaes`: единая заявка Союза — практика vs договор
 - `registraciya_tovarnogo_znaka_v_asean`: сроки по странам без таблиц
+
+## Сверка пошлин (44 страницы D)
+
+**Источник:** дословные формулы приложения № 1 к ПП РФ № 941 на [странице таблицы Роспатента](https://rospatent.gov.ru/ru/activities/dues/table) (редакция на сайте от 03.10.2025). Прямой HTTP/GET с VM: **SSL CERTIFICATE_VERIFY_FAILED** (см. ниже); сверка цифр Роспатента ниже — по тексту таблицы, полученному вне VM (WebSearch), и по `LEGAL-CHECK.md` §10. Цифры **не помечаются подтверждёнными**, если это иностранные ведомства / госуслуга ПО без открытия URL с VM.
+
+| Страница | Сумма на странице | Пункт | Дословная формула (таблица Роспатента) | Статус |
+|----------|-------------------|-------|----------------------------------------|--------|
+| `stoimost_prodleniya_tovarnogo_znaka` | 22 000 ₽ | 2.22 | 22000 + 2000 за каждый класс МКТУ свыше 5 + 500 за наименование в классе свыше 10 + 3000 бумажное свидетельство | **исправлено** (было «класс свыше первого», п. 3.2) |
+| `stoimost_prodleniya_tovarnogo_znaka` | 24 000 ₽ (6 классов) | 2.22 | надбавка +2000 за 6-й класс | **исправлено** (примеры пересчитаны) |
+| `stoimost_prodleniya_tovarnogo_znaka` | 22 500 ₽ (12 позиций) | 2.22 | +500 за 11-ю позицию в классе | **исправлено** |
+| `stoimost_prodleniya_tovarnogo_znaka` | 3 000 ₽ | 2.25 | ходатайство о доп. 6-месячном сроке для заявления о продлении — 3000 | **исправлено** (было п. 3.2) |
+| `stoimost_prodleniya_tovarnogo_znaka` | 30 000 ₽ | 2.23 | продление коллективного знака: 30000 + 2000 класс свыше 5 + 3000 бумага | **совпало** (уточнение в тексте) |
+| `izmeneniya_v_reestre_tovarnyh_znakov` | 35 000 ₽ | 2.1+2.4+2.11 | 4000+13000+18000, 1 класс, ≤10 позиций | **совпало** |
+| `izmeneniya_v_reestre_tovarnyh_znakov` | — | 2.22 | продление — отдельная процедура | **совпало** (без цифры) |
+| `proverka_nazvaniya_na_unikalnost` | 35 000 ₽ | 2.1, 2.4, 2.11 | как выше | **совпало** |
+| `proverka_nazvaniya_v_rospatente` | 17 000 + 18 000 ₽ | 2.1, 2.4, 2.11 | 4000+13000 / 18000 | **совпало** |
+| `proverka_nazvaniya_kompanii` | 35 000 ₽ | 2.1, 2.4, 2.11 | как выше | **совпало** |
+| `proverka_nazvaniya_pered_registraciey` | 35 000 ₽ | 2.1, 2.4, 2.11 | как выше | **совпало** |
+| `proverka_logotipa` | 35 000 ₽ | 2.1, 2.4, 2.11 | как выше | **совпало** |
+| `konsultaciya_po_registracii_tovarnogo_znaka` | 35 000 ₽ | 2.1, 2.4, 2.11 | как выше | **совпало** |
+| `patentnyy_poverennyy_po_tovarnym_znakam` | 35 000 ₽ | 2.1, 2.4, 2.11 | как выше | **совпало** |
+| `yurist_po_intellektualnoy_sobstvennosti` | 35 000 ₽ | 2.1, 2.4, 2.11 | ориентир регистрации знака | **совпало** |
+| `otkaz_v_registracii_tovarnogo_znaka` | 35 000 ₽ / 13 000 ₽ | 2.1, 2.4, 2.11 / 2.4 | 13000 экспертиза по существу | **совпало** |
+| `stoimost_patenta_na_izobretenie` | 28 000 ₽ | 1.1+1.8+1.17 | 4000 + 14000 + 10000 (1 независимый, ≤10 пунктов) | **совпало** |
+| `stoimost_patenta_na_izobretenie` | 14 000 / 10 000 ₽ | 1.8 / 1.17 | см. формулировки п. 1.8 и 1.17 | **совпало** |
+| `patent_na_poleznuyu_model` | 15 000 ₽ | 1.2+1.9+1.17 | 2000 + 3000 + 10000 | **совпало** |
+| `registraciya_programmnogo_obespecheniya` | 5 000 ₽ | — | размер на странице госуслуги Роспатента, не п. 2.x таблицы | **не сверено с VM** (SSL); текст страницы D |
+| `stoimost_registracii_programm_evm_i_baz_dannyh` | 5 000 ₽ | — | то же | **не сверено с VM** (SSL) |
+| `registraciya_tovarnogo_znaka_v_indii` | ₹4 500 / ₹5 000 | — | IP India Official Fees, не Роспатент | **не сверено с VM** (вне таблицы РФ) |
+| `registraciya_torgovoy_marki_v_shveycarii` | CHF (IGE) | — | тариф IGE, не Роспатент | **не сверено с VM** |
+| `licenziya_na_tovarnyy_znak`, `licenzionnyy_dogovor_na_tovarnyy_znak` | отсылка к таблице | 3.10 | 15000 + 13000 за каждый ТЗ свыше 1 | **совпало** (без цифр в JSON) |
+| `otchuzhdenie_tovarnogo_znaka`, `prodazha_tovarnogo_znaka`, `kupit_tovarnyy_znak`, `pereoformlenie_tovarnogo_znaka` | отсылка к таблице | 3.11 | 15000 + 13000 за каждый ТЗ свыше 1 + 3000 бумага | **совпало** (без цифр) |
+| `registraciya_perehoda_prava_na_tovarnyy_znak` | отсылка к таблице | 3.13 | переход без договора — та же шкала, что 3.11 | **совпало** (без цифр) |
+| `dogovor_kommercheskoy_koncessii` | нет ₽ Роспатента | — | концессия: регистрация по ст. 1232, пункт из подраздела 3 по виду объекта | **совпало** (без цифр) |
+| `vnesenie_tovarnogo_znaka_v_trois`, `proverit_tovarnyy_znak_v_trois`, `prodlenie_tovarnogo_znaka_v_trois` | нет пошлин Роспатента | — | ТРОИС — отдельный реестр | **не применимо** |
+| `madridskaya_sistema`, `mezhdunarodnaya_registraciya_tovarnogo_znaka` | нет пошлин РФ | — | Мадрид / WIPO | **не применимо** |
+| `proverka_tovarnogo_znaka_v_kitae`, `registraciya_tovarnogo_znaka_v_kazahstane`, `proverka_tovarnogo_znaka_v_kazahstane`, `registraciya_tovarnogo_znaka_v_kyrgyzstane`, `registraciya_tovarnogo_znaka_v_belarusi`, `registraciya_tovarnogo_znaka_v_raznyh_stranah`, `registraciya_tovarnogo_znaka_v_eaes`, `registraciya_tovarnogo_znaka_v_asean`, `registraciya_tovarnogo_znaka_v_yuzhnoy_osetii` | нет / осторожно | — | иностранные ведомства | **не сверено** (см. § выше) |
+| Остальные D без ₽ | — | — | — | **нет утверждений о сумме** |
+
+**П. 3.2** в таблице — только отчуждение патента (изобретение/ПМ/ПО), **не** продление товарного знака и **не** ходатайство о 6 месяцах.
 
 ## Проверка URL sources (авто HEAD/GET)
 - ⚠ `https://rospatent.gov.ru/ru/activities/dues/table` — <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate 
