@@ -175,46 +175,27 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.l
   max-width: 100% !important;
 }
 
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.lx-consent input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.lx-consent .lx-consent-text,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 label.lx-consent span {
   display: inline !important;
   white-space: normal !important;
   word-break: normal !important;
   overflow-wrap: anywhere;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-/* Мобильная шапка #topBar: контраст на тёплом фоне. */
+/* На mobile оставляем шапку как на live (ln3 + sitewide), legacy #topBar не показываем. */
 @media (max-width: 1150px) {
   body.lireate-home-light-v4.lireate-theme-light-v4 #topBar {
-    display: flex !important;
-    background: rgba(248, 246, 242, 0.98) !important;
-    border-bottom: 1px solid var(--lhw-line) !important;
-    color: var(--lhw-ink) !important;
-  }
-
-  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarButton > div {
-    background: var(--lhw-ink) !important;
-  }
-
-  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarPhoneContact {
-    color: var(--lhw-ink) !important;
-  }
-
-  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarPhoneMobile {
-    filter: none !important;
-    opacity: 1 !important;
-    background-color: transparent !important;
-  }
-
-  body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .lireate-hero-v4__note,
-  body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-note {
-    padding-right: 72px;
-    margin-bottom: 88px;
-  }
-
-  body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock {
-    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
-    z-index: 40;
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }
 

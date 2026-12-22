@@ -3,7 +3,8 @@ description: Главная LIREATE — Warm overlay (одобрено Юрие�
 globs:
   - template/css/lireate-home-warm-v1.css
   - template/css/lireate-home-font-v1.css
-  - scripts/lireate_home_light_v4_install_lib.py
+  - pages/home/_shared/lireate-home-page.inc.php
+  - template/page/home/lireate-home-page.inc.php
 ---
 
 # Warm — только главная (надстройка над live HTML)

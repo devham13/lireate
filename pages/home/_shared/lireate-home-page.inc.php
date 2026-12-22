@@ -21,8 +21,15 @@ $lh_hero_portrait = lireate_home_hero_expert_portrait();
 $lh_spam_guard = md5(date('m.Y'));
 $lh_mail_action = '/mail.php';
 $lh_preview = defined('LIREATE_HOME_PREVIEW') && LIREATE_HOME_PREVIEW;
+$lh_warm_v = '20261222-warmv1';
 ?>
-<div id="lireate-home-light-v4" class="lh4-shell">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" media="all"></noscript>
+<link rel="stylesheet" href="/template/css/lireate-home-font-v1.css?v=<?php echo lireate_home_h($lh_warm_v); ?>">
+<link rel="stylesheet" href="/template/css/lireate-home-warm-v1.css?v=<?php echo lireate_home_h($lh_warm_v); ?>"><!-- lireate-home-warm-v1-install:v1 -->
+<div id="lireate-home-light-v4" class="lh4-root"><!-- pragma: allowlist secret -->
 <div class="scroll-progress" aria-hidden="true"></div>
 
 <main id="lh4-top">

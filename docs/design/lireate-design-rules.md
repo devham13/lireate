@@ -61,6 +61,6 @@
 
 1. `template/css/lireate-home-warm-v1.css`
 2. `template/css/lireate-home-font-v1.css` + `template/fonts/inter-tight/*.woff2` (+ manrope при необходимости на хостинге)
-3. Строка подключения warm в `scripts/lireate_home_light_v4_install_lib.py` (`HOME_WARM_CSS_VERSION` в `scripts/lireate_light_v4_asset_version.py`)
+3. Подключение в `pages/home/_shared/lireate-home-page.inc.php` и зеркале `template/page/home/lireate-home-page.inc.php` (после Google Fonts, перед `#lireate-home-light-v4`)
 
 Не трогать: корневой `index.php`, `.htaccess`, `mail.php`, контент блоков главной на live.

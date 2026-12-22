@@ -73,6 +73,12 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-br
 }
 
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-links a,
-body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-phone {
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-phone,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .eyebrow,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-hero-subtitle,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .expert-info .role,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .expert-info .badge,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .expert-info p,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .badge {
   font-family: Manrope, Arial, sans-serif !important;
 }

@@ -5,7 +5,7 @@
 import unittest
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parent.parent
 WARM = REPO / "template" / "css" / "lireate-home-warm-v1.css"
 FONT = REPO / "template" / "css" / "lireate-home-font-v1.css"
 
@@ -19,6 +19,7 @@ class HomeWarmV1Tests(unittest.TestCase):
         self.assertIn("clip-path:inset(0-100vmax)", css.replace(" ", "").lower())
         self.assertIn("label.lx-consent", css)
         self.assertNotRegex(css, r"body\.lireate-home[^\n]*#leftSideBar")
+        self.assertNotRegex(css, r"#topBar[^}]*display:\s*flex\s*!important")
         self.assertNotIn("lx-site-footer", css)
 
     def test_font_file_cyrillic_faces(self):
