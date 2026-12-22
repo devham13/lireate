@@ -12,9 +12,9 @@
     "text": "Используют портал e-filing IP India и назначают адвоката или агента в Индии. Пошлины за заявку для e-filing публикуются в First Schedule к Trade Mark Rules — сверяйте на сайте ведомства."
   },
   "hero_points": [
-    "Реестр и гайды [IP India](https://ipindia.gov.in/trademark-application-workflow)",
-    "[Официальные пошлины](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees) — e-filing",
-    "Связь через [контакты](/contacts/) Лирейт"
+    "Workflow и поиск на сайте IP India",
+    "Официальная таблица пошлин e-filing",
+    "Сопровождение через контакты Лирейт"
   ],
   "sections": [
     {
@@ -54,7 +54,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "IP India описывает цепочку: подача, формальная проверка, публикация, период возражений, регистрация при отсутствии препятствий. Схема на [workflow-странице](https://ipindia.gov.in/trademark-application-workflow) помогает спланировать календарь."
+          "text": "IP India описывает цепочку: подача, формальная проверка, публикация, период для подачи opposition третьими лицами по правилам Индии, затем регистрация при отсутствии препятствий. Это национальная процедура, не путать с письменным обращением по ст. 1493 ГК РФ в России. Схема на [workflow-странице](https://ipindia.gov.in/trademark-application-workflow) помогает спланировать календарь."
         },
         {
           "type": "steps",
