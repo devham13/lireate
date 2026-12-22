@@ -41,62 +41,7 @@ $ap_sk_cases = array(
   ),
 );
 
-$ap_sk_video_reviews = array(
-  array(
-    'title' => 'Нерудгрупп (ИП Матвеев Павел Владимирович)',
-    'city' => 'г. Тула',
-    'poster' => '/template/img/page/video_rewiev/images/Неруд_груп.jpg',
-    'embed' => 'https://rutube.ru/play/embed/2a658ad74c576c81d6c9847ebfc5e85c',
-    'watch' => 'https://rutube.ru/video/2a658ad74c576c81d6c9847ebfc5e85c/',
-    'platform' => 'Rutube',
-    'tm_review' => true,
-  ),
-  array(
-    'title' => 'ООО «Экстрим-клуб»',
-    'city' => 'г. Курган',
-    'poster' => '/template/img/page/video_rewiev/images/лунополис.jpg',
-    'embed' => 'https://www.youtube.com/embed/3m7YixLDClE',
-    'watch' => 'https://www.youtube.com/watch?v=3m7YixLDClE',
-    'platform' => 'YouTube',
-    'tm_review' => false,
-  ),
-  array(
-    'title' => 'ООО «РенАвто»',
-    'city' => 'г. Ярославль',
-    'poster' => '/template/img/page/video_rewiev/images/arivent.jpg',
-    'embed' => 'https://www.youtube.com/embed/MWi7g1sklS8',
-    'watch' => 'https://www.youtube.com/watch?v=MWi7g1sklS8',
-    'platform' => 'YouTube',
-    'tm_review' => false,
-  ),
-  array(
-    'title' => 'ИП Рябинин Дмитрий Анатольевич',
-    'city' => 'г. Владимир · свидетельство № 698481',
-    'poster' => '/template/img/page/video_rewiev/images/varter.jpg',
-    'embed' => 'https://www.youtube.com/embed/Px12egVRVeY',
-    'watch' => 'https://www.youtube.com/watch?v=Px12egVRVeY',
-    'platform' => 'YouTube',
-    'tm_review' => true,
-  ),
-  array(
-    'title' => 'ИП Колтунов Павел',
-    'city' => 'г. Челябинск',
-    'poster' => '/template/img/page/video_rewiev/images/abadec.jpg',
-    'embed' => 'https://www.youtube.com/embed/lI5alWawyRo',
-    'watch' => 'https://www.youtube.com/watch?v=lI5alWawyRo',
-    'platform' => 'YouTube',
-    'tm_review' => false,
-  ),
-  array(
-    'title' => 'ООО «Бентакс» и ООО «Штайнберг Хеми»',
-    'city' => 'г. Новосибирск · свидетельства № 739063, 739064',
-    'poster' => '/template/img/page/video_rewiev/images/bentax.jpg',
-    'embed' => 'https://www.youtube.com/embed/t1AKrBHElww',
-    'watch' => 'https://www.youtube.com/watch?v=t1AKrBHElww',
-    'platform' => 'YouTube',
-    'tm_review' => true,
-  ),
-);
+require __DIR__ . '/ap-design-video-reviews-data.php';
 
 $ap_sk_team_members = array(
   array(

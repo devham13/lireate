@@ -202,6 +202,9 @@ require __DIR__ . '/ap-design-blocks-data.php';
   </div>
 </section>
 
+<?php include __DIR__ . '/blocks/ap-design-today.inc.php'; ?>
+<?php include __DIR__ . '/blocks/ap-design-compensation.inc.php'; ?>
+
 <section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
     <p class="sk-label">Услуги</p>
@@ -380,6 +383,7 @@ require __DIR__ . '/ap-design-blocks-data.php';
   </div>
 </section>
 
+<?php include __DIR__ . '/blocks/ap-design-privacy.inc.php'; ?>
 <?php include __DIR__ . '/blocks/sk-contact.inc.php'; ?>
 
 </main>

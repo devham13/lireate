@@ -1,0 +1,27 @@
+---
+description: Порядок и правила контент-блоков avtorskie-prava-design (ap14+)
+globs: pages/services/avtorskie-prava-design/**
+alwaysApply: false
+---
+
+# Порядок секций `/avtorskie_prava/` (Slopek)
+
+Сохранять последовательность, если владелец не меняет ТЗ:
+
+1. `#top` — hero (см. `avtorskie-prava-design-hero.mdc`)
+2. `#intro` — вводная + карточка «Получили претензию…» (3 шага)
+3. `#segodnya` — «Что сделать сегодня» (две колонки, `blocks/ap-design-today.inc.php`)
+4. `#kompensaciya` — компенсация по ст. 1301 ГК РФ (`blocks/ap-design-compensation.inc.php`); **без** блоков «этапы работы» и «стоимость», без цен/сроков работы
+5. `#services` — сетка услуг
+6. `#cases` → `#dokumenty` → `#otzyvy` (`ap-design-cases-reviews.inc.php` + deliverables между кейсами и отзывами)
+7. `#komanda`, `#detail-01`…`05`, FAQ, `#konfidencialnost`, `#contact`
+
+## Ограничения ap14-блоков
+
+- Стиль Slopek: `assets/ap-design-slopek.css`, без новых изображений и без левого меню.
+- Блоки 1, 2, 5, 6 — **разные** паттерны вёрстки (не четыре одинаковые карточные сетки).
+- Не дублировать дословно hero, вводную, FAQ и детальные разделы.
+- Компенсация: формулировки по действующей ст. 1301 ГК РФ (ред. с 04.01.2026); критерии — п. 62 ППВС № 10; верхнюю границу «5 млн» из п. 62 не переносить (закон — до 10 млн). Обязательно: сумму определяет суд, исход не обещать.
+- Конфиденциальность: только то, что в `/politika_konfidencialnosti` и `/private_data`; без адвокатской тайны, NDA, сроков удаления и шифрования без подтверждения Юрия.
+- Форму, `/mail.php`, consent, UTM, верхнее меню (без новых пунктов) не менять без отдельного запроса.
+- JSON-LD FAQ: `html_entity_decode(strip_tags(...))`; в видимом HTML `&nbsp;` допустимы.
