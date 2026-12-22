@@ -110,7 +110,6 @@ $sk_quote_photo = $sk_hero_photo;
 
 <section class="sk-hero sk-hero--slopek" id="top">
   <div class="sk-hero-media" aria-hidden="true">
-    <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
     <div class="sk-hero-scrim"></div>
   </div>
   <div class="sk-wrap sk-hero-nav-wrap">
@@ -147,13 +146,17 @@ $sk_quote_photo = $sk_hero_photo;
       </div>
     </div>
   </div>
-  <div class="sk-hero-card-rail">
-    <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
-      <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
-      <aside class="sk-hero-card">
-        <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
-        <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
-      </aside>
+  <div class="sk-hero-photo-stage">
+    <div class="sk-hero-photo-panel">
+      <img class="sk-hero-bg" alt="Габдрахманова Эльвира Дамировна" width="1200" height="1600" decoding="async" src="<?php echo htmlspecialchars($sk_hero_photo, ENT_QUOTES, 'UTF-8'); ?>">
+      <div class="sk-hero-photo-fade"></div>
+      <div class="sk-hero-card-wrap sk-hero-enter sk-hero-enter--late">
+        <span class="sk-hero-card-accent sk-hero-accent-enter" aria-hidden="true"></span>
+        <aside class="sk-hero-card">
+          <strong><?php echo htmlspecialchars($sk_hero_name, ENT_QUOTES, 'UTF-8'); ?></strong>
+          <p class="sk-hero-card-role"><?php echo htmlspecialchars($sk_hero_role, ENT_QUOTES, 'UTF-8'); ?></p>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
