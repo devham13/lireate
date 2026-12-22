@@ -77,10 +77,22 @@
         {
           "type": "steps",
           "items": [
-            {"title": "Отбор по классу", "text": "Оставьте записи в ваших классах МКТУ."},
-            {"title": "Сравнение слова", "text": "Проверьте полное и сокращённое написание."},
-            {"title": "Заявки", "text": "Откройте реестр заявок — там ранний приоритет без свидетельства."},
-            {"title": "Фиксация", "text": "Сохраните PDF карточки и дату выгрузки."}
+            {
+              "title": "Отбор по классу",
+              "text": "Оставьте записи в ваших классах МКТУ."
+            },
+            {
+              "title": "Сравнение слова",
+              "text": "Проверьте полное и сокращённое написание."
+            },
+            {
+              "title": "Заявки",
+              "text": "Откройте реестр заявок — там ранний приоритет без свидетельства."
+            },
+            {
+              "title": "Фиксация",
+              "text": "Сохраните PDF карточки и дату выгрузки."
+            }
           ]
         }
       ]
@@ -157,16 +169,44 @@
     }
   ],
   "sources": [
-    {"title": "Открытые реестры ФИПС", "url": "https://www.fips.ru/registers-web/", "checked": "2026-12-22"},
-    {"title": "Пошлины Роспатента", "url": "https://rospatent.gov.ru/ru/activities/dues/table", "checked": "2026-12-22"},
-    {"title": "ст. 1491 ГК РФ (срок)", "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/b750f79795c779e92bb91e22a676aa4017c4f459/", "checked": "2026-12-22"},
-    {"title": "ст. 1492 ГК РФ (заявитель)", "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/", "checked": "2026-12-22"}
+    {
+      "title": "Открытые реестры ФИПС",
+      "url": "https://www.fips.ru/registers-web/",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Пошлины Роспатента",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "ст. 1491 ГК РФ (срок)",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/b750f79795c779e92bb91e22a676aa4017c4f459/",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "ст. 1492 ГК РФ (заявитель)",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+      "checked": "2026-12-22"
+    }
   ],
   "related": [
-    {"url": "/proverka_torgovogo_znaka/", "title": "Проверка знака"},
-    {"url": "/proverka_tovarnogo_znaka_po_baze_rospatenta/", "title": "База Роспатента"},
-    {"url": "/mktu", "title": "МКТУ"},
-    {"url": "/findtz/", "title": "Поиск с отчётом"}
+    {
+      "url": "/proverka_torgovogo_znaka/",
+      "title": "Проверка знака"
+    },
+    {
+      "url": "/proverka_tovarnogo_znaka_po_baze_rospatenta/",
+      "title": "База Роспатента"
+    },
+    {
+      "url": "/mktu",
+      "title": "МКТУ"
+    },
+    {
+      "url": "/findtz/",
+      "title": "Поиск с отчётом"
+    }
   ],
   "cta": {
     "title": "Нужна оценка после онлайн-поиска?",

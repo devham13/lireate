@@ -42,10 +42,22 @@
         {
           "type": "steps",
           "items": [
-            {"title": "Номер знака", "text": "Взять из упаковки, договора или карточки маркетплейса."},
-            {"title": "Карточка ФИПС", "text": "Скопировать имя и ИНН из реестра."},
-            {"title": "ЕГРЮЛ/ЕГРИП", "text": "Убедиться, что организация действует и название совпадает."},
-            {"title": "Лицензия", "text": "Если ИНН продавца другой — запросить договор и запись в реестре распоряжения правами."}
+            {
+              "title": "Номер знака",
+              "text": "Взять из упаковки, договора или карточки маркетплейса."
+            },
+            {
+              "title": "Карточка ФИПС",
+              "text": "Скопировать имя и ИНН из реестра."
+            },
+            {
+              "title": "ЕГРЮЛ/ЕГРИП",
+              "text": "Убедиться, что организация действует и название совпадает."
+            },
+            {
+              "title": "Лицензия",
+              "text": "Если ИНН продавца другой — запросить договор и запись в реестре распоряжения правами."
+            }
           ]
         },
         {
@@ -103,11 +115,23 @@
         {
           "type": "table",
           "caption": "Ситуации при сверке ИНН",
-          "head": ["Ситуация", "Что проверить"],
+          "head": [
+            "Ситуация",
+            "Что проверить"
+          ],
           "rows": [
-            ["ИНН совпадает", "Классы МКТУ и срок охраны по [ст. 1491 ГК РФ](https://www.consultant.ru/document/cons_doc_LAW_64629/b750f79795c779e92bb91e22a676aa4017c4f459/)"],
-            ["ИНН разный", "Лицензия, уступка или письменное согласие"],
-            ["Несколько знаков на один ИНН", "Какой номер относится к вашему товару"]
+            [
+              "ИНН совпадает",
+              "Классы МКТУ и срок охраны по [ст. 1491 ГК РФ](https://www.consultant.ru/document/cons_doc_LAW_64629/b750f79795c779e92bb91e22a676aa4017c4f459/)"
+            ],
+            [
+              "ИНН разный",
+              "Лицензия, уступка или письменное согласие"
+            ],
+            [
+              "Несколько знаков на один ИНН",
+              "Какой номер относится к вашему товару"
+            ]
           ]
         }
       ]
@@ -158,16 +182,44 @@
     }
   ],
   "sources": [
-    {"title": "Открытые реестры ФИПС", "url": "https://www.fips.ru/registers-web/", "checked": "2026-12-22"},
-    {"title": "ст. 1492 ГК РФ", "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/", "checked": "2026-12-22"},
-    {"title": "ст. 1477 ГК РФ", "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/9489e6b560df698055655d14f93f770f826b9b8b/", "checked": "2026-12-22"},
-    {"title": "Справка WB о брендах", "url": "https://seller.wildberries.ru/help-center/article/A-113", "checked": "2026-12-22"}
+    {
+      "title": "Открытые реестры ФИПС",
+      "url": "https://www.fips.ru/registers-web/",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "ст. 1492 ГК РФ",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "ст. 1477 ГК РФ",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/9489e6b560df698055655d14f93f770f826b9b8b/",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Справка WB о брендах",
+      "url": "https://seller.wildberries.ru/help-center/article/A-113",
+      "checked": "2026-12-22"
+    }
   ],
   "related": [
-    {"url": "/proverka_tovarnogo_znaka_po_nomeru/", "title": "Поиск по номеру"},
-    {"url": "/proverit_srok_deystviya_tovarnogo_znaka/", "title": "Срок действия"},
-    {"url": "/yuridicheskaya_proverka_tovarnogo_znaka/", "title": "Юрпроверка"},
-    {"url": "/findtz/", "title": "Поиск с отчётом"}
+    {
+      "url": "/proverka_tovarnogo_znaka_po_nomeru/",
+      "title": "Поиск по номеру"
+    },
+    {
+      "url": "/proverit_srok_deystviya_tovarnogo_znaka/",
+      "title": "Срок действия"
+    },
+    {
+      "url": "/yuridicheskaya_proverka_tovarnogo_znaka/",
+      "title": "Юрпроверка"
+    },
+    {
+      "url": "/findtz/",
+      "title": "Поиск с отчётом"
+    }
   ],
   "cta": {
     "title": "Сверим владельца по реестру",
