@@ -4,11 +4,14 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
 import subprocess
 import sys
 import time
+import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -44,8 +47,24 @@ PREP_JS = r"""
   document.body.classList.add('lireate-capture-prep');
   document.body.classList.remove('motion-ready');
   document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-  document.querySelectorAll('#lireate-home-light-v4 .team-card img').forEach((img) => {
+  document.querySelectorAll('#lireate-home-light-v4 img[src]').forEach((img) => {
+    try {
+      const u = new URL(img.src, location.href);
+      if (u.pathname.startsWith('/template/')) {
+        img.src = u.pathname;
+      }
+    } catch (e) {}
     img.loading = 'eager';
+    img.decoding = 'sync';
+  });
+  document.querySelectorAll('#lireate-home-light-v4 .portrait-fallback').forEach((el) => {
+    const parent = el.parentElement;
+    const photo = parent && parent.querySelector('img');
+    if (photo && photo.naturalWidth > 0) {
+      el.remove();
+      photo.hidden = false;
+      photo.style.display = '';
+    }
   });
 }
 """
@@ -60,7 +79,12 @@ async () => {
   const pick = (el) => {
     if (!el) return null;
     const cs = getComputedStyle(el);
-    return { tag: el.tagName, fontFamily: cs.fontFamily, fontSize: cs.fontSize };
+    return {
+      tag: el.tagName,
+      fontFamily: cs.fontFamily,
+      fontSize: cs.fontSize,
+      textAlign: cs.textAlign,
+    };
   };
   const families = [];
   document.querySelectorAll('link[rel="stylesheet"][href*="lireate-home-font"]').forEach((l) => {
@@ -69,7 +93,8 @@ async () => {
   return {
     h1: pick(h1),
     lead: pick(p),
-    body: getComputedStyle(document.body).fontFamily,
+    scopeEl: document.getElementById('lireate-home-light-v4'),
+    body: getComputedStyle(document.getElementById('lireate-home-light-v4') || document.body).fontFamily,
     fontLinks: families,
     loaded: document.fonts ? document.fonts.size : null,
   };
@@ -124,11 +149,48 @@ def _inject_head(page, ver: str):
     )
 
 
-def _block_third_party(route):
-    from urllib.parse import urlparse
+def _live_origin_host() -> str:
+    url = _live_home_url()
+    if not url:
+        return ""
+    return urlparse(url).hostname or ""
 
+
+def _fetch_live_path(path: str) -> tuple[bytes, str] | None:
+    origin = _live_home_url().rstrip("/")
+    if not origin or not path.startswith("/"):
+        return None
+    try:
+        req = urllib.request.Request(
+            origin + path,
+            headers={"User-Agent": "lireate-home-warm-capture/1"},
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            body = resp.read()
+        ctype = resp.headers.get("Content-Type") or mimetypes.guess_type(path)[0] or "application/octet-stream"
+        return body, ctype.split(";")[0].strip()
+    except Exception:
+        return None
+
+
+def _route_capture(route):
     host = urlparse(route.request.url).hostname or ""
     if host in ("127.0.0.1", "localhost"):
+        path = urlparse(route.request.url).path
+        if path.startswith("/template/images/") or path.startswith("/template/img/"):
+            local = REPO / path.lstrip("/")
+            if not local.is_file():
+                fetched = _fetch_live_path(path)
+                if fetched:
+                    body, ctype = fetched
+                    return route.fulfill(
+                        status=200,
+                        headers={"content-type": ctype, "cache-control": "no-store"},
+                        body=body,
+                    )
+        return route.continue_()
+    live_host = _live_origin_host()
+    if live_host and host == live_host:
         return route.continue_()
     return route.abort()
 
@@ -158,7 +220,7 @@ def prep_page(page, ver: str):
         headers={"content-type": "application/javascript; charset=utf-8", "cache-control": "no-store"},
         body=ASSETS["sidebar_js"].read_text(encoding="utf-8"),
     ))
-    page.route("**/*", _block_third_party)
+    page.route("**/*", _route_capture)
 
     page.goto(FIXTURE_HOME, wait_until="domcontentloaded", timeout=120000)
     _inject_head_links(page, ver)
@@ -171,6 +233,7 @@ def prep_page(page, ver: str):
     }"""
     )
     page.evaluate(PREP_JS)
+    page.wait_for_timeout(1200)
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     page.wait_for_timeout(400)
     page.evaluate("window.scrollTo(0, 0)")
@@ -186,12 +249,12 @@ def capture_home(browser, report: dict):
             report["fonts"] = page.evaluate(FONT_CHECK_JS)
             report["layout1440"] = page.evaluate(LAYOUT_CHECK_JS)
         page.evaluate("window.scrollTo(0, 0)")
-        page.screenshot(path=str(OUT / f"home-warm2-top-{name}.png"), full_page=False)
+        page.screenshot(path=str(OUT / f"home-warm3-top-{name}.png"), full_page=False)
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         page.wait_for_timeout(350)
         page.evaluate("window.scrollTo(0, 0)")
         page.wait_for_timeout(200)
-        page.screenshot(path=str(OUT / f"home-warm2-full-{name}.png"), full_page=True)
+        page.screenshot(path=str(OUT / f"home-warm3-full-{name}.png"), full_page=True)
         page.close()
 
     menu = browser.new_page(viewport={"width": 390, "height": 844})
@@ -204,7 +267,7 @@ def capture_home(browser, report: dict):
         if hb.count():
             hb.first.click()
     menu.wait_for_timeout(600)
-    menu.screenshot(path=str(OUT / f"home-warm2-menu-open-390.png"), full_page=False)
+    menu.screenshot(path=str(OUT / f"home-warm3-menu-open-390.png"), full_page=False)
     menu.close()
 
 
@@ -243,7 +306,7 @@ def main():
             browser.close()
     finally:
         server.kill()
-    report_path = OUT / "home-warm2-capture-report.json"
+    report_path = OUT / "home-warm3-capture-report.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("saved to", OUT)
     print("report", report_path)
@@ -251,10 +314,16 @@ def main():
         print("WARN: sidebar overlaps h1 at 1440", file=sys.stderr)
         sys.exit(1)
     fonts = report.get("fonts") or {}
-    h1_ff = (fonts.get("h1") or {}).get("fontFamily", "")
-    body_ff = fonts.get("body") or ""
-    if "Manrope" not in body_ff:
-        print("WARN: body font not Manrope:", body_ff, file=sys.stderr)
+    lead_ff = (fonts.get("lead") or {}).get("fontFamily", "")
+    if "Manrope" not in lead_ff:
+        print("WARN: hero lead font not Manrope:", lead_ff, file=sys.stderr)
+        sys.exit(1)
+    lead = fonts.get("lead") or {}
+    if lead and lead.get("textAlign") == "justify":
+        print("WARN: hero lead still justified", file=sys.stderr)
+        sys.exit(1)
+    if lead and "Georgia" in (lead.get("fontFamily") or ""):
+        print("WARN: hero lead still Georgia", lead, file=sys.stderr)
         sys.exit(1)
 
 

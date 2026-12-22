@@ -330,8 +330,8 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .avatar, body.lirea
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .portrait-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#1f212c;background:radial-gradient(ellipse at 76% 12%,#edf4ff 0%,#fff 46%,#fff5f5 100%)}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .avatar .portrait-fallback{font:700 44px/1 Inter Tight,Manrope,sans-serif;letter-spacing:-.07em;color:#c82328}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .expert-photo .portrait-fallback{font:800 clamp(68px,9vw,108px)/1 Inter Tight,Manrope,sans-serif;letter-spacing:-.09em;color:#d42329}
-body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .expert-photo .portrait-fallback:before{content:'LIREATE';position:absolute;top:32px;left:26px;font:800 12px/1 Manrope,sans-serif;letter-spacing:.23em;color:#7f95b5}
-body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .expert-photo .portrait-fallback:after{content:'Команда Лирейт';position:absolute;bottom:33px;left:26px;font:700 13px/1 Manrope,sans-serif;color:#6480a6}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .expert-photo .portrait-fallback:before,
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .expert-photo .portrait-fallback:after{content:none!important}
 /* LIREATE / interactive process, white + whisper-blue, firm's red progress */
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .process-section{scroll-margin-top:110px;--process-blue:#f3f8ff;--process-border:#dce8f7;--process-ink:#1f212c;--process-red:#e32020}
 body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .process-section .section-head{margin-bottom:32px}
@@ -644,6 +644,30 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .lh4-subnav-cta {
     max-width: 120px;
     height: 40px;
     margin: 0;
+    background-image: url(/template/images/logo/logo.svg) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarPhoneMobile {
+    background-image: url(/template/img/parts/phone.svg) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 65% !important;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .hero-note {
+    padding-right: clamp(12px, 6vw, 28px);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    z-index: 40;
+  }
+  body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock #manager_icon,
+  body.lireate-home-light-v4.lireate-theme-light-v4 #floatingBlock #managerImageCircle {
+    display: none !important;
   }
   body.lireate-home-light-v4.lireate-theme-light-v4 #topBar .topBarPhone {
     flex: 1 1 auto;
@@ -1182,4 +1206,36 @@ body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-shell .btn.primary:hover 
 }
 body.lireate-home-light-v4.lireate-theme-light-v4 {
   overflow-x: hidden;
+}
+
+/* Warm V5 — типографика CMS shell: legacy global p/h2 Georgia + justify не должны попадать на главную */
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 p,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 li,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lead,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-bullets li,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .hero-note,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-hero-subtitle,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .expert-info p {
+  font-family: Manrope, Arial, sans-serif !important;
+  text-align: left !important;
+  text-align-last: left !important;
+  text-justify: auto !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h1,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h2,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 h3,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .wide-title,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .section-head h2,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .team-top h2,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-seo-h1 {
+  font-family: Inter Tight, Manrope, Arial, sans-serif !important;
+  text-align: left !important;
+  text-align-last: left !important;
+  word-spacing: normal !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 #leftSideBar.lr-menu01 .lpc-sidebar-head {
+  padding-left: 16px !important;
+  padding-right: 14px !important;
 }

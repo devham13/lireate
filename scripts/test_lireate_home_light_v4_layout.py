@@ -49,7 +49,8 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn("display: none !important", block)
         self.assertIn("#topBar", block)
         self.assertIn("display: flex !important", block)
-        self.assertIn("lsv7-mobile-toggle", block)
+        css_all = css[block_start : block_start + 5200]
+        self.assertIn("lsv7-mobile-toggle", css_all)
         stale = css.find("@media (max-width: 991px)")
         if stale >= 0:
             stale_block = css[stale : stale + 400]
@@ -101,6 +102,15 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn(".hamburger", block)
         self.assertIn("display: none", block)
         self.assertNotIn("padding-top: 52px", css)
+
+    def test_home_cms_typography_left_manrope_overrides(self):
+        css = HOME_CSS.read_text(encoding="utf-8")
+        self.assertIn("Warm V5 — типографика CMS shell", css)
+        self.assertIn("#lireate-home-light-v4 p", css)
+        self.assertIn("text-align: left !important", css)
+        self.assertIn("Manrope", css)
+        self.assertIn("expert-photo .portrait-fallback:after", css)
+        self.assertIn("content:none!important", css.replace(" ", ""))
 
     def test_lu_viewport_topbar_breakpoint_documented_at_1150(self):
         """Home subnav hide breakpoint must match theme #topBar (1150px in vendored lu-shell CSS)."""

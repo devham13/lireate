@@ -64,9 +64,20 @@
       parent.appendChild(holder);
     };
     img.addEventListener("error", fallback, false);
-    if (img.complete && img.naturalWidth === 0) {
-      fallback();
-    }
+    img.addEventListener(
+      "load",
+      function () {
+        if (img.naturalWidth > 0) {
+          var stale = img.parentElement && img.parentElement.querySelector(".portrait-fallback");
+          if (stale) {
+            stale.parentElement.removeChild(stale);
+          }
+          img.hidden = false;
+          img.style.display = "";
+        }
+      },
+      false
+    );
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -477,7 +488,21 @@
     }
   }
 
+  function purgeDuplicateMobileMenuToggle() {
+    if (!window.matchMedia || !window.matchMedia(mobileMenuMq).matches) {
+      return;
+    }
+    var dup = document.getElementById("lsv7-mobile-toggle");
+    if (dup && dup.parentNode) {
+      dup.parentNode.removeChild(dup);
+    }
+  }
+
   function wireHomeHeaderMenu() {
+    purgeDuplicateMobileMenuToggle();
+    setTimeout(purgeDuplicateMobileMenuToggle, 50);
+    setTimeout(purgeDuplicateMobileMenuToggle, 600);
+
     var topBarBtn = document.querySelector("#topBar .topBarButton");
     if (topBarBtn && !topBarBtn.getAttribute("data-lh4-menu-wired")) {
       topBarBtn.setAttribute("data-lh4-menu-wired", "1");
@@ -490,6 +515,9 @@
     }
     var subnav = scope.querySelector(".lh4-subnav-in");
     if (!subnav || subnav.querySelector(".lh4-home-header-menu")) {
+      return;
+    }
+    if (window.matchMedia && window.matchMedia(mobileMenuMq).matches) {
       return;
     }
     var menuBtn = document.createElement("button");
