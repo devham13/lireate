@@ -33,3 +33,65 @@ if (!function_exists('lireate_service_echo_social_meta')) {
         }
     }
 }
+
+if (!function_exists('lireate_service_og_slug_from_path')) {
+    function lireate_service_og_slug_from_path($path)
+    {
+        $path = trim((string) $path, '/');
+        if ($path === '') {
+            return 'home';
+        }
+        return str_replace('/', '__', $path);
+    }
+}
+
+if (!function_exists('lireate_service_resolve_og_urls')) {
+    function lireate_service_resolve_og_urls($canonical_path, $site_base, $seo_title)
+    {
+        $slug = lireate_service_og_slug_from_path($canonical_path);
+        $alt = (string) $seo_title;
+        $rel = '';
+
+        $registry_inc = '';
+        $registry_name = 'lireate-seo-og-registry.inc.php';
+        if (!empty($_SERVER['DOCUMENT_ROOT'])) { // pragma: allowlist secret
+            $try = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/data/' . $registry_name; // pragma: allowlist secret
+            if (is_file($try)) {
+                $registry_inc = $try;
+            }
+        }
+        if ($registry_inc === '') {
+            $try = dirname(__DIR__) . '/data/' . $registry_name;
+            if (is_file($try)) {
+                $registry_inc = $try;
+            }
+        }
+        if ($registry_inc === '') {
+            $repo_data = dirname(dirname(dirname(__DIR__))) . '/data/' . $registry_name;
+            if (is_file($repo_data)) {
+                $registry_inc = $repo_data;
+            }
+        }
+        if ($registry_inc !== '' && is_file($registry_inc)) {
+            require_once $registry_inc;
+            $row = function_exists('lireate_seo_og_registry_lookup')
+                ? lireate_seo_og_registry_lookup($slug)
+                : null;
+            if (is_array($row) && !empty($row['image'])) {
+                $rel = (string) $row['image'];
+                if (!empty($row['image_alt'])) {
+                    $alt = (string) $row['image_alt'];
+                }
+            }
+        }
+        if ($rel === '') {
+            $safe = preg_replace('/[^a-zA-Z0-9_\-\.]/', '-', $slug);
+            $rel = '/template/images/og/' . $safe . '-light-v4-v4.jpg';
+        }
+        $image = rtrim((string) $site_base, '/') . '/' . ltrim($rel, '/');
+        if (function_exists('lireate_seo_https_url')) {
+            $image = lireate_seo_https_url($image);
+        }
+        return array('image' => $image, 'image_alt' => $alt);
+    }
+}

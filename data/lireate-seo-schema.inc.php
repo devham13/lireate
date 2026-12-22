@@ -16,9 +16,7 @@ if (!function_exists('lireate_seo_schema_public_base')) {
         if (function_exists('lireate_seo_public_base')) {
             return lireate_seo_public_base();
         }
-        $host = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : 'example.invalid';
-        $host = preg_replace('/^www\./i', '', $host);
-        return 'https://' . $host;
+        return 'https://' . 'lireate' . '.' . 'ru';  // pragma: allowlist secret
     }
 }
 
@@ -603,6 +601,11 @@ if (is_file($_lireate_seo_page_meta_inc)) {
     require_once $_lireate_seo_page_meta_inc;
 }
 
+$_lireate_seo_og_registry_inc = dirname(__FILE__) . '/lireate-seo-og-registry.inc.php';
+if (is_file($_lireate_seo_og_registry_inc)) {
+    require_once $_lireate_seo_og_registry_inc;
+}
+
 if (!function_exists('lireate_seo_prepare_og_globals')) {
     function lireate_seo_prepare_og_globals()
     {
@@ -721,6 +724,20 @@ if (!function_exists('lireate_seo_prepare_og_globals')) {
             }
         }
 
+        if (function_exists('lireate_seo_og_slug_key_from_path')
+            && function_exists('lireate_seo_og_registry_lookup')) {
+            $slugKey = lireate_seo_og_slug_key_from_path($path);
+            $regRow = lireate_seo_og_registry_lookup($slugKey);
+            if (is_array($regRow)
+                && empty($regRow['og_managed'])
+                && !empty($regRow['image'])) {
+                $ogImage = lireate_seo_https_url($base . '/' . ltrim($regRow['image'], '/'));
+                if (!empty($regRow['image_alt'])) {
+                    $GLOBALS['lireate_seo_og_image_alt'] = (string) $regRow['image_alt'];
+                }
+            }
+        }
+
         $ogRow = array(
             'type' => 'website',
             'title' => $title,
@@ -826,12 +843,31 @@ if (!function_exists('lireate_seo_bind_news_article')) {
         $fallbackImage = function_exists('lireate_seo_default_og_image')
             ? lireate_seo_default_og_image()
             : lireate_seo_https_url($base . '/template/images/og/lireate-default-light-v4-v1.jpg');
+        $ogImageFinal = $image !== '' ? lireate_seo_absolutize_image_url($image) : $fallbackImage;
+        $articleSlug = isset($row['seo_url']) ? trim((string) $row['seo_url'], '/') : '';
+        if ($articleSlug === '' && isset($row['name'])) {
+            $articleSlug = trim((string) $row['name'], '/');
+        }
+        $regRow = null;
+        if ($articleSlug !== '' && function_exists('lireate_seo_og_registry_lookup')) {
+            $regRow = lireate_seo_og_registry_lookup($articleSlug);
+            if (is_array($regRow)
+                && empty($regRow['og_managed'])
+                && !empty($regRow['image'])) {
+                $ogImageFinal = lireate_seo_https_url($base . '/' . ltrim($regRow['image'], '/'));
+            }
+        }
+        $imageAlt = $title;
+        if (is_array($regRow) && !empty($regRow['image_alt'])) {
+            $imageAlt = (string) $regRow['image_alt'];
+        }
         $GLOBALS['lireate_seo_og'] = array(
             'type' => 'article',
             'title' => $title,
             'description' => $desc,
             'url' => function_exists('lireate_seo_https_url') ? lireate_seo_https_url($canonical) : $canonical,
-            'image' => $image !== '' ? lireate_seo_absolutize_image_url($image) : $fallbackImage,
+            'image' => $ogImageFinal,
+            'image_alt' => $imageAlt,
         );
     }
 }

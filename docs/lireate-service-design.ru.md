@@ -92,7 +92,7 @@ bash scripts/lireate_service_preview_server.sh
 ## Интерактив и маскот
 
 - Скрипты: `lireate-motion-init.js` (prefers-reduced-motion), `lireate-mascot.js` (вход, wave, point CTA, walk по `#program`, wave у формы), `lireate-hero-panel.js` (KPI + анимация route-card), `lireate-steps-walk.js`, карусель/квиз/таймлайн/compare/calculator/reviews/mobile-bar — по карте `pages/services/_template/BLOCKS.ru.md`.
-- Отзывы: `blocks/lireate-reviews.inc.php`, данные `reviews.json`; демо-карточка только в `_template`.
+- Отзывы: `blocks/lireate-reviews.inc.php`, данные `reviews.json`; демо-карточка только в `_template`. Видеоплитки: без метки вида услуги, обложки на одном уровне, полный каталог на странице (9 + `<details>`) — см. `.cursor/rules/lireate-review-video-tiles.mdc`.
 
 ## Реквизиты в футере
 

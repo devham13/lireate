@@ -8,9 +8,12 @@ $seo_title = 'Продление товарного знака в Роспате
 $seo_description = 'Продление товарного знака в Роспатенте: сроки по ст. 1491 ГК РФ, подготовка заявления и сопровождение подачи. Онлайн-подача и риски пропуска дедлайна. LIREATE.';
 $og_description = 'Продлим срок охраны товарного знака: сверим дедлайн по реестру, подготовим заявление и сопроводим подачу в Роспатенте.';
 $og_type = 'website';
-$og_image = $site_root . '/template/images/og/prodlenie-tovarnogo-znaka-v1.jpg';
-$og_image_alt = 'Продление товарного знака в Роспатенте — LIREATE';
+
+$og_description = isset($og_description) ? $og_description : $seo_description;
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
+$_lireate_og = lireate_service_resolve_og_urls($path, $site_root, $seo_title);
+$og_image = $_lireate_og['image'];
+$og_image_alt = $_lireate_og['image_alt'];
 $lireate_phone_display = '+7 (960) 048-49-57';
 $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';

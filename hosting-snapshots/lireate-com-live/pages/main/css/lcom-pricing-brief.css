@@ -1,0 +1,109 @@
+/* Блок «Из чего складывается стоимость» — главная lireate.com */
+#lcom-pricing-brief.lcom-pricing-brief {
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+.lcom-pricing-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #46aaf7;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.lcom-pricing-lead {
+  max-width: 52em;
+  margin-bottom: 20px;
+}
+.lcom-pricing-steps {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+@media (min-width: 768px) {
+  .lcom-pricing-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.lcom-pricing-step {
+  background: #f3f8ff;
+  border-radius: 8px;
+  padding: 16px 18px;
+  border: 1px solid rgba(70, 170, 247, 0.2);
+}
+.lcom-pricing-step--work {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 0 24px -10px rgba(60, 68, 161, 0.18);
+}
+.lcom-pricing-step-amount {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #383d62;
+}
+.lcom-pricing-step-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #555661;
+}
+.lcom-pricing-factors {
+  max-width: 52em;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+.lcom-pricing-table-title {
+  font-size: 1.05rem;
+  margin: 22px 0 10px;
+  font-weight: 800;
+  color: #383d62;
+}
+.lcom-pricing-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 18px;
+  -webkit-overflow-scrolling: touch;
+}
+.lcom-pricing-table {
+  width: 100%;
+  min-width: 280px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.lcom-pricing-table th,
+.lcom-pricing-table td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.lcom-pricing-table th {
+  background: #f3f8ff;
+  font-weight: 700;
+  color: #383d62;
+}
+.lcom-pricing-table-note {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+.lcom-pricing-total {
+  max-width: 52em;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.lcom-pricing-total a {
+  color: #195acb;
+}
+.lcom-pricing-cta.button-2 {
+  margin-top: 0;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+@media (max-width: 390px) {
+  .lcom-pricing-cta.button-2 {
+    width: 100%;
+    text-align: center;
+  }
+}
