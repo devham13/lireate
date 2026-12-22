@@ -1,0 +1,46 @@
+/* Warm V5 preview: sidebar ink #1f212c (как PR #283 lr-menu01), без фото в меню */
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar{
+  background:#fff!important;
+  border-right:1px solid #dce8f7!important;
+  color:#1f212c!important;
+}
+body.lireate-warm-v5-preview #leftSideBar a.leftSideLogo,
+body.lireate-warm-v5-preview #leftSideBar.lsv7-sidebar a.leftSideLogo{
+  background-image:none!important;
+  background-color:#1f212c!important;
+  -webkit-mask-image:url("/template/images/logo/logo.svg")!important;
+  mask-image:url("/template/images/logo/logo.svg")!important;
+  -webkit-mask-size:contain!important;
+  mask-size:contain!important;
+  -webkit-mask-repeat:no-repeat!important;
+  mask-repeat:no-repeat!important;
+  -webkit-mask-position:left center!important;
+  mask-position:left center!important;
+}
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideTitle{
+  color:#5b6e84!important;
+}
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton,
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviInSection{
+  color:#1f212c!important;
+  background:#fff!important;
+  font-weight:600!important;
+}
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton:hover,
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviButton.lsv7-current,
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar .leftSideNaviInSection:hover{
+  color:#1f212c!important;
+  background:#f1f6fc!important;
+  border-left-color:#e32020!important;
+}
+body.lireate-warm-v5-preview.lsv7-managed #leftSideBar.lsv7-sidebar a.leftSideTel{
+  color:#1f212c!important;
+}
+body.lireate-warm-v5-preview.lireate-theme-light-v4 #leftSideBar,
+body.lireate-warm-v5-preview.lireate-theme-light-v4 #leftSideBar a:not(.leftSideLogo):not(.lsv7-sidebar-cta){
+  color:#1f212c!important;
+}
+body.lireate-warm-v5-preview.lireate-theme-light-v4 #leftSideBar a:not(.leftSideLogo):not(.lsv7-sidebar-cta){
+  color:#1f212c!important;
+  font-weight:600!important;
+}

@@ -1,0 +1,181 @@
+/* LIREATE Warm V5 — preview overlay (no production) */
+body.lireate-warm-v5-preview.lireate-home-light-v4.lireate-theme-light-v4{
+  --lh4-bg:#f8f6f2;
+  --lh4-blue:#0f4db8;
+  --lh4-blue-softer:#f4f8fc;
+  --lh4-blue-soft:#eef4fa;
+  --lh4-line:#d8e2ee;
+  --lh4-muted:#4a5c72;
+  --process-blue:#eef4fa;
+  --process-border:#d8e2ee;
+  background:#f8f6f2!important;
+}
+html.lireate-warm-v5-preview{
+  background:#f8f6f2;
+}
+body.lireate-warm-v5-preview .lireate-public-cms-content,
+body.lireate-warm-v5-preview .wrapper,
+body.lireate-warm-v5-preview .container.content,
+body.lireate-warm-v5-preview .page_container{
+  background:transparent!important;
+}
+body.lireate-warm-v5-preview.lireate-home-light-v4 #lireate-home-light-v4{
+  --bg:#f8f6f2;
+  --blue:#0f4db8;
+  --blue-softer:#f4f8fc;
+  --blue-soft:#eef4fa;
+  --line:#d8e2ee;
+  --muted:#4a5c72;
+  background:#f8f6f2;
+}
+body.lireate-warm-v5-preview .warm-preview-banner{
+  background:#f0ece4;
+  border-bottom:1px solid #d8e2ee;
+  color:#4a5c72;
+  font:700 11px/1.4 Manrope,system-ui,sans-serif;
+  letter-spacing:.08em;
+  padding:10px 20px;
+  text-align:center;
+  text-transform:uppercase;
+}
+body.lireate-warm-v5-preview.lireate-home-light-v4,
+body.lireate-warm-v5-preview.lsv7-managed .lireate-public-cms-content,
+body.lireate-warm-v5-preview .wrapper,
+body.lireate-warm-v5-preview .container.content,
+body.lireate-warm-v5-preview .container.text-center,
+body.lireate-warm-v5-preview .page_container{
+  background-color:#f8f6f2!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4{
+  background:#f8f6f2!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main{
+  background:#f8f6f2;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .hero{
+  background:#f8f6f2!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .hero::before{
+  display:none!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .service-card{
+  background:#fff!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section{
+  background:#f8f6f2!important;
+  box-shadow:none!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section:nth-of-type(even){
+  background:#f0ece4!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .wrap,
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .section-head,
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .service-grid,
+body.lireate-warm-v5-preview #lireate-home-light-v4 main > section.section .wide-grid{
+  background:transparent!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .stats,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .motion-strip{
+  background:#f0ece4;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .cta{
+  background:#f8f6f2;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .service-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .why-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .case-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .blog-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .price-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .team-shell,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .cta-box,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .expert-card,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .process-detail{
+  background:#fff;
+  box-shadow:0 12px 32px rgba(31,33,44,.06);
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 #services .service-card{
+  background:#fff!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 h1,
+body.lireate-warm-v5-preview #lireate-home-light-v4 h2,
+body.lireate-warm-v5-preview #lireate-home-light-v4 h3,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .wide-title,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-seo-h1,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .section-head h2,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .logo strong{
+  letter-spacing:0!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lead,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-answer-intro{
+  font-weight:500;
+  font-size:17px;
+  line-height:1.7;
+  color:#4a5c72;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .eyebrow{
+  color:#5b6e84;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .process-card-hint,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .process-step-caption{
+  color:#5b6e84;
+  font-weight:600;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 a.link-arrow,
+body.lireate-warm-v5-preview #lireate-home-light-v4 #services a.link-arrow,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .faq-answer a,
+body.lireate-warm-v5-preview #lireate-home-light-v4 .expert-info .btn.linkish{
+  color:#0f4db8!important;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .btn.primary{
+  background:var(--lh4-brand-red,#e32020);
+  border-color:var(--lh4-brand-red,#e32020);
+  color:#fff;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .btn.primary:hover{
+  background:var(--lh4-brand-red-hover,#c71313);
+  border-color:var(--lh4-brand-red-hover,#c71313);
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav{
+  background:rgba(248,246,242,.97);
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 #services .service-card > *{
+  position:relative;
+  z-index:2;
+}
+body.lireate-warm-v5-preview #lireate-home-light-v4 #services .service-card::before{
+  z-index:0;
+}
+@media (max-width:720px){
+  body.lireate-warm-v5-preview #lireate-home-light-v4 #services .service-card::before{
+    font-size:64px;
+    top:10px;
+    right:10px;
+    left:auto;
+    opacity:.1;
+    transform:translateY(0) rotate(-10deg);
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 #services .service-card:nth-child(4)::before{
+    font-size:42px;
+    top:14px;
+  }
+}
+body.lireate-warm-v5-preview #lh4-lead-form[data-warm-preview="1"] .lx-form-submit{
+  pointer-events:none;
+  opacity:.92;
+}
+body.lireate-warm-v5-preview #lh4-lead-form[data-warm-preview="1"]::after{
+  content:"Превью: заявка не отправляется";
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+  color:#5b6e84;
+}
+body.lireate-warm-v5-preview.lireate-home-light-v4.lireate-theme-light-v4 #leftSideBar{
+  background-color:#fff!important;
+}
+body.lireate-warm-v5-preview.lireate-home-light-v4.lireate-cms-page-dark,
+body.lireate-warm-v5-preview.lireate-home-light-v4.lireate-home-dark{
+  background:#f8f6f2!important;
+}

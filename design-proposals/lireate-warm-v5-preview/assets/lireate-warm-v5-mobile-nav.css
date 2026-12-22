@@ -1,0 +1,65 @@
+/* Warm V5: без полосы «Разделы»; одна кнопка «Меню» только в subnav ≤1150px */
+body.lireate-warm-v5-preview .ln3-anchor-mobile-bar,
+body.lireate-warm-v5-preview .anchor-mobile.ln3-anchor-mobile{
+  display:none!important;
+}
+@media (min-width:1151px){
+  body.lireate-warm-v5-preview .warm-preview-header-menu{
+    display:none!important;
+  }
+}
+@media (max-width:1150px){
+  body.lireate-warm-v5-preview .lireate-public-cms-burger,
+  body.lireate-warm-v5-preview .lireate-public-cms-chrome-shell .lireate-public-cms-burger{
+    display:none!important;
+  }
+  body.lireate-warm-v5-preview.lsv7-managed .lsv7-mobile-toggle{
+    display:none!important;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav{
+    display:block!important;
+    position:sticky;
+    top:0;
+    z-index:80;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav-in{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    min-height:52px;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav-links{
+    display:none!important;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .warm-preview-header-menu{
+    order:-1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:10px 14px;
+    border:1px solid #d8e2ee;
+    border-radius:12px;
+    background:#fff;
+    color:#1f212c;
+    font:700 13px/1.3 Manrope,system-ui,sans-serif;
+    cursor:pointer;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav-right{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav-phone{
+    font-size:13px;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 .lh4-subnav-cta{
+    display:none!important;
+  }
+  body.lireate-warm-v5-preview #lireate-home-light-v4 main{
+    padding-bottom:24px;
+  }
+}
