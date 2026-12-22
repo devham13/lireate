@@ -125,7 +125,7 @@
         },
         {
           "type": "p",
-          "text": "Базовый цикл в одном классе (до десяти позиций, электронное свидетельство) — 35 000 ₽: 4 000 + 13 000 + 18 000 ₽ по пп. ПП РФ 941, см. [документы Роспатента](https://rospatent.gov.ru/ru/documentarchive) по дате проверки в sources."
+          "text": "Базовый цикл в одном классе (до десяти позиций, электронное свидетельство) — 35 000 ₽: 4 000 + 13 000 + 18 000 ₽ по пп. ПП РФ 941, см. [документы Роспатента](https://rospatent.gov.ru/ru/activities/dues/table) перед оплатой."
         },
         {
           "type": "p",
@@ -171,17 +171,17 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1483 — основания отказа",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/2d7f8a1b3c4e5f6a7b8c9d0e1f2a3b4c5d6e7f8/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/2e83c7a3d54808ca80d8f0b2a034caa0f7122b57/",
       "checked": "22.12.2026"
     },
     {
       "title": "Роспатент — поиск и публикации реестра",
-      "url": "https://rospatent.gov.ru/ru/documentarchive",
+      "url": "https://www.fips.ru/registers-web/",
       "checked": "22.12.2026"
     },
     {
-      "title": "ПП РФ 941 — пошлины на регистрацию знака",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_92144/8b0c7d2a5f1e9c3b4a6d8e0f2c4b6a8/",
+      "title": "Роспатент — таблица размеров пошлин",
+      "url": "https://rospatent.gov.ru/ru/activities/dues/table",
       "checked": "22.12.2026"
     }
   ],
