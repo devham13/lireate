@@ -7,7 +7,7 @@ $canonical = $site_base . $path;
 $seo_title = 'Авторские права — Лирейт';
 $seo_description = 'Помощь при копировании фото, текстов, дизайна и программ в РФ. Проверим права и доказательства, подготовим претензию и позицию по спору. Лирейт.';
 $og_type = 'website';
-$og_image = 'https://lireate.ru/avtorskie_prava/assets/og-avtorskie-prava-1200.jpg'; // pragma: allowlist secret
+$og_image = 'https://lireate.ru/avtorskie_prava/assets/og-avtorskie-prava-1200-v2.jpg'; // pragma: allowlist secret
 $og_image_alt = 'LIREATE — ваше бюро по авторским правам: фото, тексты, дизайн, программы';
 require_once __DIR__ . '/assets/lireate-shared/lireate-service-social-meta.inc.php';
 $lireate_phone_display = '+7 (960) 048-49-57';
@@ -147,15 +147,15 @@ require __DIR__ . '/ap-design-blocks-data.php';
           </div>
           <div class="sk-hero-situations" role="list" aria-label="Типичные ситуации клиентов">
             <div class="sk-hero-situation" role="listitem">
-              <p class="sk-hero-situation-title">«Ваши материалы взяли без согласия»</p>
+              <p class="sk-hero-situation-title">Ваши материалы взяли без согласия</p>
               <p class="sk-hero-situation-desc">Зафиксируем нарушение, направим претензию, подготовим иск.</p>
             </div>
             <div class="sk-hero-situation" role="listitem">
-              <p class="sk-hero-situation-title">«Вам пришла претензия или иск»</p>
+              <p class="sk-hero-situation-title">Вам пришла претензия или иск</p>
               <p class="sk-hero-situation-desc">Проверим права заявителя и расчёт компенсации, найдём основания снизить сумму.</p>
             </div>
             <div class="sk-hero-situation" role="listitem">
-              <p class="sk-hero-situation-title">«Заказываете дизайн, тексты или программу»</p>
+              <p class="sk-hero-situation-title">Заказываете дизайн, тексты или программу</p>
               <p class="sk-hero-situation-desc">Оформим договор так, чтобы исключительное право перешло к вам.</p>
             </div>
           </div>
