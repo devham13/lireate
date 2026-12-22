@@ -1,5 +1,5 @@
 /* registraciya_programm_evm — hero panel + header slot for ☰ Меню (page-only).
-   Scope: body.registraciya-programm-evm-layout . v=20261222-evm4 */
+   Scope: body.registraciya-programm-evm-layout . v=20261222-evm5 */
 
 body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero {
   background: #fff !important;
@@ -115,7 +115,10 @@ body.lx-photo-v4 .registraciya-programm-evm-page > .lx-hero > .lx-photo-v4-copy 
     bottom: auto !important;
     left: 50% !important;
     right: auto !important;
-    top: calc(12px + (var(--lx-svc-nav-pill-h, 56px) / 2)) !important;
+    /* Центр .lx-nav-pill (border-box ≈ nav-top + pill-h + 6px), не 12px+половина vars */
+    top: calc(
+      var(--lx-svc-nav-top, 16px) + (var(--lx-svc-nav-pill-h, 56px) + 6px) / 2
+    ) !important;
     transform: translate(-50%, -50%) !important;
     z-index: 10060 !important;
     min-height: 38px !important;
