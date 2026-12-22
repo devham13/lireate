@@ -38,34 +38,31 @@ $ap_sk_abs = function ($path) use ($site_base) {
   <div class="sk-wrap">
     <p class="sk-label">Отзывы</p>
     <h2>Видеоотзывы <span class="sk-h2-accent">клиентов</span></h2>
-    <p class="sk-ap-lead">Подборка со страницы <a href="/reviews">видеоотзывов</a>. Часть роликов — о регистрации товарных знаков, не об авторском праве; это отмечено в подписи.</p>
-    <div class="sk-ap-reviews-grid">
-<?php foreach ($ap_sk_video_reviews as $rev) :
-  $poster = isset($rev['poster']) ? $rev['poster'] : '';
-  $embed = isset($rev['embed']) ? $rev['embed'] : '';
-  $watch = isset($rev['watch']) ? $rev['watch'] : '';
-  $tm = !empty($rev['tm_review']);
-  $aria = 'Воспроизвести отзыв: ' . $rev['title'];
+    <p class="sk-ap-lead">Клиенты рассказывают о работе с «Лирейт» на видео.</p>
+<?php
+$ap_sk_reviews_total = count($ap_sk_video_reviews);
+$ap_sk_reviews_visible = 9;
+$ap_sk_reviews_first = $ap_sk_reviews_total > $ap_sk_reviews_visible
+  ? array_slice($ap_sk_video_reviews, 0, $ap_sk_reviews_visible)
+  : $ap_sk_video_reviews;
+$ap_sk_reviews_rest = $ap_sk_reviews_total > $ap_sk_reviews_visible
+  ? array_slice($ap_sk_video_reviews, $ap_sk_reviews_visible)
+  : array();
 ?>
-      <article class="sk-ap-review-card" data-sk-video-card>
-<?php if ($tm) : ?>
-        <p class="sk-ap-review-tag">Отзыв о регистрации товарного знака</p>
-<?php endif; ?>
-        <div class="sk-ap-review-player" data-embed-url="<?php echo htmlspecialchars($embed, ENT_QUOTES, 'UTF-8'); ?>">
-          <button type="button" class="sk-ap-review-play" data-sk-video-play aria-label="<?php echo htmlspecialchars($aria, ENT_QUOTES, 'UTF-8'); ?>">
-            <img src="<?php echo htmlspecialchars($ap_sk_abs($poster), ENT_QUOTES, 'UTF-8'); ?>" alt="" width="480" height="270" loading="lazy" decoding="async">
-            <span class="sk-ap-review-play-icon" aria-hidden="true"></span>
-          </button>
-          <div class="sk-ap-review-iframe-slot" aria-hidden="true"></div>
-        </div>
-        <h3><?php echo htmlspecialchars($rev['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
-<?php if (!empty($rev['city'])) : ?>
-        <p class="sk-ap-review-city"><?php echo htmlspecialchars($rev['city'], ENT_QUOTES, 'UTF-8'); ?></p>
-<?php endif; ?>
-        <a class="sk-ap-text-link" href="<?php echo htmlspecialchars($watch, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer"><?php echo $rev['platform'] === 'Rutube' ? 'Смотреть на Rutube' : 'Смотреть на YouTube'; ?> →</a>
-      </article>
-<?php endforeach; ?>
+    <div class="sk-ap-reviews-grid">
+<?php foreach ($ap_sk_reviews_first as $rev) :
+  include __DIR__ . '/ap-design-review-card.inc.php';
+endforeach; ?>
     </div>
-    <p class="sk-ap-reviews-cta"><a class="sk-btn sk-btn-grad" href="/reviews">Все видеоотзывы<span class="sk-btn-arrow" aria-hidden="true">→</span></a></p>
+<?php if (!empty($ap_sk_reviews_rest)) : ?>
+    <details class="sk-ap-reviews-more">
+      <summary class="sk-ap-reviews-more-summary">Показать все отзывы (<?php echo (int) $ap_sk_reviews_total; ?>)</summary>
+      <div class="sk-ap-reviews-grid sk-ap-reviews-grid--more">
+<?php foreach ($ap_sk_reviews_rest as $rev) :
+  include __DIR__ . '/ap-design-review-card.inc.php';
+endforeach; ?>
+      </div>
+    </details>
+<?php endif; ?>
   </div>
 </section>
