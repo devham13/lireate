@@ -1,0 +1,111 @@
+{
+  "merge_rutube_into_reviews_json_id": {
+    "video-wK96gzXOToA": "67d8fcb97f69a10c6482ff15aae6f836",
+    "video-Px12egVRVeY": "0a8194cf9e656864669fa0514ead22f3",
+    "video-j2JCaGtOcIo": "d98fb861ab6b6559487088b51e71ef70"
+  },
+  "extra_tiles": [
+    {
+      "id": "video-rt-d0fd6bee",
+      "title": "Криохакинг",
+      "rutube_id": "d0fd6beeec50844328ca9b25e3ee8dcd"
+    },
+    {
+      "id": "video-rt-9948fbad",
+      "title": "OSTEOPROFI",
+      "rutube_id": "9948fbad5cc1c3dab1f8c9ae493ddad3"
+    },
+    {
+      "id": "video-vk-lucymi",
+      "title": "LucyMi",
+      "vk_id": "456239189",
+      "rutube_id": "c46edb7ea9ae375dad43203a3c07e9e3"
+    },
+    {
+      "id": "video-rt-42cbfff8",
+      "title": "Kombezza",
+      "rutube_id": "42cbfff8342ade07c19c9d8678987d5e"
+    },
+    {
+      "id": "video-rt-f4eaa0ff",
+      "title": "It-kids",
+      "rutube_id": "f4eaa0ff58547e19b0b833f3c0acef72"
+    },
+    {
+      "id": "video-rt-4fd188e7",
+      "title": "Balabuy",
+      "rutube_id": "4fd188e7e4b5d5c53e52fb71269b4eea"
+    },
+    {
+      "id": "video-rt-e684ef83",
+      "title": "Юлия Ра",
+      "rutube_id": "e684ef8329135e66e68f82fa079fbc1d"
+    },
+    {
+      "id": "video-rt-970241fc",
+      "title": "Anna Freza",
+      "rutube_id": "970241fcd519de32848b6b73f8914b3a"
+    },
+    {
+      "id": "video-rt-9210140a",
+      "title": "ЮГ СИТИ",
+      "rutube_id": "9210140ae8bd15c73a9b8ff0eb96c1b1"
+    },
+    {
+      "id": "video-rt-c7a33df1",
+      "title": "Шаурмаshop",
+      "rutube_id": "c7a33df1c680a5d1c8f9646a63bfd0ae"
+    },
+    {
+      "id": "video-rt-220eee33",
+      "title": "Честная Рыба",
+      "city": "г. Москва",
+      "rutube_id": "220eee330245d6f6a05e3c14555f2294"
+    },
+    {
+      "id": "video-rt-b3a7e953",
+      "title": "Теремленд",
+      "rutube_id": "b3a7e9531ec198ea1802253bddd74951"
+    },
+    {
+      "id": "video-rt-bda79876",
+      "title": "Стригун, образовательный центр",
+      "rutube_id": "bda798767aea5280f1afe886d3aa118b"
+    },
+    {
+      "id": "video-vk-pppzulfiya",
+      "title": "Зульфия, ППП",
+      "vk_id": "456239095",
+      "rutube_id": "40ec26f8a4e63b42c99dacfb35793268"
+    },
+    {
+      "id": "video-rt-1589f17f",
+      "title": "БАНИПК",
+      "rutube_id": "1589f17f343249a1ad812e665e70d54e"
+    },
+    {
+      "id": "video-rt-d5baf16a",
+      "title": "Леонид Ким",
+      "rutube_id": "d5baf16a61322bd5ae850f6036a49a36"
+    },
+    {
+      "id": "video-rt-526eb659",
+      "title": "ББ салют",
+      "rutube_id": "526eb6591806bbcceb0021178114954e"
+    },
+    {
+      "id": "video-vk-1699b73e",
+      "title": "Видеоотзыв клиента",
+      "vk_id": "456239209",
+      "rutube_id": "1699b73ed3f68b7625d4085aa58b7327"
+    },
+    {
+      "id": "video-vk-456239205",
+      "title": "Видеоотзыв клиента",
+      "vk_id": "456239205"
+    }
+  ],
+  "merge_vk_into_reviews_json_id": {
+    "video-EFbDYvhO7X8": "456239204"
+  }
+}
