@@ -38,7 +38,7 @@ $ap_sk_abs = function ($path) use ($site_base) {
   <div class="sk-wrap">
     <p class="sk-label">Отзывы</p>
     <h2>Видеоотзывы <span class="sk-h2-accent">клиентов</span></h2>
-    <p class="sk-ap-lead">Клиенты рассказывают о работе с LIREATE — видео с официальных страниц VK, Rutube и, при отсутствии зеркала, с YouTube.</p>
+    <p class="sk-ap-lead">Клиенты рассказывают о работе с «Лирейт» на видео.</p>
 <?php
 $ap_sk_reviews_total = count($ap_sk_video_reviews);
 $ap_sk_reviews_visible = 9;

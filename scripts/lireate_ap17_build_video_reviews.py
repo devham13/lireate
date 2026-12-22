@@ -15,6 +15,13 @@ COVERS_DST = REPO / "pages/services/avtorskie-prava-design/assets/ap-reviews/cov
 OUT_PHP = REPO / "pages/services/avtorskie-prava-design/ap-design-video-reviews-data.php"
 OUT_CSV = Path("/opt/cursor/artifacts/ap17-reviews.csv")
 
+# Доп. зеркала Rutube (канал person/33001464), проверены по заголовку ролика; один клиент — одна плитка.
+EXTRA_RUTUBE_BY_ITEM_ID = {
+    "video-AEzy1-l7Ca8": "2a658ad74c576c81d6c9847ebfc5e85c",  # Нерудгрупп / Матвеев
+    "video-t1AKrBHElww": "a45d6c478caa37b131a1cb6e2f233141",  # BENTAX STAINBERG SHEMI
+    "video-lI5alWawyRo": "af26269502368a9d12a723806879f9d7",  # Abadec / Колтунов
+}
+
 
 def extract_city(case_line: str) -> str:
     if not case_line:
@@ -24,11 +31,29 @@ def extract_city(case_line: str) -> str:
         return ""
     city = m.group(1).strip()
     city = re.sub(r"\s+", " ", city)
-    return city
+    return format_city(city)
+
+
+def format_city(city: str) -> str:
+    city = re.sub(r"г\.(?=\S)", "г. ", city)
+    city = re.sub(r"обл\.(?=\S)", "обл. ", city)
+    city = re.sub(r"г\.\s+", "г. ", city)
+    return city.strip()
+
+
+def format_author(author: str) -> str:
+    if author.startswith("Ип "):
+        author = "ИП " + author[3:]
+    author = re.sub(r'ООО\s+"([^"]+)"', r"ООО «\1»", author)
+    return author
 
 
 def php_str(s: str) -> str:
     return "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def rutube_watch(rid: str) -> str:
+    return f"https://rutube.ru/video/{rid}/"
 
 
 def main() -> int:
@@ -39,28 +64,39 @@ def main() -> int:
     rows_csv = []
     php_rows = []
     youtube_only = []
+    stats = {"vk_link": 0, "rutube_link": 0, "youtube_link": 0}
 
     for item in videos:
         vid = item.get("id", "")
-        author = item.get("author", "").strip()
+        author = format_author(item.get("author", "").strip())
         case_line = item.get("case_line", "")
         city = extract_city(case_line)
         embed = item.get("embed_url", "")
         watch = item.get("watch_url", "")
 
         vk = ""
-        if item.get("vk_video_id") or "vk.com/video" in watch:
+        if item.get("vk_video_id") or "vk.com/video" in watch or "vk.com/clip" in watch:
             vk = watch if "vk.com" in watch else ""
 
         rutube = ""
         if item.get("rutube_id"):
-            rutube = watch if "rutube.ru" in watch else f"https://rutube.ru/video/{item['rutube_id']}/"
+            rutube = watch if "rutube.ru" in watch else rutube_watch(item["rutube_id"])
+        extra_rt = EXTRA_RUTUBE_BY_ITEM_ID.get(vid)
+        if extra_rt and not rutube:
+            rutube = rutube_watch(extra_rt)
 
         youtube = ""
         yid = item.get("youtube_id", "")
         if yid and not vk and not rutube:
             youtube = watch if "youtube" in watch else f"https://www.youtube.com/watch?v={yid}"
             youtube_only.append(author or vid)
+
+        if vk:
+            stats["vk_link"] += 1
+        if rutube:
+            stats["rutube_link"] += 1
+        if youtube:
+            stats["youtube_link"] += 1
 
         poster_jpg = f"assets/ap-reviews/covers/{vid}.jpg"
         src_jpg = COVERS_SRC / f"{vid}.jpg"
@@ -70,9 +106,15 @@ def main() -> int:
         if src_jpg.exists():
             shutil.copy2(src_jpg, COVERS_DST / f"{vid}.jpg")
         else:
-            poster_jpg = f"assets/ap-reviews/covers/{vid}.webp" if (COVERS_DST / f"{vid}.webp").exists() else ""
+            poster_jpg = (
+                f"assets/ap-reviews/covers/{vid}.webp"
+                if (COVERS_DST / f"{vid}.webp").exists()
+                else ""
+            )
 
         source_bits = ["reviews.json"]
+        if extra_rt:
+            source_bits.append("Rutube-mirror API person/33001464")
         if vk:
             source_bits.append("VK")
         if rutube:
@@ -124,7 +166,7 @@ def main() -> int:
         w.writerows(rows_csv)
     shutil.copy2(OUT_CSV, Path("/cursor/stores/self/ap17-reviews.csv"))
 
-    print("videos", len(videos), "youtube_only", len(youtube_only))
+    print("videos", len(videos), "stats", stats, "youtube_only", len(youtube_only))
     for name in youtube_only:
         print("  YT-only:", name)
     return 0
