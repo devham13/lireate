@@ -120,7 +120,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Базовые госпошлины при одном классе МКТУ, до десяти наименований и электронном свидетельстве составляют 35 000 ₽ по пп. 2.1, 2.4 и 2.11 ПП РФ 941 (таблица по дате проверки в sources — [архив Роспатента](https://rospatent.gov.ru/ru/documentarchive))."
+          "text": "Базовые госпошлины при одном классе МКТУ, до десяти наименований и электронном свидетельстве составляют 35 000 ₽ по пп. 2.1, 2.4 и 2.11 ПП РФ 941 (таблица перед оплатой — [архив Роспатента](https://rospatent.gov.ru/ru/activities/dues/table))."
         },
         {
           "type": "p",
@@ -166,12 +166,12 @@
   "sources": [
     {
       "title": "ГК РФ ч. 4, ст. 1492 «Заявка на товарный знак»",
-      "url": "http://www.consultant.ru/document/cons_doc_LAW_64629/c05f3c96b7c6eeaabb5e8d80c8b8d7c9c8f4e2b4/",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
       "checked": "22.12.2026"
     },
     {
       "title": "ФИПС — открытый поиск товарных знаков",
-      "url": "https://www.fips.ru/registers-doc-view/fips_servlet?DB=RUTM&DocNumber=1&TypeFile=html",
+      "url": "https://www.fips.ru/registers-web/",
       "checked": "22.12.2026"
     }
   ],
