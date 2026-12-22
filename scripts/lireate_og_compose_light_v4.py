@@ -105,7 +105,7 @@ def _draw_text_column(draw, title: str, subtitle: str, col_w: int = TEXT_COL_W, 
     draw.rectangle((0, 0, 6, H), fill=RED)
     _logo(draw, PAD_LEFT, 44, logo_font)
     draw.line((PAD_LEFT, 92, PAD_LEFT + 168, 92), fill=RED, width=3)
-    y = 118
+    y = 98
     for line in _wrap(draw, title, title_font, inner_w):
         draw.text((PAD_LEFT, y), line, font=title_font, fill=INK)
         y += 46
