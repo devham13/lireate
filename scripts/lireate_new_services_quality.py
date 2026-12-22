@@ -8,8 +8,17 @@ ALL_SLUGS=set()
 for p in plan:
     s=p.get('slug') or (p.get('url') or '').rstrip('/').split('/')[-1]
     if s: ALL_SLUGS.add(s)
-BAD=['Показать ','Выделить совпадение','Тема страницы','материалы сверены','По услуге «',     'В разделе «','опираемся на практику','Напоминаем:','бриф','LIREATE','гарантируем','№ 1','уникальный подход',
-     'Ниже — практические шаги','» по теме','Раздел «','по теме отбора имени','findtz и Лирейт','Какие сведения собрать (']
+# Объединение BAD group-c + new-services-plan (юридические и шаблонные обороты)
+BAD=[
+    'Показать ','Выделить совпадение','Тема страницы','материалы сверены','По услуге «',
+    'В разделе «','в блоке «','опираемся на практику','Напоминаем:','бриф','LIREATE','гарантируем','№ 1','уникальный подход',
+    'Ниже — практические шаги','» по теме','Раздел «','по теме отбора имени','findtz и Лирейт','Какие сведения собрать (',
+    'Практический совет по запросу','расширения свидетельства','расширение свидетельства',
+    'в том же регионе с той же организационно-правовой формой','свободно в регионе','Дополнительно по теме',
+    'окно для возражен','https://…','экспертиза может попросить убрать','приостановит рассмотрение','приостановить движение дела',
+    'дополнять перечень по правилам ведомства','расширением перечня, если процедура позволяет',
+    'регистрируют в Роспатенте при необходимости','patent-attorneys/registry',
+]
 MARKER=re.compile(r'\[[a-z0-9_]+ · [\d.]+\]\s*',re.I)
 LATIN_SLUG_IN_TEXT=re.compile(r'\b[a-z][a-z0-9]*(?:_[a-z0-9_]+)+\b')
 PAREN_LATIN=re.compile(r'\([a-z][a-z0-9_]{2,}\)')
@@ -55,7 +64,6 @@ def hero_truncated(point):
     if re.search(r'\[[a-z0-9_]+ ·', point): return True
     p=point.strip()
     if len(p)<18: return True
-    # обрезанный тезис: короткая строка без завершения и с хвостом в 1–4 символа
     if len(p)<42 and not re.search(r'[.!?…»:]$', p) and re.search(r'(?<!\S)[\wа-яА-ЯёЁ]{1,4}$', p): return True
     return False
 D={f[:-5]:json.load(open(os.path.join(C,f),encoding='utf-8')) for f in sorted(os.listdir(C)) if f.endswith('.json')}
@@ -75,19 +83,29 @@ for s in (sys.argv[1:] or D):
     if len(sh)>2: e.append('общих предложений с 3+ страницами: %d, напр. «%s»'%(len(sh),sh[0][:90]))
     raw=body_raw_strings(d)
     raw_join='\n'.join(raw)
+    full=json.dumps({k:v for k,v in d.items() if k!='sources'},ensure_ascii=False)
+    scan_blob=raw_join.replace(d.get('h1','\0'),'').replace(d.get('title','\0'),'')+full
     if MARKER.search(raw_join): e.append('метки вида [slug · число] в тексте страницы')
     if d.get('slug') and re.search(r'\b'+re.escape(d['slug'])+r'\b',raw_join): e.append('slug страницы в видимом тексте')
     for m in LATIN_SLUG_IN_TEXT.findall(demark(raw_join)):
         if m in ALL_SLUGS and m!=d.get('slug'): e.append('другой slug в тексте: '+m); break
     if PAREN_LATIN.search(raw_join): e.append('латинское служебное имя в скобках в тексте')
-    for w in BAD:
-        if w in raw_join.replace(d.get('h1','\0'),'').replace(d.get('title','\0'),''):
-            e.append('запрещённые/шаблонные обороты: '+w); break
+    hit=[w for w in BAD if w in scan_blob]
+    if hit: e.append('запрещённые/шаблонные обороты: '+', '.join(hit[:3]))
     for hp in d.get('hero_points') or []:
         if hero_truncated(hp): e.append('обрезанный или служебный тезис hero: «%s»'%hp[:60]); break
     if re.search(r'20\d\d-\d\d-\d\d',' '.join(raw)): e.append('дата в машинном виде в тексте')
     if any('22.12.2026' in x for x in raw): e.append('дата 22.12.2026 в тексте страницы (только checked в sources)')
     if any(bare_site_path(x) for x in raw): e.append('адрес /.../ вне markdown-ссылки')
+    for x in raw:
+        for m in re.finditer(r'\[([^\]]+)\]\(([^)]+)\)', x):
+            lab, url = m.group(1), m.group(2)
+            if re.search(r'консультантплюс', lab, re.I) and 'consultant.ru' not in url.lower():
+                e.append('подпись «КонсультантПлюс» не ведёт на consultant.ru: %s'%lab[:40])
+                break
+        else:
+            continue
+        break
     for src in d.get('sources',[]):
         u=src.get('url','').rstrip('/')
         if GK_BARE.search(u.replace('https://www.','').replace('http://www.','')) or u.rstrip('/')=='https://www.consultant.ru/document/cons_doc_LAW_64629':
@@ -99,7 +117,6 @@ for s in (sys.argv[1:] or D):
     for sec in d.get('sections',[]):
         k=sum(len(x) for bl in sec['blocks'] for x in [json.dumps(bl,ensure_ascii=False)])
         if k<600: e.append('пустоватый раздел «%s»'%sec['h2'][:50])
-    # повтор предложений между страницами после снятия меток (жёстче: 2+ страницы)
     cross=[x for x in u if len(where.get(x,()))>=2 and x in {y for t2 in T for y in split(t2)}]
     if len([x for x in cross if len(where[x])>=2])>8:
         e.append('слишком много предложений, совпадающих с другими страницами (после снятия меток)')
