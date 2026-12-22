@@ -67,7 +67,7 @@ if (!defined('LIREATE_BLOG_READING_WPM')) {
 }
 
 if (!defined('LIREATE_BLOG_TEMPLATE_VERSION')) {
-    define('LIREATE_BLOG_TEMPLATE_VERSION', '20261203-blogmsgall2');
+    define('LIREATE_BLOG_TEMPLATE_VERSION', '20261222-blogsidebar3');
 }
 
 if (!defined('LIREATE_BLOG_LIST_TITLE')) {

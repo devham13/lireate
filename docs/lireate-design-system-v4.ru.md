@@ -55,6 +55,8 @@
 - pages/services/_template/index.php — образец новых услуг с включённой темой.
 - pages/services/registraciya-tovarnogo-znaka/index.php + assets/registraciya-light-v4.css — пилот существующей услуги (сохранять действующие формы/юридические блоки).
 - pages/blog/_shared/lireate-blog-light-v4.css, template/page/news/lireate-blog-light-v4.css — overlay списка и статьи, после legacy CSS.
+- Статья: единый шрифт Inter для заголовков и FAQ; отступы prose; TOC без синих ссылок — см. `docs/lireate-blog-article.ru.md`.
+- Sidebar: `template/css/lireate-sidebar-menu-01.css` + `lireate-sitewide-sidebar-v7.css` — единый ink `#1f212c` для всех пунктов и социконок.
 - scripts/lireate_blog_sync_template.py синхронизирует blog assets.
 - scripts/lireate_light_v4_migrate.py — DRY RUN + opt-in массовая интеграция в другие сервисные index.php.
 
