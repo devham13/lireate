@@ -22,6 +22,8 @@ class ProgrammEvmHeroPhotoTests(unittest.TestCase):
         self.assertIn("specialist-certificate.webp", js)
         self.assertIn("Габдрахманова Эльвира Дамировна", js)
         self.assertNotIn("Габдрахманова", html)
+        self.assertNotIn("blocks/lireate-breadcrumbs.inc.php", html)
+        self.assertNotIn('class="lx-breadcrumbs', html)
 
 
 if __name__ == "__main__":
