@@ -297,12 +297,7 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   filter: grayscale(100%) contrast(1.06);
 }
 .sk-hero-photo-fade {
-  position: absolute;
-  left: 0;
-  top: 8%;
-  bottom: 0;
-  width: min(42%, 9rem);
-  background: linear-gradient(90deg, var(--sk-dark) 0%, rgba(9, 7, 5, 0.85) 35%, transparent 100%);
+  display: none;
   pointer-events: none;
 }
 .sk-hero--slopek > .sk-wrap {
@@ -317,11 +312,11 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   z-index: 2;
   width: 100%;
   flex: 1;
-  min-height: 22rem;
+  min-height: 0;
   padding-bottom: 0.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 .sk-hero-copy {
   max-width: 100%;
@@ -500,10 +495,13 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     padding-right: 1.35rem;
   }
   .sk-hero-inner {
-    min-height: 26rem;
+    flex: 0 1 auto;
+    min-height: 0;
     max-width: none;
     width: 100%;
     padding-right: min(40%, 32rem);
+    padding-top: max(0.35rem, calc(clamp(6.5rem, 15.5vh, 8rem) - 5.75rem));
+    padding-bottom: clamp(2rem, 5.5vh, 3.25rem);
     box-sizing: border-box;
   }
   .sk-hero-copy {
@@ -576,7 +574,7 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   .sk-hero-inner {
     flex: none;
     gap: 1.25rem;
-    padding-top: 5.5rem;
+    padding-top: 4rem;
     padding-bottom: 1.25rem;
     min-height: 0;
     justify-content: flex-start;
@@ -610,9 +608,6 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
     margin: 0 auto;
     object-fit: contain;
     object-position: center top;
-  }
-  .sk-hero-photo-fade {
-    display: none;
   }
   .sk-hero-card-wrap {
     position: absolute;
