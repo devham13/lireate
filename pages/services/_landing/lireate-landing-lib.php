@@ -207,6 +207,24 @@ if (!function_exists('lireate_landing_plain_text')) {
     }
 }
 
+if (!function_exists('lireate_landing_example_figcaption')) {
+    /** Avoid «Условный пример: Условная …» when title/text already starts with «Условн». */
+    function lireate_landing_example_figcaption($block)
+    {
+        $titlePlain = lireate_landing_plain_text(isset($block['title']) ? $block['title'] : '');
+        if ($titlePlain === '') {
+            return '';
+        }
+        $textPlain = lireate_landing_plain_text(isset($block['text']) ? $block['text'] : '');
+        $conditional = !empty($block['conditional']);
+        $tag = $conditional ? 'Условный пример' : 'Пример';
+        if ($conditional && (preg_match('/^Условн/iu', $titlePlain) || preg_match('/^Условн/iu', $textPlain))) {
+            return lireate_landing_h($titlePlain);
+        }
+        return lireate_landing_h($tag) . ': ' . lireate_landing_h($titlePlain);
+    }
+}
+
 if (!function_exists('lireate_landing_parse_inline')) {
     function lireate_landing_parse_inline($text)
     {
@@ -318,10 +336,10 @@ if (!function_exists('lireate_landing_render_block')) {
             $html .= '</tbody></table></div>';
         } elseif ($type === 'example') {
             $conditional = !empty($block['conditional']);
-            $tag = $conditional ? 'Условный пример' : 'Пример';
             $html = '<figure class="lnw-example"' . ($conditional ? ' data-conditional="1"' : '') . '>';
-            if (!empty($block['title'])) {
-                $html .= '<figcaption class="lnw-example-label">' . lireate_landing_h($tag) . ': ' . lireate_landing_h(lireate_landing_plain_text($block['title'])) . '</figcaption>';
+            $caption = lireate_landing_example_figcaption($block);
+            if ($caption !== '') {
+                $html .= '<figcaption class="lnw-example-label">' . $caption . '</figcaption>';
             }
             $html .= '<p>' . lireate_landing_parse_inline(isset($block['text']) ? $block['text'] : '') . '</p></figure>';
         }
@@ -476,10 +494,10 @@ if (!function_exists('lireate_landing_render_blocks_detail')) {
                 }
                 $html .= '</tbody></table></div>';
             } elseif ($type === 'example') {
-                $tag = !empty($block['conditional']) ? 'Условный пример' : 'Пример';
                 $html .= '<div class="sk-detail-example">';
-                if (!empty($block['title'])) {
-                    $html .= '<p class="sk-detail-example-label">' . lireate_landing_h($tag) . ': ' . lireate_landing_h($block['title']) . '</p>';
+                $caption = lireate_landing_example_figcaption($block);
+                if ($caption !== '') {
+                    $html .= '<p class="sk-detail-example-label">' . $caption . '</p>';
                 }
                 $html .= '<p>' . lireate_landing_parse_inline(isset($block['text']) ? $block['text'] : '') . '</p></div>';
             }
