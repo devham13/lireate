@@ -106,11 +106,11 @@ body.lireate-blog-body {
 }
 .lireate-blog-h1 {
   margin: 0 0 20px;
-  font-family: "Unbounded", system-ui, sans-serif;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
   color: #fff;
 }
 .lireate-blog-header-rule {
@@ -199,16 +199,20 @@ body.lireate-blog-body {
   margin: 2.2em 0 0.85em;
   padding-bottom: 0.65em;
   border-bottom: 1px solid var(--lb-line);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(22px, 2.1vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
   color: #fff;
 }
 .lireate-blog-prose h3 {
-  margin: 1.6em 0 0.6em;
-  font-size: 1.15rem;
-  font-weight: 700;
+  margin: 1.75em 0 0.45em;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(18px, 1.85vw, 22px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
   color: #e2e8f0;
 }
 .lireate-blog-prose ul,
@@ -287,8 +291,11 @@ body.lireate-blog-body {
   padding: 8px 10px 8px 12px;
   border-left: 3px solid transparent;
   border-radius: 8px;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
+  font-weight: 600;
   line-height: 1.4;
+  letter-spacing: 0;
   color: #cbd5e1;
   text-decoration: none;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -627,13 +634,13 @@ section#articleBox:has(> .lireate-blog-page) {
 #articleBox h1.lireate-blog-h1 {
   width: auto !important;
   max-width: none !important;
-  font-family: "Unbounded", system-ui, sans-serif !important;
-  font-size: clamp(2rem, 4.2vw, 3.25rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.08 !important;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
   color: #fff !important;
   text-transform: none !important;
-  letter-spacing: -0.04em !important;
+  letter-spacing: 0 !important;
   text-align: left !important;
   margin: 0 0 20px !important;
 }
@@ -650,11 +657,11 @@ section#articleBox:has(> .lireate-blog-page) {
 
 #articleBox .lireate-blog-prose h2,
 #articleBox .lireate-blog-prose h2[id] {
-  font-family: "Unbounded", system-ui, sans-serif !important;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.02em !important;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: clamp(22px, 2.1vw, 26px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
   color: #fff !important;
   margin: 2.2em 0 0.85em !important;
   padding-bottom: 0.65em !important;
@@ -665,11 +672,12 @@ section#articleBox:has(> .lireate-blog-page) {
 
 #articleBox .lireate-blog-prose h3,
 #articleBox .lireate-blog-prose h3[id] {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 1.15rem !important;
-  font-weight: 700 !important;
+  font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: clamp(18px, 1.85vw, 22px) !important;
+  font-weight: 600 !important;
   color: #e2e8f0 !important;
-  margin: 1.6em 0 0.6em !important;
+  margin: 1.75em 0 0.45em !important;
+  letter-spacing: 0 !important;
   max-width: none !important;
 }
 
