@@ -5,7 +5,7 @@
  "title": "Товарный знак для напитков и пива — регистрация | Лирейт",
  "description": "Регистрация бренда пива, соков и безалкогольных напитков. Подберём позиции МКТУ по ассортименту и проверим слово и этикетку.",
  "h1": "Регистрация товарного знака для напитков и пива",
- "breadcrumb": "ТЗ для напитков",
+ "breadcrumb": "товарный знак для напитков",
  "lead": "Напиточный портфель — от разливного IPA до энергетиков и изотоников — требует точного перечня: пиво, сидр и лимонад не сводят к одной строке «напитки». Алкоголь и безалкоголька могут делить бренд, но позиции МКТУ различают по составу и крепости.",
  "answer": {
   "question": "Как учитывать напитки разного состава?",
@@ -145,7 +145,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Пошлины (один класс; сверка декабрь 2026)",
+     "caption": "Пошлины (один класс; по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Событие",
       "₽",
@@ -221,12 +221,12 @@
  "sources": [
   {
    "title": "ВОИС — класс 32 в Ницкой классификации",
-   "url": "https://www.wipo.int/classifications/nice/nclpub/ru/html",
+   "url": "https://www.wipo.int/classifications/nice/nclpub/en/fr/",
    "checked": "2026-12-22"
   },
   {
    "title": "Роспатент — госуслуга регистрации товарного знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],
@@ -252,6 +252,6 @@
   "title": "Напитки и пиво",
   "text": "Опишите ассортимент и крепость — подготовим перечень 32/33 классов.",
   "button": "Написать в бюро",
-  "lead_topic": "ТЗ напитки"
+  "lead_topic": "товарный знак напитки"
  }
 }

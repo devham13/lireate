@@ -129,7 +129,7 @@
     },
     {
      "type": "table",
-     "caption": "Пошлины после приёма (1 класс; сверка декабрь 2026)",
+     "caption": "Пошлины после приёма (1 класс; по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Этап",
       "₽"
@@ -185,17 +185,17 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Госрегистрация товарного знака",
-   "url": "https://rospatent.gov.ru/ru/stateservice/gosudarstvennaya-registraciya-tovarnogo-znaka",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   },
   {
    "title": "Поиск товарных знаков (ФИПС)",
-   "url": "https://www.fips.ru/to-applicant/trademarks/",
+   "url": "https://www.fips.ru/registers-web/",
    "checked": "2026-12-22"
   }
  ],

@@ -5,7 +5,7 @@
  "title": "Регистрация товарного знака на ООО — порядок и цена | Лирейт",
  "description": "Документы, расходы и порядок регистрации знака на ООО. Проверьте реквизиты компании, полномочия подписанта и права на дизайн.",
  "h1": "Регистрация товарного знака для ООО и других юридических лиц",
- "breadcrumb": "ТЗ для ООО",
+ "breadcrumb": "товарный знак для ООО",
  "lead": "Товарный знак регистрируют на юридическое лицо — правообладателем становится компания, а не директор лично. Для ООО критичны актуальные данные ЕГРЮЛ, полномочия подписанта и переход прав на логотип от подрядчика.",
  "answer": {
   "question": "Как оформить знак на ООО?",
@@ -167,12 +167,12 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492 — заявка на товарный знак",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Госуслуга Роспатента — регистрация знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],
@@ -183,11 +183,11 @@
   },
   {
    "url": "/registraciya_tovarnogo_znaka",
-   "title": "ТЗ для ИП"
+   "title": "товарный знак для ИП"
   },
   {
    "url": "/tovarnyy_znak_dlya_biznesa/",
-   "title": "ТЗ для бизнеса"
+   "title": "товарный знак для бизнеса"
   },
   {
    "url": "/dogovory/",

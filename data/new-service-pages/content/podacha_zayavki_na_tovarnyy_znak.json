@@ -80,7 +80,7 @@
     },
     {
      "type": "p",
-     "text": "После появления номера оплачивают п. 2.1 и 2.4: для одного класса — 17 000 ₽, если перечень не длиннее десяти позиций (сверка декабрь 2026)."
+     "text": "После появления номера оплачивают п. 2.1 и 2.4: для одного класса — 17 000 ₽, если перечень не длиннее десяти позиций (по таблице Роспатента на декабрь 2026 года)."
     },
     {
      "type": "p",
@@ -128,7 +128,7 @@
     },
     {
      "type": "table",
-     "caption": "Два класса: ориентир пошлин при успехе (сверка декабрь 2026)",
+     "caption": "Два класса: ориентир пошлин при успехе (по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Пункт",
       "₽"
@@ -192,17 +192,17 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Подача заявок (ФИПС)",
-   "url": "https://www.fips.ru/to-applicant/trademarks/statement.php",
+   "url": "https://www.fips.ru/registers-web/",
    "checked": "2026-12-22"
   },
   {
    "title": "ПП РФ N 941",
-   "url": "http://publication.pravo.gov.ru/Document/View/0001200808120029",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_82755/6e4527e9675eb2bea689b9a9c7629a60fff87eef/",
    "checked": "2026-12-22"
   }
  ],

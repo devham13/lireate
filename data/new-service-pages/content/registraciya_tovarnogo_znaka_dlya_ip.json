@@ -5,7 +5,7 @@
  "title": "Регистрация товарного знака для ИП — документы и цена | Лирейт",
  "description": "Поможем ИП оформить название или логотип. Подберём классы по видам деятельности, сверим данные и рассчитаем стоимость регистрации.",
  "h1": "Регистрация товарного знака для ИП",
- "breadcrumb": "ТЗ для ИП",
+ "breadcrumb": "товарный знак для ИП",
  "lead": "Индивидуальный предприниматель может быть заявителем и правообладателем товарного знака наравне с юрлицом. Ниже — какие сведения из ЕГРИП нужны в заявке, как связать перечень с ОКВЭД и реальными продажами и из чего сложится бюджет пошлин.",
  "answer": {
   "question": "Что нужно ИП для заявки?",
@@ -172,12 +172,12 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492 — заявка на товарный знак",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Госуслуга Роспатента — регистрация знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],
@@ -188,11 +188,11 @@
   },
   {
    "url": "/registraciya_tovarnogo_znaka",
-   "title": "ТЗ для ООО"
+   "title": "товарный знак для ООО"
   },
   {
    "url": "/tovarnyy_znak_dlya_samozanyatyh/",
-   "title": "ТЗ для самозанятых"
+   "title": "товарный знак для самозанятых"
   },
   {
    "url": "/registraciya_tovarnogo_znaka/",
@@ -200,7 +200,7 @@
   }
  ],
  "cta": {
-  "title": "Регистрация ТЗ для ИП",
+  "title": "Регистрация товарный знак для ИП",
   "text": "Передайте выписку ЕГРИП и макет — подберём классы и разделим пошлины с сопровождением.",
   "button": "Запросить смету",
   "lead_topic": "Товарный знак для ИП"

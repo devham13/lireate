@@ -5,7 +5,7 @@
  "title": "Регистрация товарного знака в Красноярске | Лирейт",
  "description": "Порядок подачи из Красноярска, дистанционная консультация и обмен документами. Уточните удобное время связи и стоимость оформления.",
  "h1": "Регистрация товарного знака в Красноярске",
- "breadcrumb": "ТЗ в Красноярске",
+ "breadcrumb": "товарный знак в Красноярске",
  "lead": "Запросы из Сибири часто связаны с лесопереработкой, логистикой по Енисею и онлайн-торговлей с доставкой на Дальний Восток. Регистрация остаётся федеральной; важно заранее договориться о часах связи и не путать услуги патентного бюро с «офисом в городе» посредника.",
  "answer": {
   "question": "Как оформить знак из Красноярска без визита в офис?",
@@ -137,7 +137,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Госпошлины, один класс (Положение о пошлинах, сверка декабрь 2026)",
+     "caption": "Госпошлины, один класс (Положение о пошлинах, по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Стадия",
       "Пункт",
@@ -209,12 +209,12 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492 — содержание заявки",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Роспатент — госуслуга регистрации знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],

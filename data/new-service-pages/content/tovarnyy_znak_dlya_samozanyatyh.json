@@ -5,7 +5,7 @@
  "title": "Регистрация товарного знака для самозанятых — цена | Лирейт",
  "description": "Как самозанятому защитить бренд без открытия ИП. Узнайте, какие сведения указать, как выбрать классы и рассчитать расходы.",
  "h1": "Регистрация товарного знака для самозанятых",
- "breadcrumb": "ТЗ для самозанятых",
+ "breadcrumb": "товарный знак для самозанятых",
  "lead": "Самозанятость не мешает гражданину стать правообладателем товарного знака: заявитель указывает свои паспортные данные, а не статус НПД. Ниже — чем сценарий отличается от ИП, как связать перечень с чеками «Мой налог» и когда имеет смысл открыть предпринимательство параллельно с брендом.",
  "answer": {
   "question": "Может ли самозанятый зарегистрировать знак без ИП?",
@@ -95,7 +95,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Бюджет самозанятого заявителя (1 класс; электронное свидетельство; ориентир декабрь 2026)",
+     "caption": "Бюджет самозанятого заявителя (1 класс; электронное свидетельство; по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Платёж",
       "Основание",
@@ -171,12 +171,12 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492 — заявка на товарный знак",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Госуслуга Роспатента — регистрация знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],
@@ -187,11 +187,11 @@
   },
   {
    "url": "/tovarnyy_znak_na_fizicheskoe_lico/",
-   "title": "ТЗ на физлицо"
+   "title": "товарный знак на физлицо"
   },
   {
    "url": "/registraciya_tovarnogo_znaka",
-   "title": "ТЗ для ИП"
+   "title": "товарный знак для ИП"
   },
   {
    "url": "/findtz/",

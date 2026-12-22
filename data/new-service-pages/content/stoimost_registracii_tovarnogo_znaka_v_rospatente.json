@@ -23,7 +23,7 @@
    "blocks": [
     {
      "type": "table",
-     "caption": "Платежи в Роспатент (1 класс МКТУ, до 10 позиций; сверка декабрь 2026)",
+     "caption": "Платежи в Роспатент (1 класс МКТУ, до 10 позиций; по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Действие",
       "Пункт тарифа",
@@ -116,7 +116,7 @@
     },
     {
      "type": "table",
-     "caption": "Два класса без лишних позиций (сверка декабрь 2026)",
+     "caption": "Два класса без лишних позиций (по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Этап",
       "₽"
@@ -211,7 +211,7 @@
  "sources": [
   {
    "title": "ПП РФ N 941",
-   "url": "http://publication.pravo.gov.ru/Document/View/0001200808120029",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_82755/6e4527e9675eb2bea689b9a9c7629a60fff87eef/",
    "checked": "2026-12-22"
   },
   {
@@ -221,7 +221,7 @@
   },
   {
    "title": "Госрегистрация товарного знака",
-   "url": "https://rospatent.gov.ru/ru/stateservice/gosudarstvennaya-registraciya-tovarnogo-znaka",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],

@@ -35,7 +35,7 @@
     },
     {
      "type": "p",
-     "text": "Пошлины те же, что у корпоративного знака: 4 000 + 13 000 + 18 000 ₽ за цикл в одном классе по ПП РФ № 941 при электронном свидетельстве (сверка декабрь 2026)."
+     "text": "Пошлины те же, что у корпоративного знака: 4 000 + 13 000 + 18 000 ₽ за цикл в одном классе по ПП РФ № 941 при электронном свидетельстве (по таблице Роспатента на декабрь 2026 года)."
     }
    ]
   },
@@ -167,12 +167,12 @@
  "sources": [
   {
    "title": "ГК РФ — основания отказа, ст. 1483",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/2e83c7a3d54808ca80d8f0b2a034caa0f7122b57/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/2e83c7a3d54808ca80d8f0b2a034caa0f7122b57/",
    "checked": "2026-12-22"
   },
   {
    "title": "Роспатент — регистрация знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],

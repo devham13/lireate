@@ -123,7 +123,7 @@
     },
     {
      "type": "p",
-     "text": "После положительного решения оплатите п. 2.11 — только тогда право возникает с даты регистрации. До этого момента в рекламе не используйте ®, чтобы не вводить клиентов в заблуждение."
+     "text": "После положительного решения оплатите п. 2.11 — тогда знак вносят в реестр и выдают свидетельство (ст. 1480, 1481 ГК РФ). Исключительное право принадлежит зарегистрированному правообладателю (ст. 1484 ГК РФ); срок исчисляют десять лет с даты подачи заявки (ст. 1491 ГК РФ). До регистрации не используйте ®, чтобы не вводить клиентов в заблуждение."
     },
     {
      "type": "p",
@@ -161,19 +161,19 @@
  "sources": [
   {
    "title": "ГК РФ ч. 4, ст. 1492 — заявка на товарный знак",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_64629/ba40f188a9dca425520a1e3a935f95845df06ca8/",
    "checked": "2026-12-22"
   },
   {
    "title": "Госуслуга Роспатента — регистрация знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],
  "related": [
   {
    "url": "/tovarnyy_znak_dlya_samozanyatyh/",
-   "title": "ТЗ для самозанятых"
+   "title": "товарный знак для самозанятых"
   },
   {
    "url": "/zapatentovat_nazvanie/",

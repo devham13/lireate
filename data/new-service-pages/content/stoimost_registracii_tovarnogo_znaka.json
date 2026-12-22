@@ -23,7 +23,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "«Стоимость регистрации» в счёте должна расшифровываться: госпошлины, нотариальные действия (если есть), перевод и гонорар представителя. Только пошлины за стандартный успешный цикл в одном классе — 35 000 ₽ при электронном свидетельстве (сверка декабрь 2026)."
+     "text": "«Стоимость регистрации» в счёте должна расшифровываться: госпошлины, нотариальные действия (если есть), перевод и гонорар представителя. Только пошлины за стандартный успешный цикл в одном классе — 35 000 ₽ при электронном свидетельстве (по таблице Роспатента на декабрь 2026 года)."
     },
     {
      "type": "p",
@@ -115,7 +115,7 @@
     },
     {
      "type": "table",
-     "caption": "Пример двух классов (≤10 позиций каждый; сверка декабрь 2026)",
+     "caption": "Пример двух классов (≤10 позиций каждый; по таблице Роспатента на декабрь 2026 года)",
      "head": [
       "Этап",
       "₽"
@@ -198,12 +198,12 @@
  "sources": [
   {
    "title": "ПП РФ N 941",
-   "url": "http://publication.pravo.gov.ru/Document/View/0001200808120029",
+   "url": "https://www.consultant.ru/document/cons_doc_LAW_82755/6e4527e9675eb2bea689b9a9c7629a60fff87eef/",
    "checked": "2026-12-22"
   },
   {
    "title": "Роспатент — регистрация знака",
-   "url": "https://rospatent.gov.ru/ru/stateservices/gosudarstvennaya-registraciya-tovarnogo-znaka-znaka-obsluzhivaniya-kollektivnogo-znaka-i-vydacha-svidetelstv-na-tovarnyy-znak-znak-obsluzhivaniya-kollektivnyy-znak-ih-dublikatov",
+   "url": "https://rospatent.gov.ru/ru/activities/dues/table",
    "checked": "2026-12-22"
   }
  ],
