@@ -153,6 +153,119 @@ function lireate_blog_slugify_heading($text)
 }
 }
 
+if (!function_exists('lireate_blog_heading_has_mixed_content')) {
+function lireate_blog_heading_has_mixed_content($inner)
+{
+    $inner = trim((string) $inner);
+    if ($inner === '') {
+        return false;
+    }
+    if (stripos($inner, '<br') !== false) {
+        return true;
+    }
+    if (preg_match('/<(p|div|ul|ol|table|blockquote|h[1-6]|section)\b/i', $inner)) {
+        return true;
+    }
+    if (preg_match('/\r?\n\s*\S/', $inner)) {
+        return true;
+    }
+    if (strlen(strip_tags($inner)) > 120) {
+        return true;
+    }
+    return false;
+}
+}
+
+if (!function_exists('lireate_blog_split_heading_inner')) {
+function lireate_blog_split_heading_inner($inner)
+{
+    $inner = (string) $inner;
+    $title = $inner;
+    $body = '';
+    if (preg_match('/<(p|div|ul|ol|table|blockquote|h[1-6]|section)\b/is', $inner, $m, PREG_OFFSET_CAPTURE)) {
+        $pos = $m[0][1];
+        $title = trim(substr($inner, 0, $pos));
+        $body = trim(substr($inner, $pos));
+    } elseif (preg_match('/<br\s*\/?>/i', $inner, $m, PREG_OFFSET_CAPTURE)) {
+        $pos = $m[0][1];
+        $title = trim(substr($inner, 0, $pos));
+        $body = trim(substr($inner, $pos + strlen($m[0][0])));
+    }
+    $title = preg_replace('/<br\s*\/?>\s*$/i', '', trim($title));
+    if ($body === '' && preg_match('/\r?\n/', $inner)) {
+        $pos = strpos($inner, "\n");
+        if ($pos === false) {
+            $pos = strpos($inner, "\r");
+        }
+        if ($pos !== false) {
+            $title = trim(substr($inner, 0, $pos));
+            $body = trim(substr($inner, $pos + 1));
+        }
+    }
+    if ($body === '') {
+        $plain = trim(strip_tags($inner));
+        if (strlen($plain) > 120) {
+            if (preg_match('/^(.{20,200}?\.)\s+(.+)$/su', $plain, $pm)) {
+                $title = trim($pm[1]);
+                $body = trim($pm[2]);
+            } else {
+                $title = trim(substr($plain, 0, 120));
+                $body = trim(substr($plain, 120));
+            }
+            $title = htmlspecialchars($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+    }
+    if ($body !== '') {
+        $body = preg_replace('/^<br\s*\/?>\s*/i', '', $body);
+        $body = preg_replace('/^\r?\n+/', '', $body);
+        if ($body !== '' && !preg_match('/^<(p|div)\b/i', $body)) {
+            $body = '<p class="lireate-blog-heading-lead">' . $body . '</p>';
+        }
+    }
+    return array($title, $body);
+}
+}
+
+if (!function_exists('lireate_blog_heading_title_text')) {
+function lireate_blog_heading_title_text($inner)
+{
+    $parts = lireate_blog_split_heading_inner($inner);
+    return trim(strip_tags($parts[0]));
+}
+}
+
+if (!function_exists('lireate_blog_normalize_mixed_headings')) {
+function lireate_blog_normalize_mixed_headings($html)
+{
+    $html = (string) $html;
+    if ($html === '') {
+        return $html;
+    }
+    foreach (array('h2', 'h3') as $tag) {
+        $pattern = '/<' . $tag . '(\s[^>]*)?>(.*?)<\/' . $tag . '>/isu';
+        $html = preg_replace_callback(
+            $pattern,
+            function ($m) use ($tag) {
+                $attrs = isset($m[1]) ? $m[1] : '';
+                $inner = $m[2];
+                if (!lireate_blog_heading_has_mixed_content($inner)) {
+                    return $m[0];
+                }
+                $parts = lireate_blog_split_heading_inner($inner);
+                $title = $parts[0];
+                $body = $parts[1];
+                if ($body === '') {
+                    return $m[0];
+                }
+                return '<' . $tag . $attrs . '>' . $title . '</' . $tag . '>' . $body;
+            },
+            $html
+        );
+    }
+    return $html;
+}
+}
+
 if (!function_exists('lireate_blog_ensure_heading_level_ids')) {
 function lireate_blog_ensure_heading_level_ids($html, $tag, &$used)
 {
@@ -169,7 +282,7 @@ function lireate_blog_ensure_heading_level_ids($html, $tag, &$used)
             if (preg_match('/\bid\s*=\s*["\']([^"\']+)["\']/i', $attrs, $idm)) {
                 $id = $idm[1];
             } else {
-                $base = lireate_blog_slugify_heading($inner);
+                $base = lireate_blog_slugify_heading(lireate_blog_heading_title_text($inner));
                 if ($base === '') {
                     $base = 'section';
                 }
@@ -218,7 +331,7 @@ function lireate_blog_extract_toc($html)
     foreach ($m as $row) {
         $items[] = array(
             'id' => $row[2],
-            'text' => trim(strip_tags($row[3])),
+            'text' => lireate_blog_heading_title_text($row[3]),
         );
     }
     return $items;
@@ -761,6 +874,7 @@ function lireate_blog_replace_messenger_consultation_table($html)
 if (!function_exists('lireate_blog_prepare_body_html')) {
 function lireate_blog_prepare_body_html($html)
 {
+    $html = lireate_blog_normalize_mixed_headings($html);
     $html = lireate_blog_ensure_h2_ids($html);
     $html = lireate_blog_replace_messenger_consultation_table($html);
     $html = lireate_blog_strip_prose_messenger_rows($html);

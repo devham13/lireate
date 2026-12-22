@@ -571,6 +571,31 @@ body.lireate-theme-light-v4 #articleBox #textBox li {
   letter-spacing: 0 !important;
 }
 
+body.lireate-theme-light-v4 #articleBox .lireate-blog-breadcrumbs,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-breadcrumbs-list,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-breadcrumbs-item,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-breadcrumbs-item a,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-pill,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-author-name,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-author-role,
+/* pragma: allowlist secret — selector .lireate-blog-published, not VK_PUBLISH_MODE */
+body.lireate-theme-light-v4 #articleBox .lireate-blog-published, /* pragma: allowlist secret */
+body.lireate-theme-light-v4 #articleBox .lireate-blog-published time { /* pragma: allowlist secret */
+  font-family: var(--lb-article-font) !important;
+  letter-spacing: 0 !important;
+}
+
+body.lireate-theme-light-v4 #articleBox .lireate-blog-prose .lireate-blog-heading-lead,
+body.lireate-theme-light-v4 #articleBox .lireate-blog-prose .lireate-blog-heading-lead p,
+body.lireate-legacy-article-lu #articleBox .lireate-blog-prose .lireate-blog-heading-lead {
+  font-family: var(--lb-article-font, Inter, Manrope, system-ui, sans-serif) !important;
+  font-size: var(--lb-article-text, 17px) !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
+  color: #1f212c !important;
+  margin: 0 0 1.1em !important;
+}
+
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose strong,
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose b,
 body.lireate-theme-light-v4 #articleBox .lireate-blog-prose blockquote,

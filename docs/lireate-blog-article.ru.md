@@ -24,7 +24,9 @@
 
 - Единый тёмный цвет пунктов: `#1f212c` (`--lr01-ink`) для `.leftSideNaviButton`, `.leftSideNaviInSection`, телефона, `.lr-menu01-soc a`; белый фон сайдбара. Перебивка синих правил из `lireate-cms-pages-light-v4.css` / `lireate-blog-light-v4.css` — в конце `template/css/lireate-sidebar-menu-01.css`.
 - Активный пункт: фон `#eef2f7`, `font-weight: 700`, без синего/красного текста. Посещённые и hover — тот же ink.
-- Ассеты: `lireate-sitewide-sidebar-v7.css`, `lireate-sidebar-menu-01.css` (+ font/size v1). Версия `?v=` — `ASSET_QS` в `scripts/lireate_sitewide_sidebar_v7_install.py` (сейчас `20261222m01`).
+- Ассеты: `lireate-sitewide-sidebar-v7.css`, `lireate-sidebar-menu-01.css` (+ font/size v1). Версия `?v=` — `ASSET_QS` в `scripts/lireate_sitewide_sidebar_v7_install.py` (сейчас `20261222m04`).
+- Пункты 1-го уровня: `font-weight: 600`, Inter; активный — фон `#eef2f7`, `font-weight: 700`, текст и иконки `#1f212c` / `#5d7087` (без красного/синего).
+- Legacy `h2`/`h3` с текстом внутри: `lireate_blog_normalize_mixed_headings()` в `lireate-blog-lib.php` — в оглавление только первая строка заголовка, остальное `.lireate-blog-heading-lead`.
 
 ## Новые vs старые статьи
 

@@ -394,12 +394,12 @@ body.lireate-theme-light-v4 #leftSideBar div:not(.submitBox) {
   background-color: transparent !important;
   color: #1f212c !important;
 }
-body.lireate-theme-light-v4 #leftSideBar a:not(.leftSideLogo),
-body.lireate-reviews-body #leftSideBar a:not(.leftSideLogo),
-body.lireate-portfolio-body #leftSideBar a:not(.leftSideLogo),
-body.lireate-team-body #leftSideBar a:not(.leftSideLogo),
-body.lireate-about-body #leftSideBar a:not(.leftSideLogo),
-body.lireate-legacy-article-lu #leftSideBar a:not(.leftSideLogo) {
+body.lireate-theme-light-v4 #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo),
+body.lireate-reviews-body #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo),
+body.lireate-portfolio-body #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo),
+body.lireate-team-body #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo),
+body.lireate-about-body #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo),
+body.lireate-legacy-article-lu #leftSideBar:not(.lr-menu01) a:not(.leftSideLogo) {
   background-color: transparent !important;
   color: #0f4db8 !important;
   font-weight: 600 !important;
