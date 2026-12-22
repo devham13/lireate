@@ -104,7 +104,7 @@
 
 **Группа B:** `registraciya_tovarnogo_znaka_v_sankt_peterburge` (окно для возражений); `status_zayavki_na_tovarnyy_znak`; `tovarnyy_znak_dlya_bytovoy_himii`, `tovarnyy_znak_dlya_igrushek`, `tovarnyy_znak_dlya_kormov`, `tovarnyy_znak_dlya_mebeli_i_posudy`, `tovarnyy_znak_dlya_proizvoditelya`, `tovarnyy_znak_dlya_yuvelirnyh_izdeliy` (фраза про возражения после публикации заявки).
 
-**Группа D:** `konsultaciya_po_registracii_tovarnogo_znaka` (проверить контекст возражения/публикации); `obrashchenie_tretego_lica_po_zayavke` (проверить бытовые формулировки «окно»); `vnesenie_tovarnogo_znaka_v_trois` (слово «приостановить» в таможенном контексте — не путать с экспертизой знака).
+**Группа D:** вычитка 2026-12-22 — см. `LEGAL-REVIEW-D.md` (44/44). Таможенное «приостановление выпуска» в ТРОИС отделено от экспертизы знака; обращение по ст. 1493 не смешивается с возражением по ст. 1512–1513.
 
 ---
 
