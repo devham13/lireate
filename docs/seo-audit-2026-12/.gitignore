@@ -1,0 +1,16 @@
+# Сырые выгрузки с полными URL хоста — только в bot store (см. README.ru.md)
+# raw exports only
+ai_robots.json
+crawl.csv
+internal_links_not_in_sitemap.csv
+metrika_*.csv
+metrika_*.json
+wm_*.csv
+wordstat_*.csv
+wordstat_*.json
+webmaster_raw.json
+baseline-robots-live.txt
+baseline/
+baseline-robots-live.txt
+webmaster_raw.json
+wordstat_raw.json

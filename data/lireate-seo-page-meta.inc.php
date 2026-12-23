@@ -88,7 +88,7 @@ if (!function_exists('lireate_seo_static_page_meta')) {
                 'description' => 'Регистрация товарного знака «Своя Культура» (г. Коломна): свидетельство № 658340, заявка 30.05.2017, регистрация 31.05.2018, срок 12 мес. Видеоотзыв клиента.',
             ),
             'portfolio/bentax' => array(
-                'title' => 'Товарные знаки «Bentax» и «Shtainberg Chemy» — кейс и видеоотзыв | Лирейт',
+                'title' => 'Кейс Bentax и Shtainberg Chemy — видеоотзыв | Лирейт',
                 'description' => 'Регистрация товарных знаков «Bentax» и «Shtainberg Chemy» (г. Новосибирск): свидетельства № 739063 и № 739064 в реестре ФИПС. Видеоотзыв клиента.',
             ),
             'portfolio/avtopravo' => array(
@@ -108,7 +108,7 @@ if (!function_exists('lireate_seo_static_page_meta')) {
                 'description' => 'Регистрация товарного знака «Happy Mind» (г. Москва): свидетельство № 749295, заявка 18.06.2019, регистрация 04.03.2020, срок 9 мес. Видеоотзыв клиента.',
             ),
             'portfolio/elisa-hotels' => array(
-                'title' => 'Товарный знак «Elisa Hotels & Resorts» — кейс и видеоотзыв | Лирейт',
+                'title' => 'Кейс Elisa Hotels & Resorts — видеоотзыв | Лирейт',
                 'description' => 'Регистрация товарного знака «Elisa Hotels & Resorts» (г. Зеленоградск): свидетельство № 749133, заявка 29.07.2019, регистрация 03.03.2020, срок 8 мес. Видеоотзыв клиента.',
             ),
             'portfolio/strigoon' => array(

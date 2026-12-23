@@ -96,7 +96,7 @@ if (document.body) { document.body.classList.add('lireate-avtor-body'); }
         <p class="la-nav-links">
           <a href="/team/">Команда</a><span aria-hidden="true">·</span>
           <a href="/docs">Документы и реквизиты</a><span aria-hidden="true">·</span>
-          <a href="/kontaktyi">Контакты</a>
+          <a href="/contacts/">Контакты</a>
         </p>
       </div>
     </section>
