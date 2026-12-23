@@ -28,6 +28,7 @@ from lireate_new_services_lib import (  # noqa: E402
     MARKER_KIND_PAGE,
     build_shared_bundle,
     built_slugs,
+    canonical_url_path_for_slug,
     filter_content_links,
     load_plan,
     normalize_url_path,
@@ -89,6 +90,7 @@ def build_slug(slug: str, available: set[str]) -> Path:
         raise SystemExit("content invalid: " + "; ".join(errs))
 
     filtered = filter_content_links(doc, available)
+    filtered["url"] = canonical_url_path_for_slug(slug)
     dest = built_dir / slug
     if dest.exists():
         shutil.rmtree(dest)
