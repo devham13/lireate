@@ -23,5 +23,12 @@ function lireate_cms_light_v4_print_css($extra_hrefs)
             . '?v=' . htmlspecialchars($v, ENT_QUOTES, 'UTF-8') . '">' . "\n";
     }
     echo "<script>if(document.body){document.body.classList.add('lireate-theme-light-v4');}</script>\n";
+    $_lireate_site_warm_lib = dirname(__FILE__) . '/lireate-site-warm-v1-lib.php';
+    if (is_file($_lireate_site_warm_lib)) {
+        require_once $_lireate_site_warm_lib;
+        if (function_exists('lireate_site_warm_v1_print_styles')) {
+            lireate_site_warm_v1_print_styles();
+        }
+    }
 }
 }

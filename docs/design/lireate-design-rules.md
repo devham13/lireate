@@ -146,3 +146,10 @@
 ## 9. Новые страницы услуг (178-plan)
 
 План `data/new-service-pages/` собирается шаблоном `pages/services/_landing/` в визуальном стандарте **live `/avtorskie_prava/`** (`pages/services/avtorskie-prava-design`, `ap-design-slopek.css`). Правила Warm V5 из раздела 1 **не** применяются к этим лендингам; тёплый off-white (`page` `#F8F6F2`) зарезервирован для главной и согласованных warm-превью.
+
+## 10. Site-wide warm (legacy + CMS)
+
+- CSS: `template/css/lireate-site-warm-v1.css` + шрифты `lireate-home-font-v1.css`, версия `LIREATE_SITE_WARM_V1_VERSION`, маркер `lireate-site-warm-v1-install:v1`.
+- PHP: `pages/_shared/lireate-site-warm-v1-lib.php` — проверка URL и slug-исключений; **не** ставить warm на NSP и каталоги (см. `docs/design/warm-rollout-inventory.md`).
+- Новые **старые** CMS-вставки и standalone-услуги подключают warm через `lireate-template-warm-v1-head.inc.php` или `lireate-service-warm-v1-head.inc.php` **после** остальных CSS.
+- Как на главной: **не** `overflow-x: hidden` на `html`/`body` — только `overflow-x: clip`, иначе ломается sticky subnav.

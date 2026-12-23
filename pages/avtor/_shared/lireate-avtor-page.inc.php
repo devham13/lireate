@@ -17,6 +17,12 @@ $la_email = lireate_avtor_email();
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/template/css/lireate-light-v4.css?v=<?php echo lireate_avtor_h($la_v); ?>">
 <link rel="stylesheet" href="<?php echo lireate_avtor_h($la_assets); ?>/lireate-avtor.css?v=<?php echo lireate_avtor_h($la_v); ?>">
+<?php
+$_lireate_warm_inc = dirname(dirname(dirname(__DIR__))) . '/pages/_shared/lireate-template-warm-v1-head.inc.php';
+if (is_file($_lireate_warm_inc)) {
+    require_once $_lireate_warm_inc;
+}
+?>
 <script>
 document.documentElement.classList.add('lireate-avtor-html', 'lireate-theme-light-v4');
 document.documentElement.setAttribute('data-lireate-metrika-id', '<?php echo lireate_avtor_h(LIREATE_AVTOR_METRIKA_ID); ?>');

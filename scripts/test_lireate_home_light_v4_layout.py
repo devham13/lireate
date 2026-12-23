@@ -40,7 +40,7 @@ class HomeLightV4LayoutTests(unittest.TestCase):
         self.assertIn("min-height: 100vh", cms_css)
 
     def test_tablet_header_breakpoint_hides_subnav_through_1150(self):
-        """992–1150px: #topBar visible — lh4-subnav must stay hidden (no double header)."""
+        """992–1150px: lh4-subnav hidden; legacy #topBar also off (ln3/lsv7 chrome)."""
         css = HOME_CSS.read_text(encoding="utf-8")
         self.assertIn(".lh4-subnav", css)
         block_start = css.find("@media (max-width: 1150px)")
@@ -157,10 +157,12 @@ class HomeLightV4HeaderPlaywrightTests(unittest.TestCase):
                     )
                 top = page.locator("#topBar").first
                 if top.count():
-                    self.assertNotEqual(
+                    self.assertEqual(
                         top.evaluate("el => getComputedStyle(el).display"),
                         "none",
-                        "#topBar expected visible at {}px".format(width),
+                        "#topBar must stay hidden at {}px (ln3/lsv7 chrome)".format(
+                            width
+                        ),
                     )
                 page.close()
             for width in self.WIDTH_SHOW:

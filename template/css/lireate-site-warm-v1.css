@@ -1,0 +1,399 @@
+/* LIREATE Site Warm V1 — тёплая надстройка для legacy/CMS/старых услуг (не NSP, не каталоги).
+ * Подключать последним. Scope: body.lireate-site-warm-v1; меню #leftSideBar и подвал не перекрашиваем.
+ * lireate-site-warm-v1-install:v1 */
+
+body.lireate-site-warm-v1 {
+  --lsw-page: #f8f6f2;
+  --lsw-alt: #f0ece4;
+  --lsw-card: #ffffff;
+  --lsw-ink: #1f212c;
+  --lsw-muted: #4a5c72;
+  --lsw-caption: #5b6e84;
+  --lsw-line: #d8e2ee;
+  --lsw-red: #e32020;
+  --lsw-red-hover: #c71313;
+  --lsw-link: #0f4db8;
+  --lsw-focus: #3a86ff;
+  --lsw-panel: #f4f8fc;
+}
+
+html:has(body.lireate-site-warm-v1) {
+  background: var(--lsw-page);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+body.lireate-site-warm-v1 {
+  background: var(--lsw-page) !important;
+  color: var(--lsw-ink) !important;
+  overflow-x: clip;
+  overflow-y: visible;
+  font-family: Manrope, system-ui, sans-serif !important;
+}
+
+/* Перебить light-v4 «белый/голубой» фон при инъекции на превью */
+body.lireate-site-warm-v1.lireate-theme-light-v4,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page,
+body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-blog-body,
+body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-team-body,
+html.lireate-team-html body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-team-body,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-page,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-canvas,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-page {
+  background: var(--lsw-page) !important;
+  --lt-bg: var(--lsw-page) !important;
+  --lbl-bg: var(--lsw-page) !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-hero-mini,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-hero-mini,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-route,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-timeline {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-hero,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-hero-panel,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-hero-mini,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-hero-cta,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-pricing,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-price-card,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-calc-panel,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-contact-section,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-contact-card,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page #contact,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-section--contact,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-hero {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-page a:not(.lireate-blog-list-pill):not(.lireate-blog-list-filter):not(.lireate-blog-subscribe-btn):not(.lireate-blog-list-card-more) {
+  color: inherit !important;
+  text-decoration: inherit !important;
+  font-weight: inherit !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-hero a.lireate-blog-list-pill--outline,
+body.lireate-site-warm-v1 .lireate-blog-list-hero a.lireate-blog-list-pill--outline {
+  color: var(--lsw-ink) !important;
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill--outline,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill:not(.lireate-team-pill--solid) {
+  color: var(--lsw-ink) !important;
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+/* === Типографика как на главной (Inter Tight + Manrope) === */
+body.lireate-site-warm-v1 h1,
+body.lireate-site-warm-v1 h2,
+body.lireate-site-warm-v1 h3,
+body.lireate-site-warm-v1 .lu-h2,
+body.lireate-site-warm-v1 .lireate-team-h1,
+body.lireate-site-warm-v1 .lireate-blog-h1,
+body.lireate-site-warm-v1 .lireate-blog-list-h1-main,
+body.lireate-site-warm-v1 #articleBox h1,
+body.lireate-site-warm-v1 .lireate-team-card-title,
+body.lireate-site-warm-v1 .lx-hero h1 {
+  font-family: "Inter Tight", Manrope, system-ui, sans-serif !important;
+  color: var(--lsw-ink) !important;
+  letter-spacing: -0.02em;
+}
+
+body.lireate-site-warm-v1 .lireate-blog-list-card-title,
+body.lireate-site-warm-v1 .lireate-blog-list-featured-title {
+  font-family: "Inter Tight", Manrope, system-ui, sans-serif !important;
+}
+
+/* === Фон страницы: ровный warm, без голубых градиентов === */
+body.lireate-site-warm-v1.lireate-team-body,
+body.lireate-site-warm-v1.lireate-blog-body,
+body.lireate-site-warm-v1.lireate-svc-body,
+body.lireate-site-warm-v1.lireate-company-v5 {
+  background: var(--lsw-page) !important;
+}
+
+body.lireate-site-warm-v1.lireate-blog-body .content:has(.lireate-blog-list-page),
+body.lireate-site-warm-v1.lireate-blog-body .container.content:has(.lireate-blog-list-page),
+body.lireate-site-warm-v1 .content:has(.lireate-blog-list-page),
+body.lireate-site-warm-v1 .container.content:has(.lireate-blog-list-page) {
+  background: var(--lsw-page) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-public-cms-content,
+body.lireate-site-warm-v1 .wrapper .container.content,
+body.lireate-site-warm-v1 .lireate-team-page,
+body.lireate-site-warm-v1 .lireate-about-page,
+body.lireate-site-warm-v1 .lireate-contacts-page,
+body.lireate-site-warm-v1 .lireate-blog-list-page,
+body.lireate-site-warm-v1 .lireate-blog-page,
+body.lireate-site-warm-v1 .lireate-blog-list-canvas,
+body.lireate-site-warm-v1 main.lireate-svc-page,
+body.lireate-site-warm-v1 .lireate-svc-page {
+  --lbl-bg: var(--lsw-page) !important;
+  --lb-bg: var(--lsw-page) !important;
+  --lt-bg: var(--lsw-page) !important;
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-hero,
+body.lireate-site-warm-v1 .lireate-about-hero,
+body.lireate-site-warm-v1 .lireate-contacts-hero,
+body.lireate-site-warm-v1 .lireate-blog-list-hero,
+body.lireate-site-warm-v1 .lx-hero,
+body.lireate-site-warm-v1 .lx-bg-glow,
+body.lireate-site-warm-v1 .lx-hero::before,
+body.lireate-site-warm-v1 .lx-hero::after,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-hero {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  border-bottom-color: var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-kicker,
+body.lireate-site-warm-v1 .lireate-blog-list-kicker {
+  color: var(--lsw-red) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-sub,
+body.lireate-site-warm-v1 .lireate-team-lead,
+body.lireate-site-warm-v1 .lireate-blog-list-h1-sub {
+  color: var(--lsw-muted) !important;
+}
+
+/* Чередование секций */
+body.lireate-site-warm-v1 .lu-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-team-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-about-section:nth-of-type(even),
+body.lireate-site-warm-v1 section.lx-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-team-about,
+body.lireate-site-warm-v1 .lireate-blog-list-filters {
+  background: var(--lsw-alt) !important;
+  background-image: none !important;
+  box-shadow: 0 0 0 100vmax var(--lsw-alt);
+  clip-path: inset(0 -100vmax);
+}
+
+body.lireate-site-warm-v1 .lireate-blog-list-filters::before,
+body.lireate-site-warm-v1 .lireate-blog-list-filters::after {
+  background: linear-gradient(90deg, var(--lsw-alt), transparent) !important;
+}
+
+/* Белые только карточки */
+body.lireate-site-warm-v1 .lireate-team-card,
+body.lireate-site-warm-v1 .lireate-team-member-card,
+body.lireate-site-warm-v1 .lireate-about-card,
+body.lireate-site-warm-v1 .lireate-contacts-card,
+body.lireate-site-warm-v1 .lireate-blog-list-card,
+body.lireate-site-warm-v1 .lireate-blog-list-featured,
+body.lireate-site-warm-v1 .lireate-blog-card,
+body.lireate-site-warm-v1 .lireate-blog-toc-card,
+body.lireate-site-warm-v1 .service-card,
+body.lireate-site-warm-v1 .lx-card,
+body.lireate-site-warm-v1 .reg-block,
+body.lireate-site-warm-v1 .lx-panel,
+body.lireate-site-warm-v1 .lireate-blog-list-page [class*="-card"],
+body.lireate-site-warm-v1.lireate-company-v5 .lc5-hero-media {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+  box-shadow: 0 12px 32px rgba(31, 33, 44, 0.06) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-tagline,
+body.lireate-site-warm-v1 .lireate-team-member-role,
+body.lireate-site-warm-v1 .lireate-blog-meta,
+body.lireate-site-warm-v1 .lireate-blog-list-card-excerpt,
+body.lireate-site-warm-v1 .lx-muted,
+body.lireate-site-warm-v1 .lx-eyebrow,
+body.lireate-site-warm-v1 .lireate-blog-list-page p,
+body.lireate-site-warm-v1 .lireate-blog-list-page li:not(.lireate-blog-prose li) {
+  color: var(--lsw-muted) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-text,
+body.lireate-site-warm-v1 .lireate-blog-prose,
+body.lireate-site-warm-v1 .lireate-blog-lead,
+body.lireate-site-warm-v1 .lireate-blog-prose p,
+body.lireate-site-warm-v1 .lireate-blog-prose li,
+body.lireate-site-warm-v1 main.lireate-svc-page p,
+body.lireate-site-warm-v1 main.lireate-svc-page li,
+body.lireate-site-warm-v1 .lireate-svc-page td {
+  color: var(--lsw-ink) !important;
+}
+
+/* Ссылки ТОЛЬКО в текстовом контенте (не кнопки/меню/карточки) */
+body.lireate-site-warm-v1 .lireate-blog-prose a:link,
+body.lireate-site-warm-v1 .lireate-blog-prose a:visited,
+body.lireate-site-warm-v1 #articleBox .lireate-blog-prose a:link,
+body.lireate-site-warm-v1 #articleBox .lireate-blog-prose a:visited,
+body.lireate-site-warm-v1 .lireate-team-text a:link,
+body.lireate-site-warm-v1 .lireate-team-text a:visited,
+body.lireate-site-warm-v1 .lireate-about-text a:link,
+body.lireate-site-warm-v1 .lireate-about-text a:visited,
+body.lireate-site-warm-v1 .lireate-contacts-page .lireate-contacts-card a:not([class*="pill"]):not([class*="btn"]),
+body.lireate-site-warm-v1 main.lireate-svc-page .lead a:link,
+body.lireate-site-warm-v1 main.lireate-svc-page .lead a:visited,
+body.lireate-site-warm-v1 .lireate-svc-page td a:link,
+body.lireate-site-warm-v1 .lireate-svc-page td a:visited,
+body.lireate-site-warm-v1 .lireate-blog-list-card-excerpt a,
+body.lireate-site-warm-v1 .lireate-blog-list-card-more {
+  color: var(--lsw-link) !important;
+}
+
+/* Заголовки карточек — ink, не link */
+body.lireate-site-warm-v1 .lireate-blog-list-card-title a,
+body.lireate-site-warm-v1 .lireate-blog-list-featured-title a,
+body.lireate-site-warm-v1 .lireate-blog-list-card-title a:link,
+body.lireate-site-warm-v1 .lireate-blog-list-featured-title a:link {
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-blog-list-card-rubric a {
+  color: var(--lsw-link) !important;
+}
+
+/* Кнопки / чипы / CTA — сохраняем исходные цвета текста (перебить любые link-rules) */
+body.lireate-site-warm-v1.lireate-team-body a.lireate-team-pill--solid,
+body.lireate-site-warm-v1.lireate-team-body .lireate-team-pill.lireate-team-pill--solid,
+body.lireate-site-warm-v1 a.lireate-blog-list-pill--solid,
+body.lireate-site-warm-v1 .lireate-blog-list-pill--solid,
+body.lireate-site-warm-v1 a.lireate-team-pill--solid,
+body.lireate-site-warm-v1 .lireate-team-pill--solid,
+body.lireate-site-warm-v1 a.lireate-contacts-pill--solid,
+body.lireate-site-warm-v1 a.lireate-about-pill--solid,
+body.lireate-site-warm-v1 a.lireate-partners-pill--solid,
+body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active,
+body.lireate-site-warm-v1 .btn.primary,
+body.lireate-site-warm-v1 a.btn.primary,
+body.lireate-site-warm-v1 button[type="submit"].primary,
+body.lireate-site-warm-v1 a.lx-btn-primary,
+body.lireate-site-warm-v1 .lx-btn.lx-btn-primary,
+body.lireate-site-warm-v1 .lx-btn-primary,
+body.lireate-site-warm-v1 .lireate-blog-subscribe-btn,
+body.lireate-site-warm-v1 a.btn.primary,
+body.lireate-site-warm-v1 .btn.primary,
+body.lireate-site-warm-v1 a.btn:not(.secondary):not(.ghost):not(.outline) {
+  color: #fff !important;
+}
+
+body.lireate-site-warm-v1 a.lx-btn-primary,
+body.lireate-site-warm-v1 .lx-btn.lx-btn-primary,
+body.lireate-site-warm-v1 .lx-btn-primary,
+body.lireate-site-warm-v1 .btn.primary,
+body.lireate-site-warm-v1 a.btn.primary,
+body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active,
+body.lireate-site-warm-v1 button[type="submit"].primary {
+  background: var(--lsw-red) !important;
+  border-color: var(--lsw-red) !important;
+}
+
+body.lireate-site-warm-v1 a.lireate-blog-list-pill--outline,
+body.lireate-site-warm-v1 .lireate-blog-list-pill--outline,
+body.lireate-site-warm-v1 a.lireate-team-pill--outline,
+body.lireate-site-warm-v1 .lireate-team-pill--outline,
+body.lireate-site-warm-v1 a.lireate-blog-list-pill:not(.lireate-blog-list-pill--solid),
+body.lireate-site-warm-v1 a.lireate-blog-list-filter:not(.is-active),
+body.lireate-site-warm-v1 .lireate-blog-list-read-pill,
+body.lireate-site-warm-v1 a.lx-btn-secondary,
+body.lireate-site-warm-v1 .lx-btn-secondary,
+body.lireate-site-warm-v1 .btn.secondary,
+body.lireate-site-warm-v1 a.btn.ghost {
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1 a.lx-btn-dark,
+body.lireate-site-warm-v1 .lx-btn-dark,
+body.lireate-site-warm-v1 a.lx-btn--dark {
+  color: #fff !important;
+}
+
+body.lireate-site-warm-v1 .btn.primary:hover,
+body.lireate-site-warm-v1 a.lx-btn-primary:hover,
+body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active:hover {
+  background: var(--lsw-red-hover) !important;
+  border-color: var(--lsw-red-hover) !important;
+  color: #fff !important;
+}
+
+body.lireate-site-warm-v1 a.lireate-blog-list-pill--solid:hover,
+body.lireate-site-warm-v1 a.lireate-team-pill--solid:hover,
+body.lireate-site-warm-v1 .lireate-blog-subscribe-btn:hover {
+  color: #fff !important;
+}
+
+/* Шапка / меню / логотип — не link-blue */
+body.lireate-site-warm-v1 #lh4Subnav a,
+body.lireate-site-warm-v1 .lh4-subnav a,
+body.lireate-site-warm-v1 #ln3AnchorBar a,
+body.lireate-site-warm-v1 .ln3-anchor-bar a,
+body.lireate-site-warm-v1 a.leftSideLogo,
+body.lireate-site-warm-v1 .lh4-brand,
+body.lireate-site-warm-v1 a.lx-logo,
+body.lireate-site-warm-v1 .lx-logo,
+body.lireate-site-warm-v1 .lx-nav-pill a:not(.lx-btn-primary):not(.lx-btn),
+body.lireate-site-warm-v1 #leftSideBar.lr-menu01 a:not(.lsv7-sidebar-cta) {
+  color: inherit !important;
+}
+
+body.lireate-site-warm-v1 label.lx-consent {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+body.lireate-site-warm-v1 #lh4Subnav,
+body.lireate-site-warm-v1 .lh4-subnav,
+body.lireate-site-warm-v1 #ln3AnchorBar,
+body.lireate-site-warm-v1 .ln3-anchor-bar {
+  background: rgba(248, 246, 242, 0.98) !important;
+  border-bottom: 1px solid var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-about-pill--solid,
+  .lireate-team-pill--solid,
+  .lireate-contacts-pill--solid,
+  .lireate-partners-pill--solid
+) {
+  color: #fff !important;
+}
+
+body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-about-pill,
+  .lireate-team-pill,
+  .lireate-contacts-pill,
+  .lireate-partners-pill
+):not(.lireate-team-pill--solid):not(.lireate-about-pill--solid) {
+  color: var(--lsw-ink) !important;
+  background: var(--lsw-card) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-blog-list-max-banner,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-max-banner {
+  background: var(--lsw-panel) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--back,
+body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--topic {
+  color: var(--lsw-ink) !important;
+  background: var(--lsw-panel) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--read {
+  color: var(--lsw-muted) !important;
+}

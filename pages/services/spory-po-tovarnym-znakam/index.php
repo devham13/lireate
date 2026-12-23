@@ -117,6 +117,12 @@ $lx_lead_submit_label = 'Обсудить мой спор';
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <?php lireate_sitewide_sidebar_v7_head(); ?>
+  <?php
+  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  if (is_file($_lireate_svc_warm)) {
+      require_once $_lireate_svc_warm;
+  }
+  ?>
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center spory-po-tovarnym-znakam-page">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
