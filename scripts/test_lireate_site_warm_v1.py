@@ -3,7 +3,10 @@
 
 from __future__ import annotations
 
+import json
+import os
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -11,6 +14,55 @@ REPO = Path(__file__).resolve().parents[1]
 SITE_WARM = REPO / "template" / "css" / "lireate-site-warm-v1.css"
 EXCL = REPO / "data" / "lireate-warm-exclusions.generated.php"
 LIB = REPO / "pages" / "_shared" / "lireate-site-warm-v1-lib.php"
+FONT_CSS = REPO / "template/css/lireate-home-font-v1.css"
+
+LINK_RGB = {"rgb(15, 75, 184)", "rgb(25, 90, 203)"}
+AUDIT_PAGES = (
+    ("/team/", 1440),
+    ("/team/", 390),
+    ("/news/", 1440),
+    ("/registraciya_tovarnogo_znaka/", 390),
+)
+
+BUTTON_AUDIT_JS = """
+() => {
+  const linkRgb = new Set(%s);
+  const selectors = [
+    '.lireate-blog-list-pill--solid',
+    '.lireate-team-pill--solid',
+    '.lx-btn-primary',
+    'a.lx-btn-primary',
+    '.btn.primary',
+    'button.lx-btn-primary',
+    '.lireate-blog-list-filter.is-active',
+    'a.leftSideLogo',
+    '.lireate-blog-list-card-title a',
+    '.lh4-brand',
+    'a.lireate-team-pill--solid',
+    'a.lireate-blog-list-pill--solid',
+    'a.lireate-blog-list-pill--outline',
+  ];
+  const errors = [];
+  selectors.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      const cs = getComputedStyle(el);
+      const color = cs.color;
+      const text = (el.textContent || '').trim().slice(0, 40);
+      const bg = cs.backgroundColor;
+      if (linkRgb.has(color)) {
+        errors.push({ sel, color, bg, text });
+      }
+      if (sel.includes('card-title') && linkRgb.has(color)) {
+        errors.push({ sel: sel + ':title', color, text });
+      }
+    });
+  });
+  const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+  const cw = document.documentElement.clientWidth;
+  const hscroll = sw > cw + 1;
+  return { errors, hscroll, scrollWidth: sw, clientWidth: cw };
+}
+""" % json.dumps(list(LINK_RGB))
 
 
 class SiteWarmTests(unittest.TestCase):
@@ -20,6 +72,11 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("--lsw-page:#f8f6f2", css.replace(" ", ""))
         self.assertIn("overflow-x:clip", css.replace(" ", ""))
         self.assertNotRegex(css, r"body[^{]*\{[^}]*overflow-x:\s*hidden")
+        self.assertNotRegex(
+            css,
+            r"body\.lireate-site-warm-v1\s+a:not\(",
+        )
+        self.assertIn(".lireate-blog-prose a:link", css)
 
     def test_exclusions_count(self):
         text = EXCL.read_text(encoding="utf-8")
@@ -32,6 +89,58 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertIn("avtorskie_prava", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
+        self.assertIn("20261223-warmv3", lib)
+
+
+class SiteWarmBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            from playwright.sync_api import sync_playwright  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("playwright not installed")
+
+    def test_button_text_not_link_blue_on_live(self):
+        from playwright.sync_api import sync_playwright
+
+        live = os.environ.get("LIREATE_PUBLIC_SITE_URL", "").strip().rstrip("/")
+        if not live:
+            raise unittest.SkipTest("LIREATE_PUBLIC_SITE_URL not set")
+
+        warm = SITE_WARM.read_text(encoding="utf-8")
+        font = FONT_CSS.read_text(encoding="utf-8").replace(
+            "url('/template/", "url('{0}/template/".format(live)
+        )
+        failures = []
+        with sync_playwright() as p:
+            browser = p.chromium.launch(args=["--no-sandbox"])
+            for path, width in AUDIT_PAGES:
+                height = 900 if width > 400 else 844
+                page = browser.new_page(viewport={"width": width, "height": height})
+                page.goto(live + path, wait_until="domcontentloaded", timeout=120000)
+                page.wait_for_timeout(2000)
+                page.add_style_tag(content=font + "\n" + warm)
+                page.evaluate(
+                    "document.body.classList.add('lireate-site-warm-v1','lireate-theme-light-v4')"
+                )
+                page.wait_for_timeout(500)
+                audit = page.evaluate(BUTTON_AUDIT_JS)
+                if audit.get("hscroll"):
+                    failures.append(
+                        "hscroll {0} @ {1}px sw={2}".format(
+                            path, width, audit.get("scrollWidth")
+                        )
+                    )
+                for err in audit.get("errors") or []:
+                    failures.append(
+                        "{0} @ {1}: {2} color={3} text={4!r}".format(
+                            path, width, err.get("sel"), err.get("color"), err.get("text")
+                        )
+                    )
+                page.close()
+            browser.close()
+        if failures:
+            self.fail("warm button audit:\\n" + "\\n".join(failures[:20]))
 
 
 if __name__ == "__main__":
