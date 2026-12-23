@@ -76,8 +76,12 @@ def capture(browser, report: dict):
         raise SystemExit("Set LIREATE_PUBLIC_SITE_URL for capture")
     report["liveUrl"] = live
     hscroll = {}
+    skip_warm_tags = {"nsp_control", "avtorskie_prava_control"}
     for tag, path in PAGES:
-        for warm, prefix in ((False, "site-warm-before"), (True, "site-warm-after")):
+        modes = ((False, "site-warm-before"),)
+        if tag not in skip_warm_tags:
+            modes = modes + ((True, "site-warm-after"),)
+        for warm, prefix in modes:
             for vp_name, width in (("1440", 1440), ("390", 390)):
                 height = 900 if width > 400 else 844
                 page = browser.new_page(viewport={"width": width, "height": height})
