@@ -22,6 +22,7 @@ LIREATE помогает бизнесу и авторам оформлять и 
 
 ## О компании и контакты
 
+- [О компании — факты для цитирования](https://${PUBLIC_SITE_HOST}/o_kompanii/)
 - [Команда](https://${PUBLIC_SITE_HOST}/team)
 - [Контакты](https://${PUBLIC_SITE_HOST}/contacts/)
 - [Кейсы](https://${PUBLIC_SITE_HOST}/portfolio)

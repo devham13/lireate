@@ -1,0 +1,199 @@
+path,wm_status,recommended_action,rationale,repo_action_status
+/20/,LOW_QUALITY,enrich_mktu_intro,Расширить intro/FAQ класса МКТУ,queued
+/42/,LOW_QUALITY,enrich_mktu_intro,Расширить intro/FAQ класса МКТУ,queued
+/avtor/,LOW_QUALITY,person_schema_content,Person schema + экспертный блок,queued
+/avtorskoe-voznagrazhdenie-po-gk-rf/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/chestnyiy_znak_import_chek_list_markirovki_i_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/chestnyy_znak_import_ved_obuchenie/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/chto_delat_esli_tovarnyiy_znak_zanyat/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/dogovor_na_razrabotku_logotipa_kak_poluchit_prava_ot_dizaynera/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/domennoe-imya-nematerialnyy-aktiv/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/dorabotka-logotipa-pered-registraciey-tovarnogo-znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/dorabotka_logotipa_pod_trebovaniya_rospatenta/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/dorabotka_nazvaniya_brenda_s_rodovyim_slovom_kak_proyti_ekspertizu_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/dosrochnoe_prekraschenie_tovarnogo_znaka_za_neispolzovanie_kak_rabotaet_3letnee_pravilo_na_praktike/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/ekspertiza-tovarnyh-znakov-formalnaya-po-suschestvu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/esli_otkazali_patent_chto_delat_dalshe_sroki_i_pps_rospatenta/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/gde_vzyat_tovarnyiy_znak_dlya_biznesa_i_rabotyi_na_marketpleysax/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/graficheskiy_tovarnyy_znak_smeshchenie_do_podachi/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/isk_o_narushenii_tovarnogo_znaka_trebovaniya_i_dokazatelstva/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/izmenenie-tovarnogo-znaka-novaya-registraciya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak-zapatentovat-nazvanie-i-logotip/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_direktoru_isklyuchit_sebya_iz_egryul/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_dobavit_brend_na_wildberries_seller/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_ispravit_snippet_chestnyiy_znak_import_dokumentyi_i_oshibki/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_izbezhat_otkaza_pri_registracii_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_legalno_opublikovat_perevod_zarubezhnoy_knigi/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_obosnovat_snizhenie_kompensatsii_za_narushenie_prav/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_podat_isk_o_neispolzovanii_tovarnogo_znaka_st_1486_i_sip/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_podat_zayavku_po_madridskoy_sisteme_iz_rossii_poshlinyi_i_poryadok/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_poluchit_patent_na_produkciyu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_proverit_brend_na_wildberries_svoboden_li_tovarnyy_znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_putin_zapretil_registraciyu_torgovoy_marki/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_ya_mogu_zaschitit_svoy_biznesplan_i_biznesmodel_ot_kopirovaniya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_zakonno_ispolzovat_chuzhoy_tovarnyiy_znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_zaregistrirovat_brend_na_ozon_i_wildberries_proverka_imeni_i_nuzhen_li_tz/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_zaschitit_svoy_tovar/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_zashchitit_intellektualnye_prava_v_sude/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kak_zashchitit_kompyuternuyu_programmu_ot_plagiata/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kompensatsiya_za_narushenie_tovarnogo_znaka_raschet_i_dokazatelstva/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/konflikt_tovarnogo_znaka_i_firmennogo_naimenovaniya_kak_izbezhat_sudebnogo_spora/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/konkurent_zaregistriroval_pohozhiy_tovarnyy_znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kontekstnaya_reklama_i_tovarnyiy_znak_kak_ne_narushit_zakon_i_borotsya_s_narushitelyami/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/kuda_podat_vozrazhenie_protiv_registracii_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/licenzionnyy-dogovor-na-tovarnyy-znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/lichnaya-perepiska-avtorskoe-pravo/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/mozhno_li_ispolzovat_logotipyi_kompaniy_v_video_chek_list_riskov/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/mozhno_li_zapretit_vvoz_analoga_zapatentovannogo_tovara/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/mozhno_li_zaregistrirovat_tovarnyiy_znak_s_personazhem_anime_chek_list_po_avtorskim_pravam_i_merchu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/naricatelnye-brendy-aspirin-obobshchenie/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/narushayut_tovarnyy_znak_chto_delat_pravoobladatelyu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/narushenie-tovarnogo-znaka-na-marketpleyse/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/nedobrosovestnaya_konkurenciya_kopirovanie_bez_tz/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/nejming_i_logotip_soglasovanie/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/nmpt_geograficheskoe_ukazanie_i_tovarnyy_znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/nouxau_po_franshize/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/nuzhno-li-registrirovat-tovarnyy-znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/obrashchenie-tretiego-litsa-po-zayavke-tovarnyy-znak-st-1493/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/osobennosti_ispolzovaniya_tovarnogo_znaka_pri_zaklyuchenii_dogovora_franchayzinga/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/otchuzhdenie-tovarnogo-znaka-dogovor-reestr/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/otnositelnyie_osnovaniya_otkaza_v_registracii_tz_otvet_ekspertize/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/otvet_na_pretenziyu_pravoobladatelya_tovarnogo_znaka_poryadok_srok_30_dney_i_obrazec/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patent_na_poleznuyu_model_rospatent/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patentnye-zadachi/adres-zayavitelya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patentnye-zadachi/fail-slovesnogo-znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patentnye-zadachi/oplata-patentnyh-poshlin/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patentnye-zadachi/oplata-uslug-fips/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patentnye-zadachi/poisk-platezha-evm/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/patentnyy_trolling_kak_proverit_pretenziyu_i_zashchititsya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/podacha_zayavki_na_registraciyu_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/poluchili_pretenziyu_ot_pravoobladatelya_chto_proverit/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/pomozhet_li_internet_zaregistrirovat_tovarnyiy_znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/portfolio/avenue-deluxe/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/avtopravo/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/bentax/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/berti/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/doza/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/elisa-hotels/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/emiz/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/estetic/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/happy-mind/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/kingsname/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/nerud-grupp/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/strigoon/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/portfolio/vf/,LOW_QUALITY,portfolio_meta,Усилить title/description кейса,queued
+/pravila_registracii_tovarnogo_znaka_v_rossii/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/problema_zaschityi_metodik_obrazovaniya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/problemyi_sovmestnogo_tvorchestva_kak_razdelit_prava_i_obyazannosti_mezhdu_soavtorami/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/prodazha-tovarnogo-znaka-dogovor-nalogi/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/prodlenie_tovarnogo_znaka_gosposhlina/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/promyshlennyy-obrazec-ili-tovarnyy-znak-dizayn-tovara/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/proverka_tovarnogo_znaka_na_unikalnost/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/registraciya-brenda-odezhdy-mktu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/registraciya-tovarnogo-znaka-na-fizicheskoe-lico/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/registraciya_avtorskix_prav_kak_pravilno_zaregistrirovat_avtorskoe_pravo_i_naskolko_eto_vazhno/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/registraciya_mobilnogo_prilozheniya_programma_dlya_evm_ili_tovarnyy_znak/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/registraciya_tovarnogo_znaka_v_kitae/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/rezhim_kommercheskoy_taynyi_kak_vvesti_chtobyi_dokazat_razglashenie/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/s_chego_nachat_registraciyu_tovarnogo_znaka_dlya_ip_poshagovoe_rukovodstvo/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/sajt-klon-zashchita-brenda-v-internete/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/samozanyatyim_pozvolyat_registrirovat_tovarnyie_znaki/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/sem_tipov_tovarnyix_znakov_kotoryie_ne_proydut_ekspertizu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/skolko_stoit_registraciya_tovarnogo_znaka_dlya_samozanyatogo_mozhno_li_sekonomit/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/sluzhebnoe-proizvedenie-prava-sotrudnika/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/soblyudenie_pravil_pri_ispolzovanii_proizvedeniy_v_media_kak_korrektno_ispolzovat_chuzhie_proizvedeniya_v_video_reklame_i_prochix_formatax/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/sposobyi_zaschityi_izobreteniya_patent_nou_xau_ili_publikaciya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/sroki_deystviya_avtorskix_prav_na_kakoy_srok_predostavlyayutsya_avtorskie_prava_i_chto_proisxodit_posle_ix_istecheniya/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/v_kakix_sluchayax_nevozmozhno_vzyiskat_kompensaciyu_za_ispolzovanie_brenda/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/vozrazhenie-na-otkaz-v-registracii-svoego-tovarnogo-znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/vozrazhenie_protiv_registracii_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/vozrazhenie_protiv_vydachi_patenta_konkurentu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/xoroshie_prichinyi_dlya_registracii_tovarnogo_znaka/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/zachem_registrirovat_brend/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/zaschita_avtorskix_prav/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/zaschita_dizayna_tovara_i_upakovki/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/zashchita_avtorskih_prav/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/zashchita_dizayna_upakovki_marketpleysy/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/zashchita_prav_na_bazu_dannyh_kak_oformit_i_dokazat_narushenie/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/znak_obsluzhivaniya_registraciya_uslugi_mktu/,LOW_QUALITY,blog_enrich,Answer-first экран + ссылка на услугу,queued
+/&test,DUPLICATE,robots_cleanparam,Тестовый query-параметр,queued
+/10,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/11,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/16,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/17,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/23,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/25,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/26,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/27,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/28,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/3,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/31,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/38,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/39,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/45,DUPLICATE,canonical_trailing_slash,МКТУ без слэша — дубль с /N/,queued
+/_parallelnyiy_import_kogda_mozhno_vvozit_tovar_bez_soglasiya_pravoobladatelya,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/annulirovanie_chuzhogo_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/annulirovanie_tovarnogo_znaka_chto_eto_i_kak_osuschestvit,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/avtorskie_prava_na_soft_i_itproduktyi_osobennosti_registracii_i_zaschityi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/brendyi_stavshie_naricatelnyimi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/buxgalterskiy_uchet_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/chem_otlichaetsya_logotip_ot_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/dlya_chego_mne_registrirovat_tovarnyiy_znak,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/dogovor_avtorskogo_zakaza_chto_nuzhno_znat,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/izderzhki_registracii_tovarnogo_znaka_ili_kak_ne_stat_plagiatorom,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_dobavit_brend_na_ozon,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_dokazat_razglashenie_kommercheskoy_taynyi_sotrudnikom,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_nayti_xoroshego_patentnogo_poverennogo_v_rossii_klyuchevyie_momentyi_i_prakticheskie_sovetyi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_oformit_avtorskie_prava_na_logotip,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_poteryat_mnogo_deneg_izza_svoego_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_zaregistrirovat_avtorskie_prava,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_zaregistrirovat_brend,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_zaregistrirovat_brend_odezhdyi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_zaregistrirovat_nazvanie_magazina,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kak_zaschitit_firmennoe_naimenovanie,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kakie_dokumentyi_nuzhnyi_samozanyatomu_chtobyi_zaregistrirovat_tovarnyiy_znak,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kogda_registrirovat_tovarnyiy_znak,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kopirovanie_sayta__ubyitki_dlya_vas,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/kreditovanie_pod_zalog_nematerialnyix_aktivov,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/licenzirovanie_i_peredacha_prav_kak_gramotno_sostavit_licenzionnyie_i_avtorskie_dogovoryi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/markirovka_importnyix_tovarov_chestnyiy_znak,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/mozhno_li_zablokirovat_akkaunt_v_socsetyax_ispolzuyuschiy_ili_kopiruyuschiy_moy_tovarnyiy_znak,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/neyroseti_i_avtorskoe_pravo_otvetyi_na_aktualnyie_voprosyi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/offshoryi_i_nouxau,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/patent_nedeli_kak_stat_zheleznyim_chelovekom,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/patentnyie_trolli_kto_oni,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/plagiat_kak_vyiyavit_i_presech_plagiat_svoix_proizvedeniy,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/poisk_tovarnyh_znakov,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/poluchenie_patenta_na_vneshniy_vid_prilozheniya,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/pomozhet_li_internet_zaregistrirovat_tovarnyiy_znak,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/preimuschestvo_tovarnogo_znaka_pri_razmeschenii_vyiveski,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/prepyatstviya_pri_registracii_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/pri_kakix_obstoyatelstvax_organizaciya_ne_smozhet_otstoyat_reputaciyu_v_sude,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/problemyi_s_kollektivnyimi_organizaciyami_vzaimodeystvie_s_rao_i_drugimi_organizaciyami_po_kollektivnomu_upravleniyu_pravami,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/prodazha_i_peredacha_prav_na_tovarnyiy_znak_,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/rasprostranyaetsya_li_avtorskoe_pravo_na_perepisku,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/razumnost_i_dobrosovestnost_direktora_razyasneniya_na_osnove_sudebnoy_praktiki,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/registracija_torgovyh_marok_i_logotipov,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/registraciya_tovarnogo_znaka_dlya_soxraneniya_domennogo_imeni,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/registraciya_tovarnogo_znaka_na_fizicheskoe_lico,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/rost_poshlin_rospatenta_s_oktyabrya_2025_goda_chto_menyaetsya_i_kak_optimizirovat_rasxodyi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/samyie_rasprostranennyie_oshibki_pri_registracii_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/schitaetsya_li_vorovstvom_kontenta_razmeschenie_fotografii_kartinyi_s_ukazaniem_avtorstva,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/sertifikat_o_forsmazhore_komu_prigoditsya_i_sposob_polucheniya,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/skolko_stoit_registraciya_avtorskogo_prava_na_elektronnyie_kartinki,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/sozdanie_i_registraciya_brenda_odezhdyi,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/spory_po_ispolzovaniju_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/sposobyi_zaschityi_izobreteniy_i_sekretov_proizvodstva,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/starshee_pravo_pri_registracii_torgovoy_marki_chto_eto,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/sudebnaya_praktika_v_delax_o_nezaregistrirovannyix_avtorskix_pravax,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/torgovyiy_znak_kak_sposob_zakrepleniya_predpochteniy_potrebiteley,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/tovarnyie_znaki_na_marketpleysax_kak_zaschischat_svoy_brend_na_wildberries_ozon_i_lamoda,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/v_chem_raznica_mezhdu_avtorom_i_vladelcem_avtorskogo_prava,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/vliyaet_li_transkribaciya_na_registraciyu_tovarnogo_znaka_analiz_i_rekomendacii,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/vsyo_chto_nuzhno_znat_o_dogovore_franchayzinga_,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/xoroshie_prichinyi_dlya_registracii_tovarnogo_znaka,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/zachem_nuzhno_registrirovat_logotip,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/zaschita_avtorskix_prav_v_instagrame,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/zaschita_v_reklamnyix_kampaniyax_kak_pravilno_ispolzovat_proizvedeniya_i_elementyi_v_reklamnyix_materialax_chtobyi_ne_narushat_prava,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/zashhita_firmennogo_naimenovanija,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued
+/zatratyi_na_registraciyu_brenda_po_madridskoy_sisteme,DUPLICATE,canonical_review,Сверить canonical/title с парным URL,queued

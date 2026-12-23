@@ -81,19 +81,97 @@ GEO-контент: усилены **answer-блоки** на коммерчес
 - Закрытие/301 тестового поддомена akslcvla.
 - Прогон `lireate_seo_p1_blog_hrefs.py --apply` и CRON new-service-pages.
 
-## PR и артефакты
+## Pull request (все зелёные, php56 / news CI — 23.12.2026)
 
-| PR | Репозиторий | Содержание |
-|----|-------------|------------|
-| cursor/seo-canonical-landing-60fa | lireate | Canonical NSP, CI, render, 8 JSON |
-| cursor/seo-links-meta-60fa | lireate | Meta, avtor, docs doc, portfolio title, audit data, blog href SQL lib |
-| cursor/blog-category-seo-60fa | lireate-news | Рубрика L175/L170, массовая замена битых href |
+| # | Репозиторий | Ветка | Статус CI |
+|---|-------------|-------|-----------|
+| [#292](https://github.com/devham13/lireate/pull/292) | lireate | `cursor/seo-canonical-landing-60fa` | OK |
+| [#293](https://github.com/devham13/lireate/pull/293) | lireate | `cursor/seo-links-meta-60fa` | OK |
+| [#294](https://github.com/devham13/lireate/pull/294) | lireate | `cursor/seo-robots-cleanparam-60fa` | OK |
+| [#295](https://github.com/devham13/lireate/pull/295) | lireate | `cursor/seo-wm-schema-geo-60fa` | OK |
+| [#253](https://github.com/devham13/lireate-news/pull/253) | lireate-news | `cursor/blog-category-seo-60fa` | OK |
+| [#254](https://github.com/devham13/lireate-news/pull/254) | lireate-news | `cursor/blog-geo-interlink-60fa` | OK |
 
-**Таблица ДО/ПОСЛЕ:** `docs/seo-audit-2026-12/changes.csv`
+**Таблица ДО/ПОСЛЕ:** `docs/seo-audit-2026-12/changes.csv`  
+**WM triage (198 URL):** `docs/seo-audit-2026-12/wm-triage.csv`  
+**Скриншоты:** `docs/seo-audit-2026-12/screenshots.ru.md` → `/opt/cursor/artifacts/seo-audit-2026-12/*.png`
 
-## Что осталось / нужны данные владельца
+## Порядок merge (рекомендуемый)
 
-- Выгрузки **Вебмастер/Метрика** уже в store; после выкладки — сравнение 28 дн.
-- **LOW_QUALITY** — решения по списку (merge/noindex/редактура).
-- **H1 статьи физлицо** в MySQL.
-- **Скриншоты 1440/390** — после превью ветки (workflow/локальный preview).
+**lireate**
+
+1. **#292** → `main` (canonical NSP; без зависимостей).
+2. **#293** → `main` (после #292; retarget base с `cursor/seo-canonical-landing-60fa` на `main`, если нужно).
+3. **#295** → `main` (после #293; содержит triage + schema/GEO + расширенный `changes.csv`).
+4. **#294** → `main` (независимо от стека; только `shared/robots.txt.yandex-recommended` — **заливка на прод вручную**).
+
+**lireate-news**
+
+5. **#253** → `main`.
+6. **#254** → `main` (можно поверх #253).
+
+## Выкладка на хостинг (после merge в `main`)
+
+Cloud Agent на прод **не ходит** — только вы (CRON / SSH по вашей процедуре).
+
+### 1. New service pages (canonical SEO-001)
+
+```bash
+cd <репозиторий>/lireate
+python3 scripts/lireate_new_services_check.py
+python3 scripts/lireate_new_services_build.py
+# далее ваш CRON: scripts/lireate_hosting_services_cron.sh
+```
+
+Затронуты минимум 8 slug: `registraciya_tovarnogo_znaka_dlya_{ip,ooo}`, `registraciya_tovarnogo_znaka_v_{moskve,sankt_peterburge,kazani,ekaterinburge,krasnoyarske,regionah_rossii}`.
+
+### 2. SEO meta / шаблоны (#293)
+
+- Файлы: `data/lireate-seo-cms-overrides.json`, `data/lireate-seo-page-meta.inc.php`, `data/lireate-seo-data-baseline.sha256` — деплой `data/` на хостинг по вашему pipeline.
+- `template/page/avtor/*`, `pages/avtor/_shared/*` — `/contacts/` вместо `/kontaktyi`.
+- `template/page/docs/documents/Реквизиты компании Лирейт 2023.doc` + `python3 scripts/lireate_docs_sync_template.py`.
+
+### 3. CMS full_story (#293)
+
+```bash
+python3 scripts/lireate_seo_p1_blog_hrefs.py --apply
+```
+
+(на сервере с доступом к MySQL; dry-run сначала по вашей практике.)
+
+### 4. Schema / GEO (#295)
+
+- `/avtor/`: Person JSON-LD (`lireate_avtor_print_person_schema`).
+- `/o_kompanii/`: блок «Краткие факты о бюро».
+- `template/llms.txt` — в корень сайта вместе с остальным `template/`.
+
+### 5. robots.txt (#294)
+
+Скопировать `shared/robots.txt.yandex-recommended` → `robots.txt` в корень публичного сайта. Проверка:
+
+```bash
+python3 scripts/lireate_seo_robots_yandex_check.py
+```
+
+### 6. Блог (lireate-news #253 + #254)
+
+Републикация изменённых статей в MySQL (L175/L170 meta, href, L163/L46 первые абзацы) — ваш news pipeline / CRON.
+
+### 7. Переобход
+
+Яндекс/Google: главная, 8 NSP URL, `/avtor/`, `/docs/`, `/o_kompanii/`, статьи из #253/#254.
+
+## Скриншоты превью (артефакты агента)
+
+8 PNG (1440 и 390): NSP Москва, NSP физлицо, avtor rendered-preview, docs live-cms-shell — каталог `/opt/cursor/artifacts/seo-audit-2026-12/`. См. `screenshots.ru.md`.
+
+## Что осталось (вне scope merge)
+
+| Задача | Ответственность |
+|--------|------------------|
+| Allowlist **GPTBot/ClaudeBot** на REG.RU | Владелец / хостинг |
+| Закрыть **akslcvla** поддомен | DNS/хостинг |
+| **117 LOW_QUALITY** — поштучные правки по `wm-triage.csv` | Редакция + отдельные PR |
+| **H1** статьи физлицо в `full_story` MySQL | CMS |
+| Повторный **crawl 695 URL** после деплоя | QA (ожидаем 0 markdown-canonical) |
+| Метрика/WM **28 дней** после выкладки | Владелец |

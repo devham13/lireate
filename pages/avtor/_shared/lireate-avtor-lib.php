@@ -60,3 +60,41 @@ if (!function_exists('lireate_avtor_require_blog_footer')) {
         return lireate_avtor_render_footer();
     }
 }
+
+if (!function_exists('lireate_avtor_person_schema')) {
+    function lireate_avtor_person_schema()
+    {
+        $origin = rtrim(lireate_avtor_public_base(), '/');
+        return array(
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            '@id' => $origin . '/avtor/#person-yuriy-gorbachev',
+            'name' => 'Горбачев Юрий Александрович',
+            'jobTitle' => 'Директор и управляющий партнёр',
+            'url' => $origin . '/avtor/',
+            'image' => $origin . '/template/images/team/person/11.jpg',
+            'worksFor' => array(
+                '@type' => 'Organization',
+                'name' => 'ООО «ЛИРЕЙТ»',
+                'legalName' => 'Общество с ограниченной ответственностью «ЛИРЕЙТ»',
+                'url' => $origin . '/',
+            ),
+            'knowsAbout' => array(
+                'Регистрация товарных знаков',
+                'Патентное право',
+                'Авторское право',
+                'Программы для ЭВМ',
+            ),
+        );
+    }
+}
+
+if (!function_exists('lireate_avtor_print_person_schema')) {
+    function lireate_avtor_print_person_schema()
+    {
+        $payload = lireate_avtor_person_schema();
+        echo '<script type="application/ld+json">';
+        echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        echo '</script>';
+    }
+}
