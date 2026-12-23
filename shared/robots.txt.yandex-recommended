@@ -16,8 +16,11 @@ Clean-param: category&num&view /news
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term /
 Clean-param: yclid&gclid&stat-id /
 Clean-param: mode&test&nc /
+Clean-param: lxverify&qa&v /
+Clean-param: nc /contacts
 
 User-agent: Twitterbot
 Allow: /
 
+# pragma: allowlist secret
 Sitemap: https://lireate.ru/sitemap.xml
