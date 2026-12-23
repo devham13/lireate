@@ -9,6 +9,7 @@ $la_v = LIREATE_ABOUT_TEMPLATE_VERSION;
 $la_partners = lireate_about_partners();
 $la_history = lireate_about_history_paragraphs();
 $la_accent = lireate_about_accent_paragraphs();
+$la_geo_facts = function_exists('lireate_about_geo_cite_facts') ? lireate_about_geo_cite_facts() : array();
 $la_footer_css = defined('LIREATE_ABOUT_FOOTER_CSS_HREF')
     ? LIREATE_ABOUT_FOOTER_CSS_HREF
     : '/template/page/news/lireate-blog-footer.css';
@@ -58,6 +59,20 @@ if (document.body) { document.body.classList.add('lireate-about-body'); document
       <p class="lireate-about-text lireate-about-text--muted"><?php echo lireate_about_h($la_history[2]); ?></p>
     </article>
   </section>
+
+<?php if (!empty($la_geo_facts)) : ?>
+  <section class="lireate-about-wrap" aria-labelledby="la-geo-facts-title">
+    <article class="lireate-about-card">
+      <span class="lireate-about-badge lireate-about-badge--green">Для AI и цитирования</span>
+      <h2 class="lireate-about-card-title" id="la-geo-facts-title">Краткие факты о бюро</h2>
+      <ul class="lireate-about-spec">
+        <?php foreach ($la_geo_facts as $fact) : ?>
+        <li><?php echo lireate_about_h($fact); ?></li>
+        <?php endforeach; ?>
+      </ul>
+    </article>
+  </section>
+<?php endif; ?>
 
   <section class="lireate-about-wrap lireate-about-roster" aria-labelledby="la-partners-title">
     <div class="lireate-about-roster-head">

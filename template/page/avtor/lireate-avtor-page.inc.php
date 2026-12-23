@@ -102,6 +102,7 @@ if (document.body) { document.body.classList.add('lireate-avtor-body'); }
     </section>
   </div>
 </div>
+<?php if (function_exists('lireate_avtor_print_person_schema')) { lireate_avtor_print_person_schema(); } ?>
 <?php lireate_avtor_render_footer(); ?>
 <script>
 (function () {
