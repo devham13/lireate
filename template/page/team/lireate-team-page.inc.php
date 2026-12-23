@@ -33,7 +33,12 @@ $lt_footer_css = defined('LIREATE_TEAM_FOOTER_CSS_HREF')
 <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo lireate_team_h($lt_v); ?>">
 <link rel="stylesheet" href="/template/css/lireate-site-footer-fullbleed-v1.css?v=<?php echo lireate_team_h($lt_v); ?>">
 <link rel="stylesheet" href="/template/css/lireate-company-pages-v5.css?v=20261126c">
-<?php require_once dirname(dirname(dirname(__DIR__))) . '/pages/_shared/lireate-template-warm-v1-head.inc.php'; ?>
+<?php
+$_lireate_warm_inc = dirname(dirname(dirname(__DIR__))) . '/pages/_shared/lireate-template-warm-v1-head.inc.php';
+if (is_file($_lireate_warm_inc)) {
+    require_once $_lireate_warm_inc;
+}
+?>
 <script>
 document.documentElement.classList.add('lireate-team-html');
 document.documentElement.setAttribute('data-lireate-metrika-id', '<?php echo lireate_team_h(LIREATE_TEAM_METRIKA_ID); ?>');

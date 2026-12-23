@@ -56,7 +56,12 @@ $lb_author_default = defined('LIREATE_BLOG_AUTHOR_NAME') ? LIREATE_BLOG_AUTHOR_N
 <link rel="stylesheet" href="<?php echo lireate_blog_h($lb_assets); ?>/lireate-blog-footer-light-v4.css?v=<?php echo lireate_blog_h($lb_v); ?>">
 <?php endif; ?>
 <link rel="stylesheet" href="<?php echo lireate_blog_h($lb_assets); ?>/lireate-blog-light-v4.css?v=<?php echo lireate_blog_h($lb_v); ?>"><!-- lireate_blog_light_v4 -->
-<?php require_once dirname(dirname(dirname(__DIR__))) . '/pages/_shared/lireate-template-warm-v1-head.inc.php'; ?>
+<?php
+$_lireate_warm_inc = dirname(dirname(dirname(__DIR__))) . '/pages/_shared/lireate-template-warm-v1-head.inc.php';
+if (is_file($_lireate_warm_inc)) {
+    require_once $_lireate_warm_inc;
+}
+?>
 <script>
 document.documentElement.classList.add('lireate-blog-html');
 if (document.body) { document.body.classList.add('lireate-blog-body'); document.body.classList.add('lireate-theme-light-v4'); }
