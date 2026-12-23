@@ -4,8 +4,35 @@ $path = '/vozrazhenie_protiv_registracii_tovarnogo_znaka/';
 $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_SERVER['HTTP_HOST']) : '';
 $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
-$seo_title = 'Возражение против регистрации товарного знака — LIREATE';
-$seo_description = 'Возражение против регистрации ТЗ в Роспатенте: обращение по ст. 1493 ГК РФ, оспаривание по ст. 1512–1513, основания, документы и пошлины. Сопровождение LIREATE.';
+$seo_title = 'Возражение против регистрации ТЗ в Роспатенте — Лирейт';
+$seo_description = 'Сроки ППС по ст. 1512–1513 ГК РФ, пошлина и документы. Оценим основания и подготовим позицию заинтересованного лица.';
+$_lireate_meta_inc = '';
+if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+    $_try_meta = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/data/lireate-seo-page-meta.inc.php';
+    if (is_file($_try_meta)) {
+        $_lireate_meta_inc = $_try_meta;
+    }
+}
+if ($_lireate_meta_inc === '') {
+    $_try_meta_rel = dirname(dirname(dirname(__DIR__))) . '/data/lireate-seo-page-meta.inc.php';
+    if (is_file($_try_meta_rel)) {
+        $_lireate_meta_inc = $_try_meta_rel;
+    }
+}
+if ($_lireate_meta_inc !== '') {
+    require_once $_lireate_meta_inc;
+    if (function_exists('lireate_seo_static_page_meta')) {
+        $_lireate_ov = lireate_seo_static_page_meta(trim($path, '/'));
+        if (is_array($_lireate_ov)) {
+            if (!empty($_lireate_ov['title'])) {
+                $seo_title = (string) $_lireate_ov['title'];
+            }
+            if (!empty($_lireate_ov['description'])) {
+                $seo_description = (string) $_lireate_ov['description'];
+            }
+        }
+    }
+}
 $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
