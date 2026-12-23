@@ -175,10 +175,28 @@ if (!function_exists('lireate_landing_resolve_h1')) {
     }
 }
 
+if (!function_exists('lireate_landing_normalize_internal_href')) {
+    /** Strip accidental markdown from internal paths; reject garbage with [ ] ( ). */
+    function lireate_landing_normalize_internal_href($url)
+    {
+        $url = trim((string) $url);
+        if ($url === '') {
+            return '';
+        }
+        if (preg_match('/\[([^\]]*)\]\(([^)]+)\)/', $url, $m)) {
+            $url = $m[2];
+        }
+        if (preg_match('/[\[\]()]/', $url)) {
+            return '';
+        }
+        return $url;
+    }
+}
+
 if (!function_exists('lireate_landing_sanitize_url')) {
     function lireate_landing_sanitize_url($url)
     {
-        $url = trim((string) $url);
+        $url = lireate_landing_normalize_internal_href($url);
         if ($url === '') {
             return '';
         }

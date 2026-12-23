@@ -136,10 +136,15 @@ def plan_urls() -> set[str]:
     return out
 
 
+MD_LINK_IN_URL = re.compile(r"\[[^\]]*\]\([^)]+\)")
+
+
 def normalize_url_path(url: str) -> str:
     url = (url or "").strip()
     if not url:
         return ""
+    if MD_LINK_IN_URL.search(url):
+        url = re.sub(r"\[[^\]]*\]\(([^)]+)\)", r"\1", url)
     if "://" in url:
         from urllib.parse import urlparse
 
@@ -148,7 +153,16 @@ def normalize_url_path(url: str) -> str:
         url = "/" + url
     if not url.endswith("/"):
         url += "/"
+    if re.search(r"[\[\]()]", url):
+        return ""
     return url
+
+
+def canonical_url_path_for_slug(slug: str) -> str:
+    slug = (slug or "").strip().strip("/")
+    if slug == "":
+        return "/"
+    return normalize_url_path("/" + slug + "/")
 
 
 def url_to_slug(path: str) -> str | None:
@@ -232,6 +246,15 @@ def validate_content(doc: dict, *, slug: str | None = None) -> list[str]:
             errors.append(f"{doc.get('slug', slug)}: missing {key}")
     if errors:
         return errors
+    doc_slug = (doc.get("slug") or "").strip()
+    raw_url = doc.get("url", "")
+    if re.search(r"[\[\]()]", str(raw_url or "")):
+        errors.append(f"{doc_slug}: url must not contain markdown or brackets")
+    url_norm = normalize_url_path(raw_url).strip("/")
+    if doc_slug and (url_norm == "" or url_norm != doc_slug):
+        errors.append(
+            f"{doc_slug}: url must be /{doc_slug}/ (invalid or markdown-corrupted url field)"
+        )
     if not isinstance(doc["hero_points"], list) or len(doc["hero_points"]) != 3:
         errors.append(f"{doc['slug']}: hero_points must be 3 items")
     if not isinstance(doc["sections"], list) or not doc["sections"]:

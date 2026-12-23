@@ -14,6 +14,25 @@ SHARED = "_lireate_nsp_shared"
 
 
 class NewServicesPipelineTests(unittest.TestCase):
+    def test_content_url_fields_no_markdown(self):
+        import json
+        import re
+
+        content_dir = REPO / "data" / "new-service-pages" / "content"
+        bad = []
+        for path in sorted(content_dir.glob("*.json")):
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            slug = doc.get("slug", path.stem)
+            raw = doc.get("url", "")
+            if re.search(r"[\[\]()]", str(raw)):
+                bad.append(f"{slug}: url={raw!r}")
+            norm = raw.strip("/") if isinstance(raw, str) else ""
+            if norm and norm != slug:
+                if not raw.startswith(f"/{slug}/"):
+                    bad.append(f"{slug}: url not /{slug}/ -> {raw!r}")
+        if bad:
+            self.fail("markdown or slug/url mismatch:\n" + "\n".join(bad[:20]))
+
     def test_check_three_fixtures(self):
         proc = subprocess.run(
             ["python3", "scripts/lireate_new_services_check.py"],

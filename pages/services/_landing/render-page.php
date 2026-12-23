@@ -24,9 +24,14 @@ if (!$content) {
     exit;
 }
 
-$path = isset($content['url']) ? $content['url'] : '/';
-if (strpos($path, '/') !== 0) {
-    $path = '/' . $path;
+$slug_key = isset($content['slug']) ? trim((string) $content['slug']) : '';
+if ($slug_key !== '') {
+    $path = '/' . trim($slug_key, '/') . '/';
+} else {
+    $path = isset($content['url']) ? $content['url'] : '/';
+    if (strpos($path, '/') !== 0) {
+        $path = '/' . $path;
+    }
 }
 $site_base = lireate_nsp_site_origin();
 $canonical = $site_base . $path;
@@ -362,7 +367,10 @@ foreach ($sections as $sec) :
     <div>
       <ul class="sk-detail-list">
 <?php foreach ((array) $content['related'] as $rel) : ?>
-        <li><a href="<?php echo lireate_landing_h(isset($rel['url']) ? $rel['url'] : '#'); ?>"><?php echo lireate_landing_h(isset($rel['title']) ? $rel['title'] : ''); ?></a></li>
+        <li><a href="<?php
+            $rel_href = lireate_landing_sanitize_url(isset($rel['url']) ? $rel['url'] : '');
+            echo lireate_landing_h($rel_href !== '' ? $rel_href : '#');
+        ?>"><?php echo lireate_landing_h(isset($rel['title']) ? $rel['title'] : ''); ?></a></li>
 <?php endforeach; ?>
       </ul>
     </div>

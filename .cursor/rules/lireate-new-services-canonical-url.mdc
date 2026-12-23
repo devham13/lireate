@@ -1,0 +1,16 @@
+---
+description: Канонический URL лендингов data/new-service-pages — только путь /slug/, без markdown
+globs:
+  - data/new-service-pages/content/**/*.json
+  - pages/services/_landing/render-page.php
+  - scripts/lireate_new_services*.py
+---
+
+# Канонический URL новых лендингов (NSP)
+
+- Поле `url` в `data/new-service-pages/content/<slug>.json` — **только** абсолютный путь вида `/<slug>/` (совпадает с `slug`), без домена и без markdown-ссылок `[текст](/path)`.
+- Рендер `pages/services/_landing/render-page.php` строит `rel=canonical`, `og:url` и JSON-LD из **`slug`**, не из сырого `url`, если slug задан.
+- Сборка `scripts/lireate_new_services_build.py` перед записью `content.json` в бандл **перезаписывает** `url` через `canonical_url_path_for_slug`.
+- `scripts/lireate_new_services_check.py` и `validate_content` в `lireate_new_services_lib.py` падают, если `url` не равен `/<slug>/`.
+
+Ошибка markdown в canonical (пример: `[registraciya_tovarnogo_znaka](/registraciya_tovarnogo_znaka)_v_moskve/`) ломает индексацию региональных лендингов — не допускать при генерации контента и в PR-ревью.
