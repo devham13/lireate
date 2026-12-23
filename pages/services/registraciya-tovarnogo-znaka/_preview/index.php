@@ -95,7 +95,12 @@ foreach ($schema_tags[0] as $tag) {
       white-space: nowrap;
     }
   </style>
-  <?php require_once dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php'; ?>
+  <?php
+  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  if (is_file($_lireate_svc_warm)) {
+      require_once $_lireate_svc_warm;
+  }
+  ?>
 </head>
 <body class="<?php echo htmlspecialchars($rtz_body_class . ' lireate-public-cms-chrome lireate-rtz-nav-v3-preview lireate-screenshot-capture', ENT_QUOTES, 'UTF-8'); ?>">
 <?php

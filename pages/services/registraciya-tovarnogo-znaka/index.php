@@ -98,7 +98,12 @@ $schema_graph = [
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/reg-section-headings-v1.css', $lx_service_asset_dir); ?>">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
-  <?php require_once dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php'; ?>
+  <?php
+  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  if (is_file($_lireate_svc_warm)) {
+      require_once $_lireate_svc_warm;
+  }
+  ?>
 </head>
 <?php require_once __DIR__ . '/blocks/lireate-reg-v6-bootstrap.inc.php'; ?>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body registraciya-landing-body registraciya-pilot-v2 lx-tm-white lireate-theme-light-v4 lireate-svc-topnav-center lx-reg-layout-<?php echo htmlspecialchars($lx_reg_layout_v, ENT_QUOTES, 'UTF-8'); ?>">

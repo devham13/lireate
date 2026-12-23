@@ -57,7 +57,12 @@ $schema_graph = array(
   <link rel="stylesheet" href="/template/css/lireate-qa-v6.css?v=20261126d">
   <link rel="stylesheet" href="/template/css/lireate-patent-center-v1.css?v=20261127b"><!-- patent-center-v1 -->
   <script defer src="/template/js/lireate-qa-v6.js?v=20261126d"></script>
-  <?php require_once dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php'; ?>
+  <?php
+  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  if (is_file($_lireate_svc_warm)) {
+      require_once $_lireate_svc_warm;
+  }
+  ?>
 </head>
 <body class="lireate-svc-body lx-patent-catalog lireate-theme-light-v4 lxq-patent-tasks">
 <?php $lxq_sidebar = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/template/lireate/lireate-patent-tasks-sidebar-v6.inc.php' : ''; if ($lxq_sidebar !== '' && is_file($lxq_sidebar)) { include $lxq_sidebar; } ?>
