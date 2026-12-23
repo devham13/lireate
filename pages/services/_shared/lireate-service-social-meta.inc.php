@@ -95,3 +95,46 @@ if (!function_exists('lireate_service_resolve_og_urls')) {
         return array('image' => $image, 'image_alt' => $alt);
     }
 }
+
+if (!function_exists('lireate_service_apply_cms_meta_override')) {
+    function lireate_service_apply_cms_meta_override($canonical_path, &$seo_title, &$seo_description)
+    {
+        $slug = trim((string) $canonical_path, '/');
+        if ($slug === '') {
+            return false;
+        }
+        $json_path = '';
+        $fname = 'lireate-seo-cms-overrides.json';
+        if (!empty($_SERVER['DOCUMENT_ROOT'])) { // pragma: allowlist secret
+            $try = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/data/' . $fname; // pragma: allowlist secret
+            if (is_file($try)) {
+                $json_path = $try;
+            }
+        }
+        if ($json_path === '') {
+            $try_rel = dirname(dirname(dirname(__DIR__))) . '/data/' . $fname;
+            if (is_file($try_rel)) {
+                $json_path = $try_rel;
+            }
+        }
+        if ($json_path === '') {
+            return false;
+        }
+        $raw = @file_get_contents($json_path);
+        if (!is_string($raw) || $raw === '') {
+            return false;
+        }
+        $map = json_decode($raw, true);
+        if (!is_array($map) || !isset($map[$slug]) || !is_array($map[$slug])) {
+            return false;
+        }
+        $ov = $map[$slug];
+        if (!empty($ov['title'])) {
+            $seo_title = (string) $ov['title'];
+        }
+        if (!empty($ov['description'])) {
+            $seo_description = (string) $ov['description'];
+        }
+        return true;
+    }
+}

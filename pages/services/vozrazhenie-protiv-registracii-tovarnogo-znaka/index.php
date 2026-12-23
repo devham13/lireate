@@ -4,12 +4,13 @@ $path = '/vozrazhenie_protiv_registracii_tovarnogo_znaka/';
 $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_SERVER['HTTP_HOST']) : '';
 $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
-$seo_title = 'Возражение против регистрации товарного знака — LIREATE';
-$seo_description = 'Возражение против регистрации ТЗ в Роспатенте: обращение по ст. 1493 ГК РФ, оспаривание по ст. 1512–1513, основания, документы и пошлины. Сопровождение LIREATE.';
+$seo_title = 'Возражение против регистрации ТЗ в Роспатенте — Лирейт';
+$seo_description = 'Сроки ППС по ст. 1512–1513 ГК РФ, пошлина и документы. Оценим основания и подготовим позицию заинтересованного лица.';
 $og_type = 'website';
 
-$og_description = isset($og_description) ? $og_description : $seo_description;
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
+lireate_service_apply_cms_meta_override($path, $seo_title, $seo_description);
+$og_description = isset($og_description) ? $og_description : $seo_description;
 $_lireate_og = lireate_service_resolve_og_urls($path, $site_root, $seo_title);
 $og_image = $_lireate_og['image'];
 $og_image_alt = $_lireate_og['image_alt'];
