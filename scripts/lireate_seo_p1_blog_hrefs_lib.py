@@ -43,6 +43,30 @@ REPLACEMENTS = [
     ('href="/izobretenie"', 'href="/patent"'),
     ('href="/patentovanie/"', 'href="/patent"'),
     ('href="/patentovanie"', 'href="/patent"'),
+    ('href="/kontaktyi"', 'href="/contacts/"'),
+    ('href="/kontaktyi/"', 'href="/contacts/"'),
+    ("href='/kontaktyi'", "href='/contacts/'"),
+    ("href='/kontaktyi/'", "href='/contacts/'"),
+    (
+        "/prodlenie_registracii_tovarnogo_znaka",
+        "/prodlenie_tovarnogo_znaka/",
+    ),
+    (
+        "/kartiny-russkih-hudozhnikov-kommerciya/",
+        "/chek_list_kartinyi_russkix_xudozhnikov_v_kommercii_sroki_i_isklyucheniya/",
+    ),
+    (
+        "/kartiny-russkih-hudozhnikov-kommerciya",
+        "/chek_list_kartinyi_russkix_xudozhnikov_v_kommercii_sroki_i_isklyucheniya/",
+    ),
+    (
+        "/kompensaciya_ili_ubytki_kak_vybrat_trebovanie/",
+        "/kompensatsiya_ili_ubytki_kak_vybrat_trebovanie/",
+    ),
+    (
+        "/kompensaciya_ili_ubytki_kak_vybrat_trebovanie",
+        "/kompensatsiya_ili_ubytki_kak_vybrat_trebovanie/",
+    ),
     ("href='/izobretenie/'", "href='/patent'"),
     ("href='/izobretenie'", "href='/patent'"),
     ("href='/patentovanie/'", "href='/patent'"),
