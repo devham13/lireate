@@ -103,6 +103,7 @@ require __DIR__ . '/ap-design-blocks-data.php';
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <!-- lireate-sitewide-sidebar-v7-opt-out -->
+  <?php require_once dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php'; ?>
 </head>
 <body class="sk-page lireate-svc-body js-sk-page" data-lsv7-opt-out="1">
 

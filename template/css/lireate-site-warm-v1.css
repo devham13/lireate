@@ -1,0 +1,148 @@
+/* LIREATE Site Warm V1 — тёплая надстройка для legacy/CMS/старых услуг (не NSP, не каталоги).
+ * Подключать последним. Scope: body.lireate-site-warm-v1; меню #leftSideBar и подвал не перекрашиваем.
+ * lireate-site-warm-v1-install:v1 */
+
+body.lireate-site-warm-v1 {
+  --lsw-page: #f8f6f2;
+  --lsw-alt: #f0ece4;
+  --lsw-card: #ffffff;
+  --lsw-ink: #1f212c;
+  --lsw-muted: #4a5c72;
+  --lsw-caption: #5b6e84;
+  --lsw-line: #d8e2ee;
+  --lsw-red: #e32020;
+  --lsw-red-hover: #c71313;
+  --lsw-link: #0f4db8;
+  --lsw-focus: #3a86ff;
+}
+
+html:has(body.lireate-site-warm-v1) {
+  background: var(--lsw-page);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+body.lireate-site-warm-v1 {
+  background: var(--lsw-page) !important;
+  color: var(--lsw-ink) !important;
+  overflow-x: clip;
+  overflow-y: visible;
+  font-family: Manrope, system-ui, sans-serif !important;
+}
+
+body.lireate-site-warm-v1 h1,
+body.lireate-site-warm-v1 h2,
+body.lireate-site-warm-v1 h3,
+body.lireate-site-warm-v1 .lu-h2,
+body.lireate-site-warm-v1 .lireate-team-h1,
+body.lireate-site-warm-v1 .lireate-blog-h1,
+body.lireate-site-warm-v1 #articleBox h1 {
+  font-family: "Inter Tight", Manrope, system-ui, sans-serif !important;
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-public-cms-content,
+body.lireate-site-warm-v1 .wrapper .container.content,
+body.lireate-site-warm-v1 .lireate-team-page,
+body.lireate-site-warm-v1 .lireate-about-page,
+body.lireate-site-warm-v1 .lireate-contacts-page,
+body.lireate-site-warm-v1 .lireate-blog-list-page,
+body.lireate-site-warm-v1 .lireate-blog-page,
+body.lireate-site-warm-v1 main.lireate-svc-page,
+body.lireate-site-warm-v1 .lireate-svc-page {
+  background: transparent !important;
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1.lireate-team-body,
+body.lireate-site-warm-v1.lireate-blog-body,
+body.lireate-site-warm-v1.lireate-svc-body {
+  background: var(--lsw-page) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-hero,
+body.lireate-site-warm-v1 .lireate-about-hero,
+body.lireate-site-warm-v1 .lireate-contacts-hero,
+body.lireate-site-warm-v1 .lireate-blog-list-hero,
+body.lireate-site-warm-v1 .lx-hero {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  border-bottom-color: var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-card,
+body.lireate-site-warm-v1 .lireate-team-member-card,
+body.lireate-site-warm-v1 .lireate-about-card,
+body.lireate-site-warm-v1 .lireate-contacts-card,
+body.lireate-site-warm-v1 .lireate-blog-card,
+body.lireate-site-warm-v1 .lireate-blog-toc-card,
+body.lireate-site-warm-v1 .service-card,
+body.lireate-site-warm-v1 .lx-card,
+body.lireate-site-warm-v1 .reg-block,
+body.lireate-site-warm-v1 .lx-panel {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+  box-shadow: 0 12px 32px rgba(31, 33, 44, 0.06) !important;
+}
+
+body.lireate-site-warm-v1 .lu-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-team-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-about-section:nth-of-type(even),
+body.lireate-site-warm-v1 section.lx-section:nth-of-type(even) {
+  background: var(--lsw-alt) !important;
+  box-shadow: 0 0 0 100vmax var(--lsw-alt);
+  clip-path: inset(0 -100vmax);
+}
+
+body.lireate-site-warm-v1 a:not(.btn):not(.leftSideLogo):not(.lsv7-sidebar-cta):not(.lx-mobile-bar a) {
+  color: var(--lsw-link) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-sub,
+body.lireate-site-warm-v1 .lireate-team-lead,
+body.lireate-site-warm-v1 .lireate-team-text,
+body.lireate-site-warm-v1 .lireate-blog-prose,
+body.lireate-site-warm-v1 .lireate-blog-lead,
+body.lireate-site-warm-v1 p,
+body.lireate-site-warm-v1 li {
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1 .lireate-team-tagline,
+body.lireate-site-warm-v1 .lireate-team-member-role,
+body.lireate-site-warm-v1 .lireate-blog-meta,
+body.lireate-site-warm-v1 .lx-muted,
+body.lireate-site-warm-v1 .lx-eyebrow {
+  color: var(--lsw-caption) !important;
+}
+
+body.lireate-site-warm-v1 .btn.primary,
+body.lireate-site-warm-v1 .lireate-team-pill--solid,
+body.lireate-site-warm-v1 button[type="submit"].primary,
+body.lireate-site-warm-v1 .lx-btn--primary {
+  background: var(--lsw-red) !important;
+  border-color: var(--lsw-red) !important;
+  color: #fff !important;
+}
+
+body.lireate-site-warm-v1 .btn.primary:hover,
+body.lireate-site-warm-v1 .lireate-team-pill--solid:hover,
+body.lireate-site-warm-v1 .lx-btn--primary:hover {
+  background: var(--lsw-red-hover) !important;
+  border-color: var(--lsw-red-hover) !important;
+}
+
+body.lireate-site-warm-v1 label.lx-consent {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+body.lireate-site-warm-v1 #lh4Subnav,
+body.lireate-site-warm-v1 .lh4-subnav,
+body.lireate-site-warm-v1 #ln3AnchorBar,
+body.lireate-site-warm-v1 .ln3-anchor-bar {
+  background: rgba(248, 246, 242, 0.98) !important;
+  border-bottom: 1px solid var(--lsw-line) !important;
+}
