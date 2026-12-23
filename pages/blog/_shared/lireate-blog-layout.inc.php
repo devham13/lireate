@@ -72,7 +72,15 @@ $lb_schema_meta = array(
 <link rel="stylesheet" href="<?php echo lireate_blog_h($lb_assets); ?>/lireate-blog-light-v4.css?v=<?php echo lireate_blog_h($lb_v); ?>"><!-- lireate_blog_light_v4 -->
 <link rel="stylesheet" href="<?php echo lireate_blog_h($lb_assets); ?>/lireate-blog-footer.css?v=<?php echo lireate_blog_h($lb_v); ?>">
 <link rel="stylesheet" href="<?php echo lireate_blog_h($lb_assets); ?>/lireate-blog-footer-light-v4.css?v=<?php echo lireate_blog_h($lb_v); ?>">
-<?php require_once dirname(dirname(__DIR__)) . '/_shared/lireate-template-warm-v1-head.inc.php'; ?>
+<?php
+$_lireate_warm_lib = dirname(dirname(__DIR__)) . '/_shared/lireate-site-warm-v1-lib.php';
+if (is_file($_lireate_warm_lib)) {
+    require_once $_lireate_warm_lib;
+    if (function_exists('lireate_site_warm_v1_print_styles')) {
+        lireate_site_warm_v1_print_styles();
+    }
+}
+?>
 <script>
 document.documentElement.classList.add('lireate-blog-html');
 if (document.body) {
