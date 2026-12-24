@@ -19,8 +19,8 @@ LIVE_PARITY_SLUGS = frozenset(
         "proverka-tovarnogo-znaka",
     }
 )
-# Standalone: site sidebar v7 + breadcrumbs, без lx-nav-pill с якорями (как /dogovory/ на проде).
-NO_ANCHOR_NAV_SLUGS = frozenset({"dogovory"})
+# /dogovory/: верхний lx-nav-pill; без видимых крошек (BreadcrumbList только в JSON-LD).
+DOGOVORY_SLUG = "dogovory"
 
 PATENT_PAGE_KINDS = frozenset({"patent_tool", "patent_catalog"})
 
@@ -517,7 +517,7 @@ def lint_slug(slug):
     elif slug == "spory-po-tovarnym-znakam":
         if "Обсудить мой спор" not in html:
             errors.append('submit button must read "Обсудить мой спор"')
-    elif slug in NO_ANCHOR_NAV_SLUGS:
+    elif slug == DOGOVORY_SLUG:
         if "Рассчитать стоимость за 15 минут" not in html:
             errors.append('submit button must read "Рассчитать стоимость за 15 минут"')
     elif "Получить консультацию" not in html:
@@ -567,7 +567,16 @@ def lint_slug(slug):
             errors.append("zashchita-avtorskih-prav: must include UI breadcrumbs")
         if "<div class=\"lx-nav-shell\">" in raw or "lx-nav-links" in raw:
             errors.append("zashchita-avtorskih-prav: must not include lx-nav-shell anchor bar")
-    elif slug not in NO_ANCHOR_NAV_SLUGS and "lx-nav-pill" not in html:
+    elif slug == DOGOVORY_SLUG:
+        if "blocks/lireate-breadcrumbs.inc.php" in raw or "lx-breadcrumbs--in-page" in raw:
+            errors.append("dogovory: must not render visible breadcrumbs (schema-only)")
+        if "lx-breadcrumb-services-trigger" in raw or "lireate-service-breadcrumbs-dropdown.inc.php" in raw:
+            errors.append("dogovory: must not use breadcrumb services dropdown")
+        if "<div class=\"lx-nav-shell\">" not in raw and "<div class='lx-nav-shell'>" not in raw:
+            errors.append("dogovory: must include lx-nav-shell top anchor bar")
+        if "BreadcrumbList" not in html:
+            errors.append("dogovory: must keep BreadcrumbList JSON-LD")
+    elif "lx-nav-pill" not in html:
         errors.append("missing lx-nav-pill (standard service layout)")
 
     has_footer_include = "lireate-service-footer.inc.php" in raw

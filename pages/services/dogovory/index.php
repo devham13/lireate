@@ -110,16 +110,30 @@ $schema_graph = array(
       require_once $_lireate_svc_warm;
   }
   ?>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog5">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog9">
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lx-photo-v4 dogovory-layout">
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center lx-photo-v4 dogovory-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
+<div class="lx-nav-shell">
+  <header class="lx-nav-pill" role="banner">
+    <a class="lx-logo" href="/">LIREATE</a>
+    <nav class="lx-nav-links" aria-label="Разделы страницы">
+      <a href="#included">Состав</a>
+      <a href="#when">Для кого</a>
+      <a href="#program">Этапы</a>
+      <a href="#pricing">Пошлины</a>
+      <a href="#blog">Блог</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Заявка</a>
+    </nav>
+    <a class="lx-btn lx-btn-primary" href="#contact">Консультация</a>
+  </header>
+</div>
 <main id="primary" class="lireate-svc-page dogovory-page" role="main" tabindex="-1">
 <?php
 $lx_mail_action = $site_base . '/mail.php';
-$lx_breadcrumb_current = 'Договоры в сфере интеллектуальной собственности';
-include __DIR__ . '/blocks/lireate-breadcrumbs.inc.php';
 ?>
 <?php include __DIR__ . '/blocks/dogovory-main.inc.php'; ?>
 

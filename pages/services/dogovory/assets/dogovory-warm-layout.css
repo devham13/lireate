@@ -189,9 +189,8 @@ body.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini .lx
     font-size: 11px !important;
   }
 }
-/* dogovory: без lx-nav-shell — отступ под site sidebar */
 body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
-  padding-top: clamp(12px, 2vw, 20px);
+  padding-top: 0;
 }
 
 body.dogovory-layout.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini--dogovory-single {
@@ -200,64 +199,122 @@ body.dogovory-layout.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .
   gap: 12px;
 }
 
-/* Крошки как zashchita_avtorskih_prav: plain links (photo-v4 typography, без отступа под скрытый lx-nav) */
+/* 24.12 Юра: без видимой полосы крошек — hero сразу под lx-nav-pill (schema-only BreadcrumbList) */
+body.dogovory-layout.lireate-svc-topnav-center .dogovory-page > section.lx-hero:first-of-type {
+  padding-top: calc(
+    var(--lx-svc-nav-top, 16px) + var(--lx-svc-nav-pill-h, 56px) + clamp(20px, 2.4vw, 28px)
+  ) !important;
+  margin-top: 0 !important;
+  scroll-margin-top: calc(var(--lx-svc-nav-top, 16px) + var(--lx-svc-nav-pill-h, 56px) + 12px);
+}
+
+@media (max-width: 1150px) {
+  body.dogovory-layout.lireate-svc-topnav-center .dogovory-page > section.lx-hero:first-of-type {
+    padding-top: calc(
+      12px + var(--lx-svc-nav-pill-h, 56px) + clamp(18px, 3.5vw, 26px)
+    ) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body.dogovory-layout.lireate-svc-topnav-center .dogovory-page > section.lx-hero:first-of-type {
+    padding-top: calc(12px + var(--lx-svc-nav-pill-h, 56px) + 22px) !important;
+  }
+}
+
 body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-  padding: 0 0 clamp(8px, 1.2vw, 14px) !important;
-  font-size: 13px !important;
-  color: #6a7b91 !important;
-}
-body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page a {
-  color: #195acb !important;
-  text-decoration: none;
-}
-body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page a:hover {
-  text-decoration: underline;
-}
-body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page [aria-current="page"] {
-  color: #52637b !important;
-}
-body.dogovory-layout .dogovory-page .lx-breadcrumb-services,
-body.dogovory-layout .dogovory-page .lx-breadcrumb-services-trigger,
-body.dogovory-layout .dogovory-page .lx-breadcrumb-services-menu {
   display: none !important;
 }
 
-/* Mobile: отступ крошек как /zashchita_avtorskih_prav/ (photo-v4 92px), чтобы ☰ Меню не перекрывало текст */
-@media (max-width: 960px) {
-  body.dogovory-layout.lsv7-managed.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-    padding-top: clamp(56px, 14vw, 92px) !important;
-    padding-left: clamp(4px, 2vw, 12px) !important;
-    padding-right: clamp(4px, 2vw, 12px) !important;
-  }
-
-  body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
-    padding-top: 0 !important;
-  }
-}
-
-@media (max-width: 760px) {
-  body.dogovory-layout.lsv7-managed.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-    padding-top: 92px !important;
-  }
-}
-/* Любая горизонтальная плашка якорей (live legacy или инъекции) — скрыть */
-body.dogovory-layout .lx-nav-shell,
-body.dogovory-layout .lx-nav-pill,
-body.dogovory-layout .lx-nav-pill .lx-nav-links,
-body.dogovory-layout nav.lx-nav-links,
-body.dogovory-layout .lh4-subnav,
-body.dogovory-layout [class*="subnav"][class*="lx-"],
-body.dogovory-layout [data-lx-section-nav] {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  height: 0 !important;
+/* Перебивает lireate-site-warm-v1-bg-unify.css (display:none на warm-услугах) для dogovory */
+body.lireate-site-warm-v1.dogovory-layout.lireate-svc-body .lx-nav-shell {
+  display: flex !important;
+  visibility: visible !important;
+  height: auto !important;
   min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  position: absolute !important;
-  left: -9999px !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  top: 16px !important;
+  z-index: 10050 !important;
+}
+
+body.lireate-site-warm-v1.dogovory-layout.lireate-svc-body .lx-nav-pill {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  min-height: 38px !important;
+}
+
+/* Desktop: центр колонки справа от sidebar; якоря по центру плашки (перебивает light-v4 flex-start) */
+@media (min-width: 1151px) {
+  body.dogovory-layout.lireate-svc-topnav-center.lireate-theme-light-v4.lsv7-sidebar-present
+    .lx-nav-shell {
+    left: var(--lpc-side-width, 280px) !important;
+    right: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    justify-content: center !important;
+    padding-left: clamp(12px, 1.5vw, 20px) !important;
+    padding-right: clamp(12px, 1.5vw, 20px) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.dogovory-layout.lireate-svc-topnav-center.lireate-theme-light-v4 .lx-nav-shell .lx-nav-pill {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center !important;
+    width: min(1100px, 100%) !important;
+    max-width: min(1100px, calc(100vw - var(--lpc-side-width, 280px) - 32px)) !important;
+    margin-inline: auto !important;
+    gap: clamp(8px, 1vw, 18px) !important;
+    justify-content: unset !important;
+    padding: 10px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.dogovory-layout.lireate-svc-topnav-center .lx-nav-pill > .lx-logo {
+    justify-self: start !important;
+    margin-right: 0 !important;
+    flex: unset !important;
+  }
+
+  body.dogovory-layout.lireate-svc-topnav-center .lx-nav-pill > .lx-nav-links {
+    display: flex !important;
+    justify-self: center !important;
+    justify-content: center !important;
+    flex: none !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(8px, 1vw, 20px) !important;
+  }
+
+  body.dogovory-layout.lireate-svc-topnav-center .lx-nav-pill > .lx-btn,
+  body.dogovory-layout.lireate-svc-topnav-center .lx-nav-pill > a.lx-btn {
+    justify-self: end !important;
+    margin-left: 0 !important;
+    flex: unset !important;
+  }
+}
+
+/* Warm: верхняя lx-nav-pill — как левое меню (#1f212c, Inter) */
+body.lireate-site-warm-v1.dogovory-layout.lireate-svc-topnav-center .lx-nav-shell .lx-nav-pill {
+  background: var(--lsw-card, #fff) !important;
+  border: 1px solid var(--lsw-line, #d8e2ee) !important;
+  box-shadow: 0 8px 24px rgba(31, 33, 44, 0.06) !important;
+  color: var(--lsw-ink, #1f212c) !important;
+  font-family: Inter, system-ui, sans-serif !important;
+}
+
+body.lireate-site-warm-v1.dogovory-layout .lx-nav-pill .lx-logo,
+body.lireate-site-warm-v1.dogovory-layout .lx-nav-pill .lx-nav-links a {
+  color: var(--lsw-ink, #1f212c) !important;
+  font-weight: 600 !important;
+}
+
+body.lireate-site-warm-v1.dogovory-layout .lx-nav-pill .lx-nav-links a:hover {
+  color: var(--lsw-ink, #1f212c) !important;
 }
 @media (max-width: 480px) {
   body.dogovory-layout.lireate-svc-body .dogovory-page {

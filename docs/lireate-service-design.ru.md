@@ -82,9 +82,12 @@ bash scripts/lireate_service_preview_server.sh
 Маршруты `/findtz/`, `/registraciya_tovarnogo_znaka/`, `/prodlenie_tovarnogo_znaka/`, `/vozrazhenie_protiv_registracii_tovarnogo_znaka/`, `/zashchita_avtorskih_prav/`, `/dogovory/`, `/registraciya_programm_evm/` подключают `template/css/lireate-six-services-photo-v4.css` и `template/js/lireate-six-services-photo-v4.js` (маркер `lireate-six-services-photo-v4-20261126`). Фото — только из `template/images/services-v4/` (или `/template/images/findtz/` для findtz), без выдуманных портретов.
 
 - **Споры и авторское право** (`/zashchita_avtorskih_prav/`, страницы споров в `pages/services/*spor*`): в hero — **только фото женщин-сотрудниц** из репозитория; **не** использовать фото Юрия Горбачева. Для защиты авторских прав — `specialist-copyright.webp`, Ульданова Алёна (см. конфиг в JS).
-- **`/zashchita_avtorskih_prav/`**: **не выводить** горизонтальную полосу якорей `.lx-nav-shell` / `.lx-nav-links`; навигация — левое меню V7; **оставлять** UI-крошки `blocks/lireate-breadcrumbs.inc.php`. Эталон: `pages/services/zashchita-avtorskih-prav/`, класс `lireate-svc-no-anchor-nav`.
+- **`/zashchita_avtorskih_prav/`**: **не выводить** горизонтальную полосу якорей `.lx-nav-shell` / `.lx-nav-links`; навигация — левое меню V7; **оставлять** UI-крошки `blocks/lireate-breadcrumbs.inc.php` (plain «Главная / Услуги / …»). Эталон: `pages/services/zashchita-avtorskih-prav/`, класс `lireate-svc-no-anchor-nav`.
+- **`/dogovory/`**: **оставлять** верхний `.lx-nav-shell` / `.lx-nav-pill`; **без** видимой полосы крошек под шапкой; `BreadcrumbList` — только JSON-LD.
 
-На остальных страницах услуг из `pages/services/*/index.php` с блоком `.lx-nav-shell` (шаблон `_template`, регистрация/продление ТЗ, findtz, споры, programm EVM и др.) горизонтальные якоря **пока сохраняются** — убирать только по отдельному решению.
+**Правило владельца 24.12.2026 (страницы услуг):** верхнее меню `lx-nav-pill` **по центру** контентной колонки (якоря — по середине пилюли между логотипом и CTA); **видимую** строку крошек под ним **не выводим**; schema `BreadcrumbList` в разметке оставляем.
+
+На остальных страницах услуг из `pages/services/*/index.php` с блоком `.lx-nav-shell` (шаблон `_template`, регистрация/продление ТЗ, findtz, споры, programm EVM, dogovory и др.) горизонтальные якоря **сохраняются**, если не оговорено отдельно (как zashchita).
 
 ## Адаптив
 
