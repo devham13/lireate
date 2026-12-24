@@ -98,15 +98,11 @@ $schema_graph = array(
 <?php lireate_service_echo_social_meta($seo_title, $og_description, $canonical, $og_image, $og_image_alt, $og_type); ?>
 
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
   <!-- lireate-six-services-photo-v4-20261126 -->
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog1">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
@@ -114,6 +110,7 @@ $schema_graph = array(
       require_once $_lireate_svc_warm;
   }
   ?>
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog2">
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lx-photo-v4 dogovory-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>

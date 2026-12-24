@@ -6,6 +6,8 @@ import path from 'path';
 const base = (process.argv[2] || '').replace(/\/$/, '');
 const outDir = process.argv[3] || '/opt/cursor/artifacts/dogovory-warm';
 const label = process.argv[4] || 'after';
+const nameVer = process.argv[5] || '';
+const verSuffix = nameVer ? `-${nameVer}` : '';
 
 if (!base) {
   console.error('Usage: node capture_dogovory_warm_screenshots.mjs <baseUrl> [outDir] [label]');
@@ -24,11 +26,11 @@ for (const [w, h, tag] of [
   await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForTimeout(1500);
   await page.screenshot({
-    path: path.join(outDir, `dogovory-${label}-${tag}-top.png`),
+    path: path.join(outDir, `dogovory-${label}-${tag}-top${verSuffix}.png`),
     fullPage: false,
   });
   await page.screenshot({
-    path: path.join(outDir, `dogovory-${label}-${tag}-full.png`),
+    path: path.join(outDir, `dogovory-${label}-${tag}-full${verSuffix}.png`),
     fullPage: true,
   });
   await page.close();
