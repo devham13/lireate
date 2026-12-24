@@ -83,9 +83,12 @@ body.lireate-site-warm-v1 .lireate-blog-list-hero a.lireate-blog-list-pill--outl
 }
 
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill--outline,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill--solid,
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill:not(.lireate-team-pill--solid) {
   color: var(--lsw-ink) !important;
+  -webkit-text-fill-color: var(--lsw-ink) !important;
   background: var(--lsw-card) !important;
+  border: 1px solid var(--lsw-line) !important;
   border-color: var(--lsw-line) !important;
 }
 
@@ -266,15 +269,13 @@ body.lireate-site-warm-v1 .lireate-blog-list-card-rubric a {
 }
 
 /* Кнопки / чипы / CTA — сохраняем исходные цвета текста (перебить любые link-rules) */
-body.lireate-site-warm-v1.lireate-team-body a.lireate-team-pill--solid,
-body.lireate-site-warm-v1.lireate-team-body .lireate-team-pill.lireate-team-pill--solid,
-body.lireate-site-warm-v1 a.lireate-blog-list-pill--solid,
-body.lireate-site-warm-v1 .lireate-blog-list-pill--solid,
-body.lireate-site-warm-v1 a.lireate-team-pill--solid,
-body.lireate-site-warm-v1 .lireate-team-pill--solid,
-body.lireate-site-warm-v1 a.lireate-contacts-pill--solid,
-body.lireate-site-warm-v1 a.lireate-about-pill--solid,
-body.lireate-site-warm-v1 a.lireate-partners-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-blog-list-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) .lireate-blog-list-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-team-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) .lireate-team-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-contacts-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-about-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-partners-pill--solid,
 body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active,
 body.lireate-site-warm-v1 .btn.primary,
 body.lireate-site-warm-v1 a.btn.primary,
@@ -328,8 +329,8 @@ body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active:hover {
   color: #fff !important;
 }
 
-body.lireate-site-warm-v1 a.lireate-blog-list-pill--solid:hover,
-body.lireate-site-warm-v1 a.lireate-team-pill--solid:hover,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-blog-list-pill--solid:hover,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-team-pill--solid:hover,
 body.lireate-site-warm-v1 .lireate-blog-subscribe-btn:hover {
   color: #fff !important;
 }
@@ -361,15 +362,6 @@ body.lireate-site-warm-v1 #ln3AnchorBar,
 body.lireate-site-warm-v1 .ln3-anchor-bar {
   background: rgba(248, 246, 242, 0.98) !important;
   border-bottom: 1px solid var(--lsw-line) !important;
-}
-
-body.lireate-site-warm-v1.lireate-company-v5 :is(
-  .lireate-about-pill--solid,
-  .lireate-team-pill--solid,
-  .lireate-contacts-pill--solid,
-  .lireate-partners-pill--solid
-) {
-  color: #fff !important;
 }
 
 body.lireate-site-warm-v1.lireate-company-v5 :is(
@@ -499,48 +491,71 @@ html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-team-about, .lire
   padding-top: 0 !important;
 }
 
-/* Company v5: бейджи карточек — --lsw-red как «Оставить заявку» (--lsv7-red #e32020), без зелёного CMS */
-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark
-  :is(
-    .lireate-about-badge,
-    .lireate-team-badge,
-    .lireate-partners-badge,
-    .lireate-docs-badge,
-    .lireate-contacts-badge,
-    .lireate-about-badge--green,
-    .lireate-team-badge--green,
-    .lireate-partners-badge--green,
-    .lireate-docs-badge--green,
-    .lireate-contacts-badge--green
-  ) {
+/* Company v5: бейджи и Max — перебить cms-light-v4 (#047857) и lc5-blue badge text */
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  span.lireate-team-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  span.lireate-team-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page
+  span.lireate-about-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-contacts-body.lireate-theme-light-v4
+  .lireate-contacts-page
+  span.lireate-contacts-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-partners-body.lireate-theme-light-v4
+  .lireate-partners-page
+  span.lireate-partners-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4
+  .lireate-docs-page
+  span.lireate-docs-badge {
   background: var(--lsw-red) !important;
   background-color: var(--lsw-red) !important;
+  border: 1px solid var(--lsw-red) !important;
   border-color: var(--lsw-red) !important;
   color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
 }
 
-/* Hero: Max и pill--solid — белые, как Telegram / WhatsApp / телефон */
-html body.lireate-site-warm-v1.lireate-company-v5 :is(
-  .lireate-about-pill--solid,
-  .lireate-team-pill--solid,
-  .lireate-partners-pill--solid,
-  .lireate-contacts-pill--solid
-) {
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  a.lireate-team-pill.lireate-team-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  a.lireate-team-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page
+  a.lireate-about-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-contacts-body.lireate-theme-light-v4
+  .lireate-contacts-page
+  a.lireate-contacts-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-partners-body.lireate-theme-light-v4
+  .lireate-partners-page
+  a.lireate-partners-pill--solid {
   background: var(--lsw-card) !important;
   background-color: var(--lsw-card) !important;
   border: 1px solid var(--lsw-line) !important;
   border-color: var(--lsw-line) !important;
   color: var(--lsw-ink) !important;
+  -webkit-text-fill-color: var(--lsw-ink) !important;
 }
 
-html body.lireate-site-warm-v1.lireate-company-v5 :is(
-  .lireate-about-pill--solid,
-  .lireate-team-pill--solid,
-  .lireate-partners-pill--solid,
-  .lireate-contacts-pill--solid
-):hover {
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  a.lireate-team-pill.lireate-team-pill--solid:hover,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page
+  a.lireate-about-pill--solid:hover,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-contacts-body.lireate-theme-light-v4
+  .lireate-contacts-page
+  a.lireate-contacts-pill--solid:hover,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-partners-body.lireate-theme-light-v4
+  .lireate-partners-page
+  a.lireate-partners-pill--solid:hover {
   background: var(--lsw-card) !important;
   border-color: var(--lsw-line) !important;
   color: var(--lsw-ink) !important;
+  -webkit-text-fill-color: var(--lsw-ink) !important;
   box-shadow: 0 8px 18px rgba(31, 33, 44, 0.08) !important;
 }

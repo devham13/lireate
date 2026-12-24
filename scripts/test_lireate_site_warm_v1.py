@@ -90,7 +90,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertIn("avtorskie_prava", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
-        self.assertIn("20261224-warmv6", lib)
+        self.assertIn("20261224-warmv7", lib)
         self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
 
     def test_bg_unify_tokens(self):
@@ -110,9 +110,9 @@ class SiteWarmTests(unittest.TestCase):
 
     def test_company_v5_badge_red_no_green_pill(self):
         css = SITE_WARM.read_text(encoding="utf-8")
-        self.assertIn(".lireate-team-badge--green", css)
-        self.assertIn("var(--lsw-red)", css)
-        self.assertIn(".lireate-team-pill--solid", css)
+        self.assertIn("span.lireate-team-badge", css)
+        self.assertIn("-webkit-text-fill-color: #fff", css)
+        self.assertIn("a.lireate-team-pill.lireate-team-pill--solid", css)
         self.assertIn("var(--lsw-card)", css)
 
 
