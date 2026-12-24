@@ -26,10 +26,10 @@ body.lireate-theme-light-v4 .lh4-subnav-links {
   gap: 0;
   flex: 1 1 auto;
   min-width: 0;
-  font-family: Manrope, "Open Sans", sans-serif;
+  font-family: Inter, system-ui, sans-serif;
   font-size: clamp(14px, 1.05vw, 18px);
-  font-weight: 800;
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: 1.35;
 }
 body.lireate-theme-light-v4 .lh4-subnav-links a {
   position: relative;
@@ -64,6 +64,7 @@ body.lireate-theme-light-v4 .lh4-subnav-links a:focus-visible,
 body.lireate-theme-light-v4 .lh4-subnav-links a.ln3-active {
   color: #e32020;
   background: #f8fbff;
+  font-weight: 700;
 }
 body.lireate-theme-light-v4 .lh4-subnav-links a:hover::after,
 body.lireate-theme-light-v4 .lh4-subnav-links a.ln3-active::after {
@@ -77,16 +78,17 @@ body.lireate-theme-light-v4 .lh4-subnav-right {
   flex: 0 0 auto;
 }
 body.lireate-theme-light-v4 .lh4-subnav-phone {
-  font-family: Manrope, "Open Sans", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #0f4db8;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 650;
+  line-height: 1.35;
+  color: #1f212c;
   text-decoration: none;
   white-space: nowrap;
 }
 body.lireate-theme-light-v4 .lh4-subnav-phone:hover,
 body.lireate-theme-light-v4 .lh4-subnav-phone:focus-visible {
-  color: #195acb;
+  color: #1f212c;
 }
 body.lireate-theme-light-v4 .lh4-subnav-cta.btn.primary {
   font-family: Manrope, "Open Sans", sans-serif;
@@ -127,7 +129,7 @@ body.lireate-theme-light-v4 .ln3-page-subnav.is-scrolled {
     gap: 8px;
   }
   body.lireate-theme-light-v4 .lh4-subnav-phone {
-    font-size: 12px;
+    font-size: 15px;
   }
   body.lireate-theme-light-v4 .lh4-subnav-cta.btn.primary {
     font-size: 12px;
@@ -227,4 +229,24 @@ body.lireate-theme-light-v4 .ln3-page-subnav.is-scrolled {
 
 body.lireate-home-light-v4 .ln3-anchor-mobile-bar {
   top: 0;
+}
+
+/* Поверх navigation-dual-v3 (Manrope/blue): типографика как lr-menu01. */
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-subnav .lh4-subnav-links > a,
+body.lireate-theme-light-v4.lireate-public-cms-chrome .lh4-subnav .lh4-subnav-links > a {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  color: #1f212c !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-subnav .lh4-subnav-links > a.ln3-active,
+body.lireate-theme-light-v4.lireate-public-cms-chrome .lh4-subnav .lh4-subnav-links > a.ln3-active {
+  font-weight: 700 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 .lh4-subnav .lh4-subnav-phone,
+body.lireate-theme-light-v4.lireate-public-cms-chrome .lh4-subnav .lh4-subnav-phone {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 650 !important;
+  font-size: clamp(15px, 1.05vw, 18px) !important;
+  line-height: 1.35 !important;
+  color: #1f212c !important;
 }
