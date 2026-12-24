@@ -15,3 +15,4 @@ globs:
 - `lireate-home-font-v1.css` + woff2 Manrope / Inter Tight.
 - QA: `scripts/capture_home_warm_live.py` (live + инъекция warm).
 - Детали: `docs/design/lireate-design-rules.md`.
+- `.lh4-subnav`: типографика как `lireate-sidebar-menu-01.css` (Inter / `#1f212c` / 600, телефон 650 и крупнее); исключить из blue-link правила warm (`a:not(.lh4-subnav-phone)` + отдельный блок в `lireate-home-warm-v1.css`).

@@ -556,7 +556,17 @@ def lint_slug(slug):
     if "lireate-svc-page" not in html and "lireate-cn-page" not in html:
         errors.append("main must use class lireate-svc-page (or legacy lireate-cn-page)")
 
-    if "lx-nav-pill" not in html:
+    no_anchor_nav = (
+        slug == "zashchita-avtorskih-prav"
+        and "lireate-svc-no-anchor-nav" in html
+        and "lireate-six-services-photo-v4" in raw
+    )
+    if no_anchor_nav:
+        if "blocks/lireate-breadcrumbs.inc.php" not in raw:
+            errors.append("zashchita-avtorskih-prav: must include UI breadcrumbs")
+        if "<div class=\"lx-nav-shell\">" in raw or "lx-nav-links" in raw:
+            errors.append("zashchita-avtorskih-prav: must not include lx-nav-shell anchor bar")
+    elif "lx-nav-pill" not in html:
         errors.append("missing lx-nav-pill (standard service layout)")
 
     has_footer_include = "lireate-service-footer.inc.php" in raw
