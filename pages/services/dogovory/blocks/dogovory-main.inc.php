@@ -127,7 +127,7 @@
       </div>
     </div>
     <div class="lx-form-panel">
-      <form id="lireate-lead-form" class="lx-mail-lead-form" method="POST" action="https://lireate.ru/mail.php" data-lx-mail-action="https://lireate.ru/mail.php" data-lead-topic="Заявка: договоры ИС" data-lx-success-text="Спасибо, заявка принята." novalidate="">
+      <form id="lireate-lead-form" class="lx-mail-lead-form" method="POST" action="<?php echo htmlspecialchars($lx_mail_action, ENT_QUOTES, 'UTF-8'); ?>" data-lx-mail-action="<?php echo htmlspecialchars($lx_mail_action, ENT_QUOTES, 'UTF-8'); ?>" data-lead-topic="Заявка: договоры ИС" data-lx-success-text="Спасибо, заявка принята." novalidate="">
         <input type="hidden" name="mail_token" value="503066424d5f7b5ad2097703ef3404d2">
         <input type="hidden" name="fuck_spamers" value="a1d379da8c7d147abd42f3bda4028bce">
         <input type="hidden" name="mail" value="mailorder">
@@ -150,7 +150,7 @@
         </div>
         <p class="lx-form-success" id="lf-success" role="status" aria-live="polite"></p>
         <p class="lx-form-error" id="lf-error" role="alert" hidden=""></p>
-      <input type="hidden" name="lr_landing" value="https://lireate.ru/dogovory/"><input type="hidden" name="lr_page" value="https://lireate.ru/dogovory/"></form>
+      <input type="hidden" name="lr_landing" value="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="lr_page" value="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>"></form>
     </div>
   </div>
 </section>
