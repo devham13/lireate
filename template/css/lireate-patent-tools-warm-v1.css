@@ -1,0 +1,351 @@
+/* LIREATE patent catalog tools × Site Warm V1 (24.12.2026 Юрий)
+ * body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool.lx-patent-tool-no-topnav
+ * lireate-patent-tools-warm-v1-install:v1 */
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav {
+  --lpt-max: 1100px;
+  --lpt-tool-max: 820px;
+  --lpt-sidebar: 250px;
+  --lpt-gutter: clamp(16px, 2.4vw, 28px);
+  --lpt-section-gap: clamp(16px, 2.2vw, 24px);
+  --lpt-content-pad-x: max(
+    var(--lpt-gutter),
+    calc((100vw - var(--lpt-sidebar) - var(--lpt-max)) / 2)
+  );
+  font-family: Manrope, system-ui, sans-serif !important;
+}
+
+/* Без горизонтального якорного меню — только левый sidebar v7 */
+body.lx-patent-tool-no-topnav .lx-nav-shell,
+body.lx-patent-tool-no-topnav .lx-bg-glow {
+  display: none !important;
+}
+
+/* Единое молочное полотно как /news */
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lireate-svc-page,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-shell,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-bar,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav :is(.lx-hero, .lx-section, .lx-section--tool) {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  color: var(--lsw-ink) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav section.lx-section,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav section.lx-section:nth-of-type(even),
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav section.lx-section:nth-of-type(odd) {
+  background: var(--lsw-page) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+/* Крошки перед H1 (patent-center-v1 скрывал) */
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav nav.lx-breadcrumbs--patent,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-breadcrumbs.lx-breadcrumbs--in-page {
+  display: block !important;
+  max-width: var(--lpt-max);
+  margin: 0 auto clamp(12px, 1.6vw, 18px) !important;
+  padding: 0 !important;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-breadcrumbs a {
+  color: var(--lsw-link) !important;
+  text-decoration: none !important;
+  font-weight: 600;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-breadcrumbs a:hover {
+  text-decoration: underline !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-breadcrumbs li[aria-current="page"] {
+  color: var(--lsw-muted) !important;
+  font-weight: 600;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav > .lireate-svc-page {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none !important;
+  width: calc(100% - var(--lpt-sidebar)) !important;
+  margin: 0 0 28px var(--lpt-sidebar) !important;
+  padding: clamp(22px, 2.8vw, 36px) var(--lpt-content-pad-x) clamp(20px, 3vw, 32px) !important;
+  overflow-x: clip;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav > .lireate-svc-page > :is(.lx-breadcrumbs, .lx-hero, .lx-section) {
+  width: 100% !important;
+  max-width: var(--lpt-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-hero {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 auto var(--lpt-section-gap) !important;
+  padding: 0 0 clamp(4px, 0.6vw, 8px) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-hero--stack {
+  padding-top: 0 !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-eyebrow {
+  color: var(--lsw-caption) !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin: 0 0 10px;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-hero h1 {
+  color: var(--lsw-ink) !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.08 !important;
+  margin: 0 0 12px !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-hero-lead {
+  color: var(--lsw-muted) !important;
+  font-size: clamp(15px, 1.35vw, 17px) !important;
+  line-height: 1.65 !important;
+  margin: 0 !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool {
+  padding-top: 0 !important;
+  padding-bottom: clamp(12px, 2vw, 20px) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {
+  gap: var(--lpt-section-gap) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  align-items: center;
+  overflow: visible !important;
+  max-width: 100%;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions .lx-btn {
+  flex: 0 1 auto !important;
+  white-space: nowrap !important;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.8125rem !important;
+  text-decoration: none !important;
+}
+
+/* Desktop: единая колонка инструмента ~820px, форма и результат друг под другом */
+@media (min-width: 961px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav > .lireate-svc-page {
+    overflow-x: visible !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool,
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool > .lx-seg,
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool > .lx-tool-grid {
+    max-width: var(--lpt-tool-max) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {
+    grid-template-columns: 1fr !important;
+    align-items: stretch !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid > :is(div, aside) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-result-panel[hidden] {
+    display: block !important;
+    min-height: 140px;
+    border-style: dashed !important;
+    border-color: var(--lsw-line, #d8e2ee) !important;
+    background: rgba(255, 255, 255, 0.55) !important;
+    box-shadow: none !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-result-panel[hidden] > * {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-result-panel[hidden]::before {
+    content: 'Результат появится после расчёта';
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--lsw-muted, #5b6e84);
+    padding: 1rem 1.15rem;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-inner {
+    max-width: var(--lpt-tool-max) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+}
+
+
+/* Красные / CTA без подчёркивания */
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav a.lx-btn,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav a.lx-btn:link,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav a.lx-btn:visited,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav a.lx-btn-primary,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav a.lx-btn-ghost,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-btn.lx-btn-primary,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-actions a.lx-btn,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lireate-theme-light-v4 .lireate-svc-page a.lx-btn,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lireate-theme-light-v4 .lireate-svc-page a.lx-btn-primary,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lireate-theme-light-v4 .lireate-svc-page a.lx-btn-ghost {
+  text-decoration: none !important;
+}
+
+body.lsv7-sidebar-present.lxq-patent-tasks button.lxq-mobile-nav-toggle {
+  display: none !important;
+}
+
+/* Подвал на той же оси, что main */
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-shell {
+  box-sizing: border-box !important;
+  width: calc(100% - var(--lpt-sidebar)) !important;
+  margin-left: var(--lpt-sidebar) !important;
+  margin-bottom: 0 !important;
+  padding: 0 var(--lpt-content-pad-x) clamp(32px, 4vw, 48px) !important;
+  background: var(--lsw-page) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-inner {
+  max-width: var(--lpt-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-bar {
+  border-top: 1px solid var(--lsw-line) !important;
+  padding: 22px 0 0 !important;
+  margin: 0 !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-note {
+  color: var(--lsw-muted) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-bar a:not(.lx-btn) {
+  color: var(--lsw-link) !important;
+  text-decoration: underline;
+}
+
+/* Мобилка: ☰ Меню в правом верхнем углу, не поверх полей (эталон — EVM hero, без lx-nav-pill). */
+@media (max-width: 1150px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lsv7-managed.lireate-svc-body
+    .lsv7-mobile-toggle {
+    position: fixed !important;
+    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: clamp(12px, 3.5vw, 16px) !important;
+    z-index: 10060 !important;
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 6px 18px rgba(25, 35, 60, 0.22) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lsv7-managed.lireate-svc-body.lsv7-open
+    .lsv7-mobile-toggle {
+    left: auto !important;
+    right: clamp(12px, 3.5vw, 16px) !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav > .lireate-svc-page {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto 8px !important;
+    padding: calc(52px + env(safe-area-inset-top, 0px)) clamp(14px, 4vw, 18px) clamp(16px, 4vw, 22px) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-shell {
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    padding: 0 clamp(14px, 4vw, 18px) calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool {
+    padding-bottom: clamp(8px, 2vw, 14px) !important;
+    margin-bottom: 0 !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {
+    margin-bottom: 0 !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions {
+    flex-wrap: wrap !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions .lx-btn {
+    flex: 1 1 calc(50% - 6px) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-actions {
+    flex-direction: column;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-actions .lx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav * {
+    scroll-behavior: auto !important;
+  }
+}
