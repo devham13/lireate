@@ -56,17 +56,60 @@
     return false;
   }
 
-  function scrollToInlineLead(trigger) {
-    var form =
-      document.getElementById("lireate-lead-form") ||
-      document.getElementById("lh4-lead-form") ||
-      qs("form.lx-mail-lead-form");
+  function isExcludedInlineLeadForm(form) {
     if (!form) {
-      var anchor = document.getElementById("contact");
-      if (anchor) {
-        form = anchor.querySelector("form");
+      return true;
+    }
+    if (
+      form.id === "lr01-sidebar-lead-form" ||
+      form.closest("#lr01-sidebar-lead-modal") ||
+      form.closest(".modal-mail")
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  function isVisibleLeadForm(form) {
+    if (!form || isExcludedInlineLeadForm(form)) {
+      return false;
+    }
+    if (form.hidden) {
+      return false;
+    }
+    if (form.offsetParent === null) {
+      return false;
+    }
+    return true;
+  }
+
+  function findVisibleInlineLeadForm() {
+    var byId =
+      document.getElementById("lireate-lead-form") ||
+      document.getElementById("lh4-lead-form");
+    if (byId && isVisibleLeadForm(byId)) {
+      return byId;
+    }
+    var all = document.querySelectorAll("form.lx-mail-lead-form");
+    for (var i = 0; i < all.length; i++) {
+      if (isVisibleLeadForm(all[i])) {
+        return all[i];
       }
     }
+    var anchor = document.getElementById("contact");
+    if (anchor) {
+      var contactForms = anchor.querySelectorAll("form");
+      for (var j = 0; j < contactForms.length; j++) {
+        if (isVisibleLeadForm(contactForms[j])) {
+          return contactForms[j];
+        }
+      }
+    }
+    return null;
+  }
+
+  function scrollToInlineLead(trigger) {
+    var form = findVisibleInlineLeadForm();
     if (!form) {
       return false;
     }

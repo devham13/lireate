@@ -12,15 +12,19 @@ if (!function_exists('lireate_sitewide_sidebar_v7_head')) {
         }
         $done = true;
         require_once dirname(__FILE__) . '/lireate-sidebar-v7-asset-lib.php';
+        if (!defined('LIREATE_SIDEBAR_MENU_MODAL_QS')) {
+            define('LIREATE_SIDEBAR_MENU_MODAL_QS', '20261224m02');
+        }
         $v = LIREATE_SIDEBAR_V7_VERSION;
         $qs = LIREATE_SIDEBAR_V7_ASSET_QS;
+        $modalQs = LIREATE_SIDEBAR_MENU_MODAL_QS;
         echo '<!-- ' . $v . " -->\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=' . $qs . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=' . $qs . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' . $qs . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' . $qs . '">' . "\n";
         echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' . $qs . '"></script>' . "\n";
-        echo '<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=' . $qs . '"></script>' . "\n";
+        echo '<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=' . $modalQs . '"></script>' . "\n";
     }
 }
 
