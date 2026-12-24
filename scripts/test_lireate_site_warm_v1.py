@@ -99,7 +99,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("--lsw-page", css)
         self.assertIn("lx-related-card", css)
         self.assertIn("lx-photo-v4.lx-section", css.replace(" ", ""))
-        self.assertIn("lireate-svc-body.lx-nav-shell", css.replace(" ", ""))
+        self.assertIn("lireate-svc-body:not(.dogovory-layout).lx-nav-shell", css.replace(" ", ""))
         self.assertIn("brand-benefits.lx-reg-brand--vc::before", css.replace(" ", ""))
 
     def test_company_v5_single_canvas_rules(self):

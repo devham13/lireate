@@ -240,7 +240,28 @@ body.dogovory-layout .dogovory-page .lx-breadcrumb-services-menu {
   }
 }
 
-/* Warm: верхняя lx-nav-pill — как левое меню (#1f212c, Inter), не скрывать */
+/* Перебивает lireate-site-warm-v1-bg-unify.css (display:none на warm-услугах) для dogovory */
+body.lireate-site-warm-v1.dogovory-layout.lireate-svc-body .lx-nav-shell {
+  display: flex !important;
+  visibility: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  top: 16px !important;
+  z-index: 10050 !important;
+}
+
+body.lireate-site-warm-v1.dogovory-layout.lireate-svc-body .lx-nav-pill {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  min-height: 38px !important;
+}
+
+/* Warm: верхняя lx-nav-pill — как левое меню (#1f212c, Inter) */
 body.lireate-site-warm-v1.dogovory-layout.lireate-svc-topnav-center .lx-nav-shell .lx-nav-pill {
   background: var(--lsw-card, #fff) !important;
   border: 1px solid var(--lsw-line, #d8e2ee) !important;
