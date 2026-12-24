@@ -90,7 +90,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertIn("avtorskie_prava", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
-        self.assertIn("20261224-warmv4", lib)
+        self.assertIn("20261224-warmv5", lib)
         self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
 
     def test_bg_unify_tokens(self):
@@ -101,6 +101,12 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("lx-photo-v4.lx-section", css.replace(" ", ""))
         self.assertIn("lireate-svc-body.lx-nav-shell", css.replace(" ", ""))
         self.assertIn("brand-benefits.lx-reg-brand--vc::before", css.replace(" ", ""))
+
+    def test_company_v5_single_canvas_rules(self):
+        css = SITE_WARM.read_text(encoding="utf-8")
+        self.assertIn("Company v5", css)
+        self.assertIn(".lireate-team-wrap", css)
+        self.assertIn("background: transparent !important", css)
 
 
 class SiteWarmBrowserTests(unittest.TestCase):

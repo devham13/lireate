@@ -14,6 +14,10 @@
 
 Регенерация slug-исключений: `python3 scripts/lireate_warm_exclusions_codegen.py`.
 
+## Правило: одно полотно (company v5)
+
+На страницах с `lireate-company-pages-v5.css` и warm: **hero и body на одном** `--lsw-page`; `lireate-*-wrap` — прозрачные (не белые плашки); hero без отдельного градиента/нижней линии и без узкой колонки 760px — ширина как у карточек (`min(1220px, calc(100% - 56px))`). Секции `lireate-team-about` / `lireate-about-about` не чередуют `--lsw-alt` через full-bleed. Реализация: блок «Company v5» в `template/css/lireate-site-warm-v1.css` (версия кэша `LIREATE_SITE_WARM_V1_VERSION`).
+
 ## Типы страниц и точки подключения
 
 | Тип | Шаблон / путь | Подключение warm | Оценка URL |

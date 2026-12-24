@@ -397,3 +397,104 @@ body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--topic {
 body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--read {
   color: var(--lsw-muted) !important;
 }
+
+/* === Company v5 (/team, /o_kompanii, …): одно тёплое полотно, без плашки hero и стыка === */
+body.lireate-site-warm-v1.lireate-company-v5 :is(
+  #wrapper-ap,
+  #page-content-wrapper,
+  .wrapper,
+  .wrapper-ap,
+  .content,
+  .container.content,
+  .page_container,
+  #lireate-team,
+  section#lireate-team,
+  #lireate-about,
+  section#lireate-about
+) {
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-team-page,
+  .lireate-about-page,
+  .lireate-partners-page,
+  .lireate-docs-page,
+  .lireate-contacts-page
+) {
+  --la-bg: var(--lsw-page) !important;
+  --lt-bg: var(--lsw-page) !important;
+  --lp-bg: var(--lsw-page) !important;
+  --ld-bg: var(--lsw-page) !important;
+  --lc-bg: var(--lsw-page) !important;
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  :is(.lireate-team-page, .lireate-team-wrap),
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  :is(.lireate-about-page, .lireate-about-wrap),
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-theme-light-v4
+  :is(.lireate-about-wrap, .lireate-team-wrap, .lireate-partners-wrap, .lireate-docs-wrap, .lireate-contacts-wrap) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page {
+  --lt-bg: var(--lsw-page) !important;
+  --la-bg: var(--lsw-page) !important;
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-about-hero,
+  .lireate-team-hero,
+  .lireate-partners-hero,
+  .lireate-docs-hero,
+  .lireate-contacts-hero
+) {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-about-hero, .lireate-team-hero)
+  > :is(.lireate-about-wrap, .lireate-team-wrap) {
+  width: min(1220px, calc(100% - 56px)) !important;
+  max-width: 1220px !important;
+  margin-inline: auto !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark
+  :is(.lireate-team-about, .lireate-team-roster, .lireate-about-about, .lireate-about-roster) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-team-hero, .lireate-about-hero) {
+  padding-top: clamp(28px, 3.5vw, 48px) !important;
+  padding-bottom: clamp(16px, 2vw, 24px) !important;
+  margin-bottom: 0 !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-team-about, .lireate-about-about) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
