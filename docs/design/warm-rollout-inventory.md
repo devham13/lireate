@@ -32,6 +32,7 @@
 ## Файлы на хостинг (выложка)
 
 - `template/css/lireate-site-warm-v1.css`
+- `template/css/lireate-site-warm-v1-bg-unify.css`
 - `template/css/lireate-home-font-v1.css` (если ещё не на проде)
 - `template/fonts/inter-tight/*.woff2`, Manrope при локальном font CSS
 - `pages/_shared/lireate-site-warm-v1-lib.php`

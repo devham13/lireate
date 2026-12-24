@@ -12,6 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SITE_WARM = REPO / "template" / "css" / "lireate-site-warm-v1.css"
+BG_UNIFY = REPO / "template" / "css" / "lireate-site-warm-v1-bg-unify.css"
 EXCL = REPO / "data" / "lireate-warm-exclusions.generated.php"
 LIB = REPO / "pages" / "_shared" / "lireate-site-warm-v1-lib.php"
 FONT_CSS = REPO / "template/css/lireate-home-font-v1.css"
@@ -89,7 +90,17 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertIn("avtorskie_prava", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
-        self.assertIn("20261223-warmv3", lib)
+        self.assertIn("20261224-warmv4", lib)
+        self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
+
+    def test_bg_unify_tokens(self):
+        css = BG_UNIFY.read_text(encoding="utf-8").lower()
+        self.assertIn("lireate-site-warm-v1-bg-unify-install:v1", css)
+        self.assertIn("--lsw-page", css)
+        self.assertIn("lx-related-card", css)
+        self.assertIn("lx-photo-v4.lx-section", css.replace(" ", ""))
+        self.assertIn("lireate-svc-body.lx-nav-shell", css.replace(" ", ""))
+        self.assertIn("brand-benefits.lx-reg-brand--vc::before", css.replace(" ", ""))
 
 
 class SiteWarmBrowserTests(unittest.TestCase):
@@ -119,7 +130,8 @@ class SiteWarmBrowserTests(unittest.TestCase):
                 page = browser.new_page(viewport={"width": width, "height": height})
                 page.goto(live + path, wait_until="domcontentloaded", timeout=120000)
                 page.wait_for_timeout(2000)
-                page.add_style_tag(content=font + "\n" + warm)
+                bg = BG_UNIFY.read_text(encoding="utf-8")
+                page.add_style_tag(content=font + "\n" + warm + "\n" + bg)
                 page.evaluate(
                     "document.body.classList.add('lireate-site-warm-v1','lireate-theme-light-v4')"
                 )

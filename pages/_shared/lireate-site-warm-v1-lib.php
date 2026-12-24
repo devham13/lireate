@@ -5,7 +5,7 @@
  */
 
 if (!defined('LIREATE_SITE_WARM_V1_VERSION')) {
-    define('LIREATE_SITE_WARM_V1_VERSION', '20261223-warmv3');
+    define('LIREATE_SITE_WARM_V1_VERSION', '20261224-warmv4');
 }
 
 if (!function_exists('lireate_site_warm_v1_h')) {
@@ -118,6 +118,8 @@ if (!function_exists('lireate_site_warm_v1_print_styles')) {
             . lireate_site_warm_v1_h($v) . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-site-warm-v1.css?v='
             . lireate_site_warm_v1_h($v) . '"><!-- lireate-site-warm-v1-install:v1 -->' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-site-warm-v1-bg-unify.css?v='
+            . lireate_site_warm_v1_h($v) . '"><!-- lireate-site-warm-v1-bg-unify-install:v1 -->' . "\n";
         echo "<script>if(document.body){document.body.classList.add('lireate-site-warm-v1');}"
             . "else{document.addEventListener('DOMContentLoaded',function(){"
             . "document.body&&document.body.classList.add('lireate-site-warm-v1');});}</script>\n";

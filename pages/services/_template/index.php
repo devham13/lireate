@@ -81,9 +81,16 @@ $schema_graph = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+  <?php
+  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  if (is_file($_lireate_svc_warm)) {
+      require_once $_lireate_svc_warm;
+  }
+  ?>
 </head>
 <body class="lsv7-managed lireate-svc-body lireate-theme-light-v4">
 <div class="lx-bg-glow" aria-hidden="true"></div>
+<!-- legacy anchor nav: скрыто на warm-страницах (lireate-site-warm-v1-bg-unify.css) -->
 <div class="lx-nav-shell">
   <header class="lx-nav-pill" role="banner">
     <a class="lx-logo" href="/">LIREATE</a>
