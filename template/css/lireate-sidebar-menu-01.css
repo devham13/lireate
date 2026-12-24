@@ -580,3 +580,106 @@ body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNavi
   color: var(--lr01-ink) !important;
   background: #eef2f7 !important;
 }
+
+/* Fallback lead modal (pages without CMS .modal-mail). */
+.lr01-sidebar-lead-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lr01-sidebar-lead-modal[hidden] {
+  display: none !important;
+}
+
+.lr01-sidebar-lead-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 33, 44, 0.52);
+}
+
+.lr01-sidebar-lead-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  max-height: min(90vh, 640px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #dce7f6;
+  box-shadow: 0 24px 60px rgba(31, 33, 44, 0.18);
+  padding: 22px 22px 20px;
+  color: #1f212c;
+}
+
+.lr01-sidebar-lead-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #1f212c;
+}
+
+.lr01-sidebar-lead-modal__title {
+  margin: 0 0 16px;
+  padding-right: 28px;
+  font: 700 20px/1.25 Inter, system-ui, sans-serif;
+}
+
+.lr01-sidebar-lead-form label {
+  display: block;
+  margin: 10px 0 6px;
+  font: 600 13px/1.4 Inter, system-ui, sans-serif;
+}
+
+.lr01-sidebar-lead-form input[type="text"],
+.lr01-sidebar-lead-form input[type="tel"] {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c5d8f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font: 500 15px/1.4 Inter, system-ui, sans-serif;
+}
+
+.lr01-sidebar-lead-modal__submit {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font: 700 15px/1.2 Inter, system-ui, sans-serif;
+  background: #e32020;
+  color: #fff;
+  cursor: pointer;
+}
+
+.lr01-sidebar-lead-modal__submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.lr01-sidebar-lead-modal__success {
+  margin: 12px 0 0;
+  color: #195acb;
+  font-weight: 600;
+}
+
+.lr01-sidebar-lead-modal__error {
+  margin: 10px 0 0;
+  color: #e32020;
+  font-size: 14px;
+}
+
+body.lr01-sidebar-lead-modal-open {
+  overflow: hidden;
+}
