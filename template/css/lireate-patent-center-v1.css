@@ -5,7 +5,7 @@
   body.lxq-patent-tasks {
     --lxp-sidebar-width: 250px;
     --lxp-content-max: 1100px;
-    --lxp-content-gutter: 24px;
+    --lxp-content-gutter: clamp(20px, 2.2vw, 28px);
   }
 
   /* Navigation is centered in the available space to the right of the sidebar. */

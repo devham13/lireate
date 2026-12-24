@@ -424,10 +424,16 @@
     image-rendering: pixelated;
   }
 }
-/* Light V4 service shell (body.lireate-theme-light-v4.lx-patent-tool) */
+/* Light V4 + Site Warm — patent tool controls (см. docs/lireate-patent-tools-design.ru.md) */
+body.lireate-theme-light-v4.lx-patent-tool,
+body.lireate-site-warm-v1.lx-patent-tool {
+  color: #1f212c !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool {
+  background: var(--lsw-page, #f8f6f2) !important;
+}
 body.lireate-theme-light-v4.lx-patent-tool {
   background: #fff !important;
-  color: #1f212c !important;
 }
 body.lireate-theme-light-v4.lx-patent-tool .lx-patent-tool,
 body.lireate-theme-light-v4.lx-patent-tool main,
@@ -435,34 +441,94 @@ body.lireate-theme-light-v4.lx-patent-tool .lx-section {
   background: #fff !important;
   color: #1f212c !important;
 }
+body.lireate-site-warm-v1.lx-patent-tool main,
+body.lireate-site-warm-v1.lx-patent-tool .lx-section {
+  background: transparent !important;
+  color: var(--lsw-ink, #1f212c) !important;
+}
 body.lireate-theme-light-v4.lx-patent-tool p,
 body.lireate-theme-light-v4.lx-patent-tool li,
 body.lireate-theme-light-v4.lx-patent-tool label,
 body.lireate-theme-light-v4.lx-patent-tool .lx-field-label,
 body.lireate-theme-light-v4.lx-patent-tool .lx-hint,
 body.lireate-theme-light-v4.lx-patent-tool .lx-warn,
-body.lireate-theme-light-v4.lx-patent-tool .lx-line-note {
+body.lireate-theme-light-v4.lx-patent-tool .lx-line-note,
+body.lireate-site-warm-v1.lx-patent-tool p,
+body.lireate-site-warm-v1.lx-patent-tool li,
+body.lireate-site-warm-v1.lx-patent-tool label,
+body.lireate-site-warm-v1.lx-patent-tool .lx-field-label,
+body.lireate-site-warm-v1.lx-patent-tool .lx-hint,
+body.lireate-site-warm-v1.lx-patent-tool .lx-warn,
+body.lireate-site-warm-v1.lx-patent-tool .lx-line-note {
   color: #2d4764 !important;
 }
 body.lireate-theme-light-v4.lx-patent-tool a,
 body.lireate-theme-light-v4.lx-patent-tool .lx-hint a,
 body.lireate-theme-light-v4.lx-patent-tool .lx-warn a,
-body.lireate-theme-light-v4.lx-patent-tool .lx-tool-footer a {
-  color: #0a3d91 !important;
-  font-weight: 800 !important;
+body.lireate-theme-light-v4.lx-patent-tool .lx-tool-footer a,
+body.lireate-site-warm-v1.lx-patent-tool .lx-hint a,
+body.lireate-site-warm-v1.lx-patent-tool .lx-section a:not(.lx-btn) {
+  color: #0f4db8 !important;
+  font-weight: 700 !important;
   text-decoration: underline !important;
 }
 body.lireate-theme-light-v4.lx-patent-tool .lx-sum-total,
 body.lireate-theme-light-v4.lx-patent-tool .lx-line-row strong,
-body.lireate-theme-light-v4.lx-patent-tool input,
-body.lireate-theme-light-v4.lx-patent-tool select {
+body.lireate-site-warm-v1.lx-patent-tool .lx-sum-total,
+body.lireate-site-warm-v1.lx-patent-tool .lx-line-row strong {
   color: #1f212c !important;
-  background: #fff !important;
-  border-color: #dce8f7 !important;
 }
-body.lireate-theme-light-v4.lx-patent-tool .lx-result-panel {
-  background: #f7fbff !important;
-  border-color: #dce8f7 !important;
+body.lireate-theme-light-v4.lx-patent-tool input,
+body.lireate-theme-light-v4.lx-patent-tool textarea,
+body.lireate-theme-light-v4.lx-patent-tool select,
+body.lireate-site-warm-v1.lx-patent-tool input,
+body.lireate-site-warm-v1.lx-patent-tool textarea,
+body.lireate-site-warm-v1.lx-patent-tool select {
+  color: #1f212c !important;
+  background: #ffffff !important;
+  border: 1px solid #d4e0ef !important;
+  color-scheme: light;
+  box-shadow: none;
+}
+body.lireate-theme-light-v4.lx-patent-tool .lx-result-panel,
+body.lireate-site-warm-v1.lx-patent-tool .lx-result-panel {
+  background: #ffffff !important;
+  border: 1px solid #d8e2ee !important;
+  box-shadow: 0 12px 32px rgba(24, 61, 112, 0.05);
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-seg button {
+  border: 1px solid #d4e0ef !important;
+  background: #ffffff !important;
+  color: #334a69 !important;
+  font-weight: 700;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-seg button[aria-pressed='true'] {
+  background: #f0ece4 !important;
+  border-color: #c8b89a !important;
+  color: #1f212c !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-line-row {
+  border-bottom-color: #e6edf5 !important;
+  color: #364963 !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-line-lbl {
+  color: #5b6e84 !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-line-val,
+body.lireate-site-warm-v1.lx-patent-tool .lx-line-amt {
+  color: #1f212c !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-class-grid {
+  border-color: #d8e2ee !important;
+  background: #ffffff !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-btn-ghost {
+  background: #ffffff !important;
+  border: 1px solid #d4e0ef !important;
+  color: #1f212c !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool .lx-hero--stack h1 {
+  color: #1f212c !important;
 }
 body.lireate-theme-light-v4.lx-patent-tool a.lx-btn,
 body.lireate-theme-light-v4.lx-patent-tool a.lx-btn-primary,

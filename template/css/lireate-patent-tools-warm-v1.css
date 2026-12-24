@@ -1,0 +1,203 @@
+/* LIREATE patent standalone tools × Site Warm V1
+ * Load after lireate-qa-v6.css and lireate-site-warm-v1 (warm head inc).
+ * Scope: body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool — four catalog tools in TZ 24.12.2026.
+ * lireate-patent-tools-warm-v1-install:v1 */
+
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool {
+  --lpt-max: 1100px;
+  --lpt-gutter: clamp(16px, 2.4vw, 28px);
+  --lpt-section-gap: clamp(20px, 2.8vw, 36px);
+}
+
+/* Единый тёплый полотно без белых/голубых «стыков» qa-v6 */
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool,
+body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool .lireate-svc-page,
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-nav-shell,
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-shell,
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-bar,
+body.lireate-site-warm-v1.lxq-patent-tasks :is(.lx-hero, .lx-section, .lx-section--tool, .lx-cat-group) {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  color: var(--lsw-ink) !important;
+}
+
+/* Site warm чередует section.lx-section:nth-of-type(even) — на инструментах один полотно */
+body.lireate-site-warm-v1.lxq-patent-tasks section.lx-section,
+body.lireate-site-warm-v1.lxq-patent-tasks section.lx-section:nth-of-type(even),
+body.lireate-site-warm-v1.lxq-patent-tasks section.lx-section:nth-of-type(odd) {
+  background: var(--lsw-page) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lireate-svc-page {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: var(--lpt-max) !important;
+  padding-inline: var(--lpt-gutter) !important;
+  overflow-x: clip;
+}
+
+/* Hero без плашки */
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 0 var(--lpt-section-gap) !important;
+  padding: clamp(8px, 1.2vw, 16px) 0 clamp(4px, 0.8vw, 12px) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero--stack {
+  padding-top: clamp(12px, 2vw, 24px) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-eyebrow {
+  color: var(--lsw-caption) !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin: 0 0 12px;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero h1 {
+  color: var(--lsw-ink) !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.08 !important;
+  margin: 0 0 14px !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero-lead {
+  color: var(--lsw-muted) !important;
+  font-size: clamp(15px, 1.35vw, 17px) !important;
+  line-height: 1.65 !important;
+  margin: 0 !important;
+  max-width: 52rem;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero-lead a {
+  color: var(--lsw-link) !important;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Верхняя навигация — лёгкая карточка на тёплом фоне (как услуги) */
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-nav-pill {
+  background: var(--lsw-card) !important;
+  border: 1px solid var(--lsw-line) !important;
+  box-shadow: 0 10px 28px rgba(24, 61, 112, 0.06) !important;
+}
+
+/* Сетка инструмента */
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-section--tool {
+  padding-top: 0 !important;
+  padding-bottom: clamp(28px, 4vw, 48px) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-tool-grid {
+  gap: var(--lpt-section-gap) !important;
+  align-items: start;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-tool-grid > * {
+  min-width: 0;
+}
+
+/* Подвал без голубой плашки */
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-bar {
+  border-top: 1px solid var(--lsw-line) !important;
+  padding: 28px 0 20px !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-note {
+  color: var(--lsw-muted) !important;
+}
+
+body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-bar a:not(.lx-btn) {
+  color: var(--lsw-link) !important;
+}
+
+/* Десктоп: синхрон с patent-center-v1 */
+@media (min-width: 961px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks > .lireate-svc-page {
+    padding-inline: max(
+      var(--lpt-gutter),
+      calc((100vw - var(--lxp-sidebar-width, 250px) - var(--lpt-max)) / 2)
+    ) !important;
+  }
+}
+
+/* Мобильная сетка и отступы под фикс-шапку */
+@media (max-width: 960px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks .lireate-svc-page {
+    width: auto !important;
+    margin: 0 auto clamp(40px, 10vw, 56px) !important;
+    padding: clamp(12px, 3.5vw, 18px) clamp(14px, 4vw, 20px) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero--stack {
+    padding-top: clamp(64px, 16vw, 80px) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-nav-shell {
+    padding-inline: 12px !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-nav-pill {
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-nav-links {
+    display: none;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-tool-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-actions {
+    gap: 8px;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-actions .lx-btn {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    justify-content: center;
+  }
+
+  /* Один FAB «Меню» (qa-v6 иногда дублирует кнопку) */
+  body.lireate-site-warm-v1.lxq-patent-tasks button.lxq-mobile-nav-toggle ~ button.lxq-mobile-nav-toggle {
+    display: none !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks button.lxq-mobile-nav-toggle {
+    bottom: max(18px, env(safe-area-inset-bottom, 0px));
+    left: max(14px, env(safe-area-inset-left, 0px));
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-actions {
+    flex-direction: column;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-patent-footer-actions .lx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 390px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks .lx-hero h1 {
+    font-size: clamp(1.65rem, 8.2vw, 2rem) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lireate-site-warm-v1.lxq-patent-tasks * {
+    scroll-behavior: auto !important;
+  }
+}

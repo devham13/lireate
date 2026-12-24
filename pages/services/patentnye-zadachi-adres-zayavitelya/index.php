@@ -49,14 +49,15 @@ $schema_graph = array(
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
   <link rel="stylesheet" href="/template/css/lireate-qa-v6.css?v=20261126d">
-  <link rel="stylesheet" href="/template/css/lireate-patent-center-v1.css?v=20261127b"><!-- patent-center-v1 -->
-<script defer src="/template/js/lireate-qa-v6.js?v=20261126d"></script>
+  <link rel="stylesheet" href="/template/css/lireate-patent-center-v1.css?v=20261224a"><!-- patent-center-v1 -->
+<script defer src="/template/js/lireate-qa-v6.js?v=20261224a"></script>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
   ?>
+  <link rel="stylesheet" href="/template/css/lireate-patent-tools-warm-v1.css?v=20261224a"><!-- patent-tools-warm-v1 -->
 </head>
 <body class="lireate-svc-body lx-patent-tool lireate-theme-light-v4 lxq-patent-tasks">
 <?php
