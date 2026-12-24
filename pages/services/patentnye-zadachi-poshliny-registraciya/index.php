@@ -43,28 +43,24 @@ $schema_graph = array(
 <?php lireate_service_echo_social_meta($seo_title, $og_description, $canonical, $og_image, $og_image_alt, $og_type); ?>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-patent-tools.css', $lx_service_asset_dir); ?>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
   <link rel="stylesheet" href="/template/css/lireate-qa-v6.css?v=20261126d">
-  <link rel="stylesheet" href="/template/css/lireate-patent-center-v1.css?v=20261224a"><!-- patent-center-v1 -->
-<script defer src="/template/js/lireate-qa-v6.js?v=20261224a"></script>
+  <link rel="stylesheet" href="/template/css/lireate-patent-center-v1.css?v=20261224b"><!-- patent-center-v1 -->
+<script defer src="/template/js/lireate-qa-v6.js?v=20261224b"></script>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
+  require_once dirname(__DIR__) . '/_shared/lireate-patent-tool-catalog-head.inc.php';
   ?>
-  <link rel="stylesheet" href="/template/css/lireate-patent-tools-warm-v1.css?v=20261224a"><!-- patent-tools-warm-v1 -->
 </head>
-<body class="lireate-svc-body lx-patent-tool lireate-theme-light-v4 lxq-patent-tasks">
+<body class="lireate-svc-body lx-patent-tool lx-patent-tool-no-topnav lireate-theme-light-v4 lxq-patent-tasks lsv7-managed lsv7-sidebar-present">
 <?php
 $lxq_sidebar = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/template/lireate/lireate-patent-tasks-sidebar-v6.inc.php' : '';
 if ($lxq_sidebar !== '' && is_file($lxq_sidebar)) { include $lxq_sidebar; }
 ?>
-<?php include __DIR__ . '/blocks/lireate-patent-header.inc.php'; ?>
 <main id="primary" class="lireate-svc-page" role="main" tabindex="-1" data-lx-patent-reg>
 <?php include __DIR__ . '/blocks/lireate-patent-breadcrumbs.inc.php'; ?>
   <section class="lx-hero lx-hero--stack">

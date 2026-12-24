@@ -533,8 +533,16 @@ body.lireate-site-warm-v1.lx-patent-tool .lx-hero--stack h1 {
 body.lireate-theme-light-v4.lx-patent-tool a.lx-btn,
 body.lireate-theme-light-v4.lx-patent-tool a.lx-btn-primary,
 body.lireate-theme-light-v4.lx-patent-tool .lx-btn.lx-btn-primary,
-body.lireate-theme-light-v4 a.lx-btn.lx-btn-primary[href*="t.me"] {
+body.lireate-theme-light-v4 a.lx-btn.lx-btn-primary[href*="t.me"],
+body.lireate-site-warm-v1.lx-patent-tool a.lx-btn,
+body.lireate-site-warm-v1.lx-patent-tool a.lx-btn-primary,
+body.lireate-site-warm-v1.lx-patent-tool .lx-btn.lx-btn-primary {
   color: #fff !important;
   background: #c41118 !important;
   border-color: #b91c1c !important;
+  text-decoration: none !important;
+}
+body.lireate-site-warm-v1.lx-patent-tool a.lx-btn-ghost,
+body.lireate-site-warm-v1.lx-patent-tool .lx-btn.lx-btn-ghost {
+  text-decoration: none !important;
 }

@@ -14,17 +14,21 @@
 4. `/template/css/lireate-qa-v6.css`
 5. `/template/css/lireate-patent-center-v1.css` — центрирование оси контента относительно sidebar 250px.
 6. `_shared/lireate-service-warm-v1-head.inc.php` → warm overlay **последним в head до patent-tools-warm**.
-7. `/template/css/lireate-patent-tools-warm-v1.css` — **финальный** слой: снимает плашки qa-v6, выравнивает отступы и мобильную сетку.
+7. `lireate-patent-tool-catalog-head.inc.php` — sidebar V7 (CSS/JS) + `/template/css/lireate-patent-tools-warm-v1.css`.
 
-JS: `lireate-qa-v6.js` (класс `lxq-patent-tasks`, мобильное меню; не дублировать FAB).
+JS: `lireate-qa-v6.js` (класс `lxq-patent-tasks`, мобильное меню; не дублировать FAB).  
+`lireate-sitewide-sidebar-v7.js` — с левого меню patent-tasks-sidebar-v6.
 
-## Классы body
+## Классы body (четыре каталожных инструмента)
 
 ```html
-<body class="lireate-svc-body lx-patent-tool lireate-theme-light-v4 lxq-patent-tasks">
+<body class="lireate-svc-body lx-patent-tool lx-patent-tool-no-topnav lireate-theme-light-v4 lxq-patent-tasks lsv7-managed lsv7-sidebar-present">
 ```
 
-Левое меню: `template/lireate/lireate-patent-tasks-sidebar-v6.inc.php` — **не менять** в задачах вёрстки инструмента.
+- **Без** `blocks/lireate-patent-header.inc.php` (горизонтальное якорное меню запрещено правилом 24.12).
+- Крошки `blocks/lireate-patent-breadcrumbs.inc.php` **видимы** перед H1.
+- Шрифт: Manrope (warm), без отдельного Inter.
+- Левое меню: `template/lireate/lireate-patent-tasks-sidebar-v6.inc.php` — **не менять** markup/href в задачах вёрстки.
 
 ## Сетка
 

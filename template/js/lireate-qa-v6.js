@@ -40,6 +40,7 @@
         var target=(new URL(a.getAttribute("href"),location.href)).pathname.replace(/\/+$/,"")||"/";
         if(target===path){a.setAttribute("aria-current","page");var panel=a.closest(".js-answer");if(panel&&panel.previousElementSibling){panel.hidden=false;panel.previousElementSibling.setAttribute("aria-expanded","true");}}
      });
+     if(document.body.classList.contains("lsv7-sidebar-present"))return;
      if(select(".lxq-mobile-nav-toggle"))return;
      var btn=document.createElement("button");
      btn.type="button";btn.className="lxq-mobile-nav-toggle";btn.textContent="☰ Меню";
