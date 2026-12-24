@@ -209,19 +209,54 @@ body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-f
   text-decoration: underline;
 }
 
+/* Мобилка: ☰ Меню в правом верхнем углу, не поверх полей (эталон — EVM hero, без lx-nav-pill). */
+@media (max-width: 1150px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lsv7-managed.lireate-svc-body
+    .lsv7-mobile-toggle {
+    position: fixed !important;
+    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: clamp(12px, 3.5vw, 16px) !important;
+    z-index: 10060 !important;
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 6px 18px rgba(25, 35, 60, 0.22) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav.lsv7-managed.lireate-svc-body.lsv7-open
+    .lsv7-mobile-toggle {
+    left: auto !important;
+    right: clamp(12px, 3.5vw, 16px) !important;
+    transform: none !important;
+  }
+}
+
 @media (max-width: 960px) {
   body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav > .lireate-svc-page {
     width: auto !important;
-    margin: 0 auto 20px !important;
-    padding: clamp(14px, 4vw, 20px) clamp(14px, 4vw, 18px)
-      calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 0 !important;
+    margin: 0 auto 8px !important;
+    padding: calc(52px + env(safe-area-inset-top, 0px)) clamp(14px, 4vw, 18px) clamp(16px, 4vw, 22px) !important;
   }
 
   body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-shell {
     width: auto !important;
     margin-left: 0 !important;
-    padding: 0 clamp(14px, 4vw, 18px)
-      calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-top: 0 !important;
+    padding: 0 clamp(14px, 4vw, 18px) calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool {
+    padding-bottom: clamp(8px, 2vw, 14px) !important;
+    margin-bottom: 0 !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {
+    margin-bottom: 0 !important;
   }
 
   body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {

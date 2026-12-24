@@ -8,4 +8,4 @@ if (function_exists('lireate_sitewide_sidebar_v7_head')) {
     lireate_sitewide_sidebar_v7_head();
 }
 ?>
-<link rel="stylesheet" href="/template/css/lireate-patent-tools-warm-v1.css?v=20261224b"><!-- patent-tools-warm-v1 -->
+<link rel="stylesheet" href="/template/css/lireate-patent-tools-warm-v1.css?v=20261224c"><!-- patent-tools-warm-v1 -->
