@@ -111,6 +111,13 @@
 - Под верхним меню **нет** видимой полосы «Главная / Услуги / …» и **нет** дропдауна «Услуги ▾» в крошках (24.12.2026, Ю. Горбачев).
 - **BreadcrumbList JSON-LD** остаётся в `<head>` / JSON-LD блоках страницы.
 - CSS: `template/css/lireate-no-visible-breadcrumbs-v1.css` (+ дубли в `pages/services/_shared/lireate-light-v4.css`).
+
+### Верхнее меню `lx-nav-pill` (центрирование, 24.12.2026)
+
+- Плашка **по центру** колонки контента (справа от sidebar на desktop): логотип слева, **группа якорей по центру плашки**, кнопка «Оставить заявку» справа.
+- Подключение на standalone-услугах: `lireate-service-warm-v1-head.inc.php` → `lireate-svc-topnav-center-head.inc.php` → `lireate-svc-topnav-center.css` (селектор `body.lireate-svc-body…:has(.lx-nav-pill)`; класс `lireate-svc-topnav-center` — опциональный алиас).
+- **Исключение:** `/dogovory/` — без `lx-nav-pill` с якорями (PR #307); warm-head для dogovory **не** тянет topnav-center.
+- CMS-страницы с `.lh4-subnav`: полоса якорей уже с `margin: 0 auto` (`lireate-global-subnav-light-v4.css`).
 - Standalone `/dogovory/` — отдельная вёрстка (см. PR #307), в общий rollout не смешивать.
 
 ### Левое меню

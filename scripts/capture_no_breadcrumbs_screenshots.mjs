@@ -16,6 +16,19 @@ const HIDE_CSS = fs.readFileSync(
   path.join(REPO, 'template/css/lireate-no-visible-breadcrumbs-v1.css'),
   'utf8',
 );
+const TOPNAV_CSS = fs.readFileSync(
+  path.join(REPO, 'pages/services/_shared/lireate-svc-topnav-center.css'),
+  'utf8',
+);
+const TOPNAV_VER = '20261224-topnav2';
+
+/** slug → pathname with lx-nav-pill (centering screenshots). */
+const TOPNAV_CENTER_SLUGS = new Set([
+  'service-kitae',
+  'service-reg',
+  'zashchita-av',
+  'patent-tool',
+]);
 
 const PAGES = [
   ['home', '/'],
@@ -47,6 +60,30 @@ function stripCrumbNav(html) {
 
 fs.mkdirSync(OUT, { recursive: true });
 
+async function clipTopNav(page, filePath) {
+  const box = await page.evaluate(() => {
+    const el =
+      document.querySelector('.lx-nav-shell') ||
+      document.querySelector('header.lx-nav-pill');
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    return {
+      x: Math.max(0, Math.floor(r.x)),
+      y: Math.max(0, Math.floor(r.y)),
+      width: Math.min(vw, Math.ceil(r.width)),
+      height: Math.min(140, Math.ceil(r.height) + 12),
+    };
+  });
+  if (box && box.width > 40 && box.height > 20) {
+    await page.screenshot({ path: filePath, clip: box });
+    return true;
+  }
+  const vw = page.viewportSize()?.width || 1440;
+  await page.screenshot({ path: filePath, clip: { x: 0, y: 0, width: vw, height: 88 } });
+  return false;
+}
+
 const browser = await chromium.launch({ headless: true });
 
 for (const vp of VIEWPORTS) {
@@ -58,12 +95,30 @@ for (const vp of VIEWPORTS) {
     const url = HOST + pathname;
     const beforePage = await context.newPage();
     try {
-      await beforePage.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
-      await beforePage.waitForTimeout(800);
+      await beforePage.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
+      await beforePage
+        .waitForFunction(
+          () => {
+            const el =
+              document.querySelector('.lx-nav-shell') ||
+              document.querySelector('header.lx-nav-pill');
+            if (!el) return true;
+            return el.getBoundingClientRect().width > 40;
+          },
+          { timeout: 45000 },
+        )
+        .catch(() => {});
+      await beforePage.waitForTimeout(500);
       await beforePage.screenshot({
         path: path.join(OUT, `${slug}-before-${vp.name}.png`),
         fullPage: false,
       });
+      if (TOPNAV_CENTER_SLUGS.has(slug)) {
+        await clipTopNav(
+          beforePage,
+          path.join(OUT, `${slug}-topnav-before-${vp.name}.png`),
+        );
+      }
     } catch (err) {
       console.warn('before fail', url, err.message);
     }
@@ -80,7 +135,11 @@ for (const vp of VIEWPORTS) {
         const resp = await route.fetch({ timeout: 90000 });
         let html = await resp.text();
         html = stripCrumbNav(html);
-        const inject = `<style id="lireate-no-crumbs-preview">${HIDE_CSS}</style>`;
+        let inject = `<style id="lireate-no-crumbs-preview">${HIDE_CSS}</style>`;
+        if (TOPNAV_CENTER_SLUGS.has(slug)) {
+          inject += `<style id="lireate-topnav-center-preview">${TOPNAV_CSS}</style>`;
+          inject += `<meta name="lireate-topnav-center" content="${TOPNAV_VER}">`;
+        }
         if (html.includes('</head>')) {
           html = html.replace('</head>', `${inject}</head>`);
         }
@@ -94,12 +153,30 @@ for (const vp of VIEWPORTS) {
       }
     });
     try {
-      await afterPage.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
-      await afterPage.waitForTimeout(800);
+      await afterPage.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
+      await afterPage
+        .waitForFunction(
+          () => {
+            const el =
+              document.querySelector('.lx-nav-shell') ||
+              document.querySelector('header.lx-nav-pill');
+            if (!el) return true;
+            return el.getBoundingClientRect().width > 40;
+          },
+          { timeout: 45000 },
+        )
+        .catch(() => {});
+      await afterPage.waitForTimeout(500);
       await afterPage.screenshot({
         path: path.join(OUT, `${slug}-after-${vp.name}.png`),
         fullPage: false,
       });
+      if (TOPNAV_CENTER_SLUGS.has(slug)) {
+        await clipTopNav(
+          afterPage,
+          path.join(OUT, `${slug}-topnav-after-${vp.name}.png`),
+        );
+      }
     } catch (err) {
       console.warn('after fail', url, err.message);
     }

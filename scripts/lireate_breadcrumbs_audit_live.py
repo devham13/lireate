@@ -70,6 +70,31 @@ def collect_sitemap_urls(sitemap_url):
     return list(_iter_locs(xml_tree))
 
 
+def audit_topnav(html, path):
+    """HTML heuristics for top chrome type and centered menu (live prod)."""
+    if path.startswith("/dogovory") or path == "/dogovory/":
+        return "dogovory", "n/a"
+    has_pill = bool(re.search(r'class=["\'][^"\']*lx-nav-pill', html, re.I)) or bool(
+        re.search(r"<header[^>]+class=[\"'][^\"']*lx-nav-pill", html, re.I)
+    )
+    has_lh4 = bool(re.search(r'class=["\'][^"\']*lh4-subnav', html, re.I))
+    if has_pill:
+        nav_type = "lx-nav-pill"
+        centered = bool(
+            re.search(
+                r'lireate-svc-topnav-center\.css|name=["\']lireate-topnav-center["\']',
+                html,
+                re.I,
+            )
+        )
+        return nav_type, "yes" if centered else "no"
+    if has_lh4:
+        return "lh4-subnav", "yes"
+    if re.search(r'class=["\'][^"\']*lx-nav-shell', html, re.I):
+        return "lx-nav-other", "unknown"
+    return "—", "n/a"
+
+
 def audit_html(html):
     flags = {}
     for key, pat in MARKERS:
@@ -107,7 +132,16 @@ def main():
         except urllib.error.URLError as exc:
             return path, "err", str(exc.reason), False, {}
         ui, flags = audit_html(html)
-        return path, str(code), "yes" if ui else "no", flags.get("jsonld"), flags
+        nav_type, nav_center = audit_topnav(html, path)
+        return (
+            path,
+            str(code),
+            "yes" if ui else "no",
+            flags.get("jsonld"),
+            flags,
+            nav_type,
+            nav_center,
+        )
 
     rows = []
     errors = 0
@@ -141,9 +175,20 @@ def main():
         try:
             html, code = fetch(page_url)
             ui, flags = audit_html(html)
-            rows.append((sp, str(code), "yes" if ui else "no", flags.get("jsonld"), flags))
+            nav_type, nav_center = audit_topnav(html, sp)
+            rows.append(
+                (
+                    sp,
+                    str(code),
+                    "yes" if ui else "no",
+                    flags.get("jsonld"),
+                    flags,
+                    nav_type,
+                    nav_center,
+                )
+            )
         except urllib.error.URLError as exc:
-            rows.append((sp, "err", str(exc.reason), False, {}))
+            rows.append((sp, "err", str(exc.reason), False, {}, "—", "—"))
     rows.sort(key=lambda r: r[0])
     with_ui = [r for r in rows if r[2] == "yes"]
 
@@ -153,32 +198,38 @@ def main():
         "Дата: 2026-12-24. Источник: `/sitemap.xml` + дочерние sitemap ({0} URL).".format(
             len(rows)
         ),
-        "Проверка: HTTP GET + regex по HTML (**prod до merge PR**).",
+        "Проверка: HTTP GET + regex по HTML. Колонка «Меню по центру» — снимок **prod** (meta `lireate-topnav-center` / CSS); после merge PR #309 warm-head подключает центрирование на услугах с `lx-nav-pill`.",
         "",
         "## Исправление (ветка no-visible-breadcrumbs)",
         "",
         "- UI отключён в shared blocks, блоге, CMS `/uslugi/`, legal, slopek-лендингах.",
         "- CSS: `template/css/lireate-no-visible-breadcrumbs-v1.css`. JSON-LD сохранён.",
+        "- Центрирование шапки: `lireate-svc-topnav-center-head.inc.php` + `lireate-svc-topnav-center.css` (кроме `/dogovory/`).",
         "- `/dogovory/` не менялся (PR #307).",
         "",
         "## Сводка",
         "",
         "- Страниц с разметкой UI-крошек в HTML: **{0}**".format(len(with_ui)),
         "- Ошибок загрузки: **{0}**".format(errors),
+        "- `lx-nav-pill` без центрирования на prod (до выкладки): см. строки `Меню по центру` = no.",
         "",
         "## Таблица",
         "",
-        "| Путь | HTTP | UI-крошки в HTML | BreadcrumbList JSON-LD | Маркеры |",
-        "| --- | --- | --- | --- | --- |",
+        "| Путь | HTTP | UI-крошки в HTML | BreadcrumbList JSON-LD | Верхнее меню | Меню по центру | Маркеры |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
-    for path, code, ui, jsonld, flags in rows:
+    for path, code, ui, jsonld, flags, nav_type, nav_center in rows:
         if isinstance(flags, dict):
             hit = ",".join(k for k, v in flags.items() if v and k != "jsonld") or "—"
             jd = "yes" if jsonld else "no"
         else:
             hit = flags
             jd = "—"
-        lines.append("| `{0}` | {1} | {2} | {3} | {4} |".format(path, code, ui, jd, hit))
+        lines.append(
+            "| `{0}` | {1} | {2} | {3} | {4} | {5} | {6} |".format(
+                path, code, ui, jd, nav_type, nav_center, hit
+            )
+        )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")

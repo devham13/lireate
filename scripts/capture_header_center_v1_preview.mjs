@@ -11,7 +11,7 @@ if (!HOST) {
   process.exit(2);
 }
 const OUT = process.env.LIREATE_OUT_DIR || '/cursor/stores/self/header-center-v2';
-const VER = '20261128-hcv2';
+const VER = '20261224-topnav2';
 
 fs.mkdirSync(OUT, { recursive: true });
 
