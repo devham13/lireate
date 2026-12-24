@@ -26,6 +26,8 @@ Open Graph / соцпревью (каждая публичная URL, ренде
 
 Тёплый сайт (`body.lireate-site-warm-v1`, `template/css/lireate-site-warm-v1.css` последним): шапка (hero) и остальная страница — **на одном** фоне `--lsw-page`, без белой плашки под заголовком, без `border-bottom`/белой полосы между hero и контентом; сетка hero = сетка карточек (`lireate-*-wrap`, company v5). Белым остаются только карточки (`--lsw-card`). CMS company: `/team`, `/o_kompanii`, `/contacts`, `/partners`, `/docs` — см. блок Company v5 в warm CSS и `docs/design/warm-rollout-inventory.md`.
 
+Company + warm: бейджи карточек — `#E32020` (`--lsw-red`), белый текст; hero Max/Telegram/WhatsApp/телефоны — все белые пилюли (`--lsw-card`), без зелёного на `/team`. См. `docs/design/lireate-design-rules.md`.
+
 Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`).
 
 Первый экран услуги (hero + photo-v4): голубая подложка текста — внутри скруглённой панели с `padding` и `border` (не «обрезать» фон по краю колонки); `.lx-hero-mini` на всю ширину панели с равными внутренними отступами, без лишнего `padding-left` под кнопку меню; проверить 1440 / 1024 / 768 / 390. На мобиле `body.lsv7-managed` кнопка `☰ Меню` (`.lsv7-mobile-toggle`) не должна перекрывать hero: при конфликте — перенос в **fixed**-шапку страницы (между логотипом и CTA, по центру по высоте плашки), только CSS конкретной услуги (`body.*-layout` + локальный CSS), **без** правок `lireate-sitewide-sidebar-v7.*`. Эталон: `registraciya-programm-evm-hero.css`. При локальном CSS — обновлять `?v=` в `index.php`.

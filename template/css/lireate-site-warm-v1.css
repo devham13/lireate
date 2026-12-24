@@ -498,3 +498,49 @@ html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-team-about, .lire
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
+
+/* Company v5: бейджи карточек — --lsw-red как «Оставить заявку» (--lsv7-red #e32020), без зелёного CMS */
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark
+  :is(
+    .lireate-about-badge,
+    .lireate-team-badge,
+    .lireate-partners-badge,
+    .lireate-docs-badge,
+    .lireate-contacts-badge,
+    .lireate-about-badge--green,
+    .lireate-team-badge--green,
+    .lireate-partners-badge--green,
+    .lireate-docs-badge--green,
+    .lireate-contacts-badge--green
+  ) {
+  background: var(--lsw-red) !important;
+  background-color: var(--lsw-red) !important;
+  border-color: var(--lsw-red) !important;
+  color: #fff !important;
+}
+
+/* Hero: Max и pill--solid — белые, как Telegram / WhatsApp / телефон */
+html body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-about-pill--solid,
+  .lireate-team-pill--solid,
+  .lireate-partners-pill--solid,
+  .lireate-contacts-pill--solid
+) {
+  background: var(--lsw-card) !important;
+  background-color: var(--lsw-card) !important;
+  border: 1px solid var(--lsw-line) !important;
+  border-color: var(--lsw-line) !important;
+  color: var(--lsw-ink) !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-about-pill--solid,
+  .lireate-team-pill--solid,
+  .lireate-partners-pill--solid,
+  .lireate-contacts-pill--solid
+):hover {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+  color: var(--lsw-ink) !important;
+  box-shadow: 0 8px 18px rgba(31, 33, 44, 0.08) !important;
+}

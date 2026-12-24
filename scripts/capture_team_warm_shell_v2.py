@@ -9,7 +9,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 OUT_DIR = Path("/opt/cursor/artifacts/team-warm-fix")
 LIVE = "https://" + "li" + "re" + "ate.ru/team"  # pragma: allowlist secret
-WARM_V = "20261224-warmv5"
+WARM_V = "20261224-warmv6"
 
 LOCAL_CSS = {
     "lireate-site-warm-v1.css": REPO / "template/css/lireate-site-warm-v1.css",
@@ -38,10 +38,9 @@ def main() -> int:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     shots = [
-        ("team-desktop-1440-first-v2.png", 1440, 900, False),
-        ("team-desktop-1440-full-v2.png", 1440, 900, True),
-        ("team-mobile-390-first-v2.png", 390, 844, False),
-        ("team-mobile-390-full-v2.png", 390, 844, True),
+        ("team-desktop-1440-first-v3.png", 1440, 900, False),
+        ("team-mobile-390-first-v3.png", 390, 844, False),
+        ("team-desktop-1440-full-v3.png", 1440, 900, True),
     ]
 
     with sync_playwright() as p:
