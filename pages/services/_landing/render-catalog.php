@@ -123,7 +123,6 @@ $blocks_dir = $bundle_dir . '/blocks';
   <div class="sk-wrap sk-hero-content">
     <div class="sk-hero-inner">
       <div class="sk-hero-copy sk-hero-enter">
-        <p class="sk-breadcrumb"><a href="/">Главная</a> › Услуги по товарным знакам</p>
         <h1><span class="sk-hero-h1-line">Услуги по</span><span class="sk-hero-h1-accent">товарным знакам</span></h1>
         <p class="sk-hero-lead"><?php echo lireate_landing_parse_inline(isset($catalog['lead']) ? $catalog['lead'] : ''); ?></p>
         <div class="sk-hero-actions">

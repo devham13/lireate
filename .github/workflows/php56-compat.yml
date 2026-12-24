@@ -76,7 +76,10 @@ jobs:
       - name: zashchita av hero photo and no anchor nav
         run: python3 -m unittest scripts.test_lireate_zashchita_hero_photo_no_nav -q
       - name: breadcrumb plain link (no dropdown)
-        run: python3 -m unittest scripts.test_lireate_breadcrumb_plain_link -q
+        run: |
+          python3 -m unittest scripts.test_lireate_breadcrumb_plain_link -q
+          python3 -m unittest scripts.test_lireate_no_visible_breadcrumbs -q
+          python3 -m unittest scripts.test_lireate_svc_no_breadcrumb_reg_prod -q
       - name: sidebar V7 expert portrait (Yuri)
         run: python3 -m unittest scripts.test_lireate_sidebar_v7_no_expert_menu scripts.test_lireate_avtor_install -q
       - name: sidebar V7 logo wordmark (no mask crop)

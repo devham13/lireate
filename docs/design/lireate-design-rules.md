@@ -106,6 +106,13 @@
 - Поля: фон `#FFF`, border `line`, focus `outline 3px #3A86FF`.
 - Согласия: ссылки только `/private_data` и `/politika_konfidencialnosti`.
 
+### Хлебные крошки (UI)
+
+- Под верхним меню **нет** видимой полосы «Главная / Услуги / …» и **нет** дропдауна «Услуги ▾» в крошках (24.12.2026, Ю. Горбачев).
+- **BreadcrumbList JSON-LD** остаётся в `<head>` / JSON-LD блоках страницы.
+- CSS: `template/css/lireate-no-visible-breadcrumbs-v1.css` (+ дубли в `pages/services/_shared/lireate-light-v4.css`).
+- Standalone `/dogovory/` — отдельная вёрстка (см. PR #307), в общий rollout не смешивать.
+
 ### Левое меню
 
 - Разметка и группы — **menu-01** (`template/parts/leftSideNav.php`, секции **Направления / Бюро / Полезное**), стили `lireate-sidebar-menu-01.css` + `lireate-sitewide-sidebar-v7.css` (эталон — PR #283 / ветка `cursor/sidebar-menu-article-v2-c394`). Не использовать legacy `lireate-public-cms-sidebar.inc.php` на новых образцах.

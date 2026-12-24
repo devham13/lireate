@@ -29,13 +29,6 @@ if (document.body) { document.body.classList.add('lireate-uslugi-body'); }
 <div class="lu-page">
   <div class="lu-glow" aria-hidden="true"></div>
   <div class="lu-wrap">
-    <nav class="lu-crumbs" aria-label="Хлебные крошки">
-      <ol>
-        <li><a href="/">Главная</a></li>
-        <li><span aria-current="page">Услуги</span></li>
-      </ol>
-    </nav>
-
     <section class="lu-hero" aria-labelledby="lu-h1">
       <div class="lu-hero-main">
         <p class="lu-eyebrow">LIREATE · патентное бюро · услуги</p>

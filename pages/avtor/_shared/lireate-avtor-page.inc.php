@@ -31,13 +31,6 @@ if (document.body) { document.body.classList.add('lireate-avtor-body'); }
 <div id="lireate-avtor" class="lu-page">
   <div class="lu-glow" aria-hidden="true"></div>
   <div class="lu-wrap">
-    <nav class="lu-crumbs" aria-label="Хлебные крошки">
-      <ol>
-        <li><a href="/">Главная</a></li>
-        <li><span aria-current="page">Автор</span></li>
-      </ol>
-    </nav>
-
     <header class="la-hero" aria-labelledby="la-h1">
       <div class="la-hero-text">
         <p class="lu-eyebrow">LIREATE · патентное бюро · автор статей</p>

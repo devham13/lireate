@@ -1,6 +1,6 @@
 /* Центрирование lx-nav-pill в колонке справа от #leftSideBar + отступ hero под fixed-плашкой.
    Класс body: lireate-svc-topnav-center (reg / findtz / prodlenie). Не для patent CMS. */
-:root {
+html {
   --lx-svc-nav-pill-h: 56px;
   --lx-svc-nav-gap-below: clamp(24px, 2.4vw, 32px);
   --lx-svc-nav-top: 16px;

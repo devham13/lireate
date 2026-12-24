@@ -417,3 +417,24 @@ body.lireate-theme-light-v4.lireate-svc-body button.lx-breadcrumb-services-trigg
   -webkit-appearance:none!important;
   appearance:none!important;
 }
+
+/* Правило 24.12.2026: UI-крошки отключены (JSON-LD остаётся в head) */
+body.lireate-theme-light-v4 .lx-breadcrumbs,
+body.lireate-theme-light-v4 .lx-breadcrumbs--in-page,
+body.lireate-theme-light-v4 .lu-crumbs,
+body.lireate-theme-light-v4 .lireate-blog-breadcrumbs,
+body.lireate-theme-light-v4 .lireate-legal-crumb,
+body.lireate-theme-light-v4 .sk-breadcrumb,
+body.lireate-theme-light-v4 .breadcrumb_wrap{
+  display:none!important;
+  margin:0!important;
+  padding:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border:0!important;
+}
+
+body.lireate-svc-topnav-center .lireate-svc-page > .lx-breadcrumbs + .lx-hero,
+body.lireate-svc-topnav-center .lireate-svc-page > .lx-breadcrumbs + section.lx-hero{
+  padding-top:calc(var(--lx-svc-nav-top) + var(--lx-svc-nav-pill-h) + var(--lx-svc-nav-gap-below))!important;
+}

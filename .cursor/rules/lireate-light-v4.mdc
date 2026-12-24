@@ -40,6 +40,8 @@ Standalone `/dogovory/`: каталог `pages/services/dogovory/` (не CMS); �
 
 Статья блога: шрифт Inter для `h1`–`h4` и FAQ-`h3` (`.lireate-blog-prose h3`), `letter-spacing: 0`; отступы `#articleBox .lireate-blog-page` — `clamp(44px, 3.6vw, 56px)` desktop / ≥20px mobile; TOC `.lireate-blog-toc-list a` — `#1f212c`, `font-weight: 600`; ссылки в prose — `font-family: inherit`, цвет ссылок не менять. См. `docs/lireate-blog-article.ru.md`.
 
+**Хлебные крошки UI (правило 24.12):** под верхним меню **нет** видимой полосы «Главная / …» и **нет** вторичного дропдауна «Услуги ▾» в крошках; верхнее меню (sidebar v7 / `lx-nav-pill`) **остаётся**. **BreadcrumbList JSON-LD** в разметке сохранять. Реализация: `pages/services/_shared/blocks/lireate-breadcrumbs*.inc.php` (пустой `return`), `template/css/lireate-no-visible-breadcrumbs-v1.css`, без legacy `.breadcrumb_wrap`. Исключение: `/dogovory/` — отдельный PR.
+
 Существующие рабочие формы, Метрика, canonical, JSON-LD, robots, FAQ, аналитика и юридические оговорки важнее визуального эффекта. Meta noindex из HTML-прототипа НИКОГДА не переносить в прод.
 
 Не менять production или main ради демонстрации. Для редизайна — отдельная ветка/PR/QA, затем Grok/Cursor выполняет штатную выкладку после разрешения владельца.

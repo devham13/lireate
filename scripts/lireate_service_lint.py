@@ -563,8 +563,6 @@ def lint_slug(slug):
         and "lireate-six-services-photo-v4" in raw
     )
     if no_anchor_nav:
-        if "blocks/lireate-breadcrumbs.inc.php" not in raw:
-            errors.append("zashchita-avtorskih-prav: must include UI breadcrumbs")
         if "<div class=\"lx-nav-shell\">" in raw or "lx-nav-links" in raw:
             errors.append("zashchita-avtorskih-prav: must not include lx-nav-shell anchor bar")
     elif slug not in NO_ANCHOR_NAV_SLUGS and "lx-nav-pill" not in html:
