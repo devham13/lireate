@@ -83,9 +83,12 @@ body.lireate-site-warm-v1 .lireate-blog-list-hero a.lireate-blog-list-pill--outl
 }
 
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill--outline,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill--solid,
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-hero a.lireate-team-pill:not(.lireate-team-pill--solid) {
   color: var(--lsw-ink) !important;
+  -webkit-text-fill-color: var(--lsw-ink) !important;
   background: var(--lsw-card) !important;
+  border: 1px solid var(--lsw-line) !important;
   border-color: var(--lsw-line) !important;
 }
 
@@ -266,15 +269,13 @@ body.lireate-site-warm-v1 .lireate-blog-list-card-rubric a {
 }
 
 /* Кнопки / чипы / CTA — сохраняем исходные цвета текста (перебить любые link-rules) */
-body.lireate-site-warm-v1.lireate-team-body a.lireate-team-pill--solid,
-body.lireate-site-warm-v1.lireate-team-body .lireate-team-pill.lireate-team-pill--solid,
-body.lireate-site-warm-v1 a.lireate-blog-list-pill--solid,
-body.lireate-site-warm-v1 .lireate-blog-list-pill--solid,
-body.lireate-site-warm-v1 a.lireate-team-pill--solid,
-body.lireate-site-warm-v1 .lireate-team-pill--solid,
-body.lireate-site-warm-v1 a.lireate-contacts-pill--solid,
-body.lireate-site-warm-v1 a.lireate-about-pill--solid,
-body.lireate-site-warm-v1 a.lireate-partners-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-blog-list-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) .lireate-blog-list-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-team-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) .lireate-team-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-contacts-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-about-pill--solid,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-partners-pill--solid,
 body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active,
 body.lireate-site-warm-v1 .btn.primary,
 body.lireate-site-warm-v1 a.btn.primary,
@@ -328,8 +329,8 @@ body.lireate-site-warm-v1 a.lireate-blog-list-filter.is-active:hover {
   color: #fff !important;
 }
 
-body.lireate-site-warm-v1 a.lireate-blog-list-pill--solid:hover,
-body.lireate-site-warm-v1 a.lireate-team-pill--solid:hover,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-blog-list-pill--solid:hover,
+body.lireate-site-warm-v1:not(.lireate-company-v5) a.lireate-team-pill--solid:hover,
 body.lireate-site-warm-v1 .lireate-blog-subscribe-btn:hover {
   color: #fff !important;
 }
@@ -364,15 +365,6 @@ body.lireate-site-warm-v1 .ln3-anchor-bar {
 }
 
 body.lireate-site-warm-v1.lireate-company-v5 :is(
-  .lireate-about-pill--solid,
-  .lireate-team-pill--solid,
-  .lireate-contacts-pill--solid,
-  .lireate-partners-pill--solid
-) {
-  color: #fff !important;
-}
-
-body.lireate-site-warm-v1.lireate-company-v5 :is(
   .lireate-about-pill,
   .lireate-team-pill,
   .lireate-contacts-pill,
@@ -396,4 +388,174 @@ body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--topic {
 
 body.lireate-site-warm-v1 .lireate-blog-page .lireate-blog-pill--read {
   color: var(--lsw-muted) !important;
+}
+
+/* === Company v5 (/team, /o_kompanii, …): одно тёплое полотно, без плашки hero и стыка === */
+body.lireate-site-warm-v1.lireate-company-v5 :is(
+  #wrapper-ap,
+  #page-content-wrapper,
+  .wrapper,
+  .wrapper-ap,
+  .content,
+  .container.content,
+  .page_container,
+  #lireate-team,
+  section#lireate-team,
+  #lireate-about,
+  section#lireate-about
+) {
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-team-page,
+  .lireate-about-page,
+  .lireate-partners-page,
+  .lireate-docs-page,
+  .lireate-contacts-page
+) {
+  --la-bg: var(--lsw-page) !important;
+  --lt-bg: var(--lsw-page) !important;
+  --lp-bg: var(--lsw-page) !important;
+  --ld-bg: var(--lsw-page) !important;
+  --lc-bg: var(--lsw-page) !important;
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  :is(.lireate-team-page, .lireate-team-wrap),
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  :is(.lireate-about-page, .lireate-about-wrap),
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-theme-light-v4
+  :is(.lireate-about-wrap, .lireate-team-wrap, .lireate-partners-wrap, .lireate-docs-wrap, .lireate-contacts-wrap) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page {
+  --lt-bg: var(--lsw-page) !important;
+  --la-bg: var(--lsw-page) !important;
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(
+  .lireate-about-hero,
+  .lireate-team-hero,
+  .lireate-partners-hero,
+  .lireate-docs-hero,
+  .lireate-contacts-hero
+) {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-about-hero, .lireate-team-hero)
+  > :is(.lireate-about-wrap, .lireate-team-wrap) {
+  width: min(1220px, calc(100% - 56px)) !important;
+  max-width: 1220px !important;
+  margin-inline: auto !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark
+  :is(.lireate-team-about, .lireate-team-roster, .lireate-about-about, .lireate-about-roster) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-team-hero, .lireate-about-hero) {
+  padding-top: clamp(28px, 3.5vw, 48px) !important;
+  padding-bottom: clamp(16px, 2vw, 24px) !important;
+  margin-bottom: 0 !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5 :is(.lireate-team-about, .lireate-about-about) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Company v5: бейджи и Max — перебить cms-light-v4 (#047857) и lc5-blue badge text */
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  span.lireate-team-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  span.lireate-team-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page
+  span.lireate-about-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-contacts-body.lireate-theme-light-v4
+  .lireate-contacts-page
+  span.lireate-contacts-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-partners-body.lireate-theme-light-v4
+  .lireate-partners-page
+  span.lireate-partners-badge,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4
+  .lireate-docs-page
+  span.lireate-docs-badge {
+  background: var(--lsw-red) !important;
+  background-color: var(--lsw-red) !important;
+  border: 1px solid var(--lsw-red) !important;
+  border-color: var(--lsw-red) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  a.lireate-team-pill.lireate-team-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  a.lireate-team-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page
+  a.lireate-about-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-contacts-body.lireate-theme-light-v4
+  .lireate-contacts-page
+  a.lireate-contacts-pill--solid,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-partners-body.lireate-theme-light-v4
+  .lireate-partners-page
+  a.lireate-partners-pill--solid {
+  background: var(--lsw-card) !important;
+  background-color: var(--lsw-card) !important;
+  border: 1px solid var(--lsw-line) !important;
+  border-color: var(--lsw-line) !important;
+  color: var(--lsw-ink) !important;
+  -webkit-text-fill-color: var(--lsw-ink) !important;
+}
+
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-team-body.lireate-theme-light-v4
+  .lireate-team-page
+  a.lireate-team-pill.lireate-team-pill--solid:hover,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-about-body.lireate-theme-light-v4
+  .lireate-about-page
+  a.lireate-about-pill--solid:hover,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-contacts-body.lireate-theme-light-v4
+  .lireate-contacts-page
+  a.lireate-contacts-pill--solid:hover,
+html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-partners-body.lireate-theme-light-v4
+  .lireate-partners-page
+  a.lireate-partners-pill--solid:hover {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+  color: var(--lsw-ink) !important;
+  -webkit-text-fill-color: var(--lsw-ink) !important;
+  box-shadow: 0 8px 18px rgba(31, 33, 44, 0.08) !important;
 }

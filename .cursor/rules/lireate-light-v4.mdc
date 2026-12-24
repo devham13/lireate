@@ -24,6 +24,10 @@ Open Graph / соцпревью (каждая публичная URL, ренде
 
 Для новой услуги: pages/services/_template/ → assets из _shared; style lireate-light-v4.css + JS; body.lireate-theme-light-v4. Для существующей услуги — миграция scripts/lireate_light_v4_migrate.py с review. Для блога — страницы списка и статьи с lireate-blog-light-v4.css; при новых статьях сохранять текущий full_story и SEO.
 
+Тёплый сайт (`body.lireate-site-warm-v1`, `template/css/lireate-site-warm-v1.css` последним): шапка (hero) и остальная страница — **на одном** фоне `--lsw-page`, без белой плашки под заголовком, без `border-bottom`/белой полосы между hero и контентом; сетка hero = сетка карточек (`lireate-*-wrap`, company v5). Белым остаются только карточки (`--lsw-card`). CMS company: `/team`, `/o_kompanii`, `/contacts`, `/partners`, `/docs` — см. блок Company v5 в warm CSS и `docs/design/warm-rollout-inventory.md`.
+
+Company + warm: бейджи карточек — `#E32020` (`--lsw-red`), белый текст; hero Max/Telegram/WhatsApp/телефоны — все белые пилюли (`--lsw-card`), без зелёного на `/team`. См. `docs/design/lireate-design-rules.md`.
+
 Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`).
 
 Верхняя горизонтальная строка якорей `.lh4-subnav` (главная и CMS-страницы с `lireate-navigation-dual-v3.css` / `lireate-global-subnav-light-v4.css`): пункты и телефон — **те же** `font-family: Inter, system-ui, sans-serif`, цвет `#1f212c`, начертание **600** (активный **700**), телефон **650** и крупнее контента (`clamp(15px, 1.05vw, 18px)`); красная линия активного пункта и кнопка «Оставить заявку» без изменений. На warm-главной не красить subnav в `--lhw-link`.

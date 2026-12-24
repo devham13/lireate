@@ -15,7 +15,7 @@ def main():
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = resp.read()
     text = data.decode("utf-8", errors="replace")
-    if "teamFace" not in text or "leftSideBar" not in text:
+    if "leftSideBar" not in text or "lireate-team-page" not in text:
         print("BLOCKER: unexpected live HTML")
         return 2
     DEST.parent.mkdir(parents=True, exist_ok=True)

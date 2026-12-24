@@ -89,6 +89,14 @@
 - **Secondary:** белая карточка, border `ink`, hover border `blue`.
 - На главной и услугах **один** стиль primary (красный), не чёрные кнопки на одних страницах и красные на других.
 
+### Company-страницы (warm + `lireate-company-pages-v5`)
+
+Страницы: `/team`, `/o_kompanii`, `/contacts`, `/partners`, `/docs`.
+
+- **Бейджи** над заголовками карточек (`.lireate-*-badge`, в т.ч. `--green`): фон **`red` `#E32020`** (`var(--lsw-red)` / `--lsv7-red` у «Оставить заявку»), текст **`#FFFFFF`** (контраст **4.67:1**). **Не** зелёный `#047857` / `#059669`.
+- **Hero-пилюли** (Max, Telegram, WhatsApp, телефоны): все **белые** (`card` + `line`), текст `ink` — один стиль; pill `--solid` **не** красный и **не** зелёный.
+- Реализация: блок Company v5 в `template/css/lireate-site-warm-v1.css` (после `lireate-site-warm-v1-bg-unify.css`).
+
 ### Карточки услуг
 
 - Белые на `page` / `page-alt`, водяной знак 8–12% opacity, текст не перекрыт.

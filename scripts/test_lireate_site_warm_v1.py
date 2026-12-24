@@ -90,7 +90,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertIn("avtorskie_prava", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
-        self.assertIn("20261224-warmv4", lib)
+        self.assertIn("20261224-warmv7", lib)
         self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
 
     def test_bg_unify_tokens(self):
@@ -101,6 +101,19 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("lx-photo-v4.lx-section", css.replace(" ", ""))
         self.assertIn("lireate-svc-body.lx-nav-shell", css.replace(" ", ""))
         self.assertIn("brand-benefits.lx-reg-brand--vc::before", css.replace(" ", ""))
+
+    def test_company_v5_single_canvas_rules(self):
+        css = SITE_WARM.read_text(encoding="utf-8")
+        self.assertIn("Company v5", css)
+        self.assertIn(".lireate-team-wrap", css)
+        self.assertIn("background: transparent !important", css)
+
+    def test_company_v5_badge_red_no_green_pill(self):
+        css = SITE_WARM.read_text(encoding="utf-8")
+        self.assertIn("span.lireate-team-badge", css)
+        self.assertIn("-webkit-text-fill-color: #fff", css)
+        self.assertIn("a.lireate-team-pill.lireate-team-pill--solid", css)
+        self.assertIn("var(--lsw-card)", css)
 
 
 class SiteWarmBrowserTests(unittest.TestCase):
