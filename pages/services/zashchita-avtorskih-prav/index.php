@@ -102,9 +102,15 @@ $lx_lead_submit_label = 'Обсудить документы и действия
   <!-- lireate-six-services-photo-v4-20261126 -->
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261224-zav1">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/zashchita-av-no-anchor-nav.css', $lx_service_asset_dir); ?>?v=20261224-zav1">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/zashchita-av-no-anchor-nav.css', $lx_service_asset_dir); ?>?v=20261224-zav2">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
+  <style>
+@media (max-width:1150px){
+  html body.lireate-svc-no-anchor-nav.lsv7-managed{width:100%!important;margin-left:0!important;overflow-x:hidden!important}
+  body.lireate-svc-no-anchor-nav.lsv7-managed #leftSideBar.lsv7-sidebar{transform:translateX(-105%)!important}
+  body.lireate-svc-no-anchor-nav.lsv7-managed.lsv7-open #leftSideBar.lsv7-sidebar{transform:translateX(0)!important}
+}
+  </style>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
@@ -112,7 +118,7 @@ $lx_lead_submit_label = 'Обсудить документы и действия
   }
   ?>
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center lireate-svc-no-anchor-nav">
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-no-anchor-nav">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
 
