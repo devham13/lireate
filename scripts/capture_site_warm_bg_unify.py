@@ -35,6 +35,8 @@ SECTION_SCROLLS = (
     ("reg-tz-related", "/registraciya_tovarnogo_znaka/", "#related"),
 )
 
+REG_FULL_V2 = ("/registraciya_tovarnogo_znaka/",)
+
 
 def _live_url() -> str:
     explicit = os.environ.get("LIREATE_PUBLIC_SITE_URL", "").strip().rstrip("/")
@@ -106,6 +108,24 @@ def capture(browser, report: dict):
                 report["files"].append(str(out))
                 page.close()
 
+    for path in REG_FULL_V2:
+        for vp_name, width in (("1440", 1440), ("390", 390)):
+            height = 900 if width > 400 else 844
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.route("**/*", _block_forms)
+            page.goto(live + path, wait_until="domcontentloaded", timeout=120000)
+            page.wait_for_timeout(2500)
+            _inject(page, live)
+            page.wait_for_timeout(800)
+            _close_sidebar(page)
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(300)
+            fname = "reg-tz-full-after-v2-{0}.png".format(vp_name)
+            out = OUT / fname
+            page.screenshot(path=str(out), full_page=True)
+            report["files"].append(str(out))
+            page.close()
+
     for tag, path, anchor in SECTION_SCROLLS:
         for vp_name, width in (("1440", 1440), ("390", 390)):
             height = 900 if width > 400 else 844
@@ -116,7 +136,7 @@ def capture(browser, report: dict):
             _inject(page, live)
             page.wait_for_timeout(600)
             _close_sidebar(page)
-            fname = "{0}-after-{1}.png".format(tag, vp_name)
+            fname = "{0}-after-v2-{1}.png".format(tag, vp_name)
             out = OUT / fname
             page.locator(anchor).scroll_into_view_if_needed(timeout=15000)
             page.wait_for_timeout(400)

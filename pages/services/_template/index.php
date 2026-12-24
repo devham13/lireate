@@ -90,6 +90,7 @@ $schema_graph = [
 </head>
 <body class="lsv7-managed lireate-svc-body lireate-theme-light-v4">
 <div class="lx-bg-glow" aria-hidden="true"></div>
+<!-- legacy anchor nav: скрыто на warm-страницах (lireate-site-warm-v1-bg-unify.css) -->
 <div class="lx-nav-shell">
   <header class="lx-nav-pill" role="banner">
     <a class="lx-logo" href="/">LIREATE</a>
