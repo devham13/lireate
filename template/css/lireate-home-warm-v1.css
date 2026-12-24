@@ -152,7 +152,7 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home .main-button.btn
   border-color: var(--lhw-red-hover) !important;
 }
 
-body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 a:not(.btn):not(.lh4-subnav-cta),
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 :where(.section, .hero, .cta, .stats, .faq, .team-shell, .pricing, .cases, .blog, .motion-strip) a:not(.btn):not(.lh4-subnav-cta):not(.lh4-subnav-phone),
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .link-arrow,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home a.lireate-hero-v4__btn--ghost {
   color: var(--lhw-link) !important;
@@ -166,6 +166,23 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .brand-
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav {
   background: rgba(248, 246, 242, 0.98) !important;
   border-bottom: 1px solid var(--lhw-line) !important;
+}
+
+/* Верхняя строка якорей — как lr-menu01 (Inter / #1f212c), не blue-link контента. */
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav .lh4-subnav-links a {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  color: #1f212c !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav .lh4-subnav-links a.ln3-active {
+  font-weight: 700 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav .lh4-subnav-phone {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 650 !important;
+  color: #1f212c !important;
+  font-size: clamp(15px, 1.05vw, 18px) !important;
+  line-height: 1.35 !important;
 }
 
 /* Согласия: строка рядом с чекбоксом. */

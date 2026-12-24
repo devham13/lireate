@@ -51,6 +51,10 @@
 | Eyebrow / kicker | 11px | 11px | **700**, UPPERCASE | 1.35, цвет `ink-caption` |
 | Кнопка | 13–14px | 13px | 700–800 | 1.3 |
 | Ссылка в тексте | наследует body | — | 600–700, цвет `blue` | — |
+| Верхняя строка `.lh4-subnav` (пункты) | `clamp(13px, 1.05vw, 18px)` | скрыта ≤1150px | **600** (активный **700**), Inter, `#1f212c` | 1.35 |
+| Телефон в `.lh4-subnav` | `clamp(15px, 1.05vw, 18px)` | ln3 mobile bar | **650**, Inter, `#1f212c` | 1.35 |
+
+**Важно:** якорная шапка `.lh4-subnav` визуально совпадает с левым меню menu-01 (`template/css/lireate-sidebar-menu-01.css`), не с Manrope/blue-link тела страницы.
 
 ---
 

@@ -1,0 +1,39 @@
+/* Защита авторских прав: без горизонтальной полосы якорей (.lx-nav-shell), только крошки + левое меню. */
+@media (max-width: 1150px) {
+  html body.lireate-svc-no-anchor-nav.lsv7-managed {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  body.lireate-svc-no-anchor-nav.lsv7-managed #leftSideBar.lsv7-sidebar {
+    transform: translateX(-105%) !important;
+  }
+
+  body.lireate-svc-no-anchor-nav.lsv7-managed.lsv7-open #leftSideBar.lsv7-sidebar {
+    transform: translateX(0) !important;
+  }
+}
+
+body.lireate-svc-no-anchor-nav.lireate-theme-light-v4 .lx-breadcrumbs {
+  padding-top: clamp(20px, 3.5vw, 36px);
+}
+
+body.lireate-svc-no-anchor-nav.lireate-theme-light-v4 .lireate-svc-page > .lx-hero {
+  padding-top: clamp(12px, 2vw, 28px);
+}
+
+body.lireate-svc-no-anchor-nav.lx-photo-v4 .lx-breadcrumbs {
+  padding-top: clamp(16px, 4vw, 28px) !important;
+}
+
+body.lireate-svc-no-anchor-nav.lx-photo-v4 .lx-hero {
+  padding-top: clamp(12px, 2.5vw, 24px) !important;
+}
+
+@media (max-width: 960px) {
+  body.lireate-svc-no-anchor-nav.lireate-theme-light-v4 .lx-breadcrumbs {
+    padding-top: clamp(16px, 4vw, 28px);
+  }
+}
