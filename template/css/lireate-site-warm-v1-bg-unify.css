@@ -1,0 +1,180 @@
+/* LIREATE Site Warm V1 — единый молочный фон (#f8f6f2), без белых/вторых подложек секций.
+ * Подключать после lireate-site-warm-v1.css. Scope: body.lireate-site-warm-v1.
+ * lireate-site-warm-v1-bg-unify-install:v1 */
+
+/* —— Один page background, без чередования alt-полос —— */
+body.lireate-site-warm-v1 .lu-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-team-section:nth-of-type(even),
+body.lireate-theme-light-v4.lireate-site-warm-v1 .lireate-about-section:nth-of-type(even),
+body.lireate-site-warm-v1 section.lx-section:nth-of-type(even),
+body.lireate-site-warm-v1 .lireate-team-about,
+body.lireate-site-warm-v1 .lireate-blog-list-filters {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+body.lireate-site-warm-v1 .lireate-blog-list-filters::before,
+body.lireate-site-warm-v1 .lireate-blog-list-filters::after {
+  background: linear-gradient(90deg, var(--lsw-page), transparent) !important;
+}
+
+/* —— Услуги Light V4 + six photo layout —— */
+body.lireate-site-warm-v1.lx-photo-v4,
+body.lireate-site-warm-v1.lx-photo-v4 .lireate-svc-page,
+body.lireate-site-warm-v1.lx-photo-v4 .lx-section,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-section,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page section.lx-section,
+body.lireate-site-warm-v1 main.lireate-svc-page > section.lx-section {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+  border-top-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.lireate-site-warm-v1.lx-photo-v4 .lx-hero {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+body.lireate-site-warm-v1.lx-photo-v4 .lx-photo-v4-summary,
+body.lireate-site-warm-v1.lx-photo-v4 .lx-photo-v4-summary.lx-glass {
+  background: var(--lsw-card) !important;
+}
+
+/* Голубые подложки → белые карточки на молочном фоне */
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-route,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-timeline,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-hero-mini,
+body.lireate-site-warm-v1.lx-photo-v4 .lx-photo-v4-summary .lx-route {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-pricing,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-section--contact,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page .lx-calc-panel,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page #contact {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+/* Тёмные блоки: секция — молоко, тёмная карточка — внутри (reg-blocks v8 C и т.п.) */
+body.lireate-site-warm-v1 #cases.lx-section,
+body.lireate-site-warm-v1 #pricing-brief.lx-section,
+body.lireate-site-warm-v1 #brand-benefits.lx-section {
+  background: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+/* Layout B: убрать белую «обёртку» над кейсами */
+body.lireate-site-warm-v1.lx-reg-layout-b #brand-benefits .lx-reg-v6-main,
+body.lireate-site-warm-v1.lx-reg-layout-b #cases .lx-reg-v6-main {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+body.lireate-site-warm-v1 .lx-reg-brand-stage {
+  background: var(--lsw-card) !important;
+  background-image: none !important;
+  border-color: var(--lsw-line) !important;
+}
+
+/* reg pricing steps — карточки белые, не секция */
+body.lireate-site-warm-v1 #pricing-brief .lx-reg-cost-step,
+body.lireate-site-warm-v1 #pricing-brief .lx-reg-cost-step--work {
+  background: var(--lsw-card) !important;
+}
+
+body.lireate-site-warm-v1 #pricing-brief .lx-reg-cost-factors {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+/* —— FAQ и аккордеон этапов: молоко между карточками —— */
+body.lireate-site-warm-v1 #faq.lx-section,
+body.lireate-site-warm-v1 #program.lx-section {
+  background: var(--lsw-page) !important;
+}
+
+body.lireate-site-warm-v1.lx-tm-white .lx-faq.lx-faq--pilot,
+body.lireate-site-warm-v1 .lx-faq.lx-faq--pilot {
+  background: var(--lsw-card) !important;
+  border: 1px solid var(--lsw-line) !important;
+  border-radius: 14px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 2px 12px rgba(31, 33, 44, 0.05) !important;
+}
+
+body.lireate-site-warm-v1.lx-tm-white .lx-faq.lx-faq--pilot {
+  border-bottom: 1px solid var(--lsw-line) !important;
+}
+
+body.lireate-site-warm-v1 #program .lx-reg-stage-panel {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+/* —— Типографика: цены и смежные услуги —— */
+body.lireate-site-warm-v1 #pricing-brief .lx-reg-cost-amount strong,
+body.lireate-site-warm-v1 #pricing-brief .lx-reg-cost-amount .lx-reg-count {
+  font-family: "Inter Tight", Manrope, system-ui, sans-serif !important;
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--lsw-ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+body.lireate-site-warm-v1 a.lx-related-card,
+body.lireate-site-warm-v1 .lx-related-card {
+  color: var(--lsw-ink) !important;
+  text-decoration: none !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+}
+
+body.lireate-site-warm-v1 .lx-related-card strong {
+  font-family: "Inter Tight", Manrope, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  color: var(--lsw-ink) !important;
+  text-decoration: none !important;
+}
+
+body.lireate-site-warm-v1 .lx-related-card-type {
+  color: var(--lsw-red) !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+body.lireate-site-warm-v1 .lireate-svc-page #related .lx-related-links a:not(.lx-btn) {
+  color: var(--lsw-link) !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  font-family: inherit !important;
+}
+
+body.lireate-site-warm-v1 .lireate-svc-page .lx-section a.lx-related-card,
+body.lireate-site-warm-v1 .lireate-svc-page .lx-section a.lx-related-card:link,
+body.lireate-site-warm-v1 .lireate-svc-page .lx-section a.lx-related-card:visited {
+  color: var(--lsw-ink) !important;
+  font-weight: inherit !important;
+  text-decoration: none !important;
+}
+
+/* Перебить light-v4 link-blue на заголовках карточек и KPI */
+body.lireate-site-warm-v1 .lireate-svc-page .lx-price-card strong,
+body.lireate-site-warm-v1 .lireate-svc-page .lx-card h3,
+body.lireate-site-warm-v1 .lireate-svc-page .lx-pilot-included-card h3 {
+  font-family: "Inter Tight", Manrope, system-ui, sans-serif !important;
+}
+
+body.lireate-site-warm-v1 .lireate-svc-page .lx-pilot-included-card {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
