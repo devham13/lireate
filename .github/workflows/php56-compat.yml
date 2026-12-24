@@ -79,6 +79,8 @@ jobs:
         run: python3 -m unittest scripts.test_lireate_sidebar_v7_no_expert_menu scripts.test_lireate_avtor_install -q
       - name: sidebar V7 logo wordmark (no mask crop)
         run: python3 -m unittest scripts.test_lireate_sidebar_v7_logo -q
+      - name: sidebar menu modal inline lead (no hidden fallback match)
+        run: python3 -m unittest scripts.test_lireate_sidebar_menu_modal_lead_form.SidebarMenuModalLeadFormTests -q
       - name: site-wide warm CSS guards
         run: |
           python3 -m unittest scripts.test_lireate_site_warm_v1.SiteWarmTests -q
