@@ -27,10 +27,7 @@ for (const [w, h, tag] of [
   await page.waitForTimeout(1500);
   const shots =
     nameVer === 'v3'
-      ? [
-          { id: 'top', scroll: 0 },
-          { id: 'scrolled', scroll: 'mid' },
-        ]
+      ? [{ id: 'top', scroll: 0 }]
       : [
           { id: 'top', scroll: 0 },
           { id: 'full', scroll: null },
@@ -51,6 +48,25 @@ for (const [w, h, tag] of [
       path: path.join(outDir, `dogovory-${label}-${tag}-${shot.id}${verSuffix}.png`),
       fullPage: shot.id === 'full',
     });
+    if (nameVer === 'v3' && tag === '1440' && shot.id === 'top') {
+      const nav = await page.$('nav.lx-breadcrumbs--in-page');
+      if (nav) {
+        const box = await nav.boundingBox();
+        if (box) {
+          const pad = 24;
+          const clip = {
+            x: Math.max(0, box.x - pad),
+            y: Math.max(0, box.y - pad),
+            width: Math.min(w, box.width + pad * 2),
+            height: box.height + pad * 2,
+          };
+          await page.screenshot({
+            path: path.join(outDir, `dogovory-${label}-1440-breadcrumbs-crop${verSuffix}.png`),
+            clip,
+          });
+        }
+      }
+    }
   }
   await page.close();
 }

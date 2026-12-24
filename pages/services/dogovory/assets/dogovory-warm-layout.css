@@ -192,6 +192,28 @@ body.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini .lx
 body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
   padding-top: clamp(12px, 2vw, 20px);
 }
+
+/* Крошки как zashchita_avtorskih_prav: plain links (photo-v4 typography, без отступа под скрытый lx-nav) */
+body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
+  padding: 0 0 clamp(8px, 1.2vw, 14px) !important;
+  font-size: 13px !important;
+  color: #6a7b91 !important;
+}
+body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page a {
+  color: #195acb !important;
+  text-decoration: none;
+}
+body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page a:hover {
+  text-decoration: underline;
+}
+body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page [aria-current="page"] {
+  color: #52637b !important;
+}
+body.dogovory-layout .dogovory-page .lx-breadcrumb-services,
+body.dogovory-layout .dogovory-page .lx-breadcrumb-services-trigger,
+body.dogovory-layout .dogovory-page .lx-breadcrumb-services-menu {
+  display: none !important;
+}
 /* Любая горизонтальная плашка якорей (live legacy или инъекции) — скрыть */
 body.dogovory-layout .lx-nav-shell,
 body.dogovory-layout .lx-nav-pill,

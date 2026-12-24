@@ -4,10 +4,6 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVICES = ROOT / "pages" / "services"
-# /dogovory/: на проде сохранён выпадающий список «Услуги» в крошках (ТЗ 24.12).
-BREADCRUMB_DROPDOWN_SERVICE_SLUGS = frozenset({"dogovory"})
-
-
 class BreadcrumbPlainLinkTests(unittest.TestCase):
     def test_shared_block_has_plain_uslugi_link(self):
         text = (SERVICES / "_shared/blocks/lireate-breadcrumbs.inc.php").read_text(encoding="utf-8")
@@ -33,8 +29,6 @@ class BreadcrumbPlainLinkTests(unittest.TestCase):
     def test_service_indexes_no_dropdown_markup_or_js(self):
         for index in SERVICES.glob("*/index.php"):
             if index.parent.name.startswith("_"):
-                continue
-            if index.parent.name in BREADCRUMB_DROPDOWN_SERVICE_SLUGS:
                 continue
             body = index.read_text(encoding="utf-8")
             self.assertNotIn("lx-breadcrumb-services", body, msg=str(index))

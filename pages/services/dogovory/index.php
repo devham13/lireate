@@ -110,7 +110,7 @@ $schema_graph = array(
       require_once $_lireate_svc_warm;
   }
   ?>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog3">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog4">
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lx-photo-v4 dogovory-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
@@ -119,7 +119,7 @@ $schema_graph = array(
 <?php
 $lx_mail_action = $site_base . '/mail.php';
 $lx_breadcrumb_current = 'Договоры в сфере интеллектуальной собственности';
-include dirname(__DIR__) . '/_shared/lireate-service-breadcrumbs-dropdown.inc.php';
+include __DIR__ . '/blocks/lireate-breadcrumbs.inc.php';
 ?>
 <?php include __DIR__ . '/blocks/dogovory-main.inc.php'; ?>
 
@@ -145,7 +145,6 @@ include dirname(__DIR__) . '/_shared/lireate-service-breadcrumbs-dropdown.inc.ph
 <?php include dirname(__DIR__) . '/_shared/lireate-metrika.inc.php'; ?>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-metrika-goals.js', $lx_service_asset_dir); ?>"></script>
 <script defer src="/template/js/lireate-service-metrika-goals.js?v=20261111svc3"></script>
-<script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-breadcrumbs.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.js', $lx_service_asset_dir); ?>"></script><!-- lireate_light_v4 -->
 </body>
 </html>
