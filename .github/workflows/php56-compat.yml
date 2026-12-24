@@ -86,9 +86,11 @@ jobs:
       - name: site-wide warm CSS guards
         run: |
           python3 -m unittest scripts.test_lireate_site_warm_v1.SiteWarmTests -q
+          python3 -m unittest scripts.test_lireate_docs_milk_layout.DocsMilkLayoutStaticTests -q
           python3 -m pip install playwright -q
           python3 -m playwright install chromium
-          LIREATE_PUBLIC_SITE_URL=https://lireate.ru python3 -m unittest scripts.test_lireate_site_warm_v1.SiteWarmBrowserTests -q  # pragma: allowlist secret
+          LIREATE_PUBLIC_SITE_URL=https://lireate.ru           python3 -m unittest scripts.test_lireate_site_warm_v1.SiteWarmBrowserTests -q  # pragma: allowlist secret
+          python3 -m unittest scripts.test_lireate_docs_milk_layout.DocsMilkLayoutBrowserTests -q
       - name: new service landings (178-plan pipeline)
         run: |
           pip install pillow -q
