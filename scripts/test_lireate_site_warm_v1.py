@@ -97,13 +97,13 @@ class SiteWarmTests(unittest.TestCase):
         docs = REPO / "template/page/docs/lireate-docs-page.inc.php"
         text = docs.read_text(encoding="utf-8")
         self.assertIn("lireate-template-warm-v1-head.inc.php", text)
-        self.assertIn("lireate-company-pages-v5.css", text)
-        self.assertIn("lireate-company-v5", text)
+        self.assertNotIn("lireate-company-pages-v5.css", text)
+        self.assertNotIn("lireate-company-v5", text)
 
-    def test_docs_bg_unify_beats_company_v5_wrapper(self):
+    def test_docs_bg_unify_milk_wrappers(self):
         css = BG_UNIFY.read_text(encoding="utf-8").replace(" ", "")
         self.assertIn(".wrapper-ap", css)
-        self.assertIn("lireate-cms-page-dark.lireate-docs-body", css)
+        self.assertIn("lireate-site-warm-v1.lireate-docs-body", css)
 
     def test_avtorskie_standalone_warm_head(self):
         ap = REPO / "pages/services/avtorskie-prava-design/index.php"

@@ -15,7 +15,7 @@
 
 | URL | Подключение |
 | --- | --- |
-| `/docs/` | `lireate-docs-page.inc.php` → warm head + `lireate-company-v5` |
+| `/docs/` | `lireate-docs-page.inc.php` → warm head только (без `company-v5`; вёрстка `cms-light-v4`) |
 | `/avtorskie_prava/` | standalone `assets/lireate-shared/lireate-service-warm-v1-head.inc.php` + bg-unify `sk-page` |
 
 Регенерация slug-исключений: `python3 scripts/lireate_warm_exclusions_codegen.py`.
