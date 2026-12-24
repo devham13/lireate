@@ -106,12 +106,16 @@ class SiteWarmTests(unittest.TestCase):
             "pages/services/avtorskie-prava-design/assets/lireate-shared/"
             "lireate-service-warm-v1-head.inc.php"
         )
+        head_text = head.read_text(encoding="utf-8")
         self.assertIn("assets/lireate-shared/lireate-service-warm-v1-head.inc.php", ap.read_text(encoding="utf-8"))
-        self.assertIn("lireate_site_warm_v1_print_styles", head.read_text(encoding="utf-8"))
+        self.assertIn("lireate-avtorskie-milk-install:v1", head_text)
+        self.assertNotIn("lireate_site_warm_v1_print_styles", head_text)
 
-    def test_bg_unify_sk_page(self):
-        css = BG_UNIFY.read_text(encoding="utf-8").replace(" ", "")
-        self.assertIn("lireate-site-warm-v1.sk-page", css)
+    def test_avtorskie_milk_css_scope(self):
+        css = (REPO / "template/css/lireate-site-warm-v1-milk-avtorskie.css").read_text(encoding="utf-8")
+        self.assertIn("lireate-avtorskie-milk-install:v1", css)
+        self.assertIn("lireate-avtorskie-milk-v1", css)
+        self.assertNotIn("sk-hero--slopek", css)
 
     def test_bg_unify_tokens(self):
         css = BG_UNIFY.read_text(encoding="utf-8").lower()
