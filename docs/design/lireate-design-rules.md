@@ -56,6 +56,8 @@
 
 **Важно:** якорная шапка `.lh4-subnav` визуально совпадает с левым меню menu-01 (`template/css/lireate-sidebar-menu-01.css`), не с Manrope/blue-link тела страницы.
 
+**Страницы услуг (`lx-nav-pill`):** верхняя горизонтальная шапка с якорями разделов **остаётся**; **убираем только** вторичное меню в крошках — dropdown «Услуги ▾» (`lx-breadcrumb-services-trigger`). Plain-крошки: «Главная / Услуги / …» (эталон — `/zashchita_avtorskih_prav/`). Исключение без верхних якорей: zashchita (`lireate-svc-no-anchor-nav`).
+
 ---
 
 ## 3. Сетка и отступы

@@ -189,9 +189,8 @@ body.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini .lx
     font-size: 11px !important;
   }
 }
-/* dogovory: без lx-nav-shell — отступ под site sidebar */
 body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
-  padding-top: clamp(12px, 2vw, 20px);
+  padding-top: 0;
 }
 
 body.dogovory-layout.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini--dogovory-single {
@@ -200,9 +199,9 @@ body.dogovory-layout.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .
   gap: 12px;
 }
 
-/* Крошки как zashchita_avtorskih_prav: plain links (photo-v4 typography, без отступа под скрытый lx-nav) */
+/* Крошки как zashchita: plain «Главная / Услуги / …»; отступ под fixed lx-nav-pill */
 body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-  padding: 0 0 clamp(8px, 1.2vw, 14px) !important;
+  padding: clamp(88px, 10vw, 100px) 0 clamp(8px, 1.2vw, 14px) !important;
   font-size: 13px !important;
   color: #6a7b91 !important;
 }
@@ -240,24 +239,24 @@ body.dogovory-layout .dogovory-page .lx-breadcrumb-services-menu {
     padding-top: 92px !important;
   }
 }
-/* Любая горизонтальная плашка якорей (live legacy или инъекции) — скрыть */
-body.dogovory-layout .lx-nav-shell,
-body.dogovory-layout .lx-nav-pill,
-body.dogovory-layout .lx-nav-pill .lx-nav-links,
-body.dogovory-layout nav.lx-nav-links,
-body.dogovory-layout .lh4-subnav,
-body.dogovory-layout [class*="subnav"][class*="lx-"],
-body.dogovory-layout [data-lx-section-nav] {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  position: absolute !important;
-  left: -9999px !important;
+
+/* Warm: верхняя lx-nav-pill — как левое меню (#1f212c, Inter), не скрывать */
+body.lireate-site-warm-v1.dogovory-layout.lireate-svc-topnav-center .lx-nav-shell .lx-nav-pill {
+  background: var(--lsw-card, #fff) !important;
+  border: 1px solid var(--lsw-line, #d8e2ee) !important;
+  box-shadow: 0 8px 24px rgba(31, 33, 44, 0.06) !important;
+  color: var(--lsw-ink, #1f212c) !important;
+  font-family: Inter, system-ui, sans-serif !important;
+}
+
+body.lireate-site-warm-v1.dogovory-layout .lx-nav-pill .lx-logo,
+body.lireate-site-warm-v1.dogovory-layout .lx-nav-pill .lx-nav-links a {
+  color: var(--lsw-ink, #1f212c) !important;
+  font-weight: 600 !important;
+}
+
+body.lireate-site-warm-v1.dogovory-layout .lx-nav-pill .lx-nav-links a:hover {
+  color: var(--lsw-ink, #1f212c) !important;
 }
 @media (max-width: 480px) {
   body.dogovory-layout.lireate-svc-body .dogovory-page {
