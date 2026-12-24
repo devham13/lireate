@@ -100,6 +100,11 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("lireate-company-pages-v5.css", text)
         self.assertIn("lireate-company-v5", text)
 
+    def test_docs_bg_unify_beats_company_v5_wrapper(self):
+        css = BG_UNIFY.read_text(encoding="utf-8").replace(" ", "")
+        self.assertIn(".wrapper-ap", css)
+        self.assertIn("lireate-cms-page-dark.lireate-docs-body", css)
+
     def test_avtorskie_standalone_warm_head(self):
         ap = REPO / "pages/services/avtorskie-prava-design/index.php"
         head = REPO / (
