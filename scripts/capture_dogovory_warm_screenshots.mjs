@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+import { chromium } from 'playwright';
+import fs from 'fs';
+import path from 'path';
+
+const base = (process.argv[2] || '').replace(/\/$/, '');
+const outDir = process.argv[3] || '/opt/cursor/artifacts/dogovory-warm';
+const label = process.argv[4] || 'after';
+
+if (!base) {
+  console.error('Usage: node capture_dogovory_warm_screenshots.mjs <baseUrl> [outDir] [label]');
+  process.exit(2);
+}
+
+fs.mkdirSync(outDir, { recursive: true });
+const url = `${base}/dogovory/`;
+
+const browser = await chromium.launch({ headless: true });
+for (const [w, h, tag] of [
+  [1440, 900, '1440'],
+  [390, 844, '390'],
+]) {
+  const page = await browser.newPage({ viewport: { width: w, height: h } });
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({
+    path: path.join(outDir, `dogovory-${label}-${tag}-top.png`),
+    fullPage: false,
+  });
+  await page.screenshot({
+    path: path.join(outDir, `dogovory-${label}-${tag}-full.png`),
+    fullPage: true,
+  });
+  await page.close();
+}
+await browser.close();
+console.log('saved to', outDir, 'label', label);
