@@ -27,7 +27,7 @@
 | Блог список | `template/page/news/lireate-blog-list.inc.php` | то же | 1 |
 | Блог статья | `pages/blog/_shared/lireate-blog-layout.inc.php` | то же | ~сотни CMS |
 | CMS portfolio / отзывы / услуги-хаб | `template/page/lireate-*-cms.inc.php` | `lireate_cms_light_v4_print_css()` | 3+ |
-| Старые услуги (standalone) | `pages/services/<slug>/index.php` | `lireate-service-warm-v1-head.inc.php` перед `</head>` | **24** каталога в репо |
+| Старые услуги (standalone) | `pages/services/<slug>/index.php` | `lireate-service-warm-v1-head.inc.php` перед `</head>` | **25** каталога в репо (вкл. `dogovory/`) |
 | Патентные задачи / инструменты | те же + patent CSS | то же | входят в 24 |
 | Юридические / docs / partners | `template/page/*-page.inc.php` | company или cms hook | по запросу |
 | 404 и прочие CMS | `template/main.php` + вставки | cms hook при `lireate_cms_sitewide_footer_enqueue` | все прочие CMS-URL |

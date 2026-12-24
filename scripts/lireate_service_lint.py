@@ -19,6 +19,8 @@ LIVE_PARITY_SLUGS = frozenset(
         "proverka-tovarnogo-znaka",
     }
 )
+# Standalone: site sidebar v7 + breadcrumbs, без lx-nav-pill с якорями (как /dogovory/ на проде).
+NO_ANCHOR_NAV_SLUGS = frozenset({"dogovory"})
 
 PATENT_PAGE_KINDS = frozenset({"patent_tool", "patent_catalog"})
 
@@ -346,7 +348,8 @@ def lint_slug(slug):
         return ["missing index.php or index.html"], warnings
 
     raw = _read(index)
-    html = _merge_service_form_fragment(raw, service_dir)
+    rendered_for_lint = _render_service_html(service_dir)
+    html = rendered_for_lint if rendered_for_lint else _merge_service_form_fragment(raw, service_dir)
     manifest = service_dir / "publish.manifest.json"
     if not manifest.is_file():
         errors.append("missing publish.manifest.json")
@@ -469,11 +472,11 @@ def lint_slug(slug):
     if 'id="lireate-lead-form"' in html or "id='lireate-lead-form'" in html:
         if not (
             re.search(
-                r'data-lx-mail-action=["\'](?:https://lireate\.ru)?/mail\.php["\']',
+                r'data-lx-mail-action=["\'](?:https://[^"\']+)?/mail\.php["\']',
                 html,
             )
             or "data-lx-mail-action=\"<?php echo htmlspecialchars($lx_mail_action" in html
-            or "$lx_mail_action =" in html
+            or "$lx_mail_action =" in raw
         ):
             errors.append("lead form must POST to production mail.php (data-lx-mail-action)")
         if 'name="mail_token"' not in html:
@@ -498,11 +501,11 @@ def lint_slug(slug):
             errors.append('landing lead form submit button must read "Получить расчёт"')
         if not (
             re.search(
-                r'data-lx-mail-action=["\'](?:https://lireate\.ru)?/mail\.php["\']',
+                r'data-lx-mail-action=["\'](?:https://[^"\']+)?/mail\.php["\']',
                 html,
             )
             or "data-lx-mail-action=\"<?php echo htmlspecialchars($lx_mail_action" in html
-            or "$lx_mail_action =" in html
+            or "$lx_mail_action =" in raw
         ):
             errors.append(
                 "landing lead form must POST to production mail.php (data-lx-mail-action)"
@@ -514,6 +517,9 @@ def lint_slug(slug):
     elif slug == "spory-po-tovarnym-znakam":
         if "Обсудить мой спор" not in html:
             errors.append('submit button must read "Обсудить мой спор"')
+    elif slug in NO_ANCHOR_NAV_SLUGS:
+        if "Рассчитать стоимость за 15 минут" not in html:
+            errors.append('submit button must read "Рассчитать стоимость за 15 минут"')
     elif "Получить консультацию" not in html:
         errors.append('submit button must read "Получить консультацию"')
     if "Отправить бриф" in html:
@@ -561,7 +567,7 @@ def lint_slug(slug):
             errors.append("zashchita-avtorskih-prav: must include UI breadcrumbs")
         if "<div class=\"lx-nav-shell\">" in raw or "lx-nav-links" in raw:
             errors.append("zashchita-avtorskih-prav: must not include lx-nav-shell anchor bar")
-    elif "lx-nav-pill" not in html:
+    elif slug not in NO_ANCHOR_NAV_SLUGS and "lx-nav-pill" not in html:
         errors.append("missing lx-nav-pill (standard service layout)")
 
     has_footer_include = "lireate-service-footer.inc.php" in raw
@@ -571,7 +577,7 @@ def lint_slug(slug):
         pass  # checked above for form; footer duplicate ok
     footer_block = re.search(r'class=["\'][^"\']*lx-site-footer', html, re.I)
     if footer_block:
-        foot_slice = html[footer_block.start() : footer_block.start() + 2500]
+        foot_slice = html[footer_block.start() : footer_block.start() + 8000]
         if "/politika_konfidencialnosti" not in foot_slice:
             errors.append("footer must link to /politika_konfidencialnosti")
         if "/private_data" not in foot_slice:

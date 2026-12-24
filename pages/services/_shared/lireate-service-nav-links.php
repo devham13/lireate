@@ -14,6 +14,8 @@ if (!function_exists('lireate_service_nav_links')) {
             ['href' => '/registraciya_tovarnogo_znaka_v_kitae/', 'label' => 'Регистрация товарного знака в Китае'],
             ['href' => '/vozrazhenie_protiv_registracii_tovarnogo_znaka/', 'label' => 'Возражение против регистрации ТЗ'],
             ['href' => '/zashchita_avtorskih_prav/', 'label' => 'Защита авторских прав'],
+            ['href' => '/dogovory/', 'label' => 'Договоры в сфере ИС'],
+            ['href' => '/registraciya_programm_evm/', 'label' => 'Регистрация программ для ЭВМ'],
         ];
     }
 }

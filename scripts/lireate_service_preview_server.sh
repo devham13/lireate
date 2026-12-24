@@ -15,6 +15,8 @@ link registraciya-tovarnogo-znaka-v-kitae registraciya_tovarnogo_znaka_v_kitae
 link proverka-tovarnogo-znaka findtz
 link registraciya-tovarnogo-znaka registraciya_tovarnogo_znaka
 link spory-po-tovarnym-znakam spory-po-tovarnym-znakam
+link dogovory dogovory
+link registraciya-programm-evm registraciya_programm_evm
 ln -sfn "$ROOT/template" "$DOCROOT/template"
 ln -sfn "$ROOT/pages/services/_shared" "$DOCROOT/_shared"
 export LIREATE_PREVIEW_DOCROOT="$DOCROOT"

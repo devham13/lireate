@@ -4,8 +4,6 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVICES = ROOT / "pages" / "services"
-
-
 class BreadcrumbPlainLinkTests(unittest.TestCase):
     def test_shared_block_has_plain_uslugi_link(self):
         text = (SERVICES / "_shared/blocks/lireate-breadcrumbs.inc.php").read_text(encoding="utf-8")
