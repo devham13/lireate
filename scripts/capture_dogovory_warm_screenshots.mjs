@@ -26,7 +26,7 @@ for (const [w, h, tag] of [
   await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForTimeout(1500);
   const shots =
-    nameVer === 'v3'
+    nameVer === 'v3' || nameVer === 'v4'
       ? [{ id: 'top', scroll: 0 }]
       : [
           { id: 'top', scroll: 0 },
@@ -48,7 +48,7 @@ for (const [w, h, tag] of [
       path: path.join(outDir, `dogovory-${label}-${tag}-${shot.id}${verSuffix}.png`),
       fullPage: shot.id === 'full',
     });
-    if (nameVer === 'v3' && tag === '1440' && shot.id === 'top') {
+    if ((nameVer === 'v3' || nameVer === 'v4') && tag === '1440' && shot.id === 'top') {
       const nav = await page.$('nav.lx-breadcrumbs--in-page');
       if (nav) {
         const box = await nav.boundingBox();

@@ -34,10 +34,11 @@ body.lx-photo-v4.dogovory-layout .dogovory-page > .lx-hero > .lx-photo-v4-copy h
   font-size: clamp(24px, 2.55vw, 44px) !important;
   line-height: 1.14 !important;
   letter-spacing: -0.03em !important;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-wrap: break-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  word-break: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
   text-wrap: wrap !important;
 }
 
@@ -193,6 +194,12 @@ body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
   padding-top: clamp(12px, 2vw, 20px);
 }
 
+body.dogovory-layout.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .lx-hero-mini--dogovory-single {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Крошки как zashchita_avtorskih_prav: plain links (photo-v4 typography, без отступа под скрытый lx-nav) */
 body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
   padding: 0 0 clamp(8px, 1.2vw, 14px) !important;
@@ -213,6 +220,25 @@ body.dogovory-layout .dogovory-page .lx-breadcrumb-services,
 body.dogovory-layout .dogovory-page .lx-breadcrumb-services-trigger,
 body.dogovory-layout .dogovory-page .lx-breadcrumb-services-menu {
   display: none !important;
+}
+
+/* Mobile: отступ крошек как /zashchita_avtorskih_prav/ (photo-v4 92px), чтобы ☰ Меню не перекрывало текст */
+@media (max-width: 960px) {
+  body.dogovory-layout.lsv7-managed.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
+    padding-top: clamp(56px, 14vw, 92px) !important;
+    padding-left: clamp(4px, 2vw, 12px) !important;
+    padding-right: clamp(4px, 2vw, 12px) !important;
+  }
+
+  body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
+    padding-top: 0 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.dogovory-layout.lsv7-managed.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
+    padding-top: 92px !important;
+  }
 }
 /* Любая горизонтальная плашка якорей (live legacy или инъекции) — скрыть */
 body.dogovory-layout .lx-nav-shell,
