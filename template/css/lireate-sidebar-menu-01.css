@@ -607,7 +607,11 @@ body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNavi
   z-index: 1;
   width: min(440px, 100%);
   max-height: min(90vh, 640px);
-  overflow: auto;
+  max-height: min(90dvh, 640px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: #fff;
   border-radius: 16px;
   border: 1px solid #dce7f6;
@@ -682,4 +686,25 @@ body.lireate-public-cms-chrome #leftSideBar.lr-menu01 #leftSideNav .leftSideNavi
 
 body.lr01-sidebar-lead-modal-open {
   overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .lr01-sidebar-lead-modal {
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top, 0px)) 12px
+      max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .lr01-sidebar-lead-modal__dialog {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    margin-top: 6px;
+    padding: 18px 16px 16px;
+  }
+
+  .lr01-sidebar-lead-form .lx-consent {
+    margin-top: 8px;
+  }
 }
