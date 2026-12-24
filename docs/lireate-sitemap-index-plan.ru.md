@@ -6,7 +6,7 @@ Cron и wave2 используют `lireate_fast_indexing.build_sitemap_xml` + `
 
 - `sitemap.xml` — **sitemap index** с `lastmod` на дочерних картах.
 - `sitemap-static.xml` — пути из `data/lireate-sitemap-static.json` **без** lastmod (кроме `/news` → `articles_max`).
-- `sitemap-articles.xml` — только статьи, `lastmod` из `datetime` в БД.
+- `sitemap-articles.xml` — статьи и `/news`, `lastmod` из `datetime` в БД.
 
 ## Инварианты
 
@@ -17,5 +17,5 @@ Cron и wave2 используют `lireate_fast_indexing.build_sitemap_xml` + `
 ## Следующий шаг
 
 - Библиотека: `scripts/lireate_sitemap_index_lib.py` (office-repo).
-- Включение: `data/lireate-sitemap-static.json` → `"sitemap_index": {"enabled": false}` (пока false).
-- Подключение cron: **lireate-news** `lireate_fast_indexing.py` (отдельный PR); deploy только после smoke: дочерние карты 200, `url_count` ≥ baseline, cron `:00/:30` без ошибок.
+- Включение: `data/lireate-sitemap-static.json` → `"sitemap_index": {"enabled": true}` (child maps как на проде: `sitemap-articles.xml`, не `sitemap-blog.xml`).
+- Cron **lireate-news**: `lireate_fast_indexing.py` + `lireate_sitemap_index_lib.py` из office-repo; на хостинге задать `LIREATE_OFFICE_REPO` (уже есть для services) или синхронизировать `shared/lireate-sitemap-static.json` с `enabled: true`. Deploy после smoke: дочерние карты 200, `url_count` ≥ baseline, cron `:00/:30` без ошибок.

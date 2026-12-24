@@ -39,10 +39,10 @@
     "zaschita_firmennogo_stilya"
   ],
   "sitemap_index": {
-    "enabled": false,
+    "enabled": true,
     "child_maps": [
       "sitemap-services.xml",
-      "sitemap-blog.xml",
+      "sitemap-articles.xml",
       "sitemap-mktu.xml",
       "sitemap-tools.xml",
       "sitemap-portfolio.xml",
