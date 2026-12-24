@@ -83,9 +83,9 @@ bash scripts/lireate_service_preview_server.sh
 
 - **Споры и авторское право** (`/zashchita_avtorskih_prav/`, страницы споров в `pages/services/*spor*`): в hero — **только фото женщин-сотрудниц** из репозитория; **не** использовать фото Юрия Горбачева. Для защиты авторских прав — `specialist-copyright.webp`, Ульданова Алёна (см. конфиг в JS).
 - **`/zashchita_avtorskih_prav/`**: **не выводить** горизонтальную полосу якорей `.lx-nav-shell` / `.lx-nav-links`; навигация — левое меню V7; **оставлять** UI-крошки `blocks/lireate-breadcrumbs.inc.php` (plain «Главная / Услуги / …»). Эталон: `pages/services/zashchita-avtorskih-prav/`, класс `lireate-svc-no-anchor-nav`.
-- **`/dogovory/`**: **оставлять** верхний `.lx-nav-shell` / `.lx-nav-pill` (как legacy live); крошки — plain-ссылка «Услуги», **без** `lx-breadcrumb-services-trigger` / `lireate-service-breadcrumbs-dropdown.inc.php`.
+- **`/dogovory/`**: **оставлять** верхний `.lx-nav-shell` / `.lx-nav-pill`; **без** видимой полосы крошек под шапкой; `BreadcrumbList` — только JSON-LD.
 
-**Правило (страницы услуг):** верхнее меню шапки страницы (`lx-nav-pill`) сохраняем; убираем только **вторичное** меню под ним — dropdown «Услуги» в хлебных крошках.
+**Правило владельца 24.12.2026 (страницы услуг):** верхнее меню `lx-nav-pill` сохраняем; **видимую** строку крошек под ним **не выводим**; дропдаун «Услуги» в крошках не использовать; schema `BreadcrumbList` в разметке оставляем.
 
 На остальных страницах услуг из `pages/services/*/index.php` с блоком `.lx-nav-shell` (шаблон `_template`, регистрация/продление ТЗ, findtz, споры, programm EVM, dogovory и др.) горизонтальные якоря **сохраняются**, если не оговорено отдельно (как zashchita).
 

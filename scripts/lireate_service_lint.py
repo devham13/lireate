@@ -19,7 +19,7 @@ LIVE_PARITY_SLUGS = frozenset(
         "proverka-tovarnogo-znaka",
     }
 )
-# /dogovory/: верхний lx-nav-pill сохраняем; plain-крошки без дропдауна «Услуги».
+# /dogovory/: верхний lx-nav-pill; без видимых крошек (BreadcrumbList только в JSON-LD).
 DOGOVORY_SLUG = "dogovory"
 
 PATENT_PAGE_KINDS = frozenset({"patent_tool", "patent_catalog"})
@@ -568,12 +568,14 @@ def lint_slug(slug):
         if "<div class=\"lx-nav-shell\">" in raw or "lx-nav-links" in raw:
             errors.append("zashchita-avtorskih-prav: must not include lx-nav-shell anchor bar")
     elif slug == DOGOVORY_SLUG:
-        if "blocks/lireate-breadcrumbs.inc.php" not in raw:
-            errors.append("dogovory: must include plain UI breadcrumbs")
+        if "blocks/lireate-breadcrumbs.inc.php" in raw or "lx-breadcrumbs--in-page" in raw:
+            errors.append("dogovory: must not render visible breadcrumbs (schema-only)")
         if "lx-breadcrumb-services-trigger" in raw or "lireate-service-breadcrumbs-dropdown.inc.php" in raw:
             errors.append("dogovory: must not use breadcrumb services dropdown")
         if "<div class=\"lx-nav-shell\">" not in raw and "<div class='lx-nav-shell'>" not in raw:
             errors.append("dogovory: must include lx-nav-shell top anchor bar")
+        if "BreadcrumbList" not in html:
+            errors.append("dogovory: must keep BreadcrumbList JSON-LD")
     elif "lx-nav-pill" not in html:
         errors.append("missing lx-nav-pill (standard service layout)")
 

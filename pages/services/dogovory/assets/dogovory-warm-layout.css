@@ -199,45 +199,25 @@ body.dogovory-layout.lx-photo-v4 .dogovory-page > .lx-hero > .lx-photo-v4-copy .
   gap: 12px;
 }
 
-/* Крошки как zashchita: plain «Главная / Услуги / …»; отступ под fixed lx-nav-pill */
+/* 24.12 Юра: без видимой полосы крошек — hero сразу под lx-nav-pill (schema-only BreadcrumbList) */
+body.dogovory-layout.lireate-svc-topnav-center .dogovory-page > section.lx-hero:first-of-type {
+  padding-top: calc(
+    var(--lx-svc-nav-top, 16px) + var(--lx-svc-nav-pill-h, 56px) + clamp(20px, 2.4vw, 28px)
+  ) !important;
+  margin-top: 0 !important;
+  scroll-margin-top: calc(var(--lx-svc-nav-top, 16px) + var(--lx-svc-nav-pill-h, 56px) + 12px);
+}
+
+@media (max-width: 1150px) {
+  body.dogovory-layout.lireate-svc-topnav-center .dogovory-page > section.lx-hero:first-of-type {
+    padding-top: calc(
+      12px + var(--lx-svc-nav-pill-h, 56px) + clamp(16px, 3vw, 24px)
+    ) !important;
+  }
+}
+
 body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-  padding: clamp(88px, 10vw, 100px) 0 clamp(8px, 1.2vw, 14px) !important;
-  font-size: 13px !important;
-  color: #6a7b91 !important;
-}
-body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page a {
-  color: #195acb !important;
-  text-decoration: none;
-}
-body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page a:hover {
-  text-decoration: underline;
-}
-body.dogovory-layout.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page [aria-current="page"] {
-  color: #52637b !important;
-}
-body.dogovory-layout .dogovory-page .lx-breadcrumb-services,
-body.dogovory-layout .dogovory-page .lx-breadcrumb-services-trigger,
-body.dogovory-layout .dogovory-page .lx-breadcrumb-services-menu {
   display: none !important;
-}
-
-/* Mobile: отступ крошек как /zashchita_avtorskih_prav/ (photo-v4 92px), чтобы ☰ Меню не перекрывало текст */
-@media (max-width: 960px) {
-  body.dogovory-layout.lsv7-managed.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-    padding-top: clamp(56px, 14vw, 92px) !important;
-    padding-left: clamp(4px, 2vw, 12px) !important;
-    padding-right: clamp(4px, 2vw, 12px) !important;
-  }
-
-  body.dogovory-layout.lsv7-managed.lireate-svc-body .dogovory-page {
-    padding-top: 0 !important;
-  }
-}
-
-@media (max-width: 760px) {
-  body.dogovory-layout.lsv7-managed.lx-photo-v4 .dogovory-page > nav.lx-breadcrumbs--in-page {
-    padding-top: 92px !important;
-  }
 }
 
 /* Перебивает lireate-site-warm-v1-bg-unify.css (display:none на warm-услугах) для dogovory */
