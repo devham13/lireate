@@ -576,6 +576,10 @@ def lint_slug(slug):
             errors.append("dogovory: must include lx-nav-shell top anchor bar")
         if "BreadcrumbList" not in html:
             errors.append("dogovory: must keep BreadcrumbList JSON-LD")
+        if "lireate-sidebar-menu-01.css" not in raw:
+            errors.append(
+                "dogovory: index.php must link /template/css/lireate-sidebar-menu-01.css"
+            )
     elif "lx-nav-pill" not in html:
         errors.append("missing lx-nav-pill (standard service layout)")
 

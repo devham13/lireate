@@ -28,7 +28,7 @@ Open Graph / соцпревью (каждая публичная URL, ренде
 
 Company + warm: бейджи карточек — `#E32020` (`--lsw-red`), белый текст; hero Max/Telegram/WhatsApp/телефоны — все белые пилюли (`--lsw-card`), без зелёного на `/team`. См. `docs/design/lireate-design-rules.md`.
 
-Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`).
+Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`). **Каждая** standalone-страница услуги с `#leftSideBar` / `lireate_sitewide_sidebar_v7_*` **обязана** подключать в `index.php` (явно или через `lireate_sitewide_sidebar_v7_head()` + дубль при устаревшем prod `_shared`): `lireate-sitewide-sidebar-v7.css`, `lireate-sidebar-font-v1.css`, `lireate-sidebar-menu-size-v1.css`, `lireate-sidebar-menu-01.css`, `lireate-sitewide-sidebar-v7.js`.
 
 Верхняя горизонтальная строка якорей `.lh4-subnav` (главная и CMS-страницы с `lireate-navigation-dual-v3.css` / `lireate-global-subnav-light-v4.css`): пункты и телефон — **те же** `font-family: Inter, system-ui, sans-serif`, цвет `#1f212c`, начертание **600** (активный **700**), телефон **650** и крупнее контента (`clamp(15px, 1.05vw, 18px)`); красная линия активного пункта и кнопка «Оставить заявку» без изменений. На warm-главной не красить subnav в `--lhw-link`.
 
