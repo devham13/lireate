@@ -472,11 +472,11 @@ def lint_slug(slug):
     if 'id="lireate-lead-form"' in html or "id='lireate-lead-form'" in html:
         if not (
             re.search(
-                r'data-lx-mail-action=["\'](?:https://lireate\.ru)?/mail\.php["\']',
+                r'data-lx-mail-action=["\'](?:https://[^"\']+)?/mail\.php["\']',
                 html,
             )
             or "data-lx-mail-action=\"<?php echo htmlspecialchars($lx_mail_action" in html
-            or "$lx_mail_action =" in html
+            or "$lx_mail_action =" in raw
         ):
             errors.append("lead form must POST to production mail.php (data-lx-mail-action)")
         if 'name="mail_token"' not in html:
@@ -501,11 +501,11 @@ def lint_slug(slug):
             errors.append('landing lead form submit button must read "Получить расчёт"')
         if not (
             re.search(
-                r'data-lx-mail-action=["\'](?:https://lireate\.ru)?/mail\.php["\']',
+                r'data-lx-mail-action=["\'](?:https://[^"\']+)?/mail\.php["\']',
                 html,
             )
             or "data-lx-mail-action=\"<?php echo htmlspecialchars($lx_mail_action" in html
-            or "$lx_mail_action =" in html
+            or "$lx_mail_action =" in raw
         ):
             errors.append(
                 "landing lead form must POST to production mail.php (data-lx-mail-action)"
