@@ -20,6 +20,7 @@ if (!function_exists('lireate_sitewide_sidebar_v7_head')) {
         echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' . $qs . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' . $qs . '">' . "\n";
         echo '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' . $qs . '"></script>' . "\n";
+        echo '<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=' . $qs . '"></script>' . "\n";
     }
 }
 

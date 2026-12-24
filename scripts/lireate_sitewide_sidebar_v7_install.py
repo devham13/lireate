@@ -21,7 +21,7 @@ import tempfile
 
 REPO_HOME = Path(__file__).resolve().parent.parent
 VERSION = "lireate-sitewide-sidebar-v7-20261220homeburger1"
-ASSET_QS = "20261222m04"
+ASSET_QS = "20261224m01"
 SIDEBAR_V7_OPT_OUT_MARKER = "<!-- lireate-sitewide-sidebar-v7-opt-out -->"
 SIDEBAR_V7_OPT_OUT_BYTES = SIDEBAR_V7_OPT_OUT_MARKER.encode("utf-8")
 MAIN = Path("template/main.php")
@@ -30,6 +30,8 @@ ASSETS = (
     Path("template/css/lireate-sidebar-font-v1.css"),
     Path("template/css/lireate-sidebar-menu-size-v1.css"),
     Path("template/js/lireate-sitewide-sidebar-v7.js"),
+    Path("template/js/lireate-sidebar-menu-modal.js"),
+    Path("template/lireate/lireate-sidebar-lead-modal.inc.php"),
     Path("template/lireate/lireate-sidebar-v7-content.inc.php"),
     Path("template/lireate/lireate-sidebar-v7-fragment.php"),
     Path("template/lireate/lireate-sidebar-v7.html"),
@@ -49,6 +51,7 @@ HEAD = (
     '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' + ASSET_QS + '">\n'
     '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' + ASSET_QS + '">\n'
     '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' + ASSET_QS + '"></script>\n'
+    '<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=' + ASSET_QS + '"></script>\n'
 )
 # Top-level DOCROOT directories that must never be patched (separate landings / infra).
 FORBIDDEN_TOP_DIRS = frozenset({
@@ -78,7 +81,9 @@ V7_HEAD_BLOCK_RE = re.compile(
     r'<link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1\.css\?v=[^"]+">\s*'
     r'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1\.css\?v=[^"]+">\s*'
     r'<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01\.css\?v=[^"]+">\s*'
-    r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=[^"]+"></script>\s*\n',
+    r'<script defer src="/template/js/lireate-sitewide-sidebar-v7\.js\?v=[^"]+"></script>\s*'
+    r'(?:<script defer src="/template/js/lireate-sidebar-menu-modal\.js\?v=[^"]+"></script>\s*)?'
+    r'\n',
     re.IGNORECASE | re.DOTALL,
 )
 LEGACY_V7_M1_HEAD_BLOCK_RE = re.compile(
