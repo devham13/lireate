@@ -289,3 +289,56 @@ body.lireate-site-warm-v1 .lireate-svc-page .lx-pilot-included-card {
   background: var(--lsw-card) !important;
   border-color: var(--lsw-line) !important;
 }
+
+/* —— /avtorskie_prava/ Slopek (sk-page): одно молоко, полосы #f4f4f4 → page —— */
+body.lireate-site-warm-v1.sk-page,
+body.lireate-site-warm-v1.sk-page.lireate-svc-body,
+body.lireate-site-warm-v1.sk-page .sk-main,
+body.lireate-site-warm-v1.sk-page .sk-section-band,
+body.lireate-site-warm-v1.sk-page .sk-surface-light,
+body.lireate-site-warm-v1.sk-page .sk-intro,
+body.lireate-site-warm-v1.sk-page .sk-quote,
+body.lireate-site-warm-v1.sk-page .sk-services,
+body.lireate-site-warm-v1.sk-page .sk-faq,
+body.lireate-site-warm-v1.sk-page .sk-detail--light,
+body.lireate-site-warm-v1.sk-page .sk-today,
+body.lireate-site-warm-v1.sk-page .sk-compensation {
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+body.lireate-site-warm-v1.sk-page .sk-intro-card,
+body.lireate-site-warm-v1.sk-page .sk-service-card,
+body.lireate-site-warm-v1.sk-page .sk-doc-card,
+body.lireate-site-warm-v1.sk-page .sk-review-card,
+body.lireate-site-warm-v1.sk-page .sk-contact-panel,
+body.lireate-site-warm-v1.sk-page .sk-faq-item {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+/* —— /docs/ company: перебить cms-pages-light-v4 (#fff / голубой hero) —— */
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .wrapper,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .page_container,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .container.content,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-public-cms-content,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-page,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-section,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-wrap,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-hero {
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-page {
+  --ld-bg: #f8f6f2 !important;
+  --ld-card: #ffffff !important;
+}
+
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-card {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
