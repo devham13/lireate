@@ -85,7 +85,7 @@ bash scripts/lireate_service_preview_server.sh
 - **`/zashchita_avtorskih_prav/`**: **не выводить** горизонтальную полосу якорей `.lx-nav-shell` / `.lx-nav-links`; навигация — левое меню V7; **оставлять** UI-крошки `blocks/lireate-breadcrumbs.inc.php` (plain «Главная / Услуги / …»). Эталон: `pages/services/zashchita-avtorskih-prav/`, класс `lireate-svc-no-anchor-nav`.
 - **`/dogovory/`**: **оставлять** верхний `.lx-nav-shell` / `.lx-nav-pill`; **без** видимой полосы крошек под шапкой; `BreadcrumbList` — только JSON-LD.
 
-**Правило владельца 24.12.2026 (страницы услуг):** верхнее меню `lx-nav-pill` сохраняем; **видимую** строку крошек под ним **не выводим**; дропдаун «Услуги» в крошках не использовать; schema `BreadcrumbList` в разметке оставляем.
+**Правило владельца 24.12.2026 (страницы услуг):** верхнее меню `lx-nav-pill` **по центру** контентной колонки (якоря — по середине пилюли между логотипом и CTA); **видимую** строку крошек под ним **не выводим**; schema `BreadcrumbList` в разметке оставляем.
 
 На остальных страницах услуг из `pages/services/*/index.php` с блоком `.lx-nav-shell` (шаблон `_template`, регистрация/продление ТЗ, findtz, споры, programm EVM, dogovory и др.) горизонтальные якоря **сохраняются**, если не оговорено отдельно (как zashchita).
 

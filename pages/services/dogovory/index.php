@@ -111,7 +111,7 @@ $schema_graph = array(
   }
   ?>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog8">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog9">
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center lx-photo-v4 dogovory-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
