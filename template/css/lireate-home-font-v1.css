@@ -72,8 +72,21 @@ body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-br
   font-family: Manrope, Arial, sans-serif !important;
 }
 
-body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-links a,
-body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-phone,
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-links a {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  color: #1f212c !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-links a.ln3-active {
+  font-weight: 700 !important;
+}
+body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-subnav-phone {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 650 !important;
+  color: #1f212c !important;
+  font-size: clamp(15px, 1.05vw, 18px) !important;
+  line-height: 1.35 !important;
+}
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .eyebrow,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .lh4-hero-subtitle,
 body.lireate-home-light-v4.lireate-theme-light-v4 #lireate-home-light-v4 .expert-info .role,
