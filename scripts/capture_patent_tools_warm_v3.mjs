@@ -47,7 +47,7 @@ const TOOLS = [
   { slug: 'fail-slovesnogo-znaka', path: '/patentnye-zadachi/fail-slovesnogo-znaka/' },
 ];
 
-const WARM_HREF = '/template/css/lireate-patent-tools-warm-v1.css?v=20261224c';
+const WARM_HREF = '/template/css/lireate-patent-tools-warm-v1.css?v=20261224d';
 
 async function setup(page) {
   await page.route('**/*', async (route) => {

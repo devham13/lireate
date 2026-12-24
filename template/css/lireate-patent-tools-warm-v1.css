@@ -4,6 +4,7 @@
 
 body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav {
   --lpt-max: 1100px;
+  --lpt-tool-max: 820px;
   --lpt-sidebar: 250px;
   --lpt-gutter: clamp(16px, 2.4vw, 28px);
   --lpt-section-gap: clamp(16px, 2.2vw, 24px);
@@ -138,24 +139,86 @@ body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-gri
   gap: var(--lpt-section-gap) !important;
 }
 
-/* Кнопки действий — один ряд на desktop (пошлины: Печать не переносится) */
 body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions {
   display: flex !important;
-  flex-wrap: nowrap !important;
-  gap: 0.45rem !important;
-  align-items: stretch;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 2px;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  align-items: center;
+  overflow: visible !important;
+  max-width: 100%;
 }
 
 body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions .lx-btn {
-  flex: 0 0 auto !important;
+  flex: 0 1 auto !important;
   white-space: nowrap !important;
   min-height: 44px;
-  padding: 0.45rem 0.65rem !important;
+  padding: 0.5rem 0.75rem !important;
   font-size: 0.8125rem !important;
   text-decoration: none !important;
+}
+
+/* Desktop: единая колонка инструмента ~820px, форма и результат друг под другом */
+@media (min-width: 961px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav > .lireate-svc-page {
+    overflow-x: visible !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool,
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool > .lx-seg,
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-section--tool > .lx-tool-grid {
+    max-width: var(--lpt-tool-max) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid {
+    grid-template-columns: 1fr !important;
+    align-items: stretch !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-tool-grid > :is(div, aside) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-result-panel[hidden] {
+    display: block !important;
+    min-height: 140px;
+    border-style: dashed !important;
+    border-color: var(--lsw-line, #d8e2ee) !important;
+    background: rgba(255, 255, 255, 0.55) !important;
+    box-shadow: none !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-result-panel[hidden] > * {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-result-panel[hidden]::before {
+    content: 'Результат появится после расчёта';
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--lsw-muted, #5b6e84);
+    padding: 1rem 1.15rem;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-patent-footer-inner {
+    max-width: var(--lpt-tool-max) !important;
+  }
+
+  body.lireate-site-warm-v1.lxq-patent-tasks.lx-patent-tool-no-topnav .lx-actions {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
 }
 
 
