@@ -25,14 +25,33 @@ for (const [w, h, tag] of [
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForTimeout(1500);
-  await page.screenshot({
-    path: path.join(outDir, `dogovory-${label}-${tag}-top${verSuffix}.png`),
-    fullPage: false,
-  });
-  await page.screenshot({
-    path: path.join(outDir, `dogovory-${label}-${tag}-full${verSuffix}.png`),
-    fullPage: true,
-  });
+  const shots =
+    nameVer === 'v3'
+      ? [
+          { id: 'top', scroll: 0 },
+          { id: 'scrolled', scroll: 'mid' },
+        ]
+      : [
+          { id: 'top', scroll: 0 },
+          { id: 'full', scroll: null },
+        ];
+
+  for (const shot of shots) {
+    if (shot.scroll === 'mid') {
+      await page.evaluate(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo(0, Math.max(0, max / 2));
+      });
+      await page.waitForTimeout(900);
+    } else if (shot.scroll === 0) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(300);
+    }
+    await page.screenshot({
+      path: path.join(outDir, `dogovory-${label}-${tag}-${shot.id}${verSuffix}.png`),
+      fullPage: shot.id === 'full',
+    });
+  }
   await page.close();
 }
 await browser.close();

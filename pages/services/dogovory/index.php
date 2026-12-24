@@ -110,7 +110,7 @@ $schema_graph = array(
       require_once $_lireate_svc_warm;
   }
   ?>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog2">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog3">
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lx-photo-v4 dogovory-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
