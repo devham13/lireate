@@ -7,5 +7,9 @@ if (!defined('LIREATE_SIDEBAR_V7_VERSION')) {
     define('LIREATE_SIDEBAR_V7_VERSION', 'lireate-sitewide-sidebar-v7-20261220homeburger1');
 }
 if (!defined('LIREATE_SIDEBAR_V7_ASSET_QS')) {
-    define('LIREATE_SIDEBAR_V7_ASSET_QS', '20261213m05');
+<<<<<<< HEAD
+    define('LIREATE_SIDEBAR_V7_ASSET_QS', '20261224m01');
+=======
+    define('LIREATE_SIDEBAR_V7_ASSET_QS', '20261222m04');
+>>>>>>> origin/main
 }

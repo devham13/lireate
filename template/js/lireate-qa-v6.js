@@ -21,7 +21,10 @@
      document.body.classList.add("lxq-patent-tasks");
      var sidebar=select("#leftSideBar.lxq-tools-sidebar");
      if(!sidebar)return;
-     all(".js-question",sidebar).forEach(function(q,i){
+     /* Sitewide V7 already binds accordion on #leftSideBar; double-toggle broke submenus. */
+     var skipAccordion=document.body.classList.contains("lsv7-managed");
+     if(skipAccordion){/* patent tools: mobile drawer only below */}
+     else all(".js-question",sidebar).forEach(function(q,i){
         var panel=q.nextElementSibling;
         if(!panel||!panel.classList.contains("js-answer"))return;
         var id="lxq-sidenav-group-"+i;
@@ -36,7 +39,12 @@
         q.addEventListener("click",toggle);
         q.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
      });
-     all("a[href]",sidebar).forEach(function(a){
+     if(skipAccordion){
+        all("a[href]",sidebar).forEach(function(a){
+           var target=(new URL(a.getAttribute("href"),location.href)).pathname.replace(/\/+$/,"")||"/";
+           if(target===path){a.setAttribute("aria-current","page");var panel=a.closest(".js-answer");if(panel&&panel.previousElementSibling){panel.hidden=false;panel.previousElementSibling.setAttribute("aria-expanded","true");}}
+        });
+     } else all("a[href]",sidebar).forEach(function(a){
         var target=(new URL(a.getAttribute("href"),location.href)).pathname.replace(/\/+$/,"")||"/";
         if(target===path){a.setAttribute("aria-current","page");var panel=a.closest(".js-answer");if(panel&&panel.previousElementSibling){panel.hidden=false;panel.previousElementSibling.setAttribute("aria-expanded","true");}}
      });
