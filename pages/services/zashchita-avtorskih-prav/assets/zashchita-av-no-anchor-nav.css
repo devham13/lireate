@@ -1,0 +1,14 @@
+/* Защита авторских прав: без горизонтальной полосы якорей (.lx-nav-shell), только крошки + левое меню. */
+body.lireate-svc-no-anchor-nav.lireate-theme-light-v4 .lx-breadcrumbs {
+  padding-top: clamp(20px, 3.5vw, 36px);
+}
+
+body.lireate-svc-no-anchor-nav.lireate-theme-light-v4 .lireate-svc-page > .lx-hero {
+  padding-top: clamp(12px, 2vw, 28px);
+}
+
+@media (max-width: 960px) {
+  body.lireate-svc-no-anchor-nav.lireate-theme-light-v4 .lx-breadcrumbs {
+    padding-top: clamp(16px, 4vw, 28px);
+  }
+}

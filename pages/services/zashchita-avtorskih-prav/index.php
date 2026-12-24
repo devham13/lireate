@@ -18,6 +18,7 @@ $lireate_phone_tel = 'tel:+79600484957';
 $lireate_telegram = 'https://t.me/lireate_patent';
 $lireate_whatsapp = 'https://wa.me/79600484957';
 require_once dirname(__DIR__) . '/_shared/lireate-service-messenger-include.inc.php';
+require_once dirname(__DIR__) . '/_shared/lireate-sitewide-sidebar-v7.inc.php';
 require_once dirname(__DIR__) . '/_shared/lireate-service-nav-links.php';
 require_once dirname(__DIR__) . '/_shared/lireate-service-assets.php';
 $lx_service_asset_dir = __DIR__;
@@ -98,6 +99,12 @@ $lx_lead_submit_label = 'Обсудить документы и действия
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
+  <!-- lireate-six-services-photo-v4-20261126 -->
+  <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
+  <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261224-zav1">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/zashchita-av-no-anchor-nav.css', $lx_service_asset_dir); ?>?v=20261224-zav1">
+  <?php lireate_sitewide_sidebar_v7_head(); ?>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
@@ -105,24 +112,9 @@ $lx_lead_submit_label = 'Обсудить документы и действия
   }
   ?>
 </head>
-<body class="lsv7-managed lireate-svc-body lireate-theme-light-v4">
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center lireate-svc-no-anchor-nav">
+<?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
-<div class="lx-nav-shell">
-  <header class="lx-nav-pill" role="banner">
-    <a class="lx-logo" href="/">LIREATE</a>
-    <nav class="lx-nav-links" aria-label="Разделы страницы">
-      <a href="#obekty">Объекты</a>
-      <a href="#prava-dokaz">Доказательства</a>
-      <a href="#pretenziya">Претензия</a>
-      <a href="#sud">Суд</a>
-      <a href="#stoimost">Стоимость</a>
-      <a href="#prava-na-po">ПО</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Заявка</a>
-    </nav>
-    <a class="lx-btn lx-btn-primary" href="#contact">Обсудить спор</a>
-  </header>
-</div>
 
 <main id="primary" class="lireate-svc-page zashchita-avtorskih-prav-page" role="main" tabindex="-1">
 
