@@ -50,10 +50,16 @@ $schema_graph = array(
 <script defer src="/template/js/lireate-qa-v6.js?v=20261224b"></script>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  if (!is_file($_lireate_svc_warm)) {
+      $_lireate_svc_warm = __DIR__ . '/assets/lireate-shared/lireate-service-warm-v1-head.inc.php';
+  }
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
-  require_once dirname(__DIR__) . '/_shared/lireate-patent-tool-catalog-head.inc.php';
+  $_lireate_pat_catalog_head = __DIR__ . '/assets/lireate-shared/lireate-patent-tool-catalog-head.inc.php';
+  if (is_file($_lireate_pat_catalog_head)) {
+      require_once $_lireate_pat_catalog_head;
+  }
   ?>
 </head>
 <body class="lireate-svc-body lx-patent-tool lx-patent-tool-no-topnav lireate-theme-light-v4 lxq-patent-tasks lsv7-managed lsv7-sidebar-present">
