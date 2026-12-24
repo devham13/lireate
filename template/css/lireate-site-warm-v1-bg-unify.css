@@ -289,3 +289,32 @@ body.lireate-site-warm-v1 .lireate-svc-page .lx-pilot-included-card {
   background: var(--lsw-card) !important;
   border-color: var(--lsw-line) !important;
 }
+
+/* —— /docs/ company: перебить cms-light-v4 + company-v5 #fff на обёртках —— */
+html.lireate-docs-html:has(body.lireate-site-warm-v1.lireate-docs-body),
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4
+  :is(#wrapper-ap, #page-content-wrapper, .wrapper-ap, .wrapper, .content, .container.content, .page_container),
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 #lireate-docs:has(.lireate-docs-page),
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-public-cms-content,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-page,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-section,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-wrap,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-hero,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4
+  .container.content
+  .lireate-docs-page {
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-page {
+  --ld-bg: #f8f6f2 !important;
+  --ld-card: #ffffff !important;
+}
+
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-company-v5.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-card {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}

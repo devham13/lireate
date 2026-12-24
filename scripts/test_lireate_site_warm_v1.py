@@ -88,10 +88,39 @@ class SiteWarmTests(unittest.TestCase):
     def test_lib_path_excludes_catalog(self):
         lib = LIB.read_text(encoding="utf-8")
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
-        self.assertIn("avtorskie_prava", lib)
+        self.assertNotIn("'/avtorskie_prava/'", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
         self.assertIn("20261224-warmv7", lib)
         self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
+
+    def test_docs_page_warm_hook(self):
+        docs = REPO / "template/page/docs/lireate-docs-page.inc.php"
+        text = docs.read_text(encoding="utf-8")
+        self.assertIn("lireate-template-warm-v1-head.inc.php", text)
+        self.assertIn("lireate-company-pages-v5.css", text)
+        self.assertIn("lireate-company-v5", text)
+
+    def test_docs_bg_unify_beats_company_v5_wrapper(self):
+        css = BG_UNIFY.read_text(encoding="utf-8").replace(" ", "")
+        self.assertIn(".wrapper-ap", css)
+        self.assertIn("lireate-cms-page-dark.lireate-docs-body", css)
+
+    def test_avtorskie_standalone_warm_head(self):
+        ap = REPO / "pages/services/avtorskie-prava-design/index.php"
+        head = REPO / (
+            "pages/services/avtorskie-prava-design/assets/lireate-shared/"
+            "lireate-service-warm-v1-head.inc.php"
+        )
+        head_text = head.read_text(encoding="utf-8")
+        self.assertIn("assets/lireate-shared/lireate-service-warm-v1-head.inc.php", ap.read_text(encoding="utf-8"))
+        self.assertIn("lireate-avtorskie-milk-install:v1", head_text)
+        self.assertNotIn("lireate_site_warm_v1_print_styles", head_text)
+
+    def test_avtorskie_milk_css_scope(self):
+        css = (REPO / "template/css/lireate-site-warm-v1-milk-avtorskie.css").read_text(encoding="utf-8")
+        self.assertIn("lireate-avtorskie-milk-install:v1", css)
+        self.assertIn("lireate-avtorskie-milk-v1", css)
+        self.assertNotIn("sk-hero--slopek", css)
 
     def test_bg_unify_tokens(self):
         css = BG_UNIFY.read_text(encoding="utf-8").lower()

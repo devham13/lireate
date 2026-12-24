@@ -104,7 +104,7 @@ require __DIR__ . '/ap-design-blocks-data.php';
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <!-- lireate-sitewide-sidebar-v7-opt-out -->
   <?php
-  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  $_lireate_svc_warm = __DIR__ . '/assets/lireate-shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
