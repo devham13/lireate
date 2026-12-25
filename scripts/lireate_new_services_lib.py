@@ -18,6 +18,8 @@ from lireate_new_services_thresholds import (  # noqa: E402
     MAX_BODY_CHARS,
     MIN_SOURCES,
     MIN_UNIQUE_BODY_CHARS,
+    SEO_LAYOUT_MAX_BODY_CHARS,
+    SEO_LAYOUT_MIN_UNIQUE_BODY_CHARS,
 )
 
 PLAN_PATH = REPO / "data" / "new-service-pages" / "plan.json"
@@ -259,18 +261,23 @@ def validate_content(doc: dict, *, slug: str | None = None) -> list[str]:
         errors.append(f"{doc['slug']}: hero_points must be 3 items")
     if not isinstance(doc["sections"], list) or not doc["sections"]:
         errors.append(f"{doc['slug']}: sections empty")
-    if not 4 <= len(doc.get("faq") or []) <= 6:
-        errors.append(f"{doc['slug']}: faq must be 4-6")
+    seo_layout = bool(doc.get("seo_layout_v1"))
+    faq_lo, faq_hi = (6, 10) if seo_layout else (4, 6)
+    rel_lo, rel_hi = (3, 8) if seo_layout else (3, 5)
+    if not faq_lo <= len(doc.get("faq") or []) <= faq_hi:
+        errors.append(f"{doc['slug']}: faq must be {faq_lo}-{faq_hi}")
     if len(doc.get("sources") or []) < MIN_SOURCES:
         errors.append(f"{doc['slug']}: sources < {MIN_SOURCES}")
-    if not 3 <= len(doc.get("related") or []) <= 5:
-        errors.append(f"{doc['slug']}: related must be 3-5")
+    if not rel_lo <= len(doc.get("related") or []) <= rel_hi:
+        errors.append(f"{doc['slug']}: related must be {rel_lo}-{rel_hi}")
     uniq = quality_unique_body_chars(doc)
-    if uniq < MIN_UNIQUE_BODY_CHARS:
-        errors.append(f"{doc['slug']}: unique body text {uniq} < {MIN_UNIQUE_BODY_CHARS}")
+    min_unique = SEO_LAYOUT_MIN_UNIQUE_BODY_CHARS if seo_layout else MIN_UNIQUE_BODY_CHARS
+    if uniq < min_unique:
+        errors.append(f"{doc['slug']}: unique body text {uniq} < {min_unique}")
     total = body_chars_for_cap(doc)
-    if total > MAX_BODY_CHARS:
-        errors.append(f"{doc['slug']}: text length {total} > {MAX_BODY_CHARS}")
+    max_body = SEO_LAYOUT_MAX_BODY_CHARS if seo_layout else MAX_BODY_CHARS
+    if total > max_body:
+        errors.append(f"{doc['slug']}: text length {total} > {max_body}")
     for field in ("title", "description", "h1", "lead"):
         if HTML_TAG_RE.search(doc.get(field) or ""):
             errors.append(f"{doc['slug']}: HTML in {field}")
