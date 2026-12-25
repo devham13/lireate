@@ -56,6 +56,8 @@
 
 **Важно:** якорная шапка `.lh4-subnav` визуально совпадает с левым меню menu-01 (`template/css/lireate-sidebar-menu-01.css`), не с Manrope/blue-link тела страницы.
 
+**Страницы услуг (24.12.2026):** верхняя шапка `lx-nav-pill` **центрируется** в колонке справа от меню (desktop: ссылки по центру пилюли); **видимой** полосы крошек **нет**; зазор hero под пилюлей — нормальный (особенно mobile 390). `BreadcrumbList` — JSON-LD. Исключение без верхних якорей: zashchita (`lireate-svc-no-anchor-nav`).
+
 ---
 
 ## 3. Сетка и отступы
@@ -171,11 +173,13 @@
 
 ## 9. Новые страницы услуг (178-plan)
 
-План `data/new-service-pages/` собирается шаблоном `pages/services/_landing/` в визуальном стандарте **live `/avtorskie_prava/`** (`pages/services/avtorskie-prava-design`, `ap-design-slopek.css`). Правила Warm V5 из раздела 1 **не** применяются к этим лендингам; тёплый off-white (`page` `#F8F6F2`) зарезервирован для главной и согласованных warm-превью.
+План `data/new-service-pages/` (`pages/services/_landing/`) — отдельный Slopek-стиль; site-warm на NSP **не** навешиваем (slug-исключения). Live `/avtorskie_prava/` (`avtorskie-prava-design`) с **24.12** входит в общее молочное полотно через site-warm + блок `sk-page` в `lireate-site-warm-v1-bg-unify.css`.
 
 ## 10. Site-wide warm (legacy + CMS)
 
-- CSS: `template/css/lireate-site-warm-v1.css` + шрифты `lireate-home-font-v1.css`, версия `LIREATE_SITE_WARM_V1_VERSION`, маркер `lireate-site-warm-v1-install:v1`.
-- PHP: `pages/_shared/lireate-site-warm-v1-lib.php` — проверка URL и slug-исключений; **не** ставить warm на NSP и каталоги (см. `docs/design/warm-rollout-inventory.md`).
-- Новые **старые** CMS-вставки и standalone-услуги подключают warm через `lireate-template-warm-v1-head.inc.php` или `lireate-service-warm-v1-head.inc.php` **после** остальных CSS.
-- Как на главной: **не** `overflow-x: hidden` на `html`/`body` — только `overflow-x: clip`, иначе ломается sticky subnav.
+**Правило Юрия (24.12.2026, warmv7):** на **всех** публичных страницах одно молочное полотно **`#F8F6F2`** (`--lsw-page` / `--lhw-page`), как `/news/`, без белых/серых подложек секций и без «двойного молока»; **белым** (`#FFFFFF`) остаются только карточки, формы и явные UI-панели. Тёмные сметы/hero-блоки (где согласовано в макете) не перекрашиваем. Исключения: главная (отдельный `lireate-home-warm-v1.css`), NSP `_landing/` (`body.sk-page` в плане 178), каталог `/uslugi_po_tovarnym_znakam/`, `/dogovory/` — отдельные ветки.
+
+- CSS: `template/css/lireate-site-warm-v1.css` + `lireate-site-warm-v1-bg-unify.css` + `lireate-home-font-v1.css`, версия `LIREATE_SITE_WARM_V1_VERSION`.
+- PHP: `pages/_shared/lireate-site-warm-v1-lib.php` — проверка URL и slug-исключений (см. `docs/design/warm-rollout-inventory.md`).
+- Подключение: `lireate-template-warm-v1-head.inc.php` (CMS `/docs`, company), локальный warm head в `avtorskie_prava/assets` (standalone), `lireate-service-warm-v1-head.inc.php` (услуги в `pages/services/*/`) — **после** тематических CSS.
+- **Не** `overflow-x: hidden` на `html`/`body` — только `overflow-x: clip`.

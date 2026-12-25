@@ -1,16 +1,51 @@
 <?php
 /**
- * Last head styles for legacy self-hosted service pages (warm overlay).
+ * Milk background only for standalone /avtorskie_prava/ — без lireate-site-warm-v1.css.
+ * pragma: allowlist secret
  */
-$_lireate_warm_lib = dirname(__DIR__) . '/../_shared/lireate-site-warm-v1-lib.php';
-if (!is_file($_lireate_warm_lib)) {
-    return;
+if (!function_exists('lireate_avtorskie_milk_v1_version')) {
+    function lireate_avtorskie_milk_v1_version()
+    {
+        static $v = null;
+        if ($v !== null) {
+            return $v;
+        }
+        $candidates = array();
+        $doc = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/') : ''; // pragma: allowlist secret
+        if ($doc !== '') {
+            $candidates[] = $doc . '/pages/_shared/lireate-site-warm-v1-lib.php';
+        }
+        $lx_warm_lib_anchor = dirname(dirname(dirname(dirname(__DIR__))));
+        $candidates[] = $lx_warm_lib_anchor . '/_shared/lireate-site-warm-v1-lib.php';
+        $v = '20261224-warmv7';
+        foreach ($candidates as $path) {
+            if ($path !== '' && is_file($path)) {
+                require_once $path;
+                if (defined('LIREATE_SITE_WARM_V1_VERSION')) {
+                    $v = LIREATE_SITE_WARM_V1_VERSION;
+                }
+                break;
+            }
+        }
+        return $v;
+    }
 }
-require_once $_lireate_warm_lib;
-if (function_exists('lireate_site_warm_v1_print_styles')) {
-    lireate_site_warm_v1_print_styles();
+
+if (!function_exists('lireate_avtorskie_milk_v1_print')) {
+    function lireate_avtorskie_milk_v1_print()
+    {
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $done = true;
+        $v = htmlspecialchars(lireate_avtorskie_milk_v1_version(), ENT_QUOTES, 'UTF-8');
+        echo '<link rel="stylesheet" href="/template/css/lireate-site-warm-v1-milk-avtorskie.css?v='
+            . $v . '"><!-- lireate-avtorskie-milk-install:v1 -->' . "\n";
+        echo "<script>if(document.body){document.body.classList.add('lireate-avtorskie-milk-v1');}"
+            . "else{document.addEventListener('DOMContentLoaded',function(){"
+            . "document.body&&document.body.classList.add('lireate-avtorskie-milk-v1');});}</script>\n";
+    }
 }
-$_lireate_topnav_head = __DIR__ . '/lireate-svc-topnav-center-head.inc.php';
-if (is_file($_lireate_topnav_head)) {
-    require_once $_lireate_topnav_head;
-}
+
+lireate_avtorskie_milk_v1_print();

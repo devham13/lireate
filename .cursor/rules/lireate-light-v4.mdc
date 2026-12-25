@@ -28,11 +28,13 @@ Open Graph / соцпревью (каждая публичная URL, ренде
 
 Company + warm: бейджи карточек — `#E32020` (`--lsw-red`), белый текст; hero Max/Telegram/WhatsApp/телефоны — все белые пилюли (`--lsw-card`), без зелёного на `/team`. См. `docs/design/lireate-design-rules.md`.
 
-Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`).
+Sidebar v7 + menu-01: все пункты меню, подпункты, телефон и иконки соцсетей — один тёмный `#1f212c`, белый фон; активный пункт — фон `#eef2f7` и жирность, без синих visited/hover (`template/css/lireate-sidebar-menu-01.css`). **Каждая** standalone-страница услуги с `#leftSideBar` / `lireate_sitewide_sidebar_v7_*` **обязана** подключать в `index.php` (явно или через `lireate_sitewide_sidebar_v7_head()` + дубль при устаревшем prod `_shared`): `lireate-sitewide-sidebar-v7.css`, `lireate-sidebar-font-v1.css`, `lireate-sidebar-menu-size-v1.css`, `lireate-sidebar-menu-01.css`, `lireate-sitewide-sidebar-v7.js`.
 
 Верхняя горизонтальная строка якорей `.lh4-subnav` (главная и CMS-страницы с `lireate-navigation-dual-v3.css` / `lireate-global-subnav-light-v4.css`): пункты и телефон — **те же** `font-family: Inter, system-ui, sans-serif`, цвет `#1f212c`, начертание **600** (активный **700**), телефон **650** и крупнее контента (`clamp(15px, 1.05vw, 18px)`); красная линия активного пункта и кнопка «Оставить заявку» без изменений. На warm-главной не красить subnav в `--lhw-link`.
 
-Standalone `/dogovory/`: каталог `pages/services/dogovory/` (не CMS); тёплый rollout (`lireate-service-warm-v1-head.inc.php`, кэш `20261223-warmv3`+), sidebar v7 и **plain** крошки (`blocks/lireate-breadcrumbs.inc.php`, как zashchita), **без** дропдауна «Услуги» и **без** горизонтального `lx-nav-pill` с якорями; layout — `assets/dogovory-warm-layout.css` **после** warm CSS.
+Standalone `/dogovory/`: каталог `pages/services/dogovory/` (не CMS); тёплый rollout (`lireate-service-warm-v1-head.inc.php`), sidebar v7; **верхний** `lx-nav-shell` / `lx-nav-pill` **по центру** колонки контента (плашка с равными полями, блок ссылок — строго по середине между логотипом и «Консультация» на desktop); **видимой** полосы крошек под шапкой — **нет** (правило владельца 24.12.2026); `BreadcrumbList` только в JSON-LD. Layout — `assets/dogovory-warm-layout.css` **после** warm CSS.
+
+**Общее правило страниц услуг (24.12.2026):** верхнее меню `lx-nav-shell` / `lx-nav-pill` **центрируем** в полосе контента справа от sidebar (desktop: logo слева, CTA справа, якоря по центру пилюли); **не показываем** видимую строку хлебных крошек под ним; `BreadcrumbList` только в JSON-LD. Исключение без верхних якорей: `/zashchita_avtorskih_prav/` (`lireate-svc-no-anchor-nav`).
 
 **Молочный фон (правило 24.12):** как список блога `/news` — сплошной `--lsw-page` (#f8f6f2), без чередования `--lsw-alt` на секциях и без голубых градиентов hero; **белые только карточки** (`--lsw-card`); шрифт — Manrope + Inter Tight из `lireate-site-warm-v1` / home-font, не подключать отдельный Inter.
 

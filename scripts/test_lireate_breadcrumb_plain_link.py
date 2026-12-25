@@ -38,6 +38,14 @@ class BreadcrumbPlainLinkTests(unittest.TestCase):
             self.assertNotIn("lx-breadcrumb-services", body, msg=str(index))
             self.assertNotIn("lireate-breadcrumbs.js", body, msg=str(index))
 
+    def test_dogovory_has_top_nav_without_visible_breadcrumbs(self):
+        index = SERVICES / "dogovory/index.php"
+        body = index.read_text(encoding="utf-8")
+        self.assertIn('class="lx-nav-pill"', body)
+        self.assertNotIn("blocks/lireate-breadcrumbs.inc.php", body)
+        self.assertNotIn("lireate-service-breadcrumbs-dropdown.inc.php", body)
+        self.assertIn("BreadcrumbList", body)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,11 +50,11 @@ if ($lr01_modal_inc === '') {
 if ($lr01_modal_inc !== '') {
     include $lr01_modal_inc;
 }
-if (!defined('LIREATE_SIDEBAR_V7_ASSET_QS')) {
-    define('LIREATE_SIDEBAR_V7_ASSET_QS', '20261224m01');
+if (!defined('LIREATE_SIDEBAR_MENU_MODAL_QS')) {
+    define('LIREATE_SIDEBAR_MENU_MODAL_QS', '20261224m02');
 }
 ?>
-<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=<?php echo htmlspecialchars(LIREATE_SIDEBAR_V7_ASSET_QS, ENT_QUOTES, 'UTF-8'); ?>"></script>
+<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=<?php echo htmlspecialchars(LIREATE_SIDEBAR_MENU_MODAL_QS, ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="/template/js/lireate-utm.js?v=20261117b1"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-lead-mail.js', $lx_service_asset_dir); ?>"></script>
 </body>

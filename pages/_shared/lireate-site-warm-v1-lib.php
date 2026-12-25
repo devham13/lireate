@@ -53,8 +53,6 @@ if (!function_exists('lireate_site_warm_v1_static_path_excludes')) {
             '/index.php',
             '/uslugi_po_tovarnym_znakam',
             '/uslugi_po_tovarnym_znakam/',
-            '/avtorskie_prava',
-            '/avtorskie_prava/',
         );
     }
 }

@@ -22,6 +22,7 @@ import tempfile
 REPO_HOME = Path(__file__).resolve().parent.parent
 VERSION = "lireate-sitewide-sidebar-v7-20261220homeburger1"
 ASSET_QS = "20261224m01"
+MODAL_ASSET_QS = "20261224m02"
 SIDEBAR_V7_OPT_OUT_MARKER = "<!-- lireate-sitewide-sidebar-v7-opt-out -->"
 SIDEBAR_V7_OPT_OUT_BYTES = SIDEBAR_V7_OPT_OUT_MARKER.encode("utf-8")
 MAIN = Path("template/main.php")
@@ -51,7 +52,7 @@ HEAD = (
     '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=' + ASSET_QS + '">\n'
     '<link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=' + ASSET_QS + '">\n'
     '<script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=' + ASSET_QS + '"></script>\n'
-    '<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=' + ASSET_QS + '"></script>\n'
+    '<script defer src="/template/js/lireate-sidebar-menu-modal.js?v=' + MODAL_ASSET_QS + '"></script>\n'
 )
 # Top-level DOCROOT directories that must never be patched (separate landings / infra).
 FORBIDDEN_TOP_DIRS = frozenset({

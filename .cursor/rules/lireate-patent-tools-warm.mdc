@@ -1,0 +1,16 @@
+---
+description: Вёрстка standalone-инструментов /patentnye-zadachi/* (тёплый фон, сетка, без плашек qa-v6)
+globs:
+  - pages/services/patentnye-zadachi-*/**
+  - template/css/lireate-patent-tools-warm-v1.css
+  - template/css/lireate-patent-center-v1.css
+  - pages/services/_shared/lireate-patent-tools.css
+---
+
+Перед правкой страниц-инструментов читать `docs/lireate-patent-tools-design.ru.md`.
+
+- Фон: Site Warm V1 (`lireate-service-warm-v1-head.inc.php` + `lireate-patent-tools-warm-v1.css` после warm).
+- Hero и секции инструмента — на `--lsw-page`, без карточек qa-v6.
+- Стили контролов — `pages/services/_shared/lireate-patent-tools.css`, синхрон `lireate_service_sync_shared.py`.
+- Левое меню (`lireate-patent-tasks-sidebar-v6`) не редактировать в задачах вёрстки.
+- Тексты, пошлины, формулы и core JS не менять без отдельного ТЗ.

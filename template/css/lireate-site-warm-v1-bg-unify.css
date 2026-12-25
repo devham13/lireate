@@ -2,8 +2,8 @@
  * Подключать после lireate-site-warm-v1.css. Scope: body.lireate-site-warm-v1.
  * lireate-site-warm-v1-bg-unify-install:v1 */
 
-/* —— Услуги (warm): без горизонтального якорного меню .lx-nav-shell —— */
-body.lireate-site-warm-v1.lireate-svc-body .lx-nav-shell {
+/* —— Услуги (warm): без горизонтального якорного меню .lx-nav-shell (кроме /dogovory/) —— */
+body.lireate-site-warm-v1.lireate-svc-body:not(.dogovory-layout) .lx-nav-shell {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
@@ -14,20 +14,20 @@ body.lireate-site-warm-v1.lireate-svc-body .lx-nav-shell {
   pointer-events: none !important;
 }
 
-body.lireate-site-warm-v1.lireate-svc-topnav-center .lireate-svc-page > .lx-hero:first-child,
-body.lireate-site-warm-v1.lireate-svc-topnav-center .lireate-svc-page > section.lx-hero:first-of-type {
+body.lireate-site-warm-v1.lireate-svc-topnav-center:not(.dogovory-layout) .lireate-svc-page > .lx-hero:first-child,
+body.lireate-site-warm-v1.lireate-svc-topnav-center:not(.dogovory-layout) .lireate-svc-page > section.lx-hero:first-of-type {
   padding-top: clamp(20px, 3.2vw, 44px) !important;
   scroll-margin-top: 16px;
 }
 
-body.lireate-site-warm-v1.lireate-svc-body .lx-breadcrumbs,
-body.lireate-site-warm-v1.lx-photo-v4 .lx-breadcrumbs {
+body.lireate-site-warm-v1.lireate-svc-body:not(.dogovory-layout) .lx-breadcrumbs,
+body.lireate-site-warm-v1.lx-photo-v4:not(.dogovory-layout) .lx-breadcrumbs {
   padding-top: clamp(16px, 2.2vw, 28px) !important;
 }
 
 @media (max-width: 1150px) {
-  body.lireate-site-warm-v1.lireate-svc-topnav-center .lireate-svc-page > .lx-hero:first-child,
-  body.lireate-site-warm-v1.lireate-svc-topnav-center .lireate-svc-page > section.lx-hero:first-of-type {
+  body.lireate-site-warm-v1.lireate-svc-topnav-center:not(.dogovory-layout) .lireate-svc-page > .lx-hero:first-child,
+  body.lireate-site-warm-v1.lireate-svc-topnav-center:not(.dogovory-layout) .lireate-svc-page > section.lx-hero:first-of-type {
     padding-top: clamp(16px, 4vw, 28px) !important;
   }
 }
@@ -286,6 +286,37 @@ body.lireate-site-warm-v1 .lireate-svc-page .lx-pilot-included-card h3 {
 }
 
 body.lireate-site-warm-v1 .lireate-svc-page .lx-pilot-included-card {
+  background: var(--lsw-card) !important;
+  border-color: var(--lsw-line) !important;
+}
+
+/* —— /docs/ milk без company-v5 (вёрстка = cms-light-v4 / prod) —— */
+html.lireate-docs-html:has(body.lireate-site-warm-v1.lireate-docs-body),
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-cms-page-dark.lireate-docs-body.lireate-theme-light-v4,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4
+  :is(#wrapper-ap, #page-content-wrapper, .wrapper-ap, .wrapper, .content, .container.content, .page_container),
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 #lireate-docs:has(.lireate-docs-page),
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-public-cms-content,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-page,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-section,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-wrap,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-hero,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4
+  .container.content
+  .lireate-docs-page {
+  background: var(--lsw-page) !important;
+  background-color: var(--lsw-page) !important;
+  background-image: none !important;
+}
+
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-page {
+  --ld-bg: #f8f6f2 !important;
+  --ld-card: #ffffff !important;
+}
+
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-card,
+html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme-light-v4 .lireate-docs-req-card {
   background: var(--lsw-card) !important;
   border-color: var(--lsw-line) !important;
 }

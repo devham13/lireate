@@ -6,11 +6,17 @@
 
 | Причина | Механизм |
 | --- | --- |
-| Главная `/` | уже `lireate-home-warm-v1.css` |
+| Главная `/` | `lireate-home-warm-v1.css` (не `lireate_site_warm_v1_should_apply`) |
 | 178 NSP (PR #291) | `data/lireate-warm-exclusions.generated.php` ← `data/new-service-pages/plan.json` |
 | Каталог ТЗ | пути `/uslugi_po_tovarnym_znakam/` |
-| Каталог авторских прав | пути `/avtorskie_prava/` |
-| Slopek NSP в браузере | `body.sk-page` — класс `lireate-site-warm-v1` не выставляется |
+| Slopek NSP в браузере | slug в generated exclusions; `body.sk-page` без warm class |
+
+## Страницы вне site-warm lib до подключения (донастройка)
+
+| URL | Подключение |
+| --- | --- |
+| `/docs/` | `lireate-docs-page.inc.php` → warm head только (без `company-v5`; вёрстка `cms-light-v4`) |
+| `/avtorskie_prava/` | standalone `assets/lireate-shared/lireate-service-warm-v1-head.inc.php` + bg-unify `sk-page` |
 
 Регенерация slug-исключений: `python3 scripts/lireate_warm_exclusions_codegen.py`.
 

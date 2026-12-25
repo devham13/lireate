@@ -35,6 +35,8 @@ body.lireate-site-warm-v1 {
 body.lireate-site-warm-v1.lireate-theme-light-v4,
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-svc-page,
 body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-blog-body,
+body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-docs-body,
+body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-docs-page,
 body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-team-body,
 html.lireate-team-html body.lireate-site-warm-v1.lireate-theme-light-v4.lireate-team-body,
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-team-page,
@@ -43,6 +45,7 @@ body.lireate-site-warm-v1.lireate-theme-light-v4 .lireate-blog-list-page {
   background: var(--lsw-page) !important;
   --lt-bg: var(--lsw-page) !important;
   --lbl-bg: var(--lsw-page) !important;
+  --ld-bg: var(--lsw-page) !important;
 }
 
 body.lireate-site-warm-v1.lireate-theme-light-v4 .lx-hero-mini,

@@ -104,7 +104,7 @@ require __DIR__ . '/ap-design-blocks-data.php';
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <!-- lireate-sitewide-sidebar-v7-opt-out -->
   <?php
-  $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
+  $_lireate_svc_warm = __DIR__ . '/assets/lireate-shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
@@ -142,7 +142,6 @@ require __DIR__ . '/ap-design-blocks-data.php';
   <div class="sk-wrap sk-hero-content">
     <div class="sk-hero-inner">
       <div class="sk-hero-copy sk-hero-enter">
-        <p class="sk-breadcrumb"><a href="/">Главная</a> › Авторские права</p>
         <h1>
           <span class="sk-hero-h1-line">Ваше бюро по</span>
           <span class="sk-hero-h1-accent">авторским правам</span>

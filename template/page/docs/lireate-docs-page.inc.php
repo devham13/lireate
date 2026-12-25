@@ -19,10 +19,19 @@ $ld_footer_css = defined('LIREATE_DOCS_FOOTER_CSS_HREF')
 <link rel="stylesheet" href="<?php echo lireate_docs_h($ld_footer_css); ?>?v=<?php echo lireate_docs_h($ld_v); ?>">
 <link rel="stylesheet" href="/template/css/lireate-light-v4.css?v=<?php echo lireate_docs_h($ld_v); ?>"><!-- lireate_cms_light_v4 -->
 <link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v=<?php echo lireate_docs_h($ld_v); ?>">
+<link rel="stylesheet" href="/template/css/lireate-site-footer-fullbleed-v1.css?v=<?php echo lireate_docs_h($ld_v); ?>">
+<?php
+$_lireate_docs_warm = dirname(dirname(dirname(__DIR__))) . '/pages/_shared/lireate-template-warm-v1-head.inc.php';
+if (is_file($_lireate_docs_warm)) {
+    require_once $_lireate_docs_warm;
+}
+?>
 <script>
 document.documentElement.classList.add('lireate-docs-html');
 document.documentElement.setAttribute('data-lireate-metrika-id', '<?php echo lireate_docs_h(LIREATE_DOCS_METRIKA_ID); ?>');
-if (document.body) { document.body.classList.add('lireate-theme-light-v4'); }
+if (document.body) {
+  document.body.classList.add('lireate-theme-light-v4');
+}
 </script>
 <div class="lireate-docs-page" data-lireate-docs-version="<?php echo lireate_docs_h($ld_v); ?>">
   <header class="lireate-docs-hero">
