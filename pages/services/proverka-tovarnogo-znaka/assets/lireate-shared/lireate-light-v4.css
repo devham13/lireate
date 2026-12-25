@@ -438,3 +438,103 @@ body.lireate-svc-topnav-center .lireate-svc-page > .lx-breadcrumbs + .lx-hero,
 body.lireate-svc-topnav-center .lireate-svc-page > .lx-breadcrumbs + section.lx-hero{
   padding-top:calc(var(--lx-svc-nav-top) + var(--lx-svc-nav-pill-h) + var(--lx-svc-nav-gap-below))!important;
 }
+
+/* Таблицы услуг: без горизонтального скролла документа на мобильном (25.12.2026) */
+body.lireate-theme-light-v4 .lireate-svc-page .lx-section{
+  min-width:0;
+  max-width:100%;
+}
+body.lireate-theme-light-v4 .lx-table-wrap{
+  display:block;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:1rem 0;
+  border:1px solid var(--l4-line);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 6px 20px rgba(31,33,44,.04);
+}
+body.lireate-theme-light-v4 .lx-table,
+body.lireate-theme-light-v4 .lx-fee-table{
+  width:100%;
+  min-width:min(100%,480px);
+  border-collapse:collapse;
+  font-size:14px;
+  line-height:1.45;
+  margin:0;
+}
+body.lireate-theme-light-v4 .lx-table th,
+body.lireate-theme-light-v4 .lx-table td,
+body.lireate-theme-light-v4 .lx-fee-table th,
+body.lireate-theme-light-v4 .lx-fee-table td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--l4-line);
+  text-align:left;
+  vertical-align:top;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+body.lireate-theme-light-v4 .lx-table thead th,
+body.lireate-theme-light-v4 .lx-fee-table thead th{
+  font-weight:700;
+  color:var(--l4-ink)!important;
+  background:#f7fbff;
+}
+body.lireate-theme-light-v4 .lx-table tbody tr:last-child td,
+body.lireate-theme-light-v4 .lx-fee-table tbody tr:last-child td{
+  border-bottom:0;
+}
+@media (max-width:768px){
+  body.lireate-theme-light-v4 .lx-table-wrap--stack{
+    overflow-x:visible;
+    border:0;
+    background:transparent;
+    box-shadow:none;
+    margin:1rem 0;
+  }
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table--stack,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table--stack{
+    width:100%;
+    min-width:0;
+    display:table;
+  }
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table thead,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table thead{
+    display:none;
+  }
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table tbody tr,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table tbody tr{
+    display:block;
+    margin:0 0 12px;
+    padding:12px 14px;
+    border:1px solid var(--l4-line);
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 4px 16px rgba(31,33,44,.04);
+  }
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table td,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table td{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    justify-content:space-between;
+    padding:6px 0;
+    border:0;
+    max-width:none;
+  }
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table td::before,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table td::before{
+    content:attr(data-label);
+    flex:0 0 38%;
+    font-weight:700;
+    color:var(--l4-ink);
+  }
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-table td[data-label=""]::before,
+  body.lireate-theme-light-v4 .lx-table-wrap--stack .lx-fee-table td[data-label=""]::before{
+    display:none;
+  }
+}
