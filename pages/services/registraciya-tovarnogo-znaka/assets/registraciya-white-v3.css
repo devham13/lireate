@@ -249,6 +249,7 @@ body.lx-tm-white.registraciya-pilot-v2 .lx-pricing-brief-total{color:var(--tw-mu
 body.lx-tm-white.registraciya-pilot-v2 .lx-pricing-brief-total strong{display:inline-block;margin-top:2px}
 body.lx-tm-white.registraciya-pilot-v2 .lx-trust-list li{color:var(--tw-muted)}
 body.lx-tm-white.registraciya-pilot-v2 .lx-trust-list li::marker{color:var(--tw-red)}
+body.lx-tm-white.registraciya-pilot-v2 .lx-page-updated{margin:0 auto 48px;padding:0 clamp(20px,4vw,40px);max-width:min(1210px,calc(100% - 40px));font-size:14px;line-height:1.5;color:var(--tw-muted);font-weight:600}
 
 /* ---------- reviews ---------- */
 body.lx-tm-white.registraciya-pilot-v2 .lx-reviews-intro{color:var(--tw-muted)}
