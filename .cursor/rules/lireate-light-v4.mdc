@@ -34,7 +34,7 @@ Sidebar v7 + menu-01: все пункты меню, подпункты, теле
 
 Standalone `/dogovory/`: каталог `pages/services/dogovory/` (не CMS); тёплый rollout (`lireate-service-warm-v1-head.inc.php`), sidebar v7; **верхний** `lx-nav-shell` / `lx-nav-pill` **по центру** колонки контента (плашка с равными полями, блок ссылок — строго по середине между логотипом и «Консультация» на desktop); **видимой** полосы крошек под шапкой — **нет** (правило владельца 24.12.2026); `BreadcrumbList` только в JSON-LD. Layout — `assets/dogovory-warm-layout.css` **после** warm CSS.
 
-**Общее правило страниц услуг (24.12.2026):** верхнее меню `lx-nav-shell` / `lx-nav-pill` **центрируем** в полосе контента справа от sidebar (desktop: logo слева, CTA справа, якоря по центру пилюли); **не показываем** видимую строку хлебных крошек под ним; `BreadcrumbList` только в JSON-LD. Исключение без верхних якорей: `/zashchita_avtorskih_prav/` (`lireate-svc-no-anchor-nav`).
+**Общее правило страниц услуг (24.12.2026):** верхнее меню `lx-nav-shell` / `lx-nav-pill` **не скрывать** в CSS warm/bg-unify (регресс #308); **центрируем** плашку в полосе контента справа от sidebar; **не показываем** только видимые крошки и дропдаун «Услуги ▾»; `BreadcrumbList` только в JSON-LD. Исключения без верхних якорей: `/zashchita_avtorskih_prav/` (`lireate-svc-no-anchor-nav`), patent-tools с `lx-patent-tool-no-topnav`.
 
 **Молочный фон (правило 24.12):** как список блога `/news` — сплошной `--lsw-page` (#f8f6f2), без чередования `--lsw-alt` на секциях и без голубых градиентов hero; **белые только карточки** (`--lsw-card`); шрифт — Manrope + Inter Tight из `lireate-site-warm-v1` / home-font, не подключать отдельный Inter.
 
@@ -44,7 +44,7 @@ Standalone `/dogovory/`: каталог `pages/services/dogovory/` (не CMS); �
 
 **Хлебные крошки UI (правило 24.12):** под верхним меню **нет** видимой полосы «Главная / …» и **нет** вторичного дропдауна «Услуги ▾» в крошках; верхнее меню (sidebar v7 / `lx-nav-pill`) **остаётся**. **BreadcrumbList JSON-LD** в разметке сохранять. Реализация: `pages/services/_shared/blocks/lireate-breadcrumbs*.inc.php` (пустой `return`), `template/css/lireate-no-visible-breadcrumbs-v1.css`, без legacy `.breadcrumb_wrap`. Исключение: `/dogovory/` — отдельный PR.
 
-**Центрирование верхнего меню (правило 24.12, 17:52 МСК):** на страницах с `lx-nav-pill` — плашка по центру контентной колонки; внутри плашки якоря **по центру** между логотипом и CTA. Shared: `lireate-svc-topnav-center-head.inc.php` из warm-head (не для `/dogovory/`). Аудит: колонка «Меню по центру» в `docs/design/breadcrumbs-audit-2026-12-24.md`.
+**Центрирование верхнего меню (правило 24.12, 17:52 МСК):** на страницах с `lx-nav-pill` — плашка по центру контентной колонки; внутри плашки якоря **по центру** между логотипом и CTA. Подключение: `lireate-svc-topnav-center-boot.inc.php` + `lireate-svc-topnav-center.css` (без перезаписи живого warm-head на хостинге). CI: `scripts.test_lireate_svc_lx_nav_shell_not_hidden`. Аудит: `docs/design/breadcrumbs-audit-2026-12-24.md`.
 
 Существующие рабочие формы, Метрика, canonical, JSON-LD, robots, FAQ, аналитика и юридические оговорки важнее визуального эффекта. Meta noindex из HTML-прототипа НИКОГДА не переносить в прод.
 

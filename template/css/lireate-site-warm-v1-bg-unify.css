@@ -297,3 +297,11 @@ html.lireate-docs-html body.lireate-site-warm-v1.lireate-docs-body.lireate-theme
   background: var(--lsw-card) !important;
   border-color: var(--lsw-line) !important;
 }
+/* 25.12.2026: /patentnye-zadachi/ (каталог и warm-подстраницы с .lx-nav-pill) — верхнее меню снова видно,
+   на телефоне/планшете hero не должен заходить под fixed-плашку. */
+@media (max-width: 960px) {
+  body.lireate-site-warm-v1.lxq-patent-tasks:not(.lx-patent-tool-no-topnav):has(.lx-nav-shell > header.lx-nav-pill) > .lireate-svc-page > .lx-hero:first-child,
+  body.lireate-site-warm-v1.lxq-patent-tasks:not(.lx-patent-tool-no-topnav):has(.lx-nav-shell > header.lx-nav-pill) > .lireate-svc-page > section.lx-hero:first-of-type {
+    padding-top: calc(16px + 64px + 20px) !important;
+  }
+}
