@@ -411,6 +411,40 @@ if (!function_exists('lireate_landing_render_block')) {
     }
 }
 
+if (!function_exists('lireate_landing_offer_schema_nodes')) {
+    /**
+     * @param array $content
+     * @return array List of Offer/AggregateOffer nodes (may be empty).
+     */
+    function lireate_landing_offer_schema_nodes($content)
+    {
+        $offer = isset($content['offer']) ? $content['offer'] : null;
+        if (!is_array($offer)) {
+            return array();
+        }
+        $currency = isset($offer['priceCurrency']) ? $offer['priceCurrency'] : 'RUB';
+        $desc = isset($offer['description']) ? $offer['description'] : '';
+        $nodes = array();
+        if (isset($offer['lowPrice']) && isset($offer['highPrice'])) {
+            $nodes[] = array(
+                '@type' => 'AggregateOffer',
+                'priceCurrency' => $currency,
+                'lowPrice' => (string) $offer['lowPrice'],
+                'highPrice' => (string) $offer['highPrice'],
+                'description' => $desc,
+            );
+        } elseif (isset($offer['price'])) {
+            $nodes[] = array(
+                '@type' => 'Offer',
+                'price' => (string) $offer['price'],
+                'priceCurrency' => $currency,
+                'description' => $desc,
+            );
+        }
+        return $nodes;
+    }
+}
+
 if (!function_exists('lireate_landing_faq_schema')) {
     function lireate_landing_faq_schema($faq)
     {
