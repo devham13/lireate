@@ -25,6 +25,52 @@ if (!function_exists('lireate_landing_h2_html')) {
     }
 }
 
+if (!function_exists('lireate_landing_section_heading_html')) {
+    /** Служебные подписи разделов (не H2 в дереве заголовков). */
+    function lireate_landing_section_heading_html($line, $accent)
+    {
+        $inner = lireate_landing_h2_html($line, $accent);
+        if ($inner === '') {
+            return '';
+        }
+        return '<p class="sk-section-title">' . $inner . '</p>';
+    }
+}
+
+if (!function_exists('lireate_landing_schema_offers')) {
+    function lireate_landing_schema_offers($content, $canonical)
+    {
+        if (empty($content['pricing']) || !is_array($content['pricing'])) {
+            return null;
+        }
+        $pricing = $content['pricing'];
+        $currency = isset($pricing['priceCurrency']) ? $pricing['priceCurrency'] : 'RUB';
+        $name = isset($pricing['name']) ? $pricing['name'] : (isset($content['h1']) ? $content['h1'] : 'Услуга');
+        $description = isset($pricing['description']) ? $pricing['description'] : '';
+        $offer = array(
+            '@type' => 'Offer',
+            'url' => $canonical,
+            'priceCurrency' => $currency,
+            'name' => $name,
+        );
+        if ($description !== '') {
+            $offer['description'] = $description;
+        }
+        if (isset($pricing['lowPrice']) && isset($pricing['highPrice'])) {
+            $offer['@type'] = 'AggregateOffer';
+            $offer['lowPrice'] = (string) $pricing['lowPrice'];
+            $offer['highPrice'] = (string) $pricing['highPrice'];
+            $offer['offerCount'] = isset($pricing['offerCount']) ? (int) $pricing['offerCount'] : 2;
+        } elseif (isset($pricing['price'])) {
+            $offer['price'] = (string) $pricing['price'];
+        }
+        if (!empty($pricing['availability'])) {
+            $offer['availability'] = $pricing['availability'];
+        }
+        return $offer;
+    }
+}
+
 if (!function_exists('lireate_landing_format_checked_date')) {
     function lireate_landing_format_checked_date($value)
     {

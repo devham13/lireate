@@ -73,6 +73,7 @@ $hero_points = lireate_landing_filter_hero_points(
     isset($content['hero_points']) ? $content['hero_points'] : array(),
     isset($content['lead']) ? $content['lead'] : ''
 );
+$hero_meta = isset($content['hero_meta']) && is_array($content['hero_meta']) ? $content['hero_meta'] : array();
 $intro_lead = isset($content['lead']) ? trim((string) $content['lead']) : '';
 
 $breadcrumb_label = isset($content['breadcrumb']) ? $content['breadcrumb'] : $content['h1'];
@@ -152,6 +153,11 @@ $schema_graph = array(
     ),
 );
 
+$schema_offers = lireate_landing_schema_offers($content, $canonical);
+if ($schema_offers !== null) {
+    $schema_graph['@graph'][0]['offers'] = $schema_offers;
+}
+
 $lx_lead_topic = isset($cta['lead_topic']) ? $cta['lead_topic'] : 'Заявка с сайта';
 $lx_lead_tomail = $lx_lead_topic;
 $lx_lead_consent_form = isset($cta['consent_form']) ? $cta['consent_form'] : ('lnw-' . preg_replace('/[^a-z0-9_\\-]/', '', isset($content['slug']) ? $content['slug'] : 'lead'));
@@ -179,7 +185,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
   <link rel="stylesheet" href="<?php echo lireate_landing_href('engine/lireate-landing-prose.css'); ?>?v=<?php echo lireate_landing_h($sk_css_ver); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <!-- lireate-sitewide-sidebar-v7-opt-out -->
 </head>
@@ -222,6 +228,16 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
           <span class="sk-hero-h1-line"><?php echo lireate_landing_h($h1_line); ?></span>
 <?php endif; ?>
         </h1>
+<?php if (!empty($hero_meta['price_line']) || !empty($hero_meta['term_line'])) : ?>
+        <p class="sk-hero-meta">
+<?php if (!empty($hero_meta['price_line'])) : ?>
+          <span class="sk-hero-meta-price"><?php echo lireate_landing_h($hero_meta['price_line']); ?></span>
+<?php endif; ?>
+<?php if (!empty($hero_meta['term_line'])) : ?>
+          <span class="sk-hero-meta-term"><?php echo lireate_landing_h($hero_meta['term_line']); ?></span>
+<?php endif; ?>
+        </p>
+<?php endif; ?>
         <div class="sk-hero-mid">
           <div class="sk-hero-actions">
             <a class="sk-btn sk-btn-grad" href="#contact" data-sk-scroll-contact><?php echo lireate_landing_h($lx_lead_submit_label); ?><span class="sk-btn-arrow" aria-hidden="true">→</span></a>
@@ -258,7 +274,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
   <div class="sk-wrap sk-intro-grid">
     <div>
       <p class="sk-label"><?php echo lireate_landing_h($hero_label); ?></p>
-      <h2><?php echo lireate_landing_h2_html($intro_h2_line, $intro_h2_accent); ?></h2>
+      <?php echo lireate_landing_section_heading_html($intro_h2_line, $intro_h2_accent); ?>
       <p><?php echo lireate_landing_parse_inline($intro_lead); ?></p>
     </div>
     <aside class="sk-alert-card">
@@ -272,7 +288,7 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
 <section class="sk-services sk-reveal" id="services">
   <div class="sk-wrap">
     <p class="sk-label">Содержание</p>
-    <h2><?php echo lireate_landing_h2_html($services_h2_line, $services_h2_accent); ?></h2>
+    <?php echo lireate_landing_section_heading_html($services_h2_line, $services_h2_accent); ?>
 <?php
 $svc_card_count = min(5, count($sections)) + 1;
 ?>
@@ -319,7 +335,7 @@ foreach ($sections as $sec) :
   <div class="sk-wrap sk-detail-grid">
     <div>
       <p class="sk-detail-index"><em>—</em> <?php echo $num; ?> / <?php echo lireate_landing_h($total); ?></p>
-      <h3><?php echo lireate_landing_h($sec_h2_clean); ?></h3>
+      <h2 class="sk-detail-title"><?php echo lireate_landing_h($sec_h2_clean); ?></h2>
     </div>
     <div>
 <?php echo lireate_landing_render_blocks_detail($sec['blocks']); ?>
