@@ -5,7 +5,7 @@ $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_
 $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
 $seo_title = 'Возражение против регистрации ТЗ в Роспатенте — Лирейт';
-$seo_description = 'Сроки ППС по ст. 1512–1513 ГК РФ, пошлина и документы. Оценим основания и подготовим позицию заинтересованного лица.';
+$seo_description = 'Возражение против регистрации ТЗ: ст. 1493 без пошлины, ст. 1512–1513 и п. 2.28.4 — 14 000 ₽. Сроки, документы и сопровождение подачи в Роспатенте от LIREATE.';
 $og_type = 'website';
 
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
@@ -39,13 +39,28 @@ $faq_entities = [
 ];
 $lx_breadcrumb_current = 'Возражение против регистрации товарного знака';
 $lx_review_filter_services = ['registraciya-tovarnogo-znaka-s-oplatoy-za-rezultat', 'prodlenie-tovarnogo-znaka'];
+$lx_page_updated_iso = '2026-12-25';
+$lx_trust_verified = array(
+    array(
+        'title' => 'Юридическое лицо',
+        'text' => 'ООО «ЛИРЕЙТ», ИНН 1648040894, ОГРН 1151673001578.', // pragma: allowlist secret
+    ),
+    array(
+        'title' => 'Патентный поверенный',
+        'text_html' => 'Хайретдинов Рустем Афузалович, рег. № 2230 — сведения и свидетельство в разделе <a href="/docs/">«Документы»</a> на сайте.',
+    ),
+    array(
+        'title' => 'Прозрачная смета',
+        'text' => 'Госпошлины Роспатента и вознаграждение LIREATE указываем отдельными строками в договоре; исход процедуры определяет ведомство, а не исполнитель.',
+    ),
+);
 $schema_graph = [
   '@context' => 'https://schema.org',
   '@graph' => [
-    ['@type' => 'Service', '@id' => $canonical . '#service', 'name' => 'Возражение против регистрации товарного знака', 'url' => $canonical, 'description' => $seo_description, 'areaServed' => 'RU', 'provider' => ['@id' => $canonical . '#organization']],
+    ['@type' => 'Service', '@id' => $canonical . '#service', 'name' => 'Возражение против регистрации товарного знака', 'serviceType' => 'Обращение по ст. 1493 и оспаривание регистрации товарного знака', 'url' => $canonical, 'description' => $seo_description, 'areaServed' => 'RU', 'dateModified' => $lx_page_updated_iso, 'provider' => ['@id' => $canonical . '#organization'], 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'RUB', 'name' => 'Обращение по ст. 1493 ГК РФ', 'url' => $canonical . '#cost', 'description' => 'Отдельной госпошлины за подачу обращения по ст. 1493 нет; возражение против предоставления охраны по п. 2.28.4 таблицы Роспатента — 14 000 ₽; сопровождение LIREATE оплачивается по смете.']],
     ['@type' => ['LegalService', 'Organization'], '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_root . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => [$lireate_telegram, $lireate_whatsapp, $lireate_max]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => lireate_breadcrumb_schema_items($site_root, 'Возражение против регистрации товарного знака', $canonical)],
-    ['@type' => 'FAQPage', 'mainEntity' => array_map(static function ($pair) {
+    ['@type' => 'FAQPage', 'mainEntity' => array_map(function ($pair) {
       return ['@type' => 'Question', 'name' => $pair[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $pair[1]]];
     }, $faq_entities)],
   ],
@@ -66,6 +81,9 @@ $schema_graph = [
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
+  <!-- lireate-six-services-photo-v4-20261126 -->
+  <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
+  <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
@@ -198,7 +216,7 @@ $schema_graph = [
     <li><strong>Возражение на отказ в регистрации вашего знака</strong> — работа с собственной заявкой по ст. 1500 ГК РФ: срок чётко ограничен четырьмя месяцами со дня направления решения (или запрошенных копий противопоставленных материалов, если копии запрошены в течение двух месяцев со дня направления решения). К защите от чужого знака эта процедура отношения не имеет.</li>
     <li><strong>Оспаривание зарегистрированного знака</strong> — ст. 1512 и 1513 ГК РФ, подробнее в <a href="#after">разделе ниже</a>.</li>
   </ul>
-  <p>Если вам нужна регистрация собственного знака, смотрите страницу про <a href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/">регистрацию товарного знака с оплатой за результат</a>.</p>
+  <p>Если вам нужна регистрация собственного знака, сверьте <a href="/registraciya_tovarnogo_znaka/#pricing">госпошлины и этапы регистрации</a> или страницу про <a href="/registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat/">регистрацию с оплатой за результат</a>.</p>
 
   <div class="lx-compare" data-lx-compare>
     <div class="lx-compare-panel lx-compare-before">
@@ -266,27 +284,19 @@ $schema_graph = [
   <p>Практический смысл простой: чем раньше вы подали обращение, тем больше шансов, что эксперт примет доводы во внимание до решения. Сколько именно времени есть в конкретном деле, заранее не скажет никто: Роспатент может принять решение в любой момент в пределах процедуры. Поэтому к подаче готовятся сразу, как только заявка замечена.</p>
 
   <h3>Сводка по срокам смежных процедур</h3>
-  <div class="lx-card-grid">
-    <article class="lx-card">
-      <h3>Обращение по ст. 1493</h3>
-      <p>После публикации и <strong>до решения о регистрации</strong> (абз. 3 п. 1 ст. 1493). Календарного лимита в статье нет.</p>
-    </article>
-    <article class="lx-card">
-      <h3>Возражение заявителя (ст. 1500)</h3>
-      <p><strong>4 месяца</strong> со дня направления решения (при запросе копий — в особом порядке).</p>
-    </article>
-    <article class="lx-card">
-      <h3>Ответ на уведомление экспертизы</h3>
-      <p><strong>6 месяцев</strong> со дня направления уведомления (п. 3 ст. 1499).</p>
-    </article>
-    <article class="lx-card">
-      <h3>Оспаривание: абсолютные основания</h3>
-      <p>В течение <strong>всего срока действия</strong> исключительного права (пп. 1 п. 2 ст. 1512).</p>
-    </article>
-    <article class="lx-card">
-      <h3>Оспаривание: относительные основания</h3>
-      <p><strong>5 лет</strong> с даты публикации сведений о регистрации в бюллетене (пп. 2 п. 2 ст. 1512, ст. 1506).</p>
-    </article>
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Сроки процедур по товарным знакам" tabindex="0">
+    <table class="lx-table">
+      <thead>
+        <tr><th scope="col">Процедура</th><th scope="col">Срок подачи</th><th scope="col">Основание</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Процедура">Обращение по ст. 1493</td><td data-label="Срок подачи">После публикации и до решения о регистрации; календарного лимита в статье нет</td><td data-label="Основание">абз. 3 п. 1 ст. 1493 ГК РФ</td></tr>
+        <tr><td data-label="Процедура">Возражение заявителя (ст. 1500)</td><td data-label="Срок подачи">4 месяца со дня направления решения (при запросе копий — в особом порядке)</td><td data-label="Основание">ст. 1500 ГК РФ</td></tr>
+        <tr><td data-label="Процедура">Ответ на уведомление экспертизы</td><td data-label="Срок подачи">6 месяцев со дня направления уведомления</td><td data-label="Основание">п. 3 ст. 1499 ГК РФ</td></tr>
+        <tr><td data-label="Процедура">Оспаривание: абсолютные основания</td><td data-label="Срок подачи">В течение всего срока действия исключительного права</td><td data-label="Основание">пп. 1 п. 2 ст. 1512 ГК РФ</td></tr>
+        <tr><td data-label="Процедура">Оспаривание: относительные основания</td><td data-label="Срок подачи">5 лет с даты публикации сведений о регистрации в бюллетене</td><td data-label="Основание">пп. 2 п. 2 ст. 1512, ст. 1506 ГК РФ</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -403,6 +413,21 @@ $schema_graph = [
   <h3>Что платится государству</h3>
   <p>Пошлины Роспатента публикуются в официальной <a href="https://rospatent.gov.ru/ru/activities/dues/table" target="_blank" rel="noopener noreferrer">таблице на rospatent.gov.ru</a>. Размеры определены Положением о патентных и иных пошлинах; перед оплатой всегда сверяйте актуальную строку таблицы. По данным таблицы на 03.10.2025, пошлины за возражения в Роспатент по товарным знакам такие:</p>
 
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Госпошлины Роспатента по п. 2.28 таблицы" tabindex="0">
+    <table class="lx-table">
+      <thead>
+        <tr><th scope="col">Пункт таблицы</th><th scope="col">Действие</th><th scope="col">Размер пошлины</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Пункт таблицы">п. 2.28.1</td><td data-label="Действие">Отказ в принятии заявки к рассмотрению</td><td data-label="Размер пошлины">6 000 ₽</td></tr>
+        <tr><td data-label="Пункт таблицы">п. 2.28.2</td><td data-label="Действие">Возражение заявителя на решение по результатам экспертизы</td><td data-label="Размер пошлины">9 000 ₽ (не зависит от числа классов)</td></tr>
+        <tr><td data-label="Пункт таблицы">п. 2.28.3</td><td data-label="Действие">Заявка отозвана заявителем</td><td data-label="Размер пошлины">5 000 ₽</td></tr>
+        <tr><td data-label="Пункт таблицы">п. 2.28.4</td><td data-label="Действие">Возражение против предоставления охраны товарному знаку</td><td data-label="Размер пошлины">14 000 ₽</td></tr>
+        <tr><td data-label="Пункт таблицы">п. 2.28.5</td><td data-label="Действие">Возражение по общеизвестному знаку</td><td data-label="Размер пошлины">30 000 ₽</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="lx-card-grid">
     <article class="lx-card"><span class="lx-card-num">2.28.1</span><h3>Отказ в принятии заявки</h3><p><strong>6 000 ₽</strong></p></article>
     <article class="lx-card"><span class="lx-card-num">2.28.2</span><h3>Решение по экспертизе заявки</h3><p><strong>9 000 ₽</strong> (возражение заявителя; не зависит от числа классов)</p></article>
@@ -412,7 +437,7 @@ $schema_graph = [
   </div>
 
   <p><strong>Обращение по ст. 1493 ГК РФ отдельной пошлины за подачу не требует.</strong> В перечне таблицы такой услуги нет. Если вам нужно ознакомиться с документами заявки, в таблице предусмотрена отдельная пошлина за ходатайство об ознакомлении (п. 2.27) — уточните размер в таблице на дату оплаты.</p>
-  <p>Услуги LIREATE (анализ, подготовка документов, подача, участие в рассмотрении) оплачиваются отдельно от государственных пошлин.</p>
+  <p>Услуги LIREATE (анализ, подготовка документов, подача, участие в рассмотрении) оплачиваются отдельно от государственных пошлин. Для сравнения: госпошлины за <a href="/registraciya_tovarnogo_znaka/#pricing">регистрацию товарного знака</a> (ориентир 35 000 ₽ за базовый цикл одного класса) относятся к другой процедуре и не входят в пошлины по п. 2.28.x.</p>
 
   <h3>От чего зависит стоимость работ</h3>
   <ul class="lx-checklist">
@@ -452,6 +477,8 @@ $schema_graph = [
   </ul>
   <p>Материал носит информационный характер и не заменяет юридическую консультацию по вашей ситуации. Нормы и размеры пошлин могут меняться, поэтому перед подачей мы сверяем их с актуальными редакциями.</p>
 </section>
+
+<?php include __DIR__ . '/blocks/lireate-trust.inc.php'; ?>
 
 <section class="lx-section lx-reveal" id="faq">
   <span class="lx-section-label">FAQ</span>
@@ -519,6 +546,8 @@ include __DIR__ . '/blocks/lireate-contact-section.inc.php';
     <a class="lx-related-card" href="/contacts/"><span class="lx-related-card-type">Контакты</span><strong>Телефон и офис</strong></a>
   </div>
 </section>
+
+<p class="lx-page-updated lx-wrap">Страница обновлена: <time datetime="<?php echo htmlspecialchars($lx_page_updated_iso, ENT_QUOTES, 'UTF-8'); ?>">25 декабря 2026</time></p>
 
 </main>
 
