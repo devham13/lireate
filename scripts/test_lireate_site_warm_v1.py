@@ -90,7 +90,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertNotIn("'/avtorskie_prava/'", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
-        self.assertIn("20261224-warmv7", lib)
+        self.assertIn("20261225-warmv8", lib)
         self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
 
     def test_docs_page_warm_hook(self):
@@ -128,7 +128,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("--lsw-page", css)
         self.assertIn("lx-related-card", css)
         self.assertIn("lx-photo-v4.lx-section", css.replace(" ", ""))
-        self.assertIn("lireate-svc-body:not(.dogovory-layout).lx-nav-shell", css.replace(" ", ""))
+        self.assertNotIn("lireate-svc-body:not(.dogovory-layout).lx-nav-shell{display:none", css.replace(" ", ""))
         self.assertIn("brand-benefits.lx-reg-brand--vc::before", css.replace(" ", ""))
 
     def test_company_v5_single_canvas_rules(self):
