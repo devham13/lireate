@@ -91,6 +91,9 @@ def check_internal_links(doc: dict, known_urls: set[str]) -> list[str]:
                 "/private_data",
                 "/politika_konfidencialnosti",
                 "/registraciya_programm_evm/",
+                "/vozrazhenie_protiv_registracii_tovarnogo_znaka/",
+                "/spory_po_ispolzovaniju_tovarnogo_znaka/",
+                "/annulirovanie_tovarnogo_znaka_chto_eto_i_kak_osuschestvit/",
             )
             if not any(norm.startswith(p) or norm == p for p in live_ok):
                 errs.append(f"{doc.get('slug')}: related to unknown {url}")
