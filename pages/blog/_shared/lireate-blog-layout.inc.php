@@ -91,16 +91,6 @@ if (document.body) {
 }
 </script>
 <div class="lireate-blog-page" data-lireate-blog-version="<?php echo lireate_blog_h($lb_v); ?>">
-  <nav class="lireate-blog-breadcrumbs" aria-label="Хлебные крошки">
-    <ol class="lireate-blog-breadcrumbs-list">
-      <li class="lireate-blog-breadcrumbs-item"><a href="/">Главная</a></li>
-      <li class="lireate-blog-breadcrumbs-item"><a href="/news/">Блог</a></li>
-      <?php if ($lb_tag !== '') : ?>
-      <li class="lireate-blog-breadcrumbs-item"><a href="<?php echo lireate_blog_h($lb_tag_url); ?>"><?php echo lireate_blog_h($lb_tag); ?></a></li>
-      <?php endif; ?>
-      <li class="lireate-blog-breadcrumbs-item" aria-current="page"><?php echo lireate_blog_h($lb_title); ?></li>
-    </ol>
-  </nav>
   <div class="lireate-blog-grid">
     <?php if (!empty($lb_toc)) : ?>
     <details class="lireate-blog-toc-mobile">

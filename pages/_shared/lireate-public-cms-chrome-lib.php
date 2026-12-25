@@ -60,6 +60,8 @@ if (!function_exists('lireate_public_cms_include_chrome')) {
         }
         echo '<link rel="stylesheet" href="/template/css/lireate-cms-pages-light-v4.css?v='
             . lireate_public_cms_chrome_h($v) . '">' . "\n";
+        echo '<link rel="stylesheet" href="/template/css/lireate-no-visible-breadcrumbs-v1.css?v='
+            . lireate_public_cms_chrome_h($v) . '">' . "\n";
         echo '<script>if(document.body){document.body.classList.add("lireate-public-cms-chrome");}</script>' . "\n";
         include $dir . '/lireate-public-cms-chrome.inc.php';
         return true;

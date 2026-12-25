@@ -9,12 +9,11 @@ MARKER = "lireate-six-services-photo-v4-20261126"
 
 
 class ZashchitaAvHeroPhotoNoNavTests(unittest.TestCase):
-    def test_hero_photo_assets_breadcrumbs_without_anchor_nav(self):
+    def test_hero_photo_assets_without_anchor_nav(self):
         html = PAGE.read_text(encoding="utf-8")
         self.assertIn(MARKER, html)
         self.assertIn("lireate-six-services-photo-v4.css", html)
         self.assertIn("lireate-six-services-photo-v4.js", html)
-        self.assertIn("blocks/lireate-breadcrumbs.inc.php", html)
         self.assertIn("lireate-svc-no-anchor-nav", html)
         self.assertNotIn('<div class="lx-nav-shell">', html)
         self.assertNotIn("lx-nav-links", html)

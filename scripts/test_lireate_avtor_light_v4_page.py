@@ -34,7 +34,7 @@ class AvtorLightV4PageTests(unittest.TestCase):
         self.assertIn("lireate-light-v4.css", text)
         self.assertIn("lireate-avtor.css", text)
         self.assertNotIn("lireate-cms-pages-light-v4.css", text)
-        self.assertIn('aria-current="page">Автор', text)
+        self.assertNotIn('aria-label="Хлебные крошки"', text)
         self.assertIn("Горбачев Юрий Александрович", text)
         self.assertNotIn("lireate-service-dark", text)
         self.assertIn("</div>\n<?php lireate_avtor_render_footer(); ?>", text)

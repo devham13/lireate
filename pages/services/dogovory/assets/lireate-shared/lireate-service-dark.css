@@ -1392,7 +1392,14 @@ label.lx-consent input[type="checkbox"]:focus-visible {
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
 .lx-reveal.lx-active { opacity: 1; transform: none; }
-.lx-breadcrumbs { padding: 100px 0 0; font-size: 13px; }
+.lx-breadcrumbs {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  font-size: 13px;
+}
 .lx-breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; color: #64748b; }
 .lx-breadcrumbs > ol > li::after { content: "/"; margin-left: 8px; color: #475569; }
 .lx-breadcrumbs > ol > li:last-child::after { content: none; }

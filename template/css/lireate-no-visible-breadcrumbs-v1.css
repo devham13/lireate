@@ -1,0 +1,25 @@
+/**
+ * Правило 24.12.2026 (Ю. Горбачев): под верхним меню нет полосы хлебных крошек.
+ * BreadcrumbList JSON-LD в разметке сохраняется; скрываем только UI.
+ */
+.lx-breadcrumbs,
+.lx-breadcrumbs--in-page,
+.lu-crumbs,
+.lireate-blog-breadcrumbs,
+.lireate-legal-crumb,
+.sk-breadcrumb,
+.breadcrumb_wrap {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+}
+
+/* Legacy CMS / patent dropdown в крошках */
+.lx-breadcrumb-services,
+.lx-breadcrumb-services-menu,
+.lx-breadcrumb-services-trigger {
+  display: none !important;
+}

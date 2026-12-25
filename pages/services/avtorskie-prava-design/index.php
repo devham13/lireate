@@ -142,7 +142,6 @@ require __DIR__ . '/ap-design-blocks-data.php';
   <div class="sk-wrap sk-hero-content">
     <div class="sk-hero-inner">
       <div class="sk-hero-copy sk-hero-enter">
-        <p class="sk-breadcrumb"><a href="/">Главная</a> › Авторские права</p>
         <h1>
           <span class="sk-hero-h1-line">Ваше бюро по</span>
           <span class="sk-hero-h1-accent">авторским правам</span>

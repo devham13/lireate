@@ -41,12 +41,6 @@ if (document.body) {
 
 <div class="lireate-legal-page" data-lireate-legal-version="<?php echo lireate_legal_h($ll_v); ?>" data-lireate-legal-slug="<?php echo lireate_legal_h($ll_slug); ?>">
   <div class="lireate-legal-wrap">
-    <nav class="lireate-legal-crumb" aria-label="Хлебные крошки">
-      <a href="/">Главная</a><span aria-hidden="true">/</span>
-      <span>Документы</span><span aria-hidden="true">/</span>
-      <span><?php echo lireate_legal_h($ll_ui['crumb']); ?></span>
-    </nav>
-
     <header class="lireate-legal-hero">
       <div class="lireate-legal-hero-main">
         <p class="lireate-legal-eyebrow"><?php echo lireate_legal_h($ll_ui['eyebrow']); ?></p>

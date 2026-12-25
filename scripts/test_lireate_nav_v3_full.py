@@ -29,6 +29,7 @@ class NavV3FullTests(unittest.TestCase):
         self.assertIn("lireate-navigation-dual-v3.css", text)
         self.assertIn("lireate-public-cms-chrome.css", text)
         self.assertIn("lireate-global-subnav-light-v4.css", text)
+        self.assertIn("lireate-no-visible-breadcrumbs-v1.css", text)
         self.assertIn("20261224-subnav-menu01", text)
 
     def test_js_has_collapse_and_anchor_mobile(self):

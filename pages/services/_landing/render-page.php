@@ -214,7 +214,6 @@ $GLOBALS['lireate_landing_href_page'] = $page_dir;
   <div class="sk-wrap sk-hero-content">
     <div class="sk-hero-inner">
       <div class="sk-hero-copy sk-hero-enter">
-        <p class="sk-breadcrumb"><a href="/">Главная</a> › <?php echo lireate_landing_h($breadcrumb_label); ?></p>
         <h1>
 <?php if ($h1_accent !== '') : ?>
           <span class="sk-hero-h1-line"><?php echo lireate_landing_h($h1_line); ?></span>
