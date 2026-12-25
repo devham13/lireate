@@ -963,12 +963,33 @@ html.sk-reveal-io .sk-reveal.sk-reveal--in,
   gap: 3rem;
   align-items: start;
 }
-.sk-detail h3 {
+.sk-detail h3,
+.sk-detail.sk-detail--seo-layout h2 {
   font-size: clamp(1.75rem, 2.8vw, 2.35rem);
   margin: 0.5rem 0 0;
   line-height: 1.12;
   font-weight: 300;
   letter-spacing: -0.02em;
+}
+.sk-section-kicker {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  margin: 0 0 1.5rem;
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+.sk-section-kicker--compact {
+  margin-bottom: 1.25rem;
+}
+.sk-intro .sk-section-kicker {
+  margin: 0 0 1.5rem;
+}
+.sk-services .sk-section-kicker {
+  margin: 0 0 1.25rem;
+}
+.sk-contact .sk-section-kicker {
+  margin: 0 0 1rem;
 }
 .sk-detail-index {
   font-size: 0.85rem;

@@ -16,6 +16,11 @@ if (!function_exists('lp4_patent_section_id')) {
             'Стоимость патента на изобретение и полезную модель' => 'lp4-pricing',
             'Изобретение и полезная модель: в чём разница' => 'lp4-compare',
             'Почему отказывают в патенте и как снизить риски' => 'lp4-risks',
+            'Коротко о промышленном образце' => 'lp4-summary',
+            'Патент на промышленный образец: этапы регистрации' => 'lp4-stages',
+            'Стоимость патента на промышленный образец' => 'lp4-pricing',
+            'Промышленный образец, товарный знак и изобретение' => 'lp4-compare',
+            'Отказы по промышленному образцу и как снизить риски' => 'lp4-risks',
         );
         if (isset($map[$heading])) {
             return $map[$heading];
@@ -30,7 +35,7 @@ $lp4_phone_href = 'tel:+79600484957';
 $lp4_version = '20261225-guide-v1';
 $lp4_tomail = ($lp4_key === 'patent_prom_obr') ? 'Рассчитать' : 'Заказать обратный звонок';
 $lp4_modal_attrs = ' data-toggle="modal" data-frm="name,tel" data-mtitle="Оставьте заявку и мы свяжемся с вами в ближайшее время" data-success="Мы перезвоним Вам в ближайшее время." data-btn="Отправить заявку"';
-$lp4_is_patent_guide = ($lp4_key === 'patent' && !empty($lp4['guide_sections']));
+$lp4_is_patent_guide = !empty($lp4['guide_sections']);
 ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,7 +305,8 @@ $lp4_is_patent_guide = ($lp4_key === 'patent' && !empty($lp4['guide_sections']))
     }
     $lp4_schema_host = preg_replace('/[^a-zA-Z0-9.\-:]/', '', (string) $lp4_schema_host);
     $lp4_site_base = 'https://' . $lp4_schema_host;
-    $lp4_canonical = $lp4_site_base . '/patent';
+    $lp4_canonical_path = !empty($lp4['schema_canonical_path']) ? $lp4['schema_canonical_path'] : (($lp4_key === 'patent_prom_obr') ? '/patent_prom_obr/' : '/patent/');
+    $lp4_canonical = rtrim($lp4_site_base, '/') . $lp4_canonical_path;
     $lp4_telegram = 'https://t.me/lireate_patent';
     $lp4_whatsapp = 'https://wa.me/79600484957';
     $lp4_max = 'https://max.ru/channel_lireate';
@@ -315,29 +321,44 @@ $lp4_is_patent_guide = ($lp4_key === 'patent' && !empty($lp4['guide_sections']))
         }
     }
     $lp4_schema_low = isset($lp4['schema_fees_low']) ? (int) $lp4['schema_fees_low'] : 15000;
-    $lp4_schema_high = isset($lp4['schema_fees_high']) ? (int) $lp4['schema_fees_high'] : 28000;
+    $lp4_schema_high = isset($lp4['schema_fees_high']) ? (int) $lp4['schema_fees_high'] : 0;
+    $lp4_schema_service_name = !empty($lp4['schema_service_name']) ? $lp4['schema_service_name'] : (!empty($lp4['title']) ? $lp4['title'] : 'Патентование');
+    $lp4_schema_service_type = !empty($lp4['schema_service_type']) ? $lp4['schema_service_type'] : $lp4_schema_service_name;
+    $lp4_schema_desc = !empty($lp4['schema_description']) ? $lp4['schema_description'] : (isset($lp4['lead']) ? $lp4['lead'] : '');
+    if ($lp4_schema_high > 0 && $lp4_schema_high > $lp4_schema_low) {
+        $lp4_schema_offers = array(
+            '@type' => 'AggregateOffer',
+            'priceCurrency' => 'RUB',
+            'lowPrice' => (string) $lp4_schema_low,
+            'highPrice' => (string) $lp4_schema_high,
+            'name' => 'Госпошлины Роспатента (базовый цикл)',
+            'url' => $lp4_canonical . '#lp4-pricing',
+            'description' => 'Минимальные суммы по таблице Роспатента без вознаграждения патентного бюро.',
+        );
+    } else {
+        $lp4_schema_offers = array(
+            '@type' => 'Offer',
+            'priceCurrency' => 'RUB',
+            'price' => (string) $lp4_schema_low,
+            'name' => 'Госпошлины Роспатента (базовый цикл)',
+            'url' => $lp4_canonical . '#lp4-pricing',
+            'description' => 'Пошлины по таблице Роспатента без вознаграждения LIREATE.',
+        );
+    }
     $lp4_schema_graph = array(
         '@context' => 'https://schema.org',
         '@graph' => array(
             array(
                 '@type' => 'Service',
                 '@id' => $lp4_canonical . '#service',
-                'name' => 'Патентование изобретений в Роспатенте',
-                'serviceType' => 'Патентование изобретений и полезных моделей',
+                'name' => $lp4_schema_service_name,
+                'serviceType' => $lp4_schema_service_type,
                 'url' => $lp4_canonical,
-                'description' => 'Патентный поиск, подготовка заявки на изобретение и полезную модель, сопровождение экспертизы в Роспатенте.',
+                'description' => $lp4_schema_desc,
                 'areaServed' => 'RU',
                 'dateModified' => isset($lp4['page_updated_iso']) ? $lp4['page_updated_iso'] : '2026-12-25',
                 'provider' => array('@id' => $lp4_canonical . '#organization'),
-                'offers' => array(
-                    '@type' => 'AggregateOffer',
-                    'priceCurrency' => 'RUB',
-                    'lowPrice' => (string) $lp4_schema_low,
-                    'highPrice' => (string) $lp4_schema_high,
-                    'name' => 'Госпошлины Роспатента (базовый цикл)',
-                    'url' => $lp4_canonical . '#lp4-pricing',
-                    'description' => 'От 15 000 ₽ — полезная модель (пп. 1.2, 1.6, 1.17); от 28 000 ₽ — изобретение (пп. 1.1, 1.8, 1.17). Вознаграждение LIREATE рассчитывается отдельно.',
-                ),
+                'offers' => $lp4_schema_offers,
             ),
             array(
                 '@type' => array('LegalService', 'Organization'),
@@ -359,7 +380,7 @@ $lp4_is_patent_guide = ($lp4_key === 'patent' && !empty($lp4['guide_sections']))
         if (function_exists('lireate_breadcrumb_schema_items')) {
             $lp4_schema_graph['@graph'][] = array(
                 '@type' => 'BreadcrumbList',
-                'itemListElement' => lireate_breadcrumb_schema_items($lp4_site_base, 'Патентование изобретений', $lp4_canonical),
+                'itemListElement' => lireate_breadcrumb_schema_items($lp4_site_base, $lp4_schema_service_name, $lp4_canonical),
             );
         }
     }

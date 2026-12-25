@@ -87,6 +87,8 @@ $faq_h2_line = isset($content['faq_h2_line']) ? $content['faq_h2_line'] : 'Ча�
 $faq_h2_accent = isset($content['faq_h2_accent']) ? $content['faq_h2_accent'] : '';
 $lx_contact_h2 = isset($content['contact_h2']) ? $content['contact_h2'] : 'вашу задачу';
 $lx_contact_lead = isset($content['contact_lead']) ? $content['contact_lead'] : (isset($cta['text']) ? $cta['text'] : '');
+$lireate_landing_seo_layout_v1 = !empty($content['seo_layout_v1']);
+$sk_detail_seo_class = $lireate_landing_seo_layout_v1 ? ' sk-detail--seo-layout' : '';
 
 require $bundle_dir . '/lireate-landing-hero-experts.php';
 if (!isset($lireate_landing_hero_experts[$hero_expert_key])) {
@@ -330,7 +332,7 @@ foreach ($sections as $sec) :
     $sec_h2 = isset($sec['h2']) ? $sec['h2'] : '';
     $sec_h2_clean = preg_replace('/^\\d+(?:\\.\\d+)*\\.\\s*/', '', $sec_h2);
 ?>
-<section class="sk-detail<?php echo $mod; ?> sk-reveal" id="<?php echo lireate_landing_h($sec['id']); ?>">
+<section class="sk-detail<?php echo $mod; ?><?php echo $sk_detail_seo_class; ?> sk-reveal" id="<?php echo lireate_landing_h($sec['id']); ?>">
   <span class="sk-detail-bg-num" aria-hidden="true"><?php echo $num; ?></span>
   <div class="sk-wrap sk-detail-grid">
     <div>
