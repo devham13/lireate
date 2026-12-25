@@ -5,7 +5,7 @@
  */
 
 if (!defined('LIREATE_SITE_WARM_V1_VERSION')) {
-    define('LIREATE_SITE_WARM_V1_VERSION', '20261224-warmv7');
+    define('LIREATE_SITE_WARM_V1_VERSION', '20261225-warmv8');
 }
 
 if (!function_exists('lireate_site_warm_v1_h')) {

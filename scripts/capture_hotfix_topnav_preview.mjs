@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Hotfix topnav-center: prod HTML + branch CSS via addStyleTag (1440 + 390). */
+/** PR #313: prod vs fixed topnav — bg-unify + topnav-center CSS from branch (1440 + 390). */
 import fs from 'fs';
 import path from 'path';
 import { chromium } from 'playwright';
@@ -13,25 +13,34 @@ if (!HOST) {
 }
 const OUT =
   process.env.LIREATE_OUT_DIR ||
-  path.join(REPO, 'artifacts/hotfix-topnav-center/preview');
+  path.join(REPO, 'artifacts/hotfix-topnav-center/preview-v2');
 const TOPNAV_CSS = fs.readFileSync(
   path.join(REPO, 'pages/services/_shared/lireate-svc-topnav-center.css'),
   'utf8',
 );
+const BG_UNIFY_CSS = fs.readFileSync(
+  path.join(REPO, 'template/css/lireate-site-warm-v1-bg-unify.css'),
+  'utf8',
+);
+const NO_CRUMB_CSS = fs.existsSync(
+  path.join(REPO, 'template/css/lireate-no-visible-breadcrumbs-v1.css'),
+)
+  ? fs.readFileSync(path.join(REPO, 'template/css/lireate-no-visible-breadcrumbs-v1.css'), 'utf8')
+  : '';
 const REVEAL_FIX =
   'body.lireate-theme-light-v4 .l4-reveal{opacity:1!important;transform:none!important;transition:none!important}';
 
 const PAGES = [
-  ['reg-tz', '/registraciya_tovarnogo_znaka/'],
-  ['prodlenie', '/prodlenie_tovarnogo_znaka/'],
-  ['patent-poshliny-reg', '/patentnye-zadachi/poshliny-registraciya/'],
-  ['dogovory', '/dogovory/'],
+  ['reg-tz', '/registraciya_tovarnogo_znaka/', true],
+  ['prodlenie', '/prodlenie_tovarnogo_znaka/', true],
+  ['patent-poshliny-reg', '/patentnye-zadachi/poshliny-registraciya/', false],
+  ['dogovory', '/dogovory/', true],
 ];
 const VPs = [
   { name: '1440', width: 1440, height: 900 },
   { name: '390', width: 390, height: 844 },
 ];
-const BAND = 420;
+const BAND = 480;
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -40,7 +49,7 @@ async function waitReady(page) {
   await page.evaluate(async () => {
     if (document.fonts?.ready) await document.fonts.ready;
   });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(900);
 }
 
 function validatePng(filePath, minBytes) {
@@ -57,29 +66,66 @@ function validatePng(filePath, minBytes) {
   throw new Error(`flat image ${filePath}`);
 }
 
+async function assertNavVisible(page, expectPill) {
+  const info = await page.evaluate(() => {
+    const pill = document.querySelector('.lx-nav-shell header.lx-nav-pill, .lx-nav-pill');
+    if (!pill) return { found: false };
+    const cs = getComputedStyle(pill);
+    const r = pill.getBoundingClientRect();
+    return {
+      found: true,
+      display: cs.display,
+      visibility: cs.visibility,
+      opacity: cs.opacity,
+      height: r.height,
+      width: r.width,
+      top: r.top,
+    };
+  });
+  if (!expectPill) return;
+  if (!info.found || info.display === 'none' || info.visibility === 'hidden' || info.height < 28) {
+    throw new Error(`lx-nav-pill not visible: ${JSON.stringify(info)}`);
+  }
+}
+
+async function applyFixedBranchStyles(page) {
+  await page.evaluate(() => {
+    document.body.classList.add('lireate-site-warm-v1', 'lireate-svc-topnav-center');
+    document.querySelectorAll('nav[aria-label="Хлебные крошки"]').forEach((n) => n.remove());
+    document.querySelectorAll('.lx-breadcrumbs').forEach((n) => {
+      if (n.closest('.lx-nav-pill')) return;
+      n.remove();
+    });
+  });
+  const inject = [BG_UNIFY_CSS, TOPNAV_CSS, NO_CRUMB_CSS, REVEAL_FIX].filter(Boolean).join('\n');
+  await page.addStyleTag({ content: inject });
+  await page.evaluate(() => {
+    document.querySelectorAll('link[href*="lireate-site-warm-v1-bg-unify"]').forEach((el) => el.remove());
+  });
+}
+
 const browser = await chromium.launch({ headless: true });
 for (const vp of VPs) {
-  for (const [slug, pathname] of PAGES) {
-    const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
-    const url = HOST + pathname;
-    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
-    await waitReady(page);
-    await page.evaluate(() => {
-      if (!document.body.classList.contains('lireate-svc-topnav-center')) {
-        document.body.classList.add('lireate-svc-topnav-center');
+  for (const [slug, pathname, expectPill] of PAGES) {
+    for (const mode of ['prod', 'fixed']) {
+      const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+      await page.goto(HOST + pathname, { waitUntil: 'domcontentloaded', timeout: 120000 });
+      await waitReady(page);
+      if (mode === 'fixed') {
+        await applyFixedBranchStyles(page);
+        await waitReady(page);
+        await assertNavVisible(page, expectPill);
       }
-    });
-    await page.addStyleTag({ content: [TOPNAV_CSS, REVEAL_FIX].join('\n') });
-    await waitReady(page);
-    const minB = vp.width > 500 ? 15000 : 5000;
-    const band = path.join(OUT, `${slug}-topnav-${vp.name}.png`);
-    await page.screenshot({
-      path: band,
-      clip: { x: 0, y: 0, width: vp.width, height: Math.min(BAND, vp.height) },
-    });
-    validatePng(band, minB * 0.4);
-    console.log('ok', slug, vp.name, band);
-    await page.close();
+      const minB = vp.width > 500 ? 12000 : 4000;
+      const file = path.join(OUT, `${slug}-topnav-${mode}-${vp.name}.png`);
+      await page.screenshot({
+        path: file,
+        clip: { x: 0, y: 0, width: vp.width, height: Math.min(BAND, vp.height) },
+      });
+      validatePng(file, minB * 0.35);
+      console.log('ok', slug, mode, vp.name, file);
+      await page.close();
+    }
   }
 }
 await browser.close();

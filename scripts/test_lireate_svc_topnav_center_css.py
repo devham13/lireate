@@ -30,6 +30,8 @@ class SvcTopnavCenterTests(unittest.TestCase):
         self.assertIn("--lx-svc-nav-gap-below", text)
         self.assertIn("grid-template-columns", text)
         self.assertIn("body.dogovory-layout", text)
+        self.assertIn("lireate-site-warm-v1.lireate-svc-body", text)
+        self.assertIn("display: flex !important", text)
 
     def test_warm_head_does_not_include_topnav(self):
         warm = WARM_HEAD.read_text(encoding="utf-8")
