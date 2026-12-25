@@ -23,11 +23,7 @@ $lx_mail_action = 'https://' . 'lireate.ru/mail.php'; // pragma: allowlist secre
   <div class="sk-wrap sk-contact-grid">
     <div class="sk-contact-copy">
       <p class="sk-label">Контакт</p>
-<?php if (!empty($lireate_landing_seo_layout_v1)) : ?>
-      <p class="sk-section-kicker">Обсудим <span class="sk-h2-accent"><?php echo lireate_landing_h($lx_contact_h2); ?></span></p>
-<?php else : ?>
       <h2>Обсудим <span class="sk-h2-accent"><?php echo lireate_landing_h($lx_contact_h2); ?></span></h2>
-<?php endif; ?>
 <?php if ($lx_contact_lead !== '') : ?>
       <p class="sk-lead"><?php echo lireate_landing_parse_inline($lx_contact_lead); ?></p>
 <?php endif; ?>
