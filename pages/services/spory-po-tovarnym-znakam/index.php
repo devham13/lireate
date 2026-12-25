@@ -110,7 +110,6 @@ $lx_lead_submit_label = 'Обсудить мой спор';
 
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-service-dark.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/spory-dispute-page.css', $lx_service_asset_dir); ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +121,16 @@ $lx_lead_submit_label = 'Обсудить мой спор';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
-  ?>
+  ?>  <?php
+  $_lireate_topnav_boot = dirname(__DIR__) . '/_shared/lireate-svc-topnav-center-boot.inc.php';
+  if (!is_file($_lireate_topnav_boot)) {
+      $_lireate_topnav_boot = __DIR__ . '/assets/lireate-shared/lireate-svc-topnav-center-boot.inc.php';
+  }
+  if (is_file($_lireate_topnav_boot)) {
+      require_once $_lireate_topnav_boot;
+  }
+?>
+
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center spory-po-tovarnym-znakam-page">
 <?php lireate_sitewide_sidebar_v7_render(); ?>

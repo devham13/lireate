@@ -113,7 +113,6 @@ $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL
   <!-- lireate-six-services-photo-v4-20261126 -->
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/registraciya-programm-evm-hero.css', $lx_service_asset_dir); ?>?v=20261222-evm5">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
   <?php
@@ -121,7 +120,16 @@ $lx_hero_max_href = defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
-  ?>
+  ?>  <?php
+  $_lireate_topnav_boot = dirname(__DIR__) . '/_shared/lireate-svc-topnav-center-boot.inc.php';
+  if (!is_file($_lireate_topnav_boot)) {
+      $_lireate_topnav_boot = __DIR__ . '/assets/lireate-shared/lireate-svc-topnav-center-boot.inc.php';
+  }
+  if (is_file($_lireate_topnav_boot)) {
+      require_once $_lireate_topnav_boot;
+  }
+?>
+
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center registraciya-programm-evm-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>

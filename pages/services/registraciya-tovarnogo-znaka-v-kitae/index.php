@@ -68,7 +68,16 @@ $schema_graph = [
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
-  ?>
+  ?>  <?php
+  $_lireate_topnav_boot = dirname(__DIR__) . '/_shared/lireate-svc-topnav-center-boot.inc.php';
+  if (!is_file($_lireate_topnav_boot)) {
+      $_lireate_topnav_boot = __DIR__ . '/assets/lireate-shared/lireate-svc-topnav-center-boot.inc.php';
+  }
+  if (is_file($_lireate_topnav_boot)) {
+      require_once $_lireate_topnav_boot;
+  }
+?>
+
 </head>
 <body class="lsv7-managed lireate-svc-body lireate-theme-light-v4">
 <div class="lx-bg-glow" aria-hidden="true"></div>
