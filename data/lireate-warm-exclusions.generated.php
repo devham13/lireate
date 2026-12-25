@@ -50,6 +50,7 @@ if (!function_exists('lireate_warm_excluded_new_service_slugs')) {
             'podacha_zayavki_na_tovarnyy_znak',
             'poisk_tovarnyh_znakov_v_reestrah_rospatenta',
             'poshliny_za_tovarnyy_znak',
+            'prekrashhenie_pravovoj_ohrany',
             'prodazha_tovarnogo_znaka',
             'prodlenie_tovarnogo_znaka_v_trois',
             'proverit_nazvanie_na_patent',
