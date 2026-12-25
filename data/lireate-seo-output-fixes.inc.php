@@ -461,6 +461,117 @@ if (!function_exists('lireate_seo_output_fix_blog_article_trim_footer_tail')) {
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_cms_static_faq_block')) {
+    /**
+     * Видимый FAQ для CMS-услуг, где пары заданы в lireate-seo-cms-overrides.json (без правки MySQL).
+     */
+    function lireate_seo_output_fix_cms_static_faq_block($html)
+    {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+        if (strpos($html, 'id="faq"') !== false || strpos($html, 'lireate-cms-static-faq') !== false) {
+            return $html;
+        }
+        if (!function_exists('lireate_seo_request_path') || !function_exists('lireate_seo_static_page_meta')) {
+            return $html;
+        }
+        $slug = trim(lireate_seo_request_path(), '/');
+        if ($slug === '') {
+            return $html;
+        }
+        $parts = explode('/', $slug);
+        $slugOne = $parts[0];
+        $meta = lireate_seo_static_page_meta($slugOne);
+        if (!is_array($meta) || empty($meta['faq']) || !is_array($meta['faq'])) {
+            return $html;
+        }
+        $chunks = array();
+        $chunks[] = '<section class="lireate-cms-static-faq" id="faq" style="max-width:920px;margin:40px auto 48px;padding:0 20px">';
+        $chunks[] = '<h2 style="font-size:1.35rem;margin:0 0 16px;color:#1f212c">Частые вопросы</h2>';
+        foreach ($meta['faq'] as $pair) {
+            if (!is_array($pair)) {
+                continue;
+            }
+            $q = isset($pair['q']) ? trim((string) $pair['q']) : '';
+            $a = isset($pair['a']) ? trim((string) $pair['a']) : '';
+            if ($q === '' || $a === '') {
+                continue;
+            }
+            $chunks[] = '<details class="faq-item" style="margin:0 0 12px;border:1px solid #e8ecf2;border-radius:12px;padding:8px 14px;background:#fff">';
+            $chunks[] = '<summary style="cursor:pointer;font-weight:600;color:#1f212c">' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</summary>';
+            $chunks[] = '<div class="faq-answer" style="margin-top:10px;line-height:1.55;color:#333"><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p></div>';
+            $chunks[] = '</details>';
+        }
+        $chunks[] = '</section>';
+        $block = implode("\n", $chunks);
+        $footerPos = stripos($html, '<footer');
+        if ($footerPos !== false) {
+            return substr($html, 0, $footerPos) . $block . "\n" . substr($html, $footerPos);
+        }
+        $bodyPos = stripos($html, '</body>');
+        if ($bodyPos !== false) {
+            return substr($html, 0, $bodyPos) . $block . "\n" . substr($html, $bodyPos);
+        }
+        return $html . $block;
+    }
+}
+
+if (!function_exists('lireate_seo_output_fix_article_jsonld_meta_from_globals')) {
+    function lireate_seo_output_fix_article_jsonld_meta_from_globals($html)
+    {
+        if (!is_string($html) || $html === '' || empty($GLOBALS['lireate_seo_article']) || !is_array($GLOBALS['lireate_seo_article'])) {
+            return $html;
+        }
+        $title = isset($GLOBALS['lireate_seo_article']['title']) ? trim((string) $GLOBALS['lireate_seo_article']['title']) : '';
+        $desc = isset($GLOBALS['lireate_seo_article']['description']) ? trim((string) $GLOBALS['lireate_seo_article']['description']) : '';
+        if ($title === '' && $desc === '') {
+            return $html;
+        }
+        return preg_replace_callback(
+            '#<script\s+type="application/ld\+json">([\s\S]*?)</script>#i',
+            function ($m) use ($title, $desc) {
+                $raw = trim($m[1]);
+                if ($raw === '' || strpos($raw, '@graph') === false) {
+                    return $m[0];
+                }
+                $data = json_decode($raw, true);
+                if (!is_array($data) || empty($data['@graph']) || !is_array($data['@graph'])) {
+                    return $m[0];
+                }
+                $touched = false;
+                foreach ($data['@graph'] as $idx => $node) {
+                    if (!is_array($node) || empty($node['@type'])) {
+                        continue;
+                    }
+                    $type = $node['@type'];
+                    if ($type !== 'Article' && $type !== 'BlogPosting') {
+                        continue;
+                    }
+                    if ($title !== '') {
+                        $data['@graph'][$idx]['headline'] = $title;
+                        $touched = true;
+                    }
+                    if ($desc !== '') {
+                        $data['@graph'][$idx]['description'] = $desc;
+                        $touched = true;
+                    }
+                }
+                if (!$touched) {
+                    return $m[0];
+                }
+                $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                if ($json === false || $json === '') {
+                    return $m[0];
+                }
+                return '<script type="application/ld+json">' . $json . '</script>';
+            },
+            $html,
+            1
+        );
+    }
+}
+
 if (!function_exists('lireate_seo_apply_output_fixes')) {
     function lireate_seo_apply_output_fixes($html)
     {
@@ -473,6 +584,8 @@ if (!function_exists('lireate_seo_apply_output_fixes')) {
         $html = lireate_seo_output_fix_home_page_enhancements($html);
         $html = lireate_seo_output_fix_blog_article_strip_legacy_footer($html);
         $html = lireate_seo_output_fix_blog_article_trim_footer_tail($html);
+        $html = lireate_seo_output_fix_cms_static_faq_block($html);
+        $html = lireate_seo_output_fix_article_jsonld_meta_from_globals($html);
         return $html;
     }
 }
