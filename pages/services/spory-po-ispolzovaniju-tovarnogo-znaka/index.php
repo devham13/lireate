@@ -5,7 +5,7 @@ $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_
 $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
 $seo_title = 'Споры по товарным знакам: судебная защита — Лирейт';
-$seo_description = 'Защита товарного знака и помощь при требованиях правообладателя. Проверка нарушения, подготовка претензий и представительство в судебном споре.';
+$seo_description = 'Поможем в споре об использовании товарного знака: анализ нарушения, претензия, иск и суд. Правообладателю и ответчику. Услуги LIREATE — по смете.';
 $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
@@ -40,6 +40,25 @@ $faq_entities = array(
     'От роли сторон, предмета требований и доказательств. Возможны иски по ст. 1484, 1515 ГК РФ; для споров с юрлицами в общем порядке нужна досудебная претензия (ст. 4 АПК РФ). Подсудность и сроки зависят от состава сторон и требований — оценим по документам.',
   ),
 );
+$lx_page_updated_iso = '2026-12-25';
+$lx_trust_verified = array(
+    array(
+        'title' => 'Юридическое лицо',
+        'text' => 'ООО «ЛИРЕЙТ», ИНН ' . '1648040894' . ', ОГРН ' . '1151673001578' . '.', // pragma: allowlist secret
+    ),
+    array(
+        'title' => 'Споры по товарным знакам',
+        'text' => 'Сопровождаем претензии и иски об использовании знака: анализ сходства, досудебный порядок и суд без обещания конкретного исхода.',
+    ),
+    array(
+        'title' => 'Документы на сайте',
+        'text_html' => 'Свидетельства патентных поверенных и реквизиты опубликованы в разделе <a href="/docs/">«Документы»</a>.',
+    ),
+    array(
+        'title' => 'Прозрачная смета',
+        'text' => 'Вознаграждение LIREATE и госпошлины по НК РФ показываем отдельными строками в договоре; решение принимает суд, а не исполнитель.',
+    ),
+);
 $schema_graph = array(
   '@context' => 'https://schema.org',
   '@graph' => array(
@@ -47,19 +66,20 @@ $schema_graph = array(
       '@type' => 'Service',
       '@id' => $canonical . '#service',
       'name' => 'Судебные споры по товарным знакам',
+      'serviceType' => 'Судебные споры об использовании товарного знака',
       'url' => $canonical,
       'description' => $seo_description,
       'areaServed' => 'RU',
+      'dateModified' => $lx_page_updated_iso,
       'provider' => array('@id' => $canonical . '#organization'),
+      'offers' => array(
+        '@type' => 'Offer',
+        'priceCurrency' => 'RUB',
+        'url' => $canonical . '#stoimost',
+        'description' => 'Вознаграждение LIREATE за аудит, претензию и судебное сопровождение определяется сметой после брифа; госпошлины по ст. 333.19 и 333.21 НК РФ оплачиваются отдельно.',
+      ),
     ),
-    array(
-      '@type' => array('LegalService', 'Organization'),
-      '@id' => $canonical . '#organization',
-      'name' => 'LIREATE',
-      'url' => $site_root . '/',
-      'telephone' => '+7-960-048-49-57',
-      'sameAs' => array($lireate_telegram, $lireate_whatsapp, $lireate_max),
-    ),
+    array('@type' => array('LegalService', 'Organization'), '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_root . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => array($lireate_telegram, $lireate_whatsapp, $lireate_max)), // pragma: allowlist secret
     array(
       '@type' => 'BreadcrumbList',
       'itemListElement' => lireate_breadcrumb_schema_items($site_root, 'Споры по товарным знакам', $canonical),
@@ -94,6 +114,9 @@ $lx_lead_submit_label = 'Обсудить документы и действия
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
+  <!-- lireate-six-services-photo-v4-20261126 -->
+  <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
+  <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
@@ -145,11 +168,12 @@ $lx_lead_submit_label = 'Обсудить документы и действия
       <a class="lx-btn lx-btn-primary" href="#contact">Обсудить документы и действия по спору</a>
       <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-telegram" href="<?php echo htmlspecialchars($lireate_telegram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="telegram"><span>Написать в Telegram</span></a>
       <a class="lx-btn lx-btn-ghost lx-btn--with-icon" id="hero-max" href="<?php echo htmlspecialchars(defined('LIREATE_MAX_CHANNEL_URL') ? LIREATE_MAX_CHANNEL_URL : 'https://max.ru/channel_lireate', ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" data-lx-icon="max"><span>Написать в Max</span></a>
+      <a class="lx-btn lx-btn-ghost" href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a>
     </div>
     <div class="lx-hero-mini">
       <div class="lx-mini-stat"><strong class="lx-stat-value">истец</strong><span>защита зарегистрированного знака</span></div>
       <div class="lx-mini-stat"><strong class="lx-stat-value">ответчик</strong><span>ответ на претензию и иск</span></div>
-      <div class="lx-mini-stat"><strong class="lx-stat-value">ст. 1515</strong><span>компенсация по усмотрению суда</span></div>
+      <div class="lx-mini-stat"><strong class="lx-stat-value"><a href="<?php echo htmlspecialchars($lireate_phone_tel, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($lireate_phone_display, ENT_QUOTES, 'UTF-8'); ?></a></strong><span>обсудить спор по телефону</span></div>
     </div>
   </div>
   <div class="lx-glass lx-glass-anim" aria-label="Маршрут спора по товарному знаку">
@@ -243,15 +267,50 @@ $lx_lead_submit_label = 'Обсудить документы и действия
 </section>
 
 <section class="lx-section lx-reveal" id="stoimost">
-  <span class="lx-section-label">Документы</span>
-  <h2>Стоимость и документы</h2>
-  <p>Перечень документов для старта — в <a href="#faq">FAQ</a>. Стоимость сопровождения LIREATE согласуем по смете после анализа; госпошлина за иск — по ст. 333.19 или 333.21 НК РФ.</p>
+  <span class="lx-section-label">Стоимость</span>
+  <h2>Стоимость сопровождения и госпошлины</h2>
+  <p>Перечень документов для старта — в <a href="#faq">FAQ</a>. Вознаграждение LIREATE фиксируем в смете после брифа; государственная пошлина за иск и иные судебные расходы оплачиваются отдельно по <a href="https://www.consultant.ru/document/cons_doc_LAW_28165/2401c8f5ae279ddb026b3249beb2198a5b59a78f/" target="_blank" rel="noopener noreferrer">ст. 333.19 или 333.21 НК РФ</a> в зависимости от суда и требований. Размеры сверяйте с актуальной редакцией НК РФ на дату подачи.</p>
+
+  <h3>Этапы сопровождения (кратко)</h3>
+  <p>Подробный маршрут — в блоке <a href="#etapy">этапы сопровождения</a>; ниже сводка для сметы и планирования.</p>
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Этапы сопровождения спора по товарному знаку" tabindex="0">
+    <table class="lx-table">
+      <thead>
+        <tr><th scope="col">Этап</th><th scope="col">Содержание</th><th scope="col">Результат</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Этап">01 · Бриф и документы</td><td data-label="Содержание">Свидетельство, материалы использования, претензия или иск при наличии</td><td data-label="Результат">План работ и перечень недостающих документов</td></tr>
+        <tr><td data-label="Этап">02 · Юридический анализ</td><td data-label="Содержание">Сходство, однородность, основания по ст. 1484, 1515 ГК РФ</td><td data-label="Результат">Правовая позиция и варианты действий</td></tr>
+        <tr><td data-label="Этап">03 · Досудебная претензия</td><td data-label="Содержание">Подготовка или ответ; ст. 4 АПК РФ для споров с юрлицами</td><td data-label="Результат">Претензия/ответ или переговоры по поручению</td></tr>
+        <tr><td data-label="Этап">04 · Суд</td><td data-label="Содержание">Иск, отзыв, представительство в согласованном объёме</td><td data-label="Результат">Процессуальные документы и участие в деле</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Смета LIREATE и госпошлины</h3>
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Смета сопровождения и судебные пошлины" tabindex="0">
+    <table class="lx-table">
+      <thead>
+        <tr><th scope="col">Статья</th><th scope="col">Что входит</th><th scope="col">Ориентир</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Статья">Аудит и позиция</td><td data-label="Что входит">Разбор документов, сходство, маршрут спора</td><td data-label="Ориентир">по смете LIREATE</td></tr>
+        <tr><td data-label="Статья">Претензия или ответ</td><td data-label="Что входит">Досудебный этап, переговоры в согласованном объёме</td><td data-label="Ориентир">по смете LIREATE</td></tr>
+        <tr><td data-label="Статья">Иск или отзыв</td><td data-label="Что входит">Подготовка процессуальных документов, представительство</td><td data-label="Ориентир">по смете LIREATE</td></tr>
+        <tr><td data-label="Статья">Госпошлина за иск</td><td data-label="Что входит">Суды общей юрисдикции — ст. 333.19 НК РФ; арбитраж — ст. 333.21 НК РФ</td><td data-label="Ориентир">по цене иска и правилам суда</td></tr>
+        <tr><td data-label="Статья">Компенсация по ст. 1515 ГК РФ</td><td data-label="Что входит">Денежное требование в иске (не пошлина LIREATE)</td><td data-label="Ориентир">от 10&nbsp;000 до 5&nbsp;000&nbsp;000&nbsp;₽ или иной расчёт — определяет суд</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="lx-price-grid">
-    <div class="lx-price-card"><strong>по смете</strong><span>аудит, претензия, суд — после брифа</span></div>
+    <div class="lx-price-card"><strong>по смете</strong><span>сопровождение LIREATE: аудит, претензия, суд — после брифа</span></div>
     <div class="lx-price-card"><strong>НК РФ</strong><span>госпошлины и сборы — отдельно, по правилам суда</span></div>
   </div>
-  <p>По <strong>ст. 1515 ГК РФ</strong> возможна компенсация от 10&nbsp;000 до 5&nbsp;000&nbsp;000 руб. либо в двукратном размере стоимости товаров или права использования — конкретные суммы определяет суд.</p>
+  <p>По <strong>ст. 1515 ГК РФ</strong> возможна компенсация от 10&nbsp;000 до 5&nbsp;000&nbsp;000 руб. либо в двукратном размере стоимости товаров или права использования — конкретные суммы определяет суд. Таблица не является офертой: итоговый состав работ согласуем до начала этапа.</p>
 </section>
+
+<?php include __DIR__ . '/blocks/lireate-trust.inc.php'; ?>
 
 <section class="lx-section lx-reveal" id="faq">
   <span class="lx-section-label">FAQ</span>
@@ -260,6 +319,8 @@ $lx_lead_submit_label = 'Обсудить документы и действия
   <details class="lx-faq"><summary><?php echo htmlspecialchars($faq_pair[0], ENT_QUOTES, 'UTF-8'); ?></summary><p><?php echo $faq_pair[1]; ?></p></details>
 <?php endforeach; ?>
 </section>
+
+<?php include __DIR__ . '/blocks/lireate-trust.inc.php'; ?>
 
 <?php include __DIR__ . '/blocks/lireate-vk-cases.inc.php'; ?>
 
@@ -282,6 +343,8 @@ include __DIR__ . '/blocks/lireate-contact-section.inc.php';
     <a class="lx-related-card" href="/registraciya_tovarnogo_znaka/"><span class="lx-related-card-type">Услуга</span><strong>Регистрация товарного знака</strong></a>
   </div>
 </section>
+
+<p class="lx-page-updated lx-wrap">Страница обновлена: <time datetime="<?php echo htmlspecialchars($lx_page_updated_iso, ENT_QUOTES, 'UTF-8'); ?>">25 декабря 2026</time></p>
 
 </main>
 
