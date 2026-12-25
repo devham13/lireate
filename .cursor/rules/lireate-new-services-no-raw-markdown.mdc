@@ -1,0 +1,26 @@
+---
+description: NSP (178-plan) — в JSON без сырого markdown
+globs:
+  - data/new-service-pages/content/**
+  - scripts/lireate_new_services*.py
+alwaysApply: false
+---
+
+# Контент новых лендингов — без сырого markdown
+
+Источник: `data/new-service-pages/content/<slug>.json`. Рендер: `lireate_landing_parse_inline()` в `pages/services/_landing/lireate-landing-lib.php`.
+
+**Разрешено только:**
+
+- обычный текст;
+- ссылки `[подпись](/путь/)` и `[подпись](https://…)` (единственный поддерживаемый inline-markdown).
+
+**Запрещено** (на сайте отображаются буквально `**`, `__`, `##`):
+
+- жирный/курсив: `**…**`, `*…*`, `__…__`, `_…_`;
+- заголовки markdown: `##`, `###`;
+- битые ссылки: `[текст]` без `(url)` сразу после `]`.
+
+Перед коммитом: `python3 scripts/lireate_new_services_check.py` (включает `scan_raw_markdown`).
+
+</think>

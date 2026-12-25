@@ -18,3 +18,4 @@ alwaysApply: false
 - Одно фото в hero: Эльвира / Анна / Алёна (`hero_expert`), без Юрия.
 - Тексты, title, og, breadcrumb, `consent_form` / `lead_topic` — из JSON страницы, не копировать копирайт авторских прав.
 - Видеоотзывы — те же, что на `/avtorskie_prava/`, без подписей про регистрацию ТЗ.
+- Тексты JSON: без сырого markdown (`**`, `__`, `##`); ссылки только `[подпись](/url/)`. См. `lireate-new-services-no-raw-markdown.mdc`.

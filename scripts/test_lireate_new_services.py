@@ -14,6 +14,21 @@ SHARED = "_lireate_nsp_shared"
 
 
 class NewServicesPipelineTests(unittest.TestCase):
+    def test_content_no_raw_markdown(self):
+        import json
+        import sys
+
+        sys.path.insert(0, str(REPO / "scripts"))
+        from lireate_new_services_lib import scan_raw_markdown
+
+        content_dir = REPO / "data" / "new-service-pages" / "content"
+        bad: list[str] = []
+        for path in sorted(content_dir.glob("*.json")):
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            bad.extend(scan_raw_markdown(doc))
+        if bad:
+            self.fail("raw markdown in content JSON:\n" + "\n".join(bad[:30]))
+
     def test_content_url_fields_no_markdown(self):
         import json
         import re
