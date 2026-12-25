@@ -327,7 +327,7 @@ $lp4_is_patent_guide = ($lp4_key === 'patent' && !empty($lp4['guide_sections']))
                 'url' => $lp4_canonical,
                 'description' => 'Патентный поиск, подготовка заявки на изобретение и полезную модель, сопровождение экспертизы в Роспатенте.',
                 'areaServed' => 'RU',
-                'dateModified' => '2026-12-25',
+                'dateModified' => isset($lp4['page_updated_iso']) ? $lp4['page_updated_iso'] : '2026-12-25',
                 'provider' => array('@id' => $lp4_canonical . '#organization'),
                 'offers' => array(
                     '@type' => 'AggregateOffer',
