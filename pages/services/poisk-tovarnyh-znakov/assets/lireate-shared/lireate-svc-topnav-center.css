@@ -1,0 +1,231 @@
+/* Центрирование lx-nav-pill: логотип слева, якоря по центру, CTA справа.
+   Подключается через lireate-svc-topnav-center-head.inc.php (не в warm-v1-head). */
+html {
+  --lx-svc-nav-pill-h: 56px;
+  --lx-svc-nav-gap-below: clamp(24px, 2.4vw, 32px);
+  --lx-svc-nav-top: 16px;
+}
+
+/* Перебить устаревшее скрытие warm bg-unify (#308), пока template не обновлён на хостинге */
+body.lireate-site-warm-v1.lireate-svc-body:not(.lx-patent-tool-no-topnav):has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell,
+body.lireate-site-warm-v1.lireate-svc-topnav-center:not(.lx-patent-tool-no-topnav) .lx-nav-shell {
+  display: flex !important;
+  visibility: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+body.lireate-site-warm-v1.lireate-svc-body:not(.lx-patent-tool-no-topnav):has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill,
+body.lireate-site-warm-v1.lireate-svc-topnav-center:not(.lx-patent-tool-no-topnav) .lx-nav-shell .lx-nav-pill {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  min-height: 38px !important;
+}
+
+/* body-prefix: .lx-nav-pill на странице */
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill),
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill),
+body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) {
+  /* hook for :has — без правил на сам body */
+}
+
+@media (min-width: 1151px) {
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lsv7-managed:has(#leftSideBar) .lx-nav-shell,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lsv7-managed:has(#leftSideBar) .lx-nav-shell,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill).lsv7-managed:has(#leftSideBar) .lx-nav-shell,
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill):has(#leftSideBar) .lx-nav-shell,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill):has(#leftSideBar) .lx-nav-shell,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill):has(#leftSideBar) .lx-nav-shell,
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lsv7-sidebar-present .lx-nav-shell,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lsv7-sidebar-present .lx-nav-shell,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill).lsv7-sidebar-present .lx-nav-shell {
+    left: var(--lpc-side-width, 280px);
+    right: 0;
+    width: auto !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: clamp(12px, 1.5vw, 20px);
+    padding-right: clamp(12px, 1.5vw, 20px);
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill {
+    width: min(1100px, 100%);
+    max-width: min(1100px, calc(100vw - var(--lpc-side-width, 280px) - 32px));
+    margin-inline: auto;
+    transform: none !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(8px, 1vw, 18px);
+    align-items: center;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-logo,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-logo,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-logo {
+    justify-self: start;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-nav-links,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-nav-links,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-nav-links {
+    justify-self: center;
+    justify-content: center;
+    flex: none;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 1vw, 20px);
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-btn,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-btn,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-btn,
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > a.lx-btn,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > a.lx-btn,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > a.lx-btn {
+    justify-self: end;
+    margin-left: 0 !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero:first-child,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero:first-child,
+body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero:first-child,
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > section.lx-hero:first-of-type,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > section.lx-hero:first-of-type,
+body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .dogovory-page > .lx-hero:first-child {
+  padding-top: calc(
+    var(--lx-svc-nav-top) + var(--lx-svc-nav-pill-h) + var(--lx-svc-nav-gap-below)
+  ) !important;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4 .lireate-svc-page > .lx-hero:first-child,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4 .lireate-svc-page > .lx-hero:first-child,
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4 .lireate-svc-page > section.lx-hero:first-of-type,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4 .lireate-svc-page > section.lx-hero:first-of-type {
+  align-items: start !important;
+  min-height: 0 !important;
+  padding-bottom: 34px !important;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4 .lireate-svc-page > .lx-hero > .lx-photo-v4-copy,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4 .lireate-svc-page > .lx-hero > .lx-photo-v4-copy {
+  align-self: start !important;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-stack,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-stack {
+  flex-direction: column !important;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-card,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-card {
+  order: 1 !important;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-next,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-next {
+  order: 2 !important;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-caption,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.lireate-findtz-topnav-center) .lx-photo-v4-expert-caption {
+  display: none !important;
+}
+
+@media (min-width: 961px) {
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.registraciya-pilot-v2):not(.lireate-findtz-topnav-center) .lireate-svc-page > .lx-hero:first-child > .lx-photo-v4-expert-stack,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill).lx-photo-v4:not(.registraciya-pilot-v2):not(.lireate-findtz-topnav-center) .lireate-svc-page > .lx-hero:first-child > .lx-photo-v4-expert-stack {
+    align-self: start !important;
+    margin-top: 0 !important;
+  }
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-hero--landing-v2:first-child,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-hero--landing-v2:first-child,
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero.lx-hero--landing-v2:first-of-type,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero.lx-hero--landing-v2:first-of-type {
+  align-items: start;
+}
+
+body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-hero .lx-eyebrow,
+body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-hero .lx-eyebrow {
+  scroll-margin-top: calc(var(--lx-svc-nav-top) + var(--lx-svc-nav-pill-h) + 12px);
+}
+
+@media (min-width: 521px) and (max-width: 1150px) {
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell {
+    left: 0;
+    right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+    justify-content: center;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell .lx-nav-pill {
+    width: min(1100px, 100%);
+    margin-inline: auto;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(8px, 1vw, 18px);
+    align-items: center;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-logo,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-logo,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-logo {
+    justify-self: start;
+    margin-right: 0 !important;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-nav-links,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-nav-links,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-nav-links {
+    justify-self: center;
+    justify-content: center;
+    flex: none !important;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-btn,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-btn,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > .lx-btn,
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > a.lx-btn,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > a.lx-btn,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-pill > a.lx-btn {
+    justify-self: end;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 1150px) {
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell,
+  body.dogovory-layout:has(.lx-nav-shell > header.lx-nav-pill) .lx-nav-shell {
+    left: 0;
+    right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero:first-child,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > .lx-hero:first-child,
+  body.lireate-svc-topnav-center:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > section.lx-hero:first-of-type,
+  body.lireate-svc-body.lireate-theme-light-v4:has(.lx-nav-shell > header.lx-nav-pill) .lireate-svc-page > section.lx-hero:first-of-type {
+    padding-top: calc(
+      12px + var(--lx-svc-nav-pill-h) + clamp(24px, 3vw, 28px)
+    ) !important;
+  }
+}

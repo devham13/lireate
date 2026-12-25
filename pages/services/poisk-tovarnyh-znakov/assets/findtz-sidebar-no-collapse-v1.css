@@ -1,0 +1,16 @@
+/* /findtz/: hide collapse control; keep sitewide sidebar expanded on desktop. */
+body.lireate-findtz-topnav-center.lsv7-managed #leftSideBar.lsv7-sidebar button.lireate-public-cms-collapse,
+body.lireate-findtz-topnav-center.lsv7-managed #collapseSide {
+  display: none !important;
+}
+
+body.lireate-findtz-topnav-center.lsv7-managed.lsv7-collapsed #leftSideBar.lsv7-sidebar {
+  width: var(--lsv7-width, 270px) !important;
+  max-width: var(--lsv7-width, 270px) !important;
+  overflow-x: hidden !important;
+}
+
+body.lireate-findtz-topnav-center.lsv7-managed.lsv7-collapsed #leftSideBar.lsv7-sidebar #leftSideNav,
+body.lireate-findtz-topnav-center.lsv7-managed.lsv7-collapsed #leftSideBar.lsv7-sidebar .lsv7-sidebar-cta {
+  display: block !important;
+}
