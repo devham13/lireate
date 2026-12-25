@@ -44,8 +44,12 @@ def analyze(body):
                 warnings.append("L{0}: Clean-param — параметры через «&», без пробелов".format(i))
             if not path.startswith("/"):
                 errors.append("L{0}: Clean-param path должен начинаться с /".format(i))
-    if "Clean-param:" in body and "mode" not in body:
-        warnings.append("Нет Clean-param для mode/test (дубли ?mode=)")
+        if "Clean-param:" in body and "mode" not in body:
+            warnings.append("Нет Clean-param для mode/test (дубли ?mode=)")
+        if "Clean-param:" in body and not re.search(
+            r"Clean-param:\s*view\s+/", body, re.I
+        ):
+            warnings.append("Нет Clean-param: view / (дубли ?view=contacts и др.)")
     if "Sitemap:" not in body:
         warnings.append("Нет директивы Sitemap:")
     return errors, warnings
