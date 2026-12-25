@@ -77,6 +77,8 @@ jobs:
         run: python3 -m unittest scripts.test_lireate_zashchita_hero_photo_no_nav -q
       - name: breadcrumb plain link (no dropdown)
         run: python3 -m unittest scripts.test_lireate_breadcrumb_plain_link -q
+      - name: service sidebar menu-01 CSS
+        run: python3 -m unittest scripts.test_lireate_service_sidebar_menu_css -q
       - name: sidebar V7 expert portrait (Yuri)
         run: python3 -m unittest scripts.test_lireate_sidebar_v7_no_expert_menu scripts.test_lireate_avtor_install -q
       - name: sidebar V7 logo wordmark (no mask crop)

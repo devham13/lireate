@@ -105,13 +105,25 @@ $schema_graph = array(
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <?php lireate_sitewide_sidebar_v7_head(); ?>
   <?php
+  if (!defined('LIREATE_SIDEBAR_V7_ASSET_QS')) {
+      require_once dirname(__DIR__) . '/_shared/lireate-sidebar-v7-asset-lib.php';
+  }
+  $_lx_sb_v7_qs = LIREATE_SIDEBAR_V7_ASSET_QS;
+  ?>
+  <!-- lireate-sidebar-v7-explicit: prod _shared может не выводить menu-01 — дублируем из index -->
+  <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>"></script>
+  <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
   ?>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-svc-topnav-center.css', $lx_service_asset_dir); ?>?v=20261128-hcv2">
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog9">
+  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/dogovory-warm-layout.css', $lx_service_asset_dir); ?>?v=20261224-dog10">
 </head>
 <body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center lx-photo-v4 dogovory-layout">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
