@@ -40,8 +40,10 @@ if (!function_exists('lireate_avtorskie_milk_v1_print')) {
         }
         $done = true;
         $v = htmlspecialchars(lireate_avtorskie_milk_v1_version(), ENT_QUOTES, 'UTF-8');
+        echo '<link rel="stylesheet" href="/template/css/lireate-home-font-v1.css?v='
+            . $v . '">' . "\n";
         echo '<link rel="stylesheet" href="/template/css/lireate-site-warm-v1-milk-avtorskie.css?v='
-            . $v . '"><!-- lireate-avtorskie-milk-install:v1 -->' . "\n";
+            . $v . '"><!-- lireate-avtorskie-milk-install:v2 -->' . "\n";
         echo "<script>if(document.body){document.body.classList.add('lireate-avtorskie-milk-v1');}"
             . "else{document.addEventListener('DOMContentLoaded',function(){"
             . "document.body&&document.body.classList.add('lireate-avtorskie-milk-v1');});}</script>\n";
