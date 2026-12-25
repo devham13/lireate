@@ -84,6 +84,11 @@ REQUIRED_TOP = (
 BLOCK_TYPES = {"p", "h3", "list", "steps", "table", "example", "note"}
 
 _LINK_MD_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+# NSP parse_inline supports [label](url) only; ** __ ## render as literal text on the site.
+RAW_MD_BOLD_STAR = re.compile(r"\*\*")
+RAW_MD_BOLD_UNDER = re.compile(r"__")
+RAW_MD_HEADING = re.compile(r"##")
+BROKEN_MD_LINK_RE = re.compile(r"\[[^\]]+\](?!\()")
 
 
 def _quality_text_blobs(doc: dict) -> list[str]:
@@ -301,7 +306,39 @@ def validate_content(doc: dict, *, slug: str | None = None) -> list[str]:
                 if not block.get("rows"):
                     errors.append(f"{doc['slug']}: empty table")
     errors.extend(_scan_inline_markup(doc))
+    errors.extend(scan_raw_markdown(doc))
     return errors
+
+
+def scan_raw_markdown(doc: dict) -> list[str]:
+    """Reject markdown that lireate_landing_parse_inline does not render."""
+    errs: list[str] = []
+    slug = doc.get("slug", "?")
+
+    def check(val: str, ctx: str) -> None:
+        if not val:
+            return
+        if RAW_MD_BOLD_STAR.search(val):
+            errs.append(f"{slug}: raw markdown ** (unsupported) in {ctx}")
+        if RAW_MD_BOLD_UNDER.search(val):
+            errs.append(f"{slug}: raw markdown __ (unsupported) in {ctx}")
+        if RAW_MD_HEADING.search(val):
+            errs.append(f"{slug}: raw markdown ## (unsupported) in {ctx}")
+        if BROKEN_MD_LINK_RE.search(val):
+            errs.append(f"{slug}: broken markdown link [text] without (url) in {ctx}")
+
+    def walk(obj, ctx: str) -> None:
+        if isinstance(obj, str):
+            check(obj, ctx)
+        elif isinstance(obj, list):
+            for i, item in enumerate(obj):
+                walk(item, f"{ctx}[{i}]")
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                walk(v, f"{ctx}.{k}" if ctx else k)
+
+    walk(doc, "doc")
+    return errs
 
 
 def _scan_inline_markup(doc: dict) -> list[str]:
