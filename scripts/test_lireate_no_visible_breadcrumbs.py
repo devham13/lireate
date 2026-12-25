@@ -46,6 +46,18 @@ class NoVisibleBreadcrumbsTests(unittest.TestCase):
                 continue
             self.assertIn("BreadcrumbList", raw, msg=slug)
 
+    def test_avtorskie_prava_hero_no_visible_crumb(self):
+        index = REPO_HOME / "pages/services/avtorskie-prava-design/index.php"
+        text = index.read_text(encoding="utf-8")
+        self.assertIn("BreadcrumbList", text)
+        self.assertNotIn('class="sk-breadcrumb"', text)
+
+    def test_dogovory_breadcrumb_block_disabled(self):
+        block = REPO_HOME / "pages/services/dogovory/blocks/lireate-breadcrumbs.inc.php"
+        text = block.read_text(encoding="utf-8")
+        self.assertIn("return", text)
+        self.assertNotIn("<nav", text)
+
 
 if __name__ == "__main__":
     unittest.main()
