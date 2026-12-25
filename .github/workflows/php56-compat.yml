@@ -101,7 +101,6 @@ jobs:
           LIREATE_PUBLIC_SITE_URL=https://lireate.ru           python3 -m unittest scripts.test_lireate_site_warm_v1.SiteWarmBrowserTests -q  # pragma: allowlist secret
           python3 -m unittest scripts.test_lireate_docs_milk_layout.DocsMilkLayoutBrowserTests -q
           python3 -m unittest scripts.test_lireate_avtorskie_milk_layout -q
-          python3 -m unittest scripts.test_lireate_svc_tz_tables_hscroll -q
       - name: new service landings (178-plan pipeline)
         run: |
           pip install pillow -q
@@ -152,6 +151,11 @@ jobs:
       - name: Published services PHP render (no Fatal, closes html)
         working-directory: scripts
         run: python3 lireate_service_publish_ci_render.py
+      - name: Service tables mobile hscroll (poisk / findtz / konsultaciya)
+        run: |
+          python3 -m pip install playwright pillow -q
+          python3 -m playwright install chromium
+          python3 -m unittest scripts.test_lireate_svc_tz_tables_hscroll -q
       - name: Service publish rollback (apply → rollback md5)
         working-directory: scripts
         run: python3 -m unittest test_lireate_hosting_service_rollback test_lireate_hosting_publish_perf_rollback test_lireate_cms_main_body_class test_lireate_light_v4_rollout_fixture_apply test_lireate_light_v4_rollout_partial_rollback test_lireate_service_sync_vk_cases test_lireate_vk_cases_publish_preserve -q
