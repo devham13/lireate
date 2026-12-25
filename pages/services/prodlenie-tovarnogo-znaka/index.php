@@ -38,13 +38,45 @@ $faq_entities = [
 ];
 $lx_breadcrumb_current = 'Продление товарного знака';
 $lx_review_filter_services = ['prodlenie-tovarnogo-znaka', 'registraciya-tovarnogo-znaka-v-kitae'];
+$lx_page_updated_iso = '2026-12-25';
+$lx_trust_verified = array(
+    array(
+        'title' => 'ООО «ЛИРЕЙТ»',
+        'text' => 'ИНН 1648040894, ОГРН 1151673001578. Документы компании — в разделе /docs/ на сайте.', // pragma: allowlist secret
+    ),
+    array(
+        'title' => 'Патентный поверенный',
+        'text_html' => 'Хайретдинов Рустем Афузалович — регистрационный номер 2230 в реестре Роспатента; копия свидетельства — в <a href="/docs/">разделе «Документы»</a>.',
+    ),
+    array(
+        'title' => 'Прозрачная смета',
+        'text' => 'Госпошлины и вознаграждение LIREATE показываем отдельными строками; решение о продлении принимает Роспатент.',
+    ),
+);
 $schema_graph = [
   '@context' => 'https://schema.org',
   '@graph' => [
-    ['@type' => 'Service', '@id' => $canonical . '#service', 'name' => 'Продление товарного знака', 'url' => $canonical, 'description' => $seo_description, 'areaServed' => 'RU', 'provider' => ['@id' => $canonical . '#organization']],
+    [
+      '@type' => 'Service',
+      '@id' => $canonical . '#service',
+      'name' => 'Продление товарного знака',
+      'url' => $canonical,
+      'description' => $seo_description,
+      'areaServed' => 'RU',
+      'dateModified' => $lx_page_updated_iso,
+      'provider' => ['@id' => $canonical . '#organization'],
+      'offers' => [
+        '@type' => 'Offer',
+        'price' => '22000',
+        'priceCurrency' => 'RUB',
+        'name' => 'Базовая госпошлина за продление (п. 2.22 таблицы Роспатента)',
+        'description' => '22 000 ₽ — базовая пошлина; доплаты за классы и позиции и льготный период п. 2.25 — отдельно. Сопровождение LIREATE по смете.',
+        'url' => $canonical . '#pricing',
+      ],
+    ],
     ['@type' => ['LegalService', 'Organization'], '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_root . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => [$lireate_telegram, $lireate_whatsapp, $lireate_max]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => lireate_breadcrumb_schema_items($site_root, 'Продление товарного знака', $canonical)],
-    ['@type' => 'FAQPage', 'mainEntity' => array_map(static function ($pair) {
+    ['@type' => 'FAQPage', 'mainEntity' => array_map(function ($pair) {
       return ['@type' => 'Question', 'name' => $pair[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $pair[1]]];
     }, $faq_entities)],
   ],
@@ -183,7 +215,20 @@ $schema_graph = [
 <section class="lx-section lx-reveal" id="pricing">
   <span class="lx-section-label">Стоимость</span>
   <h2>Пошлины Роспатента и услуги LIREATE</h2>
-  <p>Базовая строка в таблице Роспатента — п. 2.22; разбор сумм и доплат — в статье о <a href="/prodlenie_tovarnogo_znaka_gosposhlina/">госпошлине за продление товарного знака</a>.</p>
+  <p>Базовая строка в таблице Роспатента — п. 2.22; разбор сумм и доплат — в статье о <a href="/prodlenie_tovarnogo_znaka_gosposhlina/">госпошлине за продление товарного знака</a>. Ориентир госпошлин за регистрацию нового знака в России (1 класс МКТУ) — 35&nbsp;000&nbsp;₽ по п.&nbsp;2.1, 2.4 и 2.11 — см. <a href="/registraciya_tovarnogo_znaka/#pricing">регистрацию товарного знака</a>.</p>
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Сроки и пошлины продления товарного знака" tabindex="0">
+    <table class="lx-table">
+      <thead>
+        <tr><th scope="col">Ситуация</th><th scope="col">Срок подачи</th><th scope="col">Госпошлина (ориентир)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Ситуация">Продление в последний год охраны</td><td data-label="Срок подачи">ст. 1491 ГК РФ</td><td data-label="Госпошлина (ориентир)">п.&nbsp;2.22 — 22&nbsp;000&nbsp;₽ (база)</td></tr>
+        <tr><td data-label="Ситуация">Доплата за классы свыше 5</td><td data-label="Срок подачи">вместе с заявлением</td><td data-label="Госпошлина (ориентир)">+2&nbsp;000&nbsp;₽ за класс (таблица Роспатента)</td></tr>
+        <tr><td data-label="Ситуация">Льготные 6 месяцев после истечения</td><td data-label="Срок подачи">п.&nbsp;2.25 Положения о пошлинах</td><td data-label="Госпошлина (ориентир)">+3&nbsp;000&nbsp;₽ к базе</td></tr>
+        <tr><td data-label="Ситуация">Сопровождение LIREATE</td><td data-label="Срок подачи">по договору</td><td data-label="Госпошлина (ориентир)">по смете после брифа</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="lx-price-grid">
     <div class="lx-price-card"><strong data-lx-count-end="22000" data-lx-count-sep="space" data-lx-count-suffix=" ₽">22 000 ₽</strong><span>п. 2.22 — базовая пошлина за продление (ПП РФ № 941, rospatent.gov.ru)</span></div>
     <div class="lx-price-card"><strong>по смете</strong><span>сопровождение LIREATE отдельно от госпошлин</span></div>
@@ -205,6 +250,8 @@ $schema_graph = [
     <div class="lx-risk-item"><h3>Ошибка в платёжке</h3><p>Неверный код действия — приостановка; в льготном периоде время ограничено.</p></div>
   </div>
 </section>
+
+<?php include __DIR__ . '/blocks/lireate-trust.inc.php'; ?>
 
 <?php include __DIR__ . '/blocks/lireate-reviews.inc.php'; ?>
 
@@ -235,6 +282,8 @@ include __DIR__ . '/blocks/lireate-contact-section.inc.php';
     <a class="lx-related-card" href="/contacts/"><span class="lx-related-card-type">Контакты</span><strong>Телефон и офис</strong></a>
   </div>
 </section>
+
+<p class="lx-page-updated lx-wrap">Страница обновлена: <time datetime="<?php echo htmlspecialchars($lx_page_updated_iso, ENT_QUOTES, 'UTF-8'); ?>">25 декабря 2026</time></p>
 
 </main>
 
