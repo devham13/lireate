@@ -81,7 +81,9 @@ jobs:
           python3 -m unittest scripts.test_lireate_no_visible_breadcrumbs -q
           python3 -m unittest scripts.test_lireate_svc_no_breadcrumb_reg_prod -q
       - name: service topnav-center CSS syntax
-        run: python3 -m unittest scripts.test_lireate_svc_topnav_center_css -q
+        run: |
+          python3 -m unittest scripts.test_lireate_svc_topnav_center_css -q
+          python3 -m unittest scripts.test_lireate_svc_lx_nav_shell_not_hidden -q
       - name: service sidebar menu-01 CSS
         run: python3 -m unittest scripts.test_lireate_service_sidebar_menu_css -q
       - name: sidebar V7 expert portrait (Yuri)
