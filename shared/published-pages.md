@@ -11,3 +11,4 @@
 | 2026-10-26 | proverka-tovarnogo-znaka | /findtz/ (ready_for_hosting) | Проверка товарного знака перед регистрацией — LIREATE | pages/services/proverka-tovarnogo-znaka/index.php |
 | 2026-10-26 | registraciya-tovarnogo-znaka | /registraciya_tovarnogo_znaka/ (ready_for_hosting) | Регистрация товарного знака в Роспатенте — LIREATE | pages/services/registraciya-tovarnogo-znaka/index.php |
 | 2026-12-18 | registraciya-programm-evm | /registraciya_programm_evm/ (ожидаемый URL, ready_for_hosting) | Регистрация программ для ЭВМ и баз данных — LIREATE | pages/services/registraciya-programm-evm/index.php (ready_for_hosting) |
+| 2026-12-25 | kak_zaregistrirovat_svoy_brend | /kak_zaregistrirovat_svoy_brend/ (ожидаемый URL, ready_for_hosting) | Как зарегистрировать свой бренд в России — Лирейт | pages/new-service-pages/built/kak_zaregistrirovat_svoy_brend/ (ready_for_hosting, hosting_cron NSP) |
