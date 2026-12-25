@@ -90,7 +90,7 @@ class SiteWarmTests(unittest.TestCase):
         self.assertIn("uslugi_po_tovarnym_znakam", lib)
         self.assertNotIn("'/avtorskie_prava/'", lib)
         self.assertIn("lireate_site_warm_v1_print_styles", lib)
-        self.assertIn("20261224-warmv7", lib)
+        self.assertIn("20261225-warmv8", lib)
         self.assertIn("lireate-site-warm-v1-bg-unify.css", lib)
 
     def test_docs_page_warm_hook(self):
