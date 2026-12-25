@@ -1,7 +1,8 @@
-/* /avtorskie_prava/ — только молочный фон ниже hero; без site-warm-v1 (шрифты/цвета hero не трогаем).
- * body.lireate-avtorskie-milk-v1 — из lireate-service-warm-v1-head.inc.php standalone.
- * lireate-avtorskie-milk-install:v1 */
+/* /avtorskie_prava/ — молочное полотно как /news и /docs; hero/nav/тёмные блоки без смены.
+ * body.lireate-avtorskie-milk-v1 — index + warm head.
+ * lireate-avtorskie-milk-install:v2 */
 
+html.sk-html:has(body.lireate-avtorskie-milk-v1),
 body.sk-page.lireate-avtorskie-milk-v1.lireate-svc-body {
   --lsw-page: #f8f6f2;
   --lsw-card: #ffffff;
@@ -9,19 +10,25 @@ body.sk-page.lireate-avtorskie-milk-v1.lireate-svc-body {
   background-color: var(--lsw-page) !important;
 }
 
+body.sk-page.lireate-avtorskie-milk-v1 .lireate-svc-page,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-main {
   background-color: var(--lsw-page) !important;
 }
 
+body.sk-page.lireate-avtorskie-milk-v1 .sk-intro,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-services,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-faq,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-detail--light,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-today,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-compensation,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-surface-light,
-body.sk-page.lireate-avtorskie-milk-v1 .sk-intro,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-quote,
-body.sk-page.lireate-avtorskie-milk-v1 .sk-section-band {
+body.sk-page.lireate-avtorskie-milk-v1 .sk-section-band,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap-team-section,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap-block--light,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap14-today,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap14-comp,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap14-privacy {
   background-color: var(--lsw-page) !important;
   background-image: none !important;
 }
@@ -31,7 +38,14 @@ body.sk-page.lireate-avtorskie-milk-v1 .sk-service-card,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-doc-card,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-review-card,
 body.sk-page.lireate-avtorskie-milk-v1 .sk-contact-panel,
-body.sk-page.lireate-avtorskie-milk-v1 .sk-faq-item {
+body.sk-page.lireate-avtorskie-milk-v1 .sk-faq-item,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap-card,
+body.sk-page.lireate-avtorskie-milk-v1 .sk-ap14-card {
   background: var(--lsw-card) !important;
   border-color: var(--lsw-line) !important;
+}
+
+/* Фирменный Manrope на контенте ниже hero (hero остаётся Hanken Grotesk из разметки). */
+body.sk-page.lireate-avtorskie-milk-v1 .sk-main > section:not(.sk-hero--slopek) {
+  font-family: Manrope, "Hanken Grotesk", system-ui, sans-serif !important;
 }

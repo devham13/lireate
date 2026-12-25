@@ -110,7 +110,7 @@ require __DIR__ . '/ap-design-blocks-data.php';
   }
   ?>
 </head>
-<body class="sk-page lireate-svc-body js-sk-page" data-lsv7-opt-out="1">
+<body class="sk-page lireate-svc-body lireate-avtorskie-milk-v1 js-sk-page" data-lsv7-opt-out="1">
 
 <main id="primary" class="lireate-svc-page sk-main" role="main" tabindex="-1">
 
