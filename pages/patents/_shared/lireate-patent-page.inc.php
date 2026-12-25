@@ -32,7 +32,7 @@ $lp4_key = isset($lireate_patent_key) ? $lireate_patent_key : '';
 $lp4 = lp4_page_data($lp4_key);
 $lp4_phone = '+7 (960) 048-49-57';
 $lp4_phone_href = 'tel:+79600484957';
-$lp4_version = '20261225-guide-v1';
+$lp4_version = '20261225-guide-v2';
 $lp4_tomail = ($lp4_key === 'patent_prom_obr') ? 'Рассчитать' : 'Заказать обратный звонок';
 $lp4_modal_attrs = ' data-toggle="modal" data-frm="name,tel" data-mtitle="Оставьте заявку и мы свяжемся с вами в ближайшее время" data-success="Мы перезвоним Вам в ближайшее время." data-btn="Отправить заявку"';
 $lp4_is_patent_guide = !empty($lp4['guide_sections']);
@@ -305,7 +305,7 @@ $lp4_is_patent_guide = !empty($lp4['guide_sections']);
     }
     $lp4_schema_host = preg_replace('/[^a-zA-Z0-9.\-:]/', '', (string) $lp4_schema_host);
     $lp4_site_base = 'https://' . $lp4_schema_host;
-    $lp4_canonical_path = !empty($lp4['schema_canonical_path']) ? $lp4['schema_canonical_path'] : (($lp4_key === 'patent_prom_obr') ? '/patent_prom_obr/' : '/patent/');
+    $lp4_canonical_path = !empty($lp4['schema_canonical_path']) ? $lp4['schema_canonical_path'] : (($lp4_key === 'patent_prom_obr') ? '/patent_prom_obr' : '/patent');
     $lp4_canonical = rtrim($lp4_site_base, '/') . $lp4_canonical_path;
     $lp4_telegram = 'https://t.me/lireate_patent';
     $lp4_whatsapp = 'https://wa.me/79600484957';
