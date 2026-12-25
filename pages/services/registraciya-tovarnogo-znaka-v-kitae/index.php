@@ -5,7 +5,7 @@ $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_
 $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
 $seo_title = 'Регистрация товарного знака в Китае — LIREATE';
-$seo_description = 'Регистрация товарного знака в Китае: МКТУ, перевод, подача в CNIPA, ответы ведомству, риски экспорта и маркетплейсов. Сопровождение LIREATE.';
+$seo_description = 'Регистрация товарного знака в Китае: МКТУ, перевод, подача в CNIPA, ответы ведомству, риски экспорта и маркетплейсов. Сопровождение LIREATE без гарантий исхода.';
 $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
@@ -29,21 +29,58 @@ if ($lireate_metrika_id === false || $lireate_metrika_id === '') {
 $lx_breadcrumb_current = 'Регистрация ТЗ в Китае';
 $lx_review_filter_services = ['registraciya-tovarnogo-znaka-v-kitae', 'prodlenie-tovarnogo-znaka'];
 $faq_entities = [
-  ['Достаточно ли международной регистрации по Мадриду?', 'Мадрид может охватывать КНР, но применяются сроки и требования CNIPA. Сверяем перечень классов с вашим портфелем.'],
-  ['Можно ли зарегистрировать знак на русском языке?', 'Заявляют словесные и комбинированные обозначения; для рынка часто готовят транслитерацию или иероглифы.'],
-  ['Кто может быть заявителем?', 'Иностранное юрлицо или ИП при соблюдении правил представителя в КНР.'],
-  ['Гарантируете ли регистрацию?', 'Нет. Решение принимает CNIPA; мы снижаем формальные риски и готовим ответы на уведомления.'],
-  ['Сколько стоит сопровождение?', 'Зависит от классов МКТУ, перевода и ответов на отказы. Смета после брифа.'],
-  ['Как начать?', 'Оставьте заявку или напишите в мессенджер с макетом знака и описанием товаров.'],
+  ['Достаточно ли международной регистрации по Мадриду?', 'Международная заявка по Мадридской системе может охватывать КНР, но на практике действуют сроки и требования CNIPA: представитель в Китае, перевод перечня, ответы на уведомления. Сверяем классы МКТУ и стратегию с <a href="/registraciya_tovarnogo_znaka/">регистрацией в России</a> и портфелем в других странах.'],
+  ['Можно ли зарегистрировать знак на русском языке?', 'В заявку подают словесные, изобразительные и комбинированные обозначения. Для рынка КНР часто готовят транслитерацию, латиницу или иероглифы — это влияет на восприятие и риски сходства; прорабатываем до подачи, а не после отказа.'],
+  ['Кто может быть заявителем?', 'Заявителем может выступать иностранное юридическое лицо или предприниматель при соблюдении правил представителя в КНР. Данные заявителя и цепочка прав на бренд согласуются до формирования пакета для CNIPA.'],
+  ['Гарантируете ли регистрацию?', 'Нет. Решение принимает CNIPA по результатам экспертизы. Мы снижаем формальные риски, готовим перевод и аргументированные ответы на уведомления, но не обещаем регистрацию или конкретную дату в реестре.'],
+  ['Сколько стоит сопровождение?', 'Вознаграждение LIREATE зависит от числа классов МКТУ, объёма перевода, ответов на отказы и участия поверенного в КНР. Официальные пошлины CNIPA оплачиваются отдельно по тарифам ведомства; ориентиры — в блоке <a href="#pricing">стоимость и сроки</a>, смета после брифа.'],
+  ['Нужна ли отдельная регистрация, если знак уже есть в РФ?', 'Свидетельство Роспатента не заменяет национальную охрану в КНР в типовых сценариях экспорта. Параллельную подачу в России и Китае согласуем по портфелю; госпошлины Роспатента за базовый цикл (1 класс) — ориентир 35&nbsp;000&nbsp;₽ по п.&nbsp;2.1, 2.4 и 2.11, см. <a href="/registraciya_tovarnogo_znaka/#pricing">регистрацию в России</a>.'],
+  ['Как начать?', 'Оставьте заявку на странице или напишите в Telegram или Max: приложите макет знака, описание товаров и планов по маркетплейсам КНР. После брифа согласуем аудит, маршрут CNIPA и смету сопровождения.'],
 ];
+$lx_page_updated_iso = '2026-12-25';
+$lx_trust_verified = array(
+    array(
+        'title' => 'Опыт бюро',
+        'text' => 'Патентное бюро Лирейт работает с 2015 года: товарные знаки в России и за рубежом, сопровождение подачи и переписки с ведомствами.',
+    ),
+    array(
+        'title' => 'Юридическое лицо',
+        'text' => 'ООО «ЛИРЕЙТ», ИНН 1648040894, ОГРН 1151673001578.', // pragma: allowlist secret
+    ),
+    array(
+        'title' => 'Патентный поверенный',
+        'text_html' => 'Хайретдинов Рустем Афузалович — регистрационный номер 2230 в реестре Роспатента; копия свидетельства — в <a href="/docs/">разделе «Документы»</a>.',
+    ),
+    array(
+        'title' => 'Прозрачная смета',
+        'text' => 'Вознаграждение LIREATE, пошлины CNIPA и услуги представителя в КНР показываем отдельными строками; решение о регистрации принимает CNIPA.',
+    ),
+);
 $schema_graph = [
   '@context' => 'https://schema.org',
   '@graph' => [
-    ['@type' => 'Service', '@id' => $canonical . '#service', 'name' => 'Регистрация товарного знака в Китае', 'url' => $canonical, 'description' => $seo_description, 'areaServed' => 'CN', 'provider' => ['@id' => $canonical . '#organization']],
+    [
+      '@type' => 'Service',
+      '@id' => $canonical . '#service',
+      'name' => 'Регистрация товарного знака в Китае',
+      'serviceType' => 'Сопровождение подачи товарного знака в CNIPA',
+      'url' => $canonical,
+      'description' => $seo_description,
+      'areaServed' => 'CN',
+      'dateModified' => $lx_page_updated_iso,
+      'provider' => ['@id' => $canonical . '#organization'],
+      'offers' => [
+        '@type' => 'Offer',
+        'url' => $canonical . '#pricing',
+        'priceCurrency' => 'RUB',
+        'availability' => 'https://schema.org/InStock',
+        'description' => 'Сопровождение LIREATE в CNIPA — по смете после брифа; официальные пошлины КНР оплачиваются отдельно, фиксированную сумму CNIPA на странице не указываем.',
+      ],
+    ],
     ['@type' => ['LegalService', 'Organization'], '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_root . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => [$lireate_telegram, $lireate_whatsapp, $lireate_max]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => lireate_breadcrumb_schema_items($site_root, 'Регистрация ТЗ в Китае', $canonical)],
-    ['@type' => 'FAQPage', 'mainEntity' => array_map(static function ($pair) {
-      return ['@type' => 'Question', 'name' => $pair[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $pair[1]]];
+    ['@type' => 'FAQPage', 'mainEntity' => array_map(function ($pair) {
+      return ['@type' => 'Question', 'name' => $pair[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($pair[1])]];
     }, $faq_entities)],
   ],
 ];
@@ -63,6 +100,9 @@ $schema_graph = [
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
   <script type="application/ld+json"><?php echo json_encode($schema_graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
   <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-light-v4.css', $lx_service_asset_dir); ?>"><!-- lireate_light_v4 -->
+  <!-- lireate-six-services-photo-v4-20261126 -->
+  <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
+  <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
@@ -87,6 +127,7 @@ $schema_graph = [
     <nav class="lx-nav-links" aria-label="Разделы страницы">
       <a href="#when">Когда нужна</a>
       <a href="#program">Этапы</a>
+      <a href="#pricing">Стоимость</a>
       <a href="#reviews">Отзывы</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Заявка</a>
@@ -193,8 +234,9 @@ $schema_graph = [
 </section>
 
 <section class="lx-section lx-reveal" id="terms">
-  <span class="lx-section-label">Сроки</span>
-  <h2>Ориентиры по срокам CNIPA</h2>
+  <span class="lx-section-label">Сроки и стоимость</span>
+  <h2>Ориентиры CNIPA и смета сопровождения</h2>
+  <p>Сроки экспертизы CNIPA не фиксируются договором LIREATE; ниже — типовые этапы подготовки. Пошлины ведомства КНР и вознаграждение бюро разделены: суммы CNIPA зависят от тарифов и классов, мы не публикуем вымышленные «цены CNIPA».</p>
   <div class="lx-timeline" data-lx-timeline>
     <div class="lx-timeline-mascot" aria-hidden="true"></div>
     <ol class="lx-timeline-steps">
@@ -204,6 +246,33 @@ $schema_graph = [
       <li class="lx-timeline-step"><strong>Реестр — по решению</strong><p>Без гарантии даты регистрации.</p></li>
     </ol>
   </div>
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Ориентиры по срокам CNIPA" tabindex="0">
+    <table class="lx-table lx-table--stack">
+      <thead>
+        <tr><th scope="col">Этап</th><th scope="col">Ориентир</th><th scope="col">Комментарий</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Этап">Аудит обозначения</td><td data-label="Ориентир">около 1 недели</td><td data-label="Комментарий">Коллизии, классы МКТУ, формат знака</td></tr>
+        <tr><td data-label="Этап">Подача в CNIPA</td><td data-label="Ориентир">1–2 недели</td><td data-label="Комментарий">Перевод, макет, взаимодействие с представителем в КНР</td></tr>
+        <tr><td data-label="Этап">Экспертиза CNIPA</td><td data-label="Ориентир">12+ месяцев</td><td data-label="Комментарий">Очередь ведомства, запросы и ответы в срок уведомления</td></tr>
+        <tr><td data-label="Этап">Регистрация в реестре</td><td data-label="Ориентир">по решению CNIPA</td><td data-label="Комментарий">Пошлины за регистрацию и свидетельство — по тарифам CNIPA</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="pricing">Стоимость: LIREATE, CNIPA и регистрация в России</h3>
+  <div class="lx-table-wrap lx-table-wrap--stack" role="region" aria-label="Смета сопровождения и смежные ориентиры" tabindex="0">
+    <table class="lx-table lx-table--stack">
+      <thead>
+        <tr><th scope="col">Статья</th><th scope="col">Что входит</th><th scope="col">Ориентир</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Статья">Сопровождение LIREATE в CNIPA</td><td data-label="Что входит">Аудит, перевод, подача, ответы на уведомления</td><td data-label="Ориентир">по смете после брифа</td></tr>
+        <tr><td data-label="Статья">Пошлины и услуги в КНР</td><td data-label="Что входит">Официальные платежи CNIPA и работа представителя</td><td data-label="Ориентир">по тарифам CNIPA и договору с поверенным; сверяйте на <a href="https://www.cnipa.gov.cn/" target="_blank" rel="noopener noreferrer">cnipa.gov.cn</a></td></tr>
+        <tr><td data-label="Статья">Госпошлины Роспатента (РФ, 1 класс МКТУ)</td><td data-label="Что входит">Формальная и содержательная экспертиза, регистрация и свидетельство — п.&nbsp;2.1, 2.4, 2.11</td><td data-label="Ориентир">35&nbsp;000&nbsp;₽ — см. <a href="/registraciya_tovarnogo_znaka/#pricing">регистрацию товарного знака в России</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lx-calc-note">Таблица не является публичной офертой. Решение о регистрации принимает CNIPA; суммы в КНР уточняйте по актуальным тарифам.</p>
 </section>
 
 <section class="lx-section lx-reveal" id="compare">
@@ -244,13 +313,15 @@ $schema_graph = [
   </div>
 </section>
 
+<?php include __DIR__ . '/blocks/lireate-trust.inc.php'; ?>
+
 <?php include __DIR__ . '/blocks/lireate-reviews.inc.php'; ?>
 
 <section class="lx-section lx-reveal" id="faq">
   <span class="lx-section-label">FAQ</span>
   <h2>Вопросы о регистрации в Китае</h2>
 <?php foreach ($faq_entities as $faq_pair) : ?>
-  <details class="lx-faq"><summary><?php echo htmlspecialchars($faq_pair[0], ENT_QUOTES, 'UTF-8'); ?></summary><p><?php echo htmlspecialchars($faq_pair[1], ENT_QUOTES, 'UTF-8'); ?></p></details>
+  <details class="lx-faq"><summary><?php echo htmlspecialchars($faq_pair[0], ENT_QUOTES, 'UTF-8'); ?></summary><p><?php echo $faq_pair[1]; ?></p></details>
 <?php endforeach; ?>
 </section>
 
@@ -272,6 +343,8 @@ include __DIR__ . '/blocks/lireate-contact-section.inc.php';
     <a class="lx-related-card" href="/contacts/"><span class="lx-related-card-type">Контакты</span><strong>Телефон и офис</strong></a>
   </div>
 </section>
+
+<p class="lx-page-updated lx-wrap">Страница обновлена: <time datetime="<?php echo htmlspecialchars($lx_page_updated_iso, ENT_QUOTES, 'UTF-8'); ?>">25 декабря 2026</time></p>
 
 </main>
 
