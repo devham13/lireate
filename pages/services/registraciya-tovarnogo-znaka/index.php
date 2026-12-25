@@ -49,10 +49,47 @@ $lx_hero_wa_href = (strpos($lireate_whatsapp, '?') === false)
     : ($lireate_whatsapp . '&text=' . $lx_messenger_body);
 $lx_breadcrumb_current = 'Регистрация товарного знака';
 $lx_review_filter_services = ['prodlenie-tovarnogo-znaka', 'registraciya-tovarnogo-znaka-s-oplatoy-za-rezultat'];
+$lx_page_updated_iso = '2026-12-25';
+$lx_trust_verified = array(
+    array(
+        'title' => 'Опыт бюро',
+        'text' => 'Патентное бюро Лирейт работает с 2015 года: регистрация товарных знаков, патентов и сопровождение споров по интеллектуальной собственности.',
+    ),
+    array(
+        'title' => 'Документы и поверенные',
+        'text_html' => 'Свидетельства патентных поверенных и реквизиты ООО «ЛИРЕЙТ» опубликованы в разделе <a href="/docs/">«Документы»</a> на сайте.',
+    ),
+    array(
+        'title' => 'Собственный товарный знак',
+        'text_html' => 'Знак LIREATE зарегистрирован в Роспатенте — копия свидетельства в том же разделе <a href="/docs/">«Документы»</a>.',
+    ),
+    array(
+        'title' => 'Прозрачная смета',
+        'text' => 'Госпошлины и вознаграждение LIREATE показываем отдельными строками в договоре; решение о регистрации принимает Роспатент, а не исполнитель.',
+    ),
+);
 $schema_graph = [
   '@context' => 'https://schema.org',
   '@graph' => [
-    ['@type' => 'Service', '@id' => $canonical . '#service', 'name' => 'Регистрация товарного знака', 'serviceType' => 'Регистрация товарного знака в Роспатенте', 'url' => $canonical, 'description' => $seo_description, 'areaServed' => 'RU', 'provider' => ['@id' => $canonical . '#organization']],
+    [
+      '@type' => 'Service',
+      '@id' => $canonical . '#service',
+      'name' => 'Регистрация товарного знака',
+      'serviceType' => 'Регистрация товарного знака в Роспатенте',
+      'url' => $canonical,
+      'description' => $seo_description,
+      'areaServed' => 'RU',
+      'dateModified' => $lx_page_updated_iso,
+      'provider' => ['@id' => $canonical . '#organization'],
+      'offers' => [
+        '@type' => 'AggregateOffer',
+        'priceCurrency' => 'RUB',
+        'lowPrice' => '35000',
+        'name' => 'Госпошлины Роспатента за базовый цикл (1 класс МКТУ, до 10 позиций)',
+        'url' => $canonical . '#pricing',
+        'description' => '35 000 ₽ — сумма по п. 2.1, 2.4 и 2.11 официальной таблицы Роспатента; вознаграждение LIREATE рассчитывается отдельно после брифа.',
+      ],
+    ],
     ['@type' => ['LegalService', 'Organization'], '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_root . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => [$lireate_telegram, $lireate_whatsapp, $lireate_max]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => lireate_breadcrumb_schema_items($site_root, 'Регистрация товарного знака', $canonical)],
     ['@type' => 'FAQPage', 'mainEntity' => array_map(static function ($pair) {
@@ -387,6 +424,8 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
 
 <?php include __DIR__ . '/blocks/lireate-team.inc.php'; ?>
 
+<?php include __DIR__ . '/blocks/lireate-trust.inc.php'; ?>
+
 <section class="lx-section lx-reveal" id="refusal-1493">
   <span class="lx-section-label">Отказ и возражения</span>
   <h2><span class="lx-h2-accent">Отказ</span> Роспатента, ст. 1493 ГК РФ и что делать дальше</h2>
@@ -452,6 +491,8 @@ include __DIR__ . '/blocks/lireate-reviews.inc.php';
   </div>
   <p>Нужна проверка знака до подачи — начните со страницы <a href="/findtz/">/findtz/</a>. Нужно продлить уже зарегистрированный знак — смотрите <a href="/prodlenie_tovarnogo_znaka/">продление товарного знака</a>. Планируете выход на рынок Китая — отдельный маршрут описан на странице <a href="/registraciya_tovarnogo_znaka_v_kitae/">регистрации в КНР</a>. Для контента, дизайна и программ — <a href="/zashchita_avtorskih_prav/">защита авторских прав</a>. Обращение по ст. 1493 против чужой заявки — <a href="/vozrazhenie_protiv_registracii_tovarnogo_znaka/">возражение против регистрации</a>.</p>
 </section>
+
+<p class="lx-page-updated lx-wrap">Страница обновлена: <time datetime="<?php echo htmlspecialchars($lx_page_updated_iso, ENT_QUOTES, 'UTF-8'); ?>">25 декабря 2026</time></p>
 
 </main>
 
