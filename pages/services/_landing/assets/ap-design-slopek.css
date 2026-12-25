@@ -13,8 +13,8 @@
   --sk-white: #fff;
   --sk-gutter: clamp(20px, 5vw, 80px);
   --sk-wrap: min(1240px, calc(100% - 2 * var(--sk-gutter)));
-  --sk-font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --sk-font-light: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --sk-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sk-font-light: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sk-gradient: linear-gradient(90deg, var(--sk-red), var(--sk-orange));
   --sk-gradient-diag: linear-gradient(115deg, var(--sk-red) 0%, var(--sk-orange) 100%);
   --sk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -25,7 +25,7 @@
   margin: 0;
   font-family: var(--sk-font);
   color: var(--sk-text);
-  background: var(--sk-white);
+  background: #f8f6f2;
   line-height: 1.55;
 }
 
@@ -53,9 +53,31 @@ body.sk-page .sk-section-band {
 }
 
 .sk-page h2,
-.sk-page h3.sk-detail-title {
+.sk-page .sk-section-title,
+.sk-page h2.sk-detail-title {
   font-weight: 300;
   letter-spacing: -0.02em;
+}
+.sk-section-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  line-height: 1.15;
+  font-weight: 300;
+}
+.sk-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--sk-muted);
+}
+.sk-hero-meta-price {
+  color: var(--sk-text);
+}
+.sk-detail-title {
+  margin: 0;
 }
 .sk-h2-accent {
   color: var(--sk-red);
