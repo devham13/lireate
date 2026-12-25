@@ -326,43 +326,77 @@ if (!function_exists('lireate_seo_render_service_schema_scripts')) {
         }
         $canonical = $canonical !== '' ? $canonical : ($base . '/' . $slug . '/');
         $webPageId = $canonical;
-        $graph = array(
-            '@context' => 'https://schema.org',
-            '@graph' => array(
-                array(
-                    '@type' => 'WebPage',
-                    '@id' => $webPageId . '#webpage',
-                    'url' => $canonical,
-                    'name' => $name,
-                    'isPartOf' => array(
-                        '@type' => 'WebSite',
-                        '@id' => $base . '/#website',
-                        'url' => $base . '/',
-                        'name' => 'ЛИРЕЙТ',
-                    ),
-                ),
-                array(
-                    '@type' => 'BreadcrumbList',
-                    '@id' => $canonical . '#breadcrumb',
-                    'itemListElement' => array(
-                        array('@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => $base . '/'),
-                        array('@type' => 'ListItem', 'position' => 2, 'name' => 'Услуги', 'item' => $base . '/uslugi/'),
-                        array('@type' => 'ListItem', 'position' => 3, 'name' => $name, 'item' => $canonical),
-                    ),
-                ),
-                array(
-                    '@type' => 'Service',
-                    '@id' => $canonical . '#service',
-                    'name' => $name,
-                    'url' => $canonical,
-                    'provider' => array(
-                        '@type' => 'Organization',
-                        'name' => 'ООО «ЛИРЕЙТ»',
-                        'url' => $base . '/',
-                    ),
-                    'areaServed' => 'RU',
+        $graphNodes = array(
+            array(
+                '@type' => 'WebPage',
+                '@id' => $webPageId . '#webpage',
+                'url' => $canonical,
+                'name' => $name,
+                'isPartOf' => array(
+                    '@type' => 'WebSite',
+                    '@id' => $base . '/#website',
+                    'url' => $base . '/',
+                    'name' => 'ЛИРЕЙТ',
                 ),
             ),
+            array(
+                '@type' => 'BreadcrumbList',
+                '@id' => $canonical . '#breadcrumb',
+                'itemListElement' => array(
+                    array('@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => $base . '/'),
+                    array('@type' => 'ListItem', 'position' => 2, 'name' => 'Услуги', 'item' => $base . '/uslugi/'),
+                    array('@type' => 'ListItem', 'position' => 3, 'name' => $name, 'item' => $canonical),
+                ),
+            ),
+            array(
+                '@type' => 'Service',
+                '@id' => $canonical . '#service',
+                'name' => $name,
+                'url' => $canonical,
+                'provider' => array(
+                    '@type' => 'Organization',
+                    'name' => 'ООО «ЛИРЕЙТ»',
+                    'url' => $base . '/',
+                    'taxID' => '1648040894',
+                    'identifier' => '1151673001578',
+                ),
+                'areaServed' => 'RU',
+            ),
+        );
+        $staticMeta = function_exists('lireate_seo_static_page_meta')
+            ? lireate_seo_static_page_meta($slug)
+            : null;
+        if (is_array($staticMeta) && !empty($staticMeta['faq']) && is_array($staticMeta['faq'])) {
+            $mainEntity = array();
+            foreach ($staticMeta['faq'] as $pair) {
+                if (!is_array($pair)) {
+                    continue;
+                }
+                $q = isset($pair['q']) ? trim((string) $pair['q']) : '';
+                $a = isset($pair['a']) ? trim((string) $pair['a']) : '';
+                if ($q === '' || $a === '') {
+                    continue;
+                }
+                $mainEntity[] = array(
+                    '@type' => 'Question',
+                    'name' => $q,
+                    'acceptedAnswer' => array(
+                        '@type' => 'Answer',
+                        'text' => $a,
+                    ),
+                );
+            }
+            if (count($mainEntity) > 0) {
+                $graphNodes[] = array(
+                    '@type' => 'FAQPage',
+                    '@id' => $canonical . '#faq',
+                    'mainEntity' => $mainEntity,
+                );
+            }
+        }
+        $graph = array(
+            '@context' => 'https://schema.org',
+            '@graph' => $graphNodes,
         );
         $json = lireate_seo_jsonld_encode($graph);
         if ($json === '') {
@@ -565,27 +599,47 @@ if (!function_exists('lireate_seo_render_hub_schema_scripts')) {
             );
             $pos++;
         }
-        $graph = array(
-            '@context' => 'https://schema.org',
-            '@graph' => array(
-                array(
-                    '@type' => 'WebPage',
-                    '@id' => $canonical . '#webpage',
-                    'url' => $canonical,
-                    'name' => $name,
-                    'isPartOf' => array(
-                        '@type' => 'WebSite',
-                        '@id' => $base . '/#website',
-                        'url' => $base . '/',
-                        'name' => 'ЛИРЕЙТ',
-                    ),
-                ),
-                array(
-                    '@type' => 'BreadcrumbList',
-                    '@id' => $canonical . '#breadcrumb',
-                    'itemListElement' => $crumbs,
+        $hubNodes = array(
+            array(
+                '@type' => 'WebPage',
+                '@id' => $canonical . '#webpage',
+                'url' => $canonical,
+                'name' => $name,
+                'isPartOf' => array(
+                    '@type' => 'WebSite',
+                    '@id' => $base . '/#website',
+                    'url' => $base . '/',
+                    'name' => 'ЛИРЕЙТ',
                 ),
             ),
+            array(
+                '@type' => 'BreadcrumbList',
+                '@id' => $canonical . '#breadcrumb',
+                'itemListElement' => $crumbs,
+            ),
+        );
+        $pathOne = explode('/', trim((string) $pathSlug, '/'));
+        $hubSlug = isset($pathOne[0]) ? $pathOne[0] : '';
+        if ($hubSlug === 'mktu') {
+            $hubNodes[] = array(
+                '@type' => 'Service',
+                '@id' => $canonical . '#service',
+                'name' => 'Справочник классов МКТУ',
+                'url' => $canonical,
+                'description' => 'Подбор классов товаров и услуг по МКТУ для заявки на товарный знак в Роспатент.',
+                'provider' => array(
+                    '@type' => 'Organization',
+                    'name' => 'ООО «ЛИРЕЙТ»',
+                    'url' => $base . '/',
+                    'taxID' => '1648040894',
+                    'identifier' => '1151673001578',
+                ),
+                'areaServed' => 'RU',
+            );
+        }
+        $graph = array(
+            '@context' => 'https://schema.org',
+            '@graph' => $hubNodes,
         );
         $json = lireate_seo_jsonld_encode($graph);
         if ($json === '') {
@@ -631,16 +685,28 @@ if (!function_exists('lireate_seo_prepare_og_globals')) {
             $slug = trim($path, '/');
             $parts = explode('/', $slug);
             $slug = $parts[0];
+            $staticArticle = function_exists('lireate_seo_static_page_meta')
+                ? lireate_seo_static_page_meta($slug)
+                : null;
             $row = lireate_seo_fetch_news_by_slug($slug);
             if (is_array($row) && function_exists('lireate_seo_bind_news_article')) {
+                $seoTitle = isset($row['seo_title']) ? $row['seo_title'] : '';
                 $seoDesc = isset($row['seo_description']) ? $row['seo_description'] : '';
                 if ($seoDesc === '' && isset($metaCfg['news'][$slug])) {
                     $seoDesc = (string) $metaCfg['news'][$slug];
                 }
+                if (is_array($staticArticle)) {
+                    if (!empty($staticArticle['title'])) {
+                        $seoTitle = (string) $staticArticle['title'];
+                    }
+                    if (!empty($staticArticle['description'])) {
+                        $seoDesc = (string) $staticArticle['description'];
+                    }
+                }
                 lireate_seo_bind_news_article(
                     $row,
                     array(
-                        'seo_title' => isset($row['seo_title']) ? $row['seo_title'] : '',
+                        'seo_title' => $seoTitle,
                         'seo_description' => $seoDesc,
                     )
                 );
