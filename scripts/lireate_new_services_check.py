@@ -77,6 +77,7 @@ def check_internal_links(doc: dict, known_urls: set[str]) -> list[str]:
             norm = normalize_url_path(url)
             live_ok = (
                 "/findtz/",
+                "/poisk_tovarnyh_znakov/",
                 "/registraciya_tovarnogo_znaka/",
                 "/registraciya-tovarnogo-znaka/",
                 "/mktu",
