@@ -1,0 +1,29 @@
+---
+description: Таблицы на страницах услуг — без горизонтального скролла документа на мобильном
+globs:
+  - pages/services/**/*.php
+  - pages/services/_shared/**/*.css
+  - pages/services/_landing/**/*.css
+  - data/new-service-pages/content/*.json
+alwaysApply: false
+---
+
+# Таблицы услуг на мобильном (25.12.2026)
+
+На viewport 360–768 px **document.documentElement.scrollWidth** не должен превышать **window.innerWidth** из‑за таблиц.
+
+## Standalone-услуги (`pages/services/<slug>/`)
+
+- Любая сравнительная / тарифная таблица — только внутри **`.lx-table-wrap`** (`overflow-x: auto`, `max-width: 100%`).
+- На мобильном предпочтительно **`.lx-table-wrap--stack`**: у каждого `<td>` атрибут **`data-label`** с текстом заголовка колонки; класс таблицы **`lx-table`** (допустим также `lx-fee-table`).
+- Стили — в **`pages/services/_shared/lireate-light-v4.css`** (после правок: `lireate_service_sync_shared.py` для затронутых slug).
+
+## NSP / Slopek (`data/new-service-pages/content/*.json`)
+
+- Блоки `type: table` рендерятся с **`sk-detail-table-wrap sk-detail-table-wrap--stack`** — не убирать обёртку и `data-label` в генераторе.
+
+## Проверка перед merge
+
+- Превью: `/poisk_tovarnyh_znakov/`, `/findtz/`, консультация по регистрации ТЗ.
+- Viewports: 360, 390, 768, 1024, 1440 — `scrollWidth <= innerWidth`.
+- CI: `scripts.test_lireate_svc_tz_tables_hscroll`.
