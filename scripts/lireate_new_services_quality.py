@@ -49,6 +49,10 @@ def _meta_no_markdown(d):
         if _MD_FORBIDDEN.search(f.get('q','')):
             errs.append('markdown в faq[%d].q'%i)
     return errs
+from lireate_new_services_thresholds import (  # noqa: E402
+    MIN_UNIQUE_BODY_CHARS,
+    SEO_LAYOUT_MIN_UNIQUE_BODY_CHARS,
+)
 plan=json.load(open(os.path.join(R,'plan.json'),encoding='utf-8'))
 plan=plan if isinstance(plan,list) else plan.get('pages',plan)
 ev={}
@@ -97,7 +101,8 @@ bad=0
 for s in (sys.argv[1:] or D):
     d=D[s];e=[];T=texts(d);S=[x for t in T for x in split(t)]
     u=set(S);n=sum(map(len,set(T)))
-    if n<4200: e.append('мало уникального текста: %d знаков'%n)
+    min_unique = SEO_LAYOUT_MIN_UNIQUE_BODY_CHARS if d.get('seo_layout_v1') else MIN_UNIQUE_BODY_CHARS
+    if n<min_unique: e.append('мало уникального текста: %d знаков (мин. %d)'%(n,min_unique))
     rep=len(S)-len(u)
     if rep: e.append('повторов предложений внутри страницы: %d'%rep)
     sh=[x for x in u if len(where[x])>2]
@@ -142,7 +147,9 @@ for s in (sys.argv[1:] or D):
             e.append('источник ГК РФ без ссылки на конкретную статью')
             break
     if len(d.get('sources',[]))<2 or any(re.match(r'https?://[^/]+/?$',x.get('url','')) for x in d.get('sources',[])): e.append('источник ведёт на главную страницу ведомства или источников меньше двух')
-    if not 4<=len(d.get('faq',[]))<=6: e.append('FAQ не 4–6')
+    seo_layout = bool(d.get('seo_layout_v1'))
+    faq_lo, faq_hi = (6, 10) if seo_layout else (4, 6)
+    if not faq_lo<=len(d.get('faq',[]))<=faq_hi: e.append('FAQ не %d–%d'%(faq_lo,faq_hi))
     if len(d.get('faq',[])) and any(len(f['a'])<80 for f in d['faq']): e.append('короткий ответ в FAQ')
     for sec in d.get('sections',[]):
         k=sum(len(x) for bl in sec['blocks'] for x in [json.dumps(bl,ensure_ascii=False)])
