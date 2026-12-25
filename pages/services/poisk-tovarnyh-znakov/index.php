@@ -2,8 +2,8 @@
 header('Content-Type: text/html; charset=utf-8');
 $path = '/poisk_tovarnyh_znakov/';
 $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_SERVER['HTTP_HOST']) : '';
-$site_[REDACTED] = ($host !== '' ? 'https://' . $host : '');
-$canonical = $site_[REDACTED] . $path;
+$site_origin = ($host !== '' ? 'https://' . $host : '');
+$canonical = $site_origin . $path;
 $seo_title = 'Проверка товарного знака онлайн бесплатно — Лирейт';
 $seo_description = 'Проверка товарного знака онлайн: бесплатный поиск в открытом реестре ФИПС и заявка на предварительный разбор в LIREATE. Не заменяет экспертную оценку сходства.';
 $og_description = 'Бесплатная предварительная проверка товарного знака: открытый поиск по реестру и заявка в LIREATE. Экспертный отчёт о рисках — отдельная услуга.';
@@ -11,7 +11,7 @@ $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
 require_once dirname(__DIR__) . '/_shared/lireate-service-social-meta.inc.php';
-$_lireate_og = lireate_service_resolve_og_urls($path, $site_[REDACTED], $seo_title);
+$_lireate_og = lireate_service_resolve_og_urls($path, $site_origin, $seo_title);
 $og_image = $_lireate_og['image'];
 $og_image_alt = $_lireate_og['image_alt'];
 $lireate_phone_display = '+7 (960) 048-49-57';
@@ -41,8 +41,8 @@ $schema_graph = [
   '@graph' => [
     ['@type' => 'Service', '@id' => $canonical . '#service', 'name' => 'Проверка товарного знака онлайн (предварительный поиск)', 'serviceType' => 'Бесплатный предварительный поиск по реестру Роспатента', 'url' => $canonical, 'description' => $seo_description, 'areaServed' => 'RU', 'provider' => ['@id' => $canonical . '#organization']],
   ['@type' => 'Offer', '@id' => $canonical . '#offer', 'itemOffered' => ['@id' => $canonical . '#service'], 'price' => '0', 'priceCurrency' => 'RUB', 'description' => 'Предварительная заявка на бесплатный поиск — без фиксированной стоимости экспертного отчёта', 'url' => $canonical . '#contact'],
-    ['@type' => ['LegalService', 'Organization'], '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_[REDACTED] . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => [$lireate_telegram, $lireate_whatsapp, $lireate_max]],
-    ['@type' => 'BreadcrumbList', 'itemListElement' => lireate_breadcrumb_schema_items($site_[REDACTED], 'Проверка товарного знака онлайн', $canonical)],
+    ['@type' => ['LegalService', 'Organization'], '@id' => $canonical . '#organization', 'name' => 'LIREATE', 'url' => $site_origin . '/', 'telephone' => '+7-960-048-49-57', 'sameAs' => [$lireate_telegram, $lireate_whatsapp, $lireate_max]],
+    ['@type' => 'BreadcrumbList', 'itemListElement' => lireate_breadcrumb_schema_items($site_origin, 'Проверка товарного знака онлайн', $canonical)],
     ['@type' => 'FAQPage', 'mainEntity' => array_map(static function ($pair) {
       return ['@type' => 'Question', 'name' => $pair[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $pair[1]]];
     }, $faq_entities)],
