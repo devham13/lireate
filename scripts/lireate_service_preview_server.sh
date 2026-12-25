@@ -13,6 +13,7 @@ link zashchita-avtorskih-prav zashchita_avtorskih_prav
 link prodlenie-tovarnogo-znaka prodlenie_tovarnogo_znaka
 link registraciya-tovarnogo-znaka-v-kitae registraciya_tovarnogo_znaka_v_kitae
 link proverka-tovarnogo-znaka findtz
+link poisk-tovarnyh-znakov poisk_tovarnyh_znakov
 link registraciya-tovarnogo-znaka registraciya_tovarnogo_znaka
 link spory-po-tovarnym-znakam spory-po-tovarnym-znakam
 link dogovory dogovory
