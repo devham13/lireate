@@ -1,31 +1,13 @@
 {
   "pages": {
-    "registraciya_logotipa": {
-      "card_title": "Регистрация логотипа как товарного знака в Роспатенте",
-      "description": "Проверим логотип по изображениям, разберём права на дизайн и подготовим заявку в Роспатент. Пришлите действующий макет и список товаров.",
-      "image": "/registraciya_logotipa/assets/og-preview.jpg",
+    "kak_zaregistrirovat_svoy_brend": {
+      "card_title": "Как зарегистрировать свой бренд в России",
+      "description": "Путь от выбора собственного названия до заявки на товарный знак. Что сделать до заказа упаковки, выхода на рынок и подачи документов.",
+      "image": "/kak_zaregistrirovat_svoy_brend/assets/og-preview.jpg",
       "layout": "text",
       "og_managed": true,
       "section": "Новая услуга",
-      "title": "Регистрация логотипа в Роспатенте — проверка и подача | Лирейт"
-    },
-    "tovarnyy_znak_na_angliyskom_yazyke": {
-      "card_title": "Как зарегистрировать товарный знак на английском языке",
-      "description": "Проверим английское название, перевод и сходство с русскими обозначениями. Обсудим, нужна ли отдельная заявка на кириллицу.",
-      "image": "/tovarnyy_znak_na_angliyskom_yazyke/assets/og-preview.jpg",
-      "layout": "text",
-      "og_managed": true,
-      "section": "Новая услуга",
-      "title": "Товарный знак на английском — как зарегистрировать в РФ | Лирейт"
-    },
-    "zapatentovat_nazvanie": {
-      "card_title": "Запатентовать название как товарный знак",
-      "description": "Проверим название по звучанию и написанию, подберём товары и услуги для заявки в Роспатент. Узнайте стоимость регистрации слова без логотипа.",
-      "image": "/zapatentovat_nazvanie/assets/og-preview.jpg",
-      "layout": "text",
-      "og_managed": true,
-      "section": "Новая услуга",
-      "title": "Запатентовать название как товарный знак в России | Лирейт"
+      "title": "Как зарегистрировать свой бренд в России с нуля | Лирейт"
     }
   }
 }
