@@ -19,7 +19,7 @@ class TestPatentV4ContentCenterCss(unittest.TestCase):
         inc = (ROOT / "pages" / "patents" / "_shared" / "lireate-patent-page.inc.php").read_text(
             encoding="utf-8"
         )
-        self.assertIn("20261128-center-v1", inc)
+        self.assertIn("20261225-guide-v1", inc)
 
 
 if __name__ == "__main__":
