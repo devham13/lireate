@@ -124,25 +124,42 @@ $lx_lead_submit_label = 'Получить консультацию';
   <!-- lireate-six-services-photo-v4-20261126 -->
   <link rel="stylesheet" href="/template/css/lireate-six-services-photo-v4.css?v=20261128-hcv2">
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
-  <link rel="stylesheet" href="<?php echo lireate_service_asset_href('assets/zashchita-av-no-anchor-nav.css', $lx_service_asset_dir); ?>?v=20261224-zav2">
   <?php lireate_sitewide_sidebar_v7_head(); ?>
-  <style>
-@media (max-width:1150px){
-  html body.lireate-svc-no-anchor-nav.lsv7-managed{width:100%!important;margin-left:0!important;overflow-x:hidden!important}
-  body.lireate-svc-no-anchor-nav.lsv7-managed #leftSideBar.lsv7-sidebar{transform:translateX(-105%)!important}
-  body.lireate-svc-no-anchor-nav.lsv7-managed.lsv7-open #leftSideBar.lsv7-sidebar{transform:translateX(0)!important}
-}
-  </style>
   <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;
   }
   ?>
+  <?php
+  $_lireate_topnav_boot = dirname(__DIR__) . '/_shared/lireate-svc-topnav-center-boot.inc.php';
+  if (!is_file($_lireate_topnav_boot)) {
+      $_lireate_topnav_boot = __DIR__ . '/assets/lireate-shared/lireate-svc-topnav-center-boot.inc.php';
+  }
+  if (is_file($_lireate_topnav_boot)) {
+      require_once $_lireate_topnav_boot;
+  }
+  ?>
 </head>
-<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-no-anchor-nav">
+<body class="lsv7-managed lsv7-sidebar-present lireate-svc-body lireate-theme-light-v4 lireate-svc-topnav-center lx-photo-v4">
 <?php lireate_sitewide_sidebar_v7_render(); ?>
 <div class="lx-bg-glow" aria-hidden="true"></div>
+<div class="lx-nav-shell">
+  <header class="lx-nav-pill" role="banner">
+    <a class="lx-logo" href="/">LIREATE</a>
+    <nav class="lx-nav-links" aria-label="Разделы страницы">
+      <a href="#konsultaciya">Консультация</a>
+      <a href="#obekty">Объекты</a>
+      <a href="#prava-dokaz">Доказательства</a>
+      <a href="#pretenziya">Претензия</a>
+      <a href="#sud">Суд</a>
+      <a href="#stoimost">Стоимость</a>
+      <a href="#prava-na-po">ПО</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="lx-btn lx-btn-primary" href="#contact">Консультация</a>
+  </header>
+</div>
 
 <main id="primary" class="lireate-svc-page zashchita-avtorskih-prav-page" role="main" tabindex="-1">
 

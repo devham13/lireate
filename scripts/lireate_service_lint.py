@@ -562,15 +562,7 @@ def lint_slug(slug):
     if "lireate-svc-page" not in html and "lireate-cn-page" not in html:
         errors.append("main must use class lireate-svc-page (or legacy lireate-cn-page)")
 
-    no_anchor_nav = (
-        slug == "zashchita-avtorskih-prav"
-        and "lireate-svc-no-anchor-nav" in html
-        and "lireate-six-services-photo-v4" in raw
-    )
-    if no_anchor_nav:
-        if "<div class=\"lx-nav-shell\">" in raw or "lx-nav-links" in raw:
-            errors.append("zashchita-avtorskih-prav: must not include lx-nav-shell anchor bar")
-    elif slug == DOGOVORY_SLUG:
+    if slug == DOGOVORY_SLUG:
         if "blocks/lireate-breadcrumbs.inc.php" in raw or "lx-breadcrumbs--in-page" in raw:
             errors.append("dogovory: must not render visible breadcrumbs (schema-only)")
         if "lx-breadcrumb-services-trigger" in raw or "lireate-service-breadcrumbs-dropdown.inc.php" in raw:
