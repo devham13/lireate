@@ -33,7 +33,12 @@
     "kak_proverit_zaregistrirovan_li_tovarnyiy_znak_2023",
     "dogovor_avtorskogo_zakaza_chto_nuzhno_znat",
     "otvet_na_pretenziyu_o_narushenii_isklyuchitelnyix_prav_na_tovarnyiy_znak",
-    "otvet_na_pretenziyu_o_narushenii_isklyuchitelnyix_prav_na_tovarnyiy_znak_nuzhen_li"
+    "otvet_na_pretenziyu_o_narushenii_isklyuchitelnyix_prav_na_tovarnyiy_znak_nuzhen_li",
+    "chek_list_importera_chestnyiy_znak_data_matrix_i_tovarnyiy_znak_na_upakovke",
+    "dosrochnoe_prekraschenie_tovarnogo_znaka_kak_podat_isk_iz_za_neispolzovaniya",
+    "kak_ispravit_snippet_markirovki_importa_chestnyiy_znak_dokumentyi_i_tipichnyie_oshibki",
+    "kak_podat_mezhdunarodnuyu_zayavku_po_madridskoy_sisteme_iz_rossii_poshlinyi_i_poryadok",
+    "registraciya_tovarnogo_znaka_s_oplatoy_za_rezultat"
   ],
   "dedupe_article_slugs": [
     "zaschita_firmennogo_stilya"
