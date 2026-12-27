@@ -45,12 +45,21 @@ if (!empty($temp['news_sw']) && $temp['news_sw'] === 'news' && !empty($temp['db_
 }
 
 $__lb_path = function_exists('lireate_seo_request_path') ? lireate_seo_request_path() : '/';
-if ($__lb_path === '/avtor' || $__lb_path === '/avtor/') {
-    $GLOBALS['lireate_seo_page'] = 'avtor';
-    if (isset($temp) && is_array($temp)) {
+$__lb_static_cms_slugs = array('avtor', 'contacts', 'uslugi');
+foreach ($__lb_static_cms_slugs as $__lb_slug) {
+    if ($__lb_path !== '/' . $__lb_slug && $__lb_path !== '/' . $__lb_slug . '/') {
+        continue;
+    }
+    $GLOBALS['lireate_seo_page'] = $__lb_slug;
+    if ($__lb_slug === 'avtor' && isset($temp) && is_array($temp)) {
         $temp['apsw'] = false;
     }
     if (function_exists('lireate_seo_apply_static_page_meta_to_cfg')) {
-        lireate_seo_apply_static_page_meta_to_cfg('avtor', $cfg, $seo_title, $seo_description);
+        lireate_seo_apply_static_page_meta_to_cfg($__lb_slug, $cfg, $seo_title, $seo_description);
+        if (!empty($GLOBALS['lireate_seo_og']) && is_array($GLOBALS['lireate_seo_og'])) {
+            $GLOBALS['lireate_seo_og']['title'] = $seo_title;
+            $GLOBALS['lireate_seo_og']['description'] = $seo_description;
+        }
     }
+    break;
 }

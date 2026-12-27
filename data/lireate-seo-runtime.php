@@ -37,6 +37,16 @@ if (!function_exists('lireate_seo_cms_slashless')) {
     }
 }
 
+if (!function_exists('lireate_seo_cms_hubs_with_slash')) {
+    /**
+     * CMS-хабы с каноническим URL вида /slug/ (не путать с cms_slashless — без слэша).
+     */
+    function lireate_seo_cms_hubs_with_slash()
+    {
+        return array('uslugi', 'contacts', 'avtor');
+    }
+}
+
 if (!function_exists('lireate_seo_service_with_slash')) {
     function lireate_seo_service_with_slash()
     {
@@ -142,6 +152,10 @@ if (!function_exists('lireate_seo_page_kind')) {
                 }
             }
             if (in_array($first, lireate_seo_cms_slashless(), true)) {
+                return 'cms';
+            }
+            if (function_exists('lireate_seo_cms_hubs_with_slash')
+                && in_array($first, lireate_seo_cms_hubs_with_slash(), true)) {
                 return 'cms';
             }
             if (in_array($first, lireate_seo_service_with_slash(), true)) {
@@ -283,7 +297,9 @@ if (!function_exists('lireate_seo_ob_filter_html')) {
                 }
                 $applyOg = (strpos($_static_slug, 'portfolio/') === 0
                     || $_static_slug === 'home'
-                    || isset($static['og_sync']));
+                    || isset($static['og_sync'])
+                    || (function_exists('lireate_seo_cms_hubs_with_slash')
+                        && in_array($_static_slug, lireate_seo_cms_hubs_with_slash(), true)));
                 if ($applyOg && ($t !== '' || $d !== '')) {
                     if ($t !== '') {
                         if (preg_match('/<meta\\s+property="og:title"/i', $html)) {

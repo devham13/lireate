@@ -49,24 +49,67 @@ if (is_file($messenger_inc)) {
 }
 $lireate_max = defined('LIREATE_MAX_CHAT_URL') ? LIREATE_MAX_CHAT_URL : 'https://max.ru/lireate';
 
-$schema_graph = array(
-    '@context' => 'https://schema.org',
-    '@graph' => array(
-        array(
-            '@type' => 'WebPage',
-            '@id' => $canonical . '#webpage',
-            'name' => $seo_title,
-            'url' => $canonical,
-            'description' => $seo_description,
-        ),
-        array(
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => array(
-                array('@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => $site_base . '/'),
-                array('@type' => 'ListItem', 'position' => 2, 'name' => 'Услуги по товарным знакам', 'item' => $canonical),
-            ),
+$catalog_list_items = array();
+$catalog_pos = 1;
+$catalog_seen = array();
+foreach ((array) (isset($catalog['groups']) ? $catalog['groups'] : array()) as $catalog_group) {
+    foreach ((array) (isset($catalog_group['items']) ? $catalog_group['items'] : array()) as $catalog_item) {
+        if (!is_array($catalog_item)) {
+            continue;
+        }
+        $item_name = isset($catalog_item['title']) ? trim((string) $catalog_item['title']) : '';
+        $item_url = isset($catalog_item['url']) ? trim((string) $catalog_item['url']) : '';
+        if ($item_name === '' || $item_url === '') {
+            continue;
+        }
+        if (isset($catalog_seen[$item_url])) {
+            continue;
+        }
+        $catalog_seen[$item_url] = true;
+        $absolute_item = $item_url;
+        if (strpos($item_url, 'http') !== 0) {
+            $absolute_item = rtrim($site_base, '/') . '/' . ltrim($item_url, '/');
+        }
+        $catalog_list_items[] = array(
+            '@type' => 'ListItem',
+            'position' => $catalog_pos,
+            'name' => $item_name,
+            'item' => $absolute_item,
+        );
+        $catalog_pos++;
+        if ($catalog_pos > 128) {
+            break 2;
+        }
+    }
+}
+$schema_graph_nodes = array(
+    array(
+        '@type' => 'CollectionPage',
+        '@id' => $canonical . '#webpage',
+        'name' => $seo_title,
+        'url' => $canonical,
+        'description' => $seo_description,
+    ),
+    array(
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => array(
+            array('@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => $site_base . '/'),
+            array('@type' => 'ListItem', 'position' => 2, 'name' => 'Услуги по товарным знакам', 'item' => $canonical),
         ),
     ),
+);
+if (count($catalog_list_items) > 0) {
+    $schema_graph_nodes[0]['mainEntity'] = array('@id' => $canonical . '#itemlist');
+    $schema_graph_nodes[] = array(
+        '@type' => 'ItemList',
+        '@id' => $canonical . '#itemlist',
+        'name' => $seo_title,
+        'itemListElement' => $catalog_list_items,
+    );
+}
+$schema_graph = array(
+    '@context' => 'https://schema.org',
+    '@graph' => $schema_graph_nodes,
 );
 
 $lx_lead_topic = 'Каталог услуг по товарным знакам';

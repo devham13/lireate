@@ -102,6 +102,22 @@ class SeoOutputFixesTest(unittest.TestCase):
         out = apply_output_fixes(html)
         self.assertNotIn("business-profile-verification", out)
 
+    def test_contacts_hub_og_from_title_description(self):
+        import os
+
+        os.environ["REQUEST_URI"] = "/uslugi/"
+        html = (
+            "<head><title>Услуги по интеллектуальной собственности — Лирейт</title>"
+            '<meta name="description" content="Регистрация и проверка товарных знаков.">'
+            '<meta property="og:type" content="website" />'
+            '<meta property="og:image" content="https://example.test/og.jpg" />'
+            "</head>"
+        )
+        out = apply_output_fixes(html)
+        self.assertIn("og:title", out)
+        self.assertIn("og:description", out)
+        self.assertIn("Услуги по интеллектуальной собственности", out)
+
     def test_home_defer_and_team_lazy(self):
         html = (
             '<body class="lireate-home-light-v4">'

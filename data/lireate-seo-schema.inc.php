@@ -570,6 +570,78 @@ if (!function_exists('lireate_seo_render_avtor_schema_scripts')) {
     }
 }
 
+if (!function_exists('lireate_seo_absolutize_internal_path')) {
+    function lireate_seo_absolutize_internal_path($href, $base)
+    {
+        $href = trim((string) $href);
+        if ($href === '' || $href === '#') {
+            return '';
+        }
+        if (preg_match('#^https?://#i', $href)) {
+            return function_exists('lireate_seo_https_url') ? lireate_seo_https_url($href) : $href;
+        }
+        $path = '/' . ltrim($href, '/');
+        if (function_exists('lireate_seo_canonical_from_path')) {
+            $canon = lireate_seo_canonical_from_path($path);
+            if ($canon !== '') {
+                return $canon;
+            }
+        }
+        return rtrim($base, '/') . $path;
+    }
+}
+
+if (!function_exists('lireate_seo_uslugi_hub_itemlist_elements')) {
+    /**
+     * @param string $base public site origin
+     * @return array ListItem nodes
+     */
+    function lireate_seo_uslugi_hub_itemlist_elements($base)
+    {
+        $items = array();
+        $uslugiLib = dirname(__DIR__) . '/template/page/uslugi/lireate-uslugi-lib.php';
+        if (!is_file($uslugiLib)) {
+            return $items;
+        }
+        require_once $uslugiLib;
+        if (!function_exists('lireate_uslugi_cards')) {
+            return $items;
+        }
+        $seen = array();
+        $pos = 1;
+        foreach (lireate_uslugi_cards() as $card) {
+            if (!is_array($card)) {
+                continue;
+            }
+            $name = isset($card['title']) ? trim((string) $card['title']) : '';
+            $href = isset($card['href']) ? (string) $card['href'] : '';
+            if ($name === '' || $href === '') {
+                continue;
+            }
+            $key = $href;
+            if (isset($seen[$key])) {
+                continue;
+            }
+            $seen[$key] = true;
+            $url = lireate_seo_absolutize_internal_path($href, $base);
+            if ($url === '') {
+                continue;
+            }
+            $items[] = array(
+                '@type' => 'ListItem',
+                'position' => $pos,
+                'name' => $name,
+                'item' => $url,
+            );
+            $pos++;
+            if ($pos > 64) {
+                break;
+            }
+        }
+        return $items;
+    }
+}
+
 if (!function_exists('lireate_seo_render_hub_schema_scripts')) {
     function lireate_seo_render_hub_schema_scripts($pathSlug, $title, $canonical)
     {
@@ -636,6 +708,20 @@ if (!function_exists('lireate_seo_render_hub_schema_scripts')) {
                 ),
                 'areaServed' => 'RU',
             );
+        }
+        if ($hubSlug === 'uslugi' && !empty($hubNodes[0]) && is_array($hubNodes[0])) {
+            $hubNodes[0]['@type'] = 'CollectionPage';
+            $listItems = lireate_seo_uslugi_hub_itemlist_elements($base);
+            if (count($listItems) > 0) {
+                $itemListId = $canonical . '#itemlist';
+                $hubNodes[0]['mainEntity'] = array('@id' => $itemListId);
+                $hubNodes[] = array(
+                    '@type' => 'ItemList',
+                    '@id' => $itemListId,
+                    'name' => $name,
+                    'itemListElement' => $listItems,
+                );
+            }
         }
         $graph = array(
             '@context' => 'https://schema.org',
