@@ -850,8 +850,10 @@ if (!function_exists('lireate_seo_home_organization')) {
                     'telephone' => array('+7-499-938-45-95', '+7-960-048-49-57'),
                     'address' => array(
                         '@type' => 'PostalAddress',
-                        'streetAddress' => 'ул. Карла Маркса, 24, оф. 1',
+                        'streetAddress' => 'ул. Королёва, 11Б, помещ. 30-1005',
                         'addressLocality' => 'Зеленодольск',
+                        'addressRegion' => 'Республика Татарстан',
+                        'postalCode' => '422542',
                         'addressCountry' => 'RU',
                     ),
                 ),
@@ -864,8 +866,10 @@ if (!function_exists('lireate_seo_home_organization')) {
                     'areaServed' => 'RU',
                     'address' => array(
                         '@type' => 'PostalAddress',
-                        'streetAddress' => 'ул. Карла Маркса, 24, оф. 1',
+                        'streetAddress' => 'ул. Королёва, 11Б, помещ. 30-1005',
                         'addressLocality' => 'Зеленодольск',
+                        'addressRegion' => 'Республика Татарстан',
+                        'postalCode' => '422542',
                         'addressCountry' => 'RU',
                     ),
                 ),

@@ -21,7 +21,7 @@ if ($lc_photo_origin !== '') {
 }
 $lc_domain = 'li' . 're' . 'ate.ru';
 $lc_email = 'info@' . $lc_domain;
-$lc_address = 'РТ, г. Зеленодольск ул. Карла Маркса д.24. оф.1.';
+$lc_address = '422542, Республика Татарстан, г. Зеленодольск, ул. Королёва, 11Б, помещ. 30-1005';
 $lc_phone1_display = '+7 (499) 938-45-95';
 $lc_phone1_tel = 'tel:+74999384595';
 $lc_phone2_display = '+7 (960) 048-49-57';
@@ -62,7 +62,7 @@ if (document.body) { document.body.classList.add('lireate-contacts-body'); }
         <div class="lc5-media-body">
           <span class="lc5-chip">ОФИС ЛИРЕЙТ</span>
           <strong>Зеленодольск</strong>
-          <p>Республика Татарстан, ул. Карла Маркса, 24, офис 1.</p>
+          <p>422542, Республика Татарстан, Зеленодольск, ул. Королёва, 11Б, помещ. 30-1005.</p>
           <a href="#lc-form-title">Оставить обращение ↗</a>
         </div>
       </aside>

@@ -11,11 +11,21 @@ Disallow: /testPage
 Disallow: /new_lending
 Disallow: /new_rewiev
 Disallow: /new_port
+Disallow: /404/
+Disallow: /test
+Disallow: /test2
+Disallow: /test3
+Disallow: /tester
+Disallow: /tgk
+Disallow: /advertising-consent.html
+Disallow: /marketing-data-consent.html
+Disallow: /processing-consent.html
 Clean-param: cat&design /
 Clean-param: category&num&view /news
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term /
 Clean-param: yclid&gclid&stat-id /
 Clean-param: mode&test&nc /
+Clean-param: t&shot&cb&chk&consent_refresh&casesv&etext /
 Clean-param: lxverify&qa&v /
 Clean-param: nc /contacts
 

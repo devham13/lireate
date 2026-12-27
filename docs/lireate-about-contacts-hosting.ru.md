@@ -7,7 +7,7 @@
 - `/o_kompanii` — CMS-страница из БД (`$temp['apsw']`). Инсталлятор вставляет хук в `template/main.php` (вместо вывода HTML из БД) и подключает `pages/o_kompanii/_shared/`.
 - `/contacts/` — файл `template/page/contacts/index.php` подключает уже существующий redesign `pages/kontaktyi/_shared/`. Класс `lireate-contacts-body` и тёмные CSS-списки добавляются и для slug `contacts` (раньше хук был только у `/kontaktyi/`, который 301 на `/contacts/`).
 - SEO title/description у `/contacts/` не трогаем (`data/lireate-seo-page-meta.inc.php`).
-- Адрес и карта — как на текущей живой странице: Зеленодольск, ул. Карла Маркса, д. 24, оф. 1.
+- Адрес и карта — как на текущей живой странице: 422542, Республика Татарстан, Зеленодольск, ул. Королёва, 11Б, помещ. 30-1005.
 - Форма на «Контактах» постит на `https://lireate.ru/mail.php` с теми же скрытыми полями, что у страниц услуг (UTM через `lireate-utm.js`).
 
 Не изменяет: `index.php`, `.htaccess`, `mail.php`, `consent-gate.php`, `inc/lireate-amo-lead.php`, `data/db.php`.
