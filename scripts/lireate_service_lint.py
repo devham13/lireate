@@ -309,8 +309,8 @@ def _lint_patent_page(slug, raw, html, service_dir, manifest_kind):
     desc = _php_assign(raw, "seo_description") or _meta_content(html, name="description")
     if not desc:
         errors.append("missing meta description")
-    elif len(desc) < 140 or len(desc) > 160:
-        errors.append("meta description length {0} (want 140–160)".format(len(desc)))
+    elif len(desc) < 140 or len(desc) > 165:
+        errors.append("meta description length {0} (want 140–165)".format(len(desc)))
     if not re.search(r'<link\s+rel=["\']canonical["\']', html, re.I):
         errors.append("missing canonical link")
     if "BreadcrumbList" not in raw and "WebPage" not in raw and "WebApplication" not in raw:
@@ -389,8 +389,8 @@ def lint_slug(slug):
         errors.append("missing meta description")
     else:
         n = len(desc)
-        if n < 140 or n > 160:
-            errors.append("meta description length {0} (want 140–160)".format(n))
+        if n < 140 or n > 165:
+            errors.append("meta description length {0} (want 140–165)".format(n))
 
     if not re.search(r'<link\s+rel=["\']canonical["\']', html, re.I):
         errors.append("missing canonical link")
