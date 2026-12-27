@@ -271,6 +271,54 @@ def _home_business_profile_verification(html):
     return html[:pos] + "\n" + HOME_BIZ_META_TAG + html[pos:]
 
 
+def _og_title_description_from_document(html):
+    uri = os.environ.get("REQUEST_URI", "/")
+    slug = (uri.split("?", 1)[0].strip("/").split("/") or [""])[0]
+    if slug not in ("uslugi", "contacts", "avtor"):
+        return html
+    tm = re.search(r"<title>([^<]*)</title>", html, re.I)
+    dm = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', html, re.I)
+    if not tm or not dm:
+        return html
+    title_raw = tm.group(1).strip()
+    desc_raw = dm.group(1).strip()
+    if title_raw:
+        if re.search(r'<meta\s+property="og:title"', html, re.I):
+            html = re.sub(
+                r'<meta\s+property="og:title"\s+content="[^"]*"',
+                '<meta property="og:title" content="' + title_raw + '"',
+                html,
+                count=1,
+                flags=re.I,
+            )
+        elif re.search(r'<meta\s+property="og:type"[^>]*>', html, re.I):
+            html = re.sub(
+                r'(<meta\s+property="og:type"[^>]*>)',
+                r'\1\n<meta property="og:title" content="' + title_raw + '" />\n',
+                html,
+                count=1,
+                flags=re.I,
+            )
+    if desc_raw:
+        if re.search(r'<meta\s+property="og:description"', html, re.I):
+            html = re.sub(
+                r'<meta\s+property="og:description"\s+content="[^"]*"',
+                '<meta property="og:description" content="' + desc_raw + '"',
+                html,
+                count=1,
+                flags=re.I,
+            )
+        elif re.search(r'<meta\s+property="og:title"[^>]*>', html, re.I):
+            html = re.sub(
+                r'(<meta\s+property="og:title"[^>]*>)',
+                r'\1\n<meta property="og:description" content="' + desc_raw + '" />\n',
+                html,
+                count=1,
+                flags=re.I,
+            )
+    return html
+
+
 def _trim_blog_article_footer_tail(html):
     if not html or "lireate-legacy-article-lu" not in html or "lx-site-footer" not in html:
         return html
@@ -300,4 +348,5 @@ def apply_output_fixes(html):
     html = _fix_home_enhancements(html)
     html = _strip_blog_legacy_policy_footer(html)
     html = _trim_blog_article_footer_tail(html)
+    html = _og_title_description_from_document(html)
     return html

@@ -1,0 +1,5 @@
+# LIREATE SEO 2026-12-27: вставить в корневой .htaccess на хостинге (внутри IfModule mod_rewrite).
+# Редирект канонической главной: /index.php -> / (301, не 302).
+# Не добавлять комментарии на той же строке, что RewriteCond/RewriteRule.
+RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+RewriteRule ^index\.php$ / [R=301,L]

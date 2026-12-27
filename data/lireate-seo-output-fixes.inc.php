@@ -517,6 +517,71 @@ if (!function_exists('lireate_seo_output_fix_cms_static_faq_block')) {
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_og_title_description_from_document')) {
+    /**
+     * Для CMS-хабов: если SEO-слой отдал og:image без title/description, синхронизировать с финальным <title> и meta description.
+     */
+    function lireate_seo_output_fix_og_title_description_from_document($html)
+    {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+        if (!function_exists('lireate_seo_request_path') || !function_exists('lireate_seo_cms_hubs_with_slash')) {
+            return $html;
+        }
+        $path = trim(lireate_seo_request_path(), '/');
+        if ($path === '') {
+            return $html;
+        }
+        $slugOne = explode('/', $path)[0];
+        if (!in_array($slugOne, lireate_seo_cms_hubs_with_slash(), true)) {
+            return $html;
+        }
+        if (!preg_match('/<title>([^<]*)<\/title>/i', $html, $tm)) {
+            return $html;
+        }
+        if (!preg_match('/<meta\s+name="description"\s+content="([^"]*)"/i', $html, $dm)) {
+            return $html;
+        }
+        $titleRaw = trim(html_entity_decode(strip_tags($tm[1]), ENT_QUOTES, 'UTF-8'));
+        $descRaw = trim(html_entity_decode($dm[1], ENT_QUOTES, 'UTF-8'));
+        if ($titleRaw === '' && $descRaw === '') {
+            return $html;
+        }
+        $titleEsc = htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8');
+        $descEsc = htmlspecialchars($descRaw, ENT_QUOTES, 'UTF-8');
+        if ($titleRaw !== '') {
+            if (preg_match('/<meta\s+property="og:title"/i', $html)) {
+                $html = preg_replace(
+                    '/<meta\s+property="og:title"\s+content="[^"]*"/i',
+                    '<meta property="og:title" content="' . $titleEsc . '"',
+                    $html,
+                    1
+                );
+            } elseif (preg_match('/<meta\s+property="og:type"[^>]*>/i', $html, $typeM, PREG_OFFSET_CAPTURE)) {
+                $insertAt = $typeM[0][1] + strlen($typeM[0][0]);
+                $tag = "\n" . '<meta property="og:title" content="' . $titleEsc . "\" />\n";
+                $html = substr($html, 0, $insertAt) . $tag . substr($html, $insertAt);
+            }
+        }
+        if ($descRaw !== '') {
+            if (preg_match('/<meta\s+property="og:description"/i', $html)) {
+                $html = preg_replace(
+                    '/<meta\s+property="og:description"\s+content="[^"]*"/i',
+                    '<meta property="og:description" content="' . $descEsc . '"',
+                    $html,
+                    1
+                );
+            } elseif (preg_match('/<meta\s+property="og:title"[^>]*>/i', $html, $ogTitleM, PREG_OFFSET_CAPTURE)) {
+                $insertAt = $ogTitleM[0][1] + strlen($ogTitleM[0][0]);
+                $tag = "\n" . '<meta property="og:description" content="' . $descEsc . "\" />\n";
+                $html = substr($html, 0, $insertAt) . $tag . substr($html, $insertAt);
+            }
+        }
+        return $html;
+    }
+}
+
 if (!function_exists('lireate_seo_output_fix_article_jsonld_meta_from_globals')) {
     function lireate_seo_output_fix_article_jsonld_meta_from_globals($html)
     {
@@ -585,6 +650,7 @@ if (!function_exists('lireate_seo_apply_output_fixes')) {
         $html = lireate_seo_output_fix_blog_article_strip_legacy_footer($html);
         $html = lireate_seo_output_fix_blog_article_trim_footer_tail($html);
         $html = lireate_seo_output_fix_cms_static_faq_block($html);
+        $html = lireate_seo_output_fix_og_title_description_from_document($html);
         $html = lireate_seo_output_fix_article_jsonld_meta_from_globals($html);
         return $html;
     }
