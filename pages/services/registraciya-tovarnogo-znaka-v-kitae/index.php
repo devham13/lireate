@@ -4,8 +4,8 @@ $path = '/registraciya_tovarnogo_znaka_v_kitae/';
 $host = isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-zA-Z0-9.\-:]/', '', $_SERVER['HTTP_HOST']) : '';
 $site_root = ($host !== '' ? 'https://' . $host : '');
 $canonical = $site_root . $path;
-$seo_title = 'Регистрация товарного знака в Китае — LIREATE';
-$seo_description = 'Регистрация товарного знака в Китае: МКТУ, перевод, подача в CNIPA, ответы ведомству, риски экспорта и маркетплейсов. Сопровождение LIREATE без гарантий исхода.';
+$seo_title = 'Регистрация товарного знака в Китае: подача в CNIPA';
+$seo_description = 'Регистрация товарного знака в Китае: аудит обозначения, классы МКТУ, перевод, китайская версия бренда и подача в CNIPA. Сопровождение до решения ведомства.';
 $og_type = 'website';
 
 $og_description = isset($og_description) ? $og_description : $seo_description;
