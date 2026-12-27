@@ -2,5 +2,8 @@
 DirectoryIndex index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# LIREATE SEO 2026-12-27: 301 redirect ipv6.lireate.ru mirror to main domain  # pragma: allowlist secret
+RewriteCond %{HTTP_HOST} ^ipv6\.lireate\.ru$ [NC]  # pragma: allowlist secret
+RewriteRule ^ https://lireate.ru%{REQUEST_URI} [R=301,L]  # pragma: allowlist secret
 RewriteRule ^$ index.php [END]
 </IfModule>
