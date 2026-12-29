@@ -126,6 +126,18 @@ $lx_lead_submit_label = 'Получить консультацию';
   <script defer src="/template/js/lireate-six-services-photo-v4.js?v=20261128-hcv2"></script>
   <?php lireate_sitewide_sidebar_v7_head(); ?>
   <?php
+  if (!defined('LIREATE_SIDEBAR_V7_ASSET_QS')) {
+      require_once dirname(__DIR__) . '/_shared/lireate-sidebar-v7-asset-lib.php';
+  }
+  $_lx_sb_v7_qs = LIREATE_SIDEBAR_V7_ASSET_QS;
+  ?>
+  <!-- lireate-sidebar-v7-explicit: prod _shared может не выводить menu-01 — дублируем из index -->
+  <link rel="stylesheet" href="/template/css/lireate-sitewide-sidebar-v7.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-font-v1.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-size-v1.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="/template/css/lireate-sidebar-menu-01.css?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>">
+  <script defer src="/template/js/lireate-sitewide-sidebar-v7.js?v=<?php echo htmlspecialchars($_lx_sb_v7_qs, ENT_QUOTES, 'UTF-8'); ?>"></script>
+  <?php
   $_lireate_svc_warm = dirname(__DIR__) . '/_shared/lireate-service-warm-v1-head.inc.php';
   if (is_file($_lireate_svc_warm)) {
       require_once $_lireate_svc_warm;

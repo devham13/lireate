@@ -32,6 +32,8 @@ class ZashchitaAvHeroPhotoNavTests(unittest.TestCase):
         self.assertIn('<div class="lx-nav-shell">', raw)
         self.assertIn("lx-nav-links", raw)
         self.assertIn("lireate-svc-topnav-center", raw)
+        self.assertIn("lireate-sidebar-v7-explicit", raw)
+        self.assertIn("lireate-sidebar-menu-01.css", raw)
         self.assertIn("BreadcrumbList", raw)
         for href in NAV_HREFS:
             self.assertIn(f'href="{href}"', raw, msg=f"missing nav or CTA anchor {href}")
