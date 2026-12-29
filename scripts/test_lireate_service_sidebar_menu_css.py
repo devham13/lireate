@@ -55,6 +55,11 @@ class ServiceSidebarMenuCssTests(unittest.TestCase):
         self.assertIn("lireate-sidebar-menu-01.css", raw)
         self.assertIn("lireate-sidebar-v7-explicit", raw)
 
+    def test_zashchita_index_declares_sidebar_css_explicitly(self):
+        raw = (SERVICES / "zashchita-avtorskih-prav/index.php").read_text(encoding="utf-8")
+        self.assertIn("lireate-sidebar-menu-01.css", raw)
+        self.assertIn("lireate-sidebar-v7-explicit", raw)
+
 
 if __name__ == "__main__":
     unittest.main()

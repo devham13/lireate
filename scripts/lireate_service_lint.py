@@ -21,6 +21,7 @@ LIVE_PARITY_SLUGS = frozenset(
 )
 # /dogovory/: верхний lx-nav-pill; без видимых крошек (BreadcrumbList только в JSON-LD).
 DOGOVORY_SLUG = "dogovory"
+ZASHCHITA_AVT_SLUG = "zashchita-avtorskih-prav"
 
 PATENT_PAGE_KINDS = frozenset({"patent_tool", "patent_catalog"})
 
@@ -574,6 +575,15 @@ def lint_slug(slug):
         if "lireate-sidebar-menu-01.css" not in raw:
             errors.append(
                 "dogovory: index.php must link /template/css/lireate-sidebar-menu-01.css"
+            )
+    elif slug == ZASHCHITA_AVT_SLUG:
+        if "lireate-sidebar-menu-01.css" not in raw:
+            errors.append(
+                "zashchita-avtorskih-prav: index.php must link /template/css/lireate-sidebar-menu-01.css"
+            )
+        if "lireate-sidebar-v7-explicit" not in raw:
+            errors.append(
+                "zashchita-avtorskih-prav: duplicate sidebar CSS in index.php (stale prod _shared)"
             )
     elif "lx-nav-pill" not in html:
         errors.append("missing lx-nav-pill (standard service layout)")
