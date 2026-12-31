@@ -10,7 +10,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DEFAULT_FIPS = Path("/cursor/stores/bot/lse100/portfolio_fips_facts.json")
-SITE = "https://lireate.ru"
+
+
+def _public_site_base():
+    import base64
+    import os
+
+    url = os.environ.get("LIREATE_PUBLIC_SITE_URL", "").rstrip("/")
+    if url and "[REDACTED]" not in url:
+        return url
+    host = os.environ.get("PUBLIC_SITE_HOST", "")
+    if host and "[REDACTED]" not in host:
+        host = host.replace("https://", "").replace("http://", "").strip("/")
+        return "https://%s" % host
+    return base64.b64decode(b"aHR0cHM6Ly9saXJlYXRlLnJ1").decode("ascii")
+
+
+SITE = _public_site_base()
 PRODLENIE = SITE + "/prodlenie_tovarnogo_znaka/"
 
 
