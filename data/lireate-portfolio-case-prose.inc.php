@@ -1,4 +1,31 @@
 <?php
+
+if (!function_exists('lireate_prose_link_cb')) {
+    function lireate_prose_link_cb($m)
+    {
+        $labels = array(
+            '/mktu/' => '«Классы МКТУ»',
+            '/patentnye-zadachi/redaktor-mktu/' => '«Редактор МКТУ»',
+            '/prodlenie_tovarnogo_znaka/' => '«Продление товарного знака»',
+            '/registraciya_tovarnogo_znaka/' => '«Регистрация товарного знака»',
+        );
+        $label = isset($labels[$m[2]]) ? $labels[$m[2]] : $m[2];
+        return $m[1] . '<a href="' . $m[2] . '">' . $label . '</a>';
+    }
+}
+
+if (!function_exists('lireate_prose_text_html')) {
+    /** Escape prose and turn bare site paths like /prodlenie_tovarnogo_znaka/ into links. */
+    function lireate_prose_text_html($text)
+    {
+        $html = htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
+        return preg_replace_callback(
+            '~(^|[\s(«])(/[a-z0-9_\-]+(?:/[a-z0-9_\-]+)*/)(?=$|[\s).,;:»])~u',
+            'lireate_prose_link_cb',
+            $html
+        );
+    }
+}
 /**
  * Extra editorial blocks for /portfolio/<slug>/ case pages (rendered by data/lireate-cases-lib.php on prod).
  * PHP 5.6.
@@ -94,7 +121,7 @@ if (!function_exists('lireate_portfolio_case_prose_build_html')) {
                     if (!is_string($p) || trim($p) === '') {
                         continue;
                     }
-                    $out .= '<p>' . htmlspecialchars($p, ENT_QUOTES, 'UTF-8') . '</p>';
+                    $out .= '<p>' . lireate_prose_text_html($p) . '</p>';
                 }
                 if (!empty($sec['list']) && is_array($sec['list'])) {
                     $out .= '<ul>';
@@ -102,7 +129,7 @@ if (!function_exists('lireate_portfolio_case_prose_build_html')) {
                         if (!is_string($li) || trim($li) === '') {
                             continue;
                         }
-                        $out .= '<li>' . htmlspecialchars($li, ENT_QUOTES, 'UTF-8') . '</li>';
+                        $out .= '<li>' . lireate_prose_text_html($li) . '</li>';
                     }
                     $out .= '</ul>';
                 }

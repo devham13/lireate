@@ -1,4 +1,31 @@
 <?php
+
+if (!function_exists('lireate_prose_link_cb')) {
+    function lireate_prose_link_cb($m)
+    {
+        $labels = array(
+            '/mktu/' => '«Классы МКТУ»',
+            '/patentnye-zadachi/redaktor-mktu/' => '«Редактор МКТУ»',
+            '/prodlenie_tovarnogo_znaka/' => '«Продление товарного знака»',
+            '/registraciya_tovarnogo_znaka/' => '«Регистрация товарного знака»',
+        );
+        $label = isset($labels[$m[2]]) ? $labels[$m[2]] : $m[2];
+        return $m[1] . '<a href="' . $m[2] . '">' . $label . '</a>';
+    }
+}
+
+if (!function_exists('lireate_prose_text_html')) {
+    /** Escape prose and turn bare site paths like /prodlenie_tovarnogo_znaka/ into links. */
+    function lireate_prose_text_html($text)
+    {
+        $html = htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
+        return preg_replace_callback(
+            '~(^|[\s(«])(/[a-z0-9_\-]+(?:/[a-z0-9_\-]+)*/)(?=$|[\s).,;:»])~u',
+            'lireate_prose_link_cb',
+            $html
+        );
+    }
+}
 /**
  * Editorial prose for /{1-45}/ MKTU class CMS pages (goods_and_services HTML is mostly classifier lists).
  * PHP 5.6. Loaded from lireate-seo-output-fixes.inc.php on production via data/ deploy.
@@ -73,7 +100,7 @@ if (!function_exists('lireate_seo_mktu_prose_build_description_html')) {
                 if (!is_string($p) || trim($p) === '') {
                     continue;
                 }
-                $out .= '<p>' . htmlspecialchars($p, ENT_QUOTES, 'UTF-8') . "</p>\n";
+                $out .= '<p>' . lireate_prose_text_html($p) . "</p>\n";
             }
         }
         return $out;
@@ -109,7 +136,7 @@ if (!function_exists('lireate_seo_mktu_prose_build_extra_html')) {
                     if (!is_string($p) || trim($p) === '') {
                         continue;
                     }
-                    $out .= '<p>' . htmlspecialchars($p, ENT_QUOTES, 'UTF-8') . "</p>\n";
+                    $out .= '<p>' . lireate_prose_text_html($p) . "</p>\n";
                 }
             }
         }
