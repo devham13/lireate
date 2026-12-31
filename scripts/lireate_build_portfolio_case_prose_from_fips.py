@@ -14,11 +14,19 @@ SITE = "https://lireate.ru"
 PRODLENIE = SITE + "/prodlenie_tovarnogo_znaka/"
 
 
+def _strip_registry_tail(body):
+    for marker in ("Извещения, касающиеся", "Извещение, касающееся"):
+        idx = body.find(marker)
+        if idx >= 0:
+            body = body[:idx]
+    return body.strip().rstrip(";.")
+
+
 def parse_classes_goods(gs):
     pairs = re.findall(r"(?:^|\s)(\d{2})\s*-\s*(.*?)(?=(?:\s\d{2}\s*-)|$)", gs, flags=re.DOTALL)
     out = []
     for cls, body in pairs:
-        body = body.strip().rstrip(";.")
+        body = _strip_registry_tail(body)
         items = [x.strip() for x in body.split(";") if x.strip()]
         out.append((cls, items))
     return out
@@ -167,19 +175,17 @@ def classes_overview(classes, gs, slug_idx, truncated):
         sample = "; ".join(items[:6])
         if len(items) > 6:
             sample += " и другие позиции перечня"
-        phrase = "класс %s" % cls
+        phrase = "Класс %s" % cls
         if truncated and i == len(classes) - 1:
-            phrase = "в том числе %s" % phrase
-        parts.append(
-            "%s — %s" % (phrase, sample)
-        )
+            phrase = "в том числе класс %s" % cls
+        parts.append("%s: %s" % (phrase, sample))
     intro_variants = [
         "Знак зарегистрирован для товаров и услуг по перечню МКТУ: ",
         "По свидетельству охрана распространяется на ",
         "В реестре зафиксирован перечень: ",
     ]
     intro = intro_variants[slug_idx % len(intro_variants)]
-    body = intro + ". ".join(parts) + "."
+    body = intro + " ".join(parts) + "."
     if truncated:
         tails = [
             " (%s-й и другие классы могут продолжаться в полном тексте перечня свидетельства.)"
