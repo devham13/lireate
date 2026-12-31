@@ -648,7 +648,8 @@ if (!function_exists('lireate_seo_output_fix_mktu_class_prose')) {
             return $html;
         }
         $classNum = (int) $m[1];
-        if ($classNum < 1 || $classNum > 45) {
+        // Prose prepared only for the LOW_QUALITY classes 20, 37, 42; other classes stay as is.
+        if ($classNum !== 20 && $classNum !== 37 && $classNum !== 42) {
             return $html;
         }
         $inc = dirname(__FILE__) . '/lireate-seo-mktu-class-prose.inc.php';
@@ -663,15 +664,15 @@ if (!function_exists('lireate_seo_output_fix_mktu_class_prose')) {
         $desc = lireate_seo_mktu_prose_build_description_html($row);
         if ($desc !== '') {
             $html = preg_replace(
-                '/(<h2>Описание<\\/h2>\\s*)(<p>[\\s\\S]*?<\\/p>)/iu',
+                '/(<h2>\\s*Описание\\s*<\\/h2>\\s*)(<p>[\\s\\S]*?<\\/p>)/iu',
                 '$1' . $desc,
                 $html,
                 1
             );
         }
         $extra = lireate_seo_mktu_prose_build_extra_html($row);
-        if ($extra !== '' && strpos($html, '<h2>Товары:</h2>') !== false) {
-            $html = preg_replace('/<h2>Товары:<\\/h2>/iu', $extra . '<h2>Товары:</h2>', $html, 1);
+        if ($extra !== '' && preg_match('/<h2>\\s*(Товары|Услуги):/u', $html)) {
+            $html = preg_replace('/<h2>\\s*(Товары|Услуги):/u', $extra . '$0', $html, 1);
         }
         return $html;
     }

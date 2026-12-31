@@ -139,6 +139,16 @@ if (!function_exists('lireate_seo_mktu_prose_build_extra_html')) {
                     $out .= '<p>' . lireate_prose_text_html($p) . "</p>\n";
                 }
             }
+            if (!empty($sec['list']) && is_array($sec['list'])) {
+                $out .= "<ul>\n";
+                foreach ($sec['list'] as $li) {
+                    if (!is_string($li) || trim($li) === '') {
+                        continue;
+                    }
+                    $out .= '<li>' . lireate_prose_text_html($li) . "</li>\n";
+                }
+                $out .= "</ul>\n";
+            }
         }
         return $out;
     }
