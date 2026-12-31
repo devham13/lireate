@@ -98,6 +98,19 @@ if ($lxq_sidebar !== '' && is_file($lxq_sidebar)) { include $lxq_sidebar; }
       </aside>
     </div>
   </section>
+  <section class="lx-section lx-reveal" id="guide" aria-labelledby="lx-wm-guide-title">
+    <h2 id="lx-wm-guide-title">Зачем нужен файл изображения словесного знака</h2>
+    <p>К заявлению о государственной регистрации товарного знака в Роспатент обычно прикладывают изображение обозначения — даже если знак состоит только из слов без графики. По этому файлу экспертиза сверяет начертание, алфавит и объём охраны словесного элемента.</p>
+    <p>Формальные требования к файлу изображения опубликованы в разделе FAQ Роспатента: <a href="https://rospatent.gov.ru/index.php/ru/faq/27-kakie-trebovaniya-predyavlyayutsya-k-fajlu-izobrazheniya-zayavlyaemogo-oboznacheniya" target="_blank" rel="noopener noreferrer">требования к файлу</a>. Инструмент на этой странице помогает получить TIFF с параметрами, которые часто указывают в инструкциях: 944×944 пикселей, 300 dpi, RGB без сжатия, белый фон, чёрные знаки.</p>
+    <h3>Типичные ошибки при подготовке</h3>
+    <ul>
+      <li>Отправить JPEG с сжатием артефактов вместо TIFF без сжатия.</li>
+      <li>Использовать цветной или прозрачный фон — фон в заявке должен быть светлым/белым по правилам ведомства.</li>
+      <li>Вписать в макет лишние элементы (декоративные рамки, слоганы), которые потом оспаривают как изменение знака.</li>
+      <li>Перепутать язык и регистр букв: «Лирейт» и «LIREATE» — разные подачи с точки зрения охраны.</li>
+    </ul>
+    <p>Сервис не заменяет юридическую оценку различительности и не гарантирует принятие файла при иных обновлениях регламента — перед подачей сверяйте актуальный FAQ и переписку с Роспатентом. После подготовки макета переходите к <a href="/registraciya_tovarnogo_znaka/">регистрации товарного знака</a> или проверке обозначения в реестре.</p>
+  </section>
 </main>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-patent-wordmark-core.js', $lx_service_asset_dir); ?>"></script>
 <script src="<?php echo lireate_service_asset_href('assets/lireate-shared/lireate-patent-tools.js', $lx_service_asset_dir); ?>"></script>

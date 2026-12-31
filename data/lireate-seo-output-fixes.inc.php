@@ -637,6 +637,79 @@ if (!function_exists('lireate_seo_output_fix_article_jsonld_meta_from_globals'))
     }
 }
 
+if (!function_exists('lireate_seo_output_fix_mktu_class_prose')) {
+    function lireate_seo_output_fix_mktu_class_prose($html)
+    {
+        if (!function_exists('lireate_seo_request_path')) {
+            return $html;
+        }
+        $path = lireate_seo_request_path();
+        if (!preg_match('#^/(\d{1,2})/?$#', $path, $m)) {
+            return $html;
+        }
+        $classNum = (int) $m[1];
+        if ($classNum < 1 || $classNum > 45) {
+            return $html;
+        }
+        $inc = dirname(__FILE__) . '/lireate-seo-mktu-class-prose.inc.php';
+        if (!is_file($inc)) {
+            return $html;
+        }
+        require_once $inc;
+        $row = lireate_seo_mktu_prose_for_class($classNum);
+        if (!is_array($row)) {
+            return $html;
+        }
+        $desc = lireate_seo_mktu_prose_build_description_html($row);
+        if ($desc !== '') {
+            $html = preg_replace(
+                '/(<h2>Описание<\\/h2>\\s*)(<p>[\\s\\S]*?<\\/p>)/iu',
+                '$1' . $desc,
+                $html,
+                1
+            );
+        }
+        $extra = lireate_seo_mktu_prose_build_extra_html($row);
+        if ($extra !== '' && strpos($html, '<h2>Товары:</h2>') !== false) {
+            $html = preg_replace('/<h2>Товары:<\\/h2>/iu', $extra . '<h2>Товары:</h2>', $html, 1);
+        }
+        return $html;
+    }
+}
+
+if (!function_exists('lireate_seo_output_fix_portfolio_case_prose')) {
+    function lireate_seo_output_fix_portfolio_case_prose($html)
+    {
+        if (strpos($html, 'article class="lx-case"') === false && strpos($html, '<article class="lx-case"') === false) {
+            return $html;
+        }
+        if (!preg_match('/<article[^>]*data-lx-case="([a-z0-9\-]+)"/i', $html, $m)) {
+            return $html;
+        }
+        $slug = strtolower($m[1]);
+        $inc = dirname(__FILE__) . '/lireate-portfolio-case-prose.inc.php';
+        if (!is_file($inc)) {
+            return $html;
+        }
+        require_once $inc;
+        $block = lireate_portfolio_case_prose_build_html($slug);
+        if ($block === '') {
+            return $html;
+        }
+        $needle = '<section class="lx-case-section" aria-labelledby="lx-case-video">';
+        if (strpos($html, $needle) === false) {
+            $needle = '<section class="lx-case-section" aria-labelledby="lx-case-cta">';
+        }
+        if (strpos($html, $needle) === false) {
+            return $html;
+        }
+        if (strpos($html, 'lx-case-story-' . preg_replace('/[^a-z0-9\-]/', '', $slug)) !== false) {
+            return $html;
+        }
+        return str_replace($needle, $block . $needle, $html);
+    }
+}
+
 if (!function_exists('lireate_seo_apply_output_fixes')) {
     function lireate_seo_apply_output_fixes($html)
     {
@@ -650,6 +723,8 @@ if (!function_exists('lireate_seo_apply_output_fixes')) {
         $html = lireate_seo_output_fix_blog_article_strip_legacy_footer($html);
         $html = lireate_seo_output_fix_blog_article_trim_footer_tail($html);
         $html = lireate_seo_output_fix_cms_static_faq_block($html);
+        $html = lireate_seo_output_fix_mktu_class_prose($html);
+        $html = lireate_seo_output_fix_portfolio_case_prose($html);
         $html = lireate_seo_output_fix_og_title_description_from_document($html);
         $html = lireate_seo_output_fix_article_jsonld_meta_from_globals($html);
         return $html;

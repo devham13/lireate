@@ -28,6 +28,10 @@ SEO_FILES = (
     "lireate-seo-audit-meta.json",
     "lireate-seo-cms-overrides.json",
     "lireate-seo-mktu-classes.json",
+    "lireate-seo-mktu-class-prose.json",
+    "lireate-seo-mktu-class-prose.inc.php",
+    "lireate-portfolio-case-prose.json",
+    "lireate-portfolio-case-prose.inc.php",
 )
 
 
