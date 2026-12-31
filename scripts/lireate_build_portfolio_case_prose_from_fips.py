@@ -201,7 +201,7 @@ def classes_overview(classes, gs, slug_idx, truncated):
         "В реестре зафиксирован перечень: ",
     ]
     intro = intro_variants[slug_idx % len(intro_variants)]
-    body = intro + " ".join(parts) + "."
+    body = intro + ". ".join(parts) + "."
     if truncated:
         tails = [
             " (%s-й и другие классы могут продолжаться в полном тексте перечня свидетельства.)"
